@@ -14,6 +14,7 @@ is unchanged.
 | hero-04-vcv-rack.jpg | VCV Rack (virtual Eurorack studio) | https://vcvrack.com/Rack2/dark.webp — VCV Rack 2 patch in the dark theme, from the Rack page on vcvrack.com | GPL-3.0 |
 | hero-05-audacity.jpg | Audacity (audio editor) | https://www.audacityteam.org/_astro/hero-surface-studio-darkened.Bg6vZ4zE_Z1E7Af.webp — Audacity 4 interface on screen, from the audacityteam.org homepage hero | GPL-2.0-or-later |
 | hero-06-bespoke-synth.jpg | BespokeSynth (modular synthesizer) | https://raw.githubusercontent.com/BespokeSynth/BespokeSynth/main/screenshot-1.png — BespokeSynth patch from the root of the BespokeSynth/BespokeSynth repository | GPL-3.0 |
+| hero-07-elektronika.jpg | Elektronika (live visual / VJ software) | https://i.ytimg.com/vi/-9HVqixQ63s/maxresdefault.jpg — Elektronika Live running on a modern Windows desktop, thumbnail of Mick Swanson's first-run walkthrough (https://www.youtube.com/watch?v=-9HVqixQ63s) | Apache-2.0 |
 
 ## Notes
 
