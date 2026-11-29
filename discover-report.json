@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-28",
+  "generated_at": "2026-11-29",
   "window_days": 30,
-  "since": "2026-10-29",
+  "since": "2026-10-30",
   "queries": [
     {
       "topic": "vst",
@@ -13,25 +13,25 @@
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 305
+      "total": 306
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 379
+      "total": 376
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 594
+      "total": 583
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 277
+      "total": 276
     },
     {
       "topic": "audio-engine",
@@ -43,42 +43,44 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 811
+      "total": 804
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 154
+      "total": 148
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 59
+      "total": 58
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 221
+      "total": 218
     }
   ],
   "candidates": 193,
-  "added": 8,
+  "added": 10,
   "added_names": [
-    "davidcristianpetrea/thebetterspot",
-    "Proxywarm/kilohearts-faturator",
-    "fdivitto/FabGL2",
-    "TemmieDola/chiptracker",
-    "PeepChain/PeepChain",
-    "tylorismusic-commits/adhesive",
-    "noble6/resona",
-    "skyplayser/VJ-LINK"
+    "QueryNet/n-track-studio-10",
+    "Putrasantoso4/native-instruments-traktor-pro-4",
+    "sahin-alexis/kilohearts-multipass",
+    "rivercore136/softube-tube-tech-cl-1b",
+    "rain-loud-1985/izotope-iris-2",
+    "rekhamartinez/oeksound-soothe-2-live",
+    "Soft-hill86/kilohearts-slice-eq",
+    "yuuhipro/PiezoPlay",
+    "dylan-sam/piano-practice-companion",
+    "bit-wmike/fm1-companion"
   ],
   "skipped": {
-    "already known": 184,
-    "no audio keyword in name/description": 1
+    "already known": 182,
+    "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""

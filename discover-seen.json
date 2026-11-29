@@ -287,6 +287,14 @@
     "date": "2026-11-28",
     "decision": "added"
   },
+  "Putrasantoso4/native-instruments-traktor-pro-4": {
+    "date": "2026-11-29",
+    "decision": "added"
+  },
+  "QueryNet/n-track-studio-10": {
+    "date": "2026-11-29",
+    "decision": "added"
+  },
   "Ravomi/OpenDolby": {
     "date": "2026-11-19",
     "decision": "added"
@@ -313,6 +321,10 @@
   },
   "Siryu6/openrig-fx": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "Soft-hill86/kilohearts-slice-eq": {
+    "date": "2026-11-29",
     "decision": "added"
   },
   "SpecialistCrush/epic-free-games-tracker": {
@@ -431,6 +443,10 @@
     "date": "2026-11-27",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "bit-wmike/fm1-companion": {
+    "date": "2026-11-29",
+    "decision": "added"
+  },
   "bjoernbojahr/Maermel": {
     "date": "2026-11-19",
     "decision": "added"
@@ -533,6 +549,10 @@
   },
   "dskmusic/genesix-by-dsk": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "dylan-sam/piano-practice-companion": {
+    "date": "2026-11-29",
     "decision": "added"
   },
   "ea2eoe-cmd/OmniSDR": {
@@ -855,9 +875,17 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "rain-loud-1985/izotope-iris-2": {
+    "date": "2026-11-29",
+    "decision": "added"
+  },
   "ramseyarnaoot/lethe-noise": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "rekhamartinez/oeksound-soothe-2-live": {
+    "date": "2026-11-29",
+    "decision": "added"
   },
   "retrohog/Aureon": {
     "date": "2026-11-19",
@@ -866,6 +894,10 @@
   "rivasme/feed-the-fam-tracker": {
     "date": "2026-11-19",
     "decision": "rejected: job-search tracker, not a music tracker"
+  },
+  "rivercore136/softube-tube-tech-cl-1b": {
+    "date": "2026-11-29",
+    "decision": "added"
   },
   "robcawley/bruiser": {
     "date": "2026-11-27",
@@ -877,6 +909,10 @@
   },
   "sAkirawTendo0/ableton-live-tanoron-music-studio": {
     "date": "2026-11-27",
+    "decision": "added"
+  },
+  "sahin-alexis/kilohearts-multipass": {
+    "date": "2026-11-29",
     "decision": "added"
   },
   "scizerss/keylight-piano": {
@@ -963,6 +999,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "tylerpolat/toggl-track-premium": {
+    "date": "2026-11-29",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "tylorismusic-commits/adhesive": {
     "date": "2026-11-28",
     "decision": "added"
@@ -1002,5 +1042,9 @@
   "yoendy545/battlefield-6-external-2d-minimap-radar-jakamir": {
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "yuuhipro/PiezoPlay": {
+    "date": "2026-11-29",
+    "decision": "added"
   }
 }
