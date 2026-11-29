@@ -1,5 +1,37 @@
 [
   {
+    "name": "serum-to-vital",
+    "title": "serum-to-vital",
+    "full_name": "iamkhalid2/serum-to-vital",
+    "description": "Free Serum to Vital converter: convert Serum .fxp and Serum 2 .SerumPreset presets to Vital .vital online, wavetables included. Python + Vercel, GPL-3.0.",
+    "excerpt": "Free Serum to Vital converter: convert Serum .fxp and Serum 2 .SerumPreset presets to Vital .vital online, wavetables included. Python + Vercel, GPL-3.0.",
+    "url": "https://github.com/iamkhalid2/serum-to-vital",
+    "repo": "iamkhalid2/serum-to-vital",
+    "source": "iamkhalid2/serum-to-vital",
+    "date": "2026-11-29",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "iamkhalid2/serum-to-vital"
+  },
+  {
+    "name": "oktalith",
+    "title": "oktalith",
+    "full_name": "ShahabSL/oktalith",
+    "description": "Open-source, agent-native digital audio workstation in Rust, C++23, TypeScript, and Swift 6 \u2014 64-bit audio engine, AU/VST3/CLAP crash isolation, BS.1770-4 Ears, Musical Git, live C99 DSP JIT, and full MCP server.",
+    "excerpt": "Open-source, agent-native digital audio workstation in Rust, C++23, TypeScript, and Swift 6 \u2014 64-bit audio engine, AU/VST3/CLAP crash isolation, BS.1770-4 Ears, Musical Git, live C99 DSP JIT, and full MCP server.",
+    "url": "https://github.com/ShahabSL/oktalith",
+    "repo": "ShahabSL/oktalith",
+    "source": "ShahabSL/oktalith",
+    "date": "2026-11-29",
+    "category": "DAWs",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "ShahabSL/oktalith"
+  },
+  {
     "name": "n-track-studio-10",
     "title": "n-track-studio-10",
     "full_name": "QueryNet/n-track-studio-10",
@@ -14,6 +46,22 @@
     "image": "",
     "image_credit": "",
     "feed": "QueryNet/n-track-studio-10"
+  },
+  {
+    "name": "vstcatplus",
+    "title": "vstcatplus",
+    "full_name": "H4noverF1ste/vstcatplus",
+    "description": "VST plugin catalog for Linux with yabridge GUI",
+    "excerpt": "VST plugin catalog for Linux with yabridge GUI",
+    "url": "https://github.com/H4noverF1ste/vstcatplus",
+    "repo": "H4noverF1ste/vstcatplus",
+    "source": "H4noverF1ste/vstcatplus",
+    "date": "2026-11-27",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "H4noverF1ste/vstcatplus"
   },
   {
     "name": "thebetterspot",

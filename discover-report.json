@@ -7,31 +7,31 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 53
+      "total": 56
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 306
+      "total": 314
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 376
+      "total": 384
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 583
+      "total": 595
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 276
+      "total": 282
     },
     {
       "topic": "audio-engine",
@@ -43,44 +43,37 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 804
+      "total": 813
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 148
+      "total": 152
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 58
+      "total": 60
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 218
+      "total": 224
     }
   ],
   "candidates": 193,
-  "added": 10,
+  "added": 3,
   "added_names": [
-    "QueryNet/n-track-studio-10",
-    "Putrasantoso4/native-instruments-traktor-pro-4",
-    "sahin-alexis/kilohearts-multipass",
-    "rivercore136/softube-tube-tech-cl-1b",
-    "rain-loud-1985/izotope-iris-2",
-    "rekhamartinez/oeksound-soothe-2-live",
-    "Soft-hill86/kilohearts-slice-eq",
-    "yuuhipro/PiezoPlay",
-    "dylan-sam/piano-practice-companion",
-    "bit-wmike/fm1-companion"
+    "iamkhalid2/serum-to-vital",
+    "ShahabSL/oktalith",
+    "H4noverF1ste/vstcatplus"
   ],
   "skipped": {
-    "already known": 182,
-    "tracker topic, not a music tracker": 1
+    "no audio keyword in name/description": 2,
+    "already known": 188
   },
   "rate_limited": false,
   "rate_limit_note": ""

@@ -163,6 +163,10 @@
     "date": "2026-11-19",
     "decision": "rejected: game tracker (Hearthstone), not a music tracker"
   },
+  "H4noverF1ste/vstcatplus": {
+    "date": "2026-11-29",
+    "decision": "added"
+  },
   "Hackthroughplank/epic-free-games-tracker": {
     "date": "2026-11-19",
     "decision": "rejected: game-deal tracker, not a music tracker"
@@ -318,6 +322,10 @@
   "Saya50775/ghostty-terminal-multiplexer": {
     "date": "2026-11-28",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "ShahabSL/oktalith": {
+    "date": "2026-11-29",
+    "decision": "added"
   },
   "Siryu6/openrig-fx": {
     "date": "2026-11-19",
@@ -631,6 +639,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "iamkhalid2/serum-to-vital": {
+    "date": "2026-11-29",
+    "decision": "added"
+  },
   "idlefoundry/highstead": {
     "date": "2026-11-19",
     "decision": "added"
@@ -831,6 +843,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "nurkert/OpenDJDecks": {
+    "date": "2026-11-29",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "nvd7/crymora": {
     "date": "2026-11-19",
     "decision": "rejected: game companion tracker, not a music tracker"
@@ -994,6 +1010,10 @@
   "trioalchey/ozone-mastering-suite": {
     "date": "2026-11-19",
     "decision": "added"
+  },
+  "ttbr0/iceVM": {
+    "date": "2026-11-29",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "tvdasala/electro-pro": {
     "date": "2026-11-25",
