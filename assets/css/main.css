@@ -351,11 +351,9 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
         .nav-controls .theme-picker select { max-width: none; flex: 1 1 auto; min-width: 0; }
         .layout { display: flex; flex-direction: column; padding: 10px 0; }
         .col-center { order: 1; width: 100%; }
-        /* Mobile: right column (CTP Music first) before the left column, so
-           the music player sits near the top instead of dead last. */
-        .col-right { order: 2; width: 100%; }
+        .col-left { order: 2; width: 100%; }
         .col-center, .col-left, .col-right { display: flex; flex-direction: column; align-items: stretch; }
-        .col-left { order: 3; width: 100%; }
+        .col-right { order: 3; width: 100%; }
         .layout .module { width: 100%; }
         .masthead .wordmark .name { font-size: 24px; }
         .hero .hero-name { font-size: 21px; }
