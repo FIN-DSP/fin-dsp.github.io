@@ -16,3 +16,4 @@ Syndication is the music industry news side of FIN-DSP — the feeds we carry, g
 - [Gothic](syndication/gothic.html) — gothic and post-punk news and culture.
 - [Industry Magazines](syndication/industry-magazines.html) — the wider music press.
 - [Algorave](syndication/algorave.html) — live coding and algorave, its own area, never mixed into the other lanes.
+- [Visual](syndication/visual.html) — VJ and live visuals, VJ software, visual products, and video content.

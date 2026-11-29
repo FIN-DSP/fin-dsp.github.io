@@ -366,3 +366,63 @@ algorave:
       publisher: Audio Developer Conference
       site: "https://conference.audio.dev/"
       rss: "https://conference.audio.dev/feed"
+visual:
+  title: Visual
+  desc: VJ and live visuals — VJ software, VJ blogs, visual products, and video content. Its own area, never mixed into the other lanes.
+  feeds:
+    - name: VDMX
+      publisher: VIDVOX
+      site: "https://vdmx.vidvox.net/"
+      rss: "https://vdmx.vidvox.net/blog?format=rss"
+    - name: Ghost Arcade
+      publisher: Ghost Arcade
+      site: "https://ghostarcade.live/"
+      rss: "https://ghostarcade.live/blog/rss.xml"
+    - name: Vuo
+      publisher: Vuo (Kosada)
+      site: "https://vuo.org/"
+      rss: "https://vuo.org/feed"
+    - name: VJs TV (VJSTV)
+      publisher: VJSTV
+      site: "https://vjstv.com/"
+      rss: "https://vjstv.com/feed"
+    - name: CatSynth
+      publisher: CatSynth (Amanda Chaudhary)
+      site: "https://catsynth.com/"
+      rss: "https://catsynth.com/feed/"
+    - name: LZX Industries
+      publisher: LZX Industries
+      site: "https://lzxindustries.net/"
+      rss: "https://lzxindustries.net/blog.rss.xml"
+    - name: ENTTEC
+      publisher: ENTTEC
+      site: "https://www.enttec.com/"
+      rss: "https://www.enttec.com/feed"
+    - name: Motionographer
+      publisher: Motionographer
+      site: "https://motionographer.com/"
+      rss: "https://motionographer.com/feed/"
+    - name: Vimeo Staff Picks
+      publisher: Vimeo
+      site: "https://vimeo.com/"
+      rss: "https://vimeo.com/channels/staffpicks/videos/rss"
+    - name: Stash Media
+      publisher: Stash Media
+      site: "https://www.stashmedia.tv/"
+      rss: "https://www.stashmedia.tv/feed"
+    - name: Art of VFX
+      publisher: Art of VFX
+      site: "https://www.artofvfx.com/"
+      rss: "https://www.artofvfx.com/feed/"
+    - name: CG Channel
+      publisher: CG Channel
+      site: "https://www.cgchannel.com/"
+      rss: "https://www.cgchannel.com/feed/"
+    - name: 80 Level
+      publisher: 80 Level
+      site: "https://80.lv/"
+      rss: "https://80.lv/feed"
+    - name: Befores & Afters
+      publisher: Befores & Afters
+      site: "https://beforesandafters.com/"
+      rss: "https://beforesandafters.com/feed"
