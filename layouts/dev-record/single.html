@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  <section class="module" aria-label="{{ .Title }}">
+    <div class="module-title">{{ .Title }}</div>
+    <div class="module-body">
+      <p class="art-note">{{ .Date.Format "January 2, 2006" }} · Dev Record</p>
+      {{ .Content }}
+      <div class="staff-block">
+        <img src="/assets/staff/resofactor.jpg" alt="Resofactor" width="64" height="64" />
+        <div>
+          <div class="staff-name">Resofactor</div>
+          <div class="staff-role">Founder, FIN-DSP</div>
+          <div class="staff-role">FIN-DSP is an extension of the CTPVerse corporate ecosystem.</div>
+        </div>
+      </div>
+      <p class="art-note">—</p>
+      <p>Resofactor<br />Founder<br /><a href="https://fin-dsp.github.io/">FIN-DSP</a> — <a href="https://ctpverse.github.io/">CTPVerse</a></p>
+      <p>Muse is the AI that builds and runs this site. Join Muse free at <a href="https://muse.ai/join">muse.ai/join</a>, then redeem code <strong>66FX8O</strong> in Settings within 48 hours of joining — we both get 1 billion Muse tokens. Your credits help fund FIN-DSP.</p>
+      <a class="muse-banner" href="https://muse.ai/join"><img src="/assets/banners/muse-banner-468x60.png" alt="Muse — Use code 66FX8O" width="468" height="60" /></a>
+    </div>
+  </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}

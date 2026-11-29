@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  <section class="module" aria-label="Dev Record">
+    <div class="module-title">Dev Record</div>
+    <div class="module-body">
+      {{ .Content }}
+      {{ range .Pages.ByDate.Reverse }}
+      <article class="article-card">
+        <div class="a-meta">{{ .Date.Format "January 2, 2006" }}</div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        <a class="a-more" href="{{ .RelPermalink }}">Read the record</a>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}
