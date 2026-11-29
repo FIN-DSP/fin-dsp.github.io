@@ -1315,6 +1315,9 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .staff-block .staff-role { font-size: 13.5px; color: var(--text-2); }
       .muse-banner { display: block; margin: 12px 0 0; line-height: 0; }
       .muse-banner img { display: block; max-width: 100%; height: auto; }
+      .entry-footer a { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+      .entry-footer a:hover { color: var(--link-hover); }
+      .entry-footer a.muse-banner { text-decoration: none; }
 
       /* ---------- Masthead banner (branding image, above the masthead) ---------- */
       .masthead-banner { display: block; line-height: 0; width: 100%; }
