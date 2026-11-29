@@ -63,6 +63,22 @@
     if(reduceMotion || slides.length < 2) return;
     timer = setInterval(nextHero, 11000);
   }
+  /* Side toggle arrows — linear prev/next (wraps), restarting the timer. */
+  function goToHero(idx){
+    var target = (idx + slides.length) % slides.length;
+    var img = slides[target].querySelector('img');
+    var done = false;
+    function go(){ if(!done){ done=true; showHero(target); } }
+    if(img && img.decode){
+      var p = null;
+      try{ p = img.decode(); }catch(e){}
+      if(p && p.then){ p.then(go,go); setTimeout(go,600); } else { go(); }
+    } else { go(); }
+  }
+  var heroPrev = document.getElementById('heroPrev');
+  var heroNext = document.getElementById('heroNext');
+  if(heroPrev){ heroPrev.addEventListener('click', function(){ goToHero(heroIdx - 1); start(); }); }
+  if(heroNext){ heroNext.addEventListener('click', function(){ goToHero(heroIdx + 1); start(); }); }
   document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); } else { start(); } });
   start();
 })();
