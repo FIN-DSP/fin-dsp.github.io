@@ -2,7 +2,7 @@
 <script src="/js/hero.js" defer></script>
 <script src="/js/ctp-music.js" defer></script>
 <script src="/js/sites-rotator.js" defer></script>
-{{ if .IsHome }}
+{{ if or .IsHome (eq .RelPermalink "/discovery.html") }}
 <script src="/js/projects.js" defer></script>
 {{ end }}
 {{ if and (not .IsHome) (ne .RelPermalink "/legal.html") }}

@@ -1,0 +1,18 @@
+---
+title: "Syndication"
+url: "/syndication.html"
+---
+
+Syndication is the music industry news side of FIN-DSP — the feeds we carry, grouped by area. Each area is its own page, and nothing is mixed across areas. Everything is carried as title + short excerpt + a prominent link back to the source. No images are re-hosted from these sources. See the [legal page](legal.html) for the syndication terms.
+
+- [Publications](syndication/publications.html) — commercial music publications, synth and gear news, pro audio and industry coverage.
+- [Individual Blogs](syndication/blogs.html) — Substack, Blogger and independent writers on synths, gear and production.
+- [Vendor Blogs](syndication/vendors.html) — from the makers themselves, developer blogs from the synth and plugin companies.
+- [Linux Audio](syndication/linux-audio.html) — Linux audio software, distros and the people building audio on Linux.
+- [Psytrance](syndication/psytrance.html) — psytrance news, releases and culture.
+- [IDM](syndication/idm.html) — Intelligent Dance Music news, reviews and culture.
+- [Industrial](syndication/industrial.html) — industrial music news, reviews and culture.
+- [EBM](syndication/ebm.html) — Electronic Body Music news and culture.
+- [Gothic](syndication/gothic.html) — gothic and post-punk news and culture.
+- [Industry Magazines](syndication/industry-magazines.html) — the wider music press.
+- [Algorave](syndication/algorave.html) — live coding and algorave, its own area, never mixed into the other lanes.

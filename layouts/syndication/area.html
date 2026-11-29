@@ -1,0 +1,41 @@
+{{ define "main" }}
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  {{ $area := .Params.area }}
+  {{ $data := index .Site.Data.syndication $area }}
+  {{ $feeds := index .Site.Data.feeds $area }}
+  <section class="module" aria-label="{{ .Title }}">
+    <div class="module-title">{{ .Title }}</div>
+    <div class="module-body">
+      {{ .Content }}
+      {{ with $data }}
+      <p class="art-note">{{ len .items }} latest items from {{ len .feeds }} sources in this area. Excerpt + link only — read the full story at the source.</p>
+      {{ range .items }}
+      <article class="article-card">
+        <div class="a-meta">{{ .source }}{{ with .date }} · {{ . }}{{ end }}</div>
+        <h3><a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+        {{ with .excerpt }}<p>{{ . }}</p>{{ end }}
+        <a class="a-more" href="{{ .link }}" target="_blank" rel="noopener">Read more at {{ .source }}</a>
+      </article>
+      {{ end }}
+      {{ end }}
+    </div>
+  </section>
+  {{ with $feeds }}
+  <section class="module" aria-label="Sources in this area">
+    <div class="module-title">Sources in this area</div>
+    <div class="module-body">
+      <ul class="menu">
+      {{ range .feeds }}
+        <li><a href="{{ .site }}" target="_blank" rel="noopener">{{ .name }}</a>{{ with .publisher }} — {{ . }}{{ end }}</li>
+      {{ end }}
+      </ul>
+      <p class="art-note">Syndicated as title + short excerpt + link back, under the terms on the <a href="legal.html">legal page</a>. No images are re-hosted from these sources.</p>
+    </div>
+  </section>
+  {{ end }}
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}

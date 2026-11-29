@@ -1,4 +1,4 @@
 ---
 title: "FIN-DSP"
-description: "FIN-DSP — the project news portal for audio software developers. Open-source audio DSP, curated from GitHub, SourceForge, and the abandonware shelf. Commercial releases to come."
+description: "FIN-DSP — music industry news and audio software discovery. GitHub Discovery, syndicated news grouped by area, and the Signal Flow build log."
 ---

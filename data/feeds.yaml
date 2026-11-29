@@ -1,0 +1,368 @@
+publications:
+  title: Publications
+  desc: Commercial music publications — the music press, synth and gear news, pro audio and industry coverage.
+  feeds:
+    - name: Synthtopia
+      publisher: Synthtopia
+      site: "https://www.synthtopia.com/"
+      rss: "https://www.synthtopia.com/feed/"
+    - name: Gearnews
+      publisher: Gearnews
+      site: "https://www.gearnews.com/"
+      rss: "https://www.gearnews.com/feed/"
+    - name: CDM — Create Digital Music
+      publisher: Create Digital Music
+      site: "https://cdm.link/"
+      rss: "https://cdm.link/feed/"
+    - name: MusicTech
+      publisher: MusicTech
+      site: "https://musictech.net/"
+      rss: "https://musictech.net/feed/"
+    - name: MusicRadar
+      publisher: MusicRadar (Future plc)
+      site: "https://www.musicradar.com/"
+      rss: "https://www.musicradar.com/feeds/all"
+    - name: Attack Magazine
+      publisher: Attack Magazine
+      site: "https://www.attackmagazine.com/"
+      rss: "https://www.attackmagazine.com/feed/"
+    - name: DJ TechTools
+      publisher: DJ TechTools
+      site: "https://www.djtechtools.com/"
+      rss: "https://www.djtechtools.com/feed/"
+    - name: Bedroom Producers Blog
+      publisher: Bedroom Producers Blog
+      site: "https://bedroomproducersblog.com/"
+      rss: "https://bedroomproducersblog.com/feed/"
+    - name: Production Music Live
+      publisher: Production Music Live
+      site: "https://productionmusiclive.com/"
+      rss: "https://productionmusiclive.com/blogs/news.atom"
+    - name: Splice Blog
+      publisher: Splice
+      site: "https://splice.com/"
+      rss: "https://splice.com/blog/feed"
+    - name: Mix
+      publisher: Mix (Future plc)
+      site: "https://www.mixonline.com/"
+      rss: "https://www.mixonline.com/feed"
+    - name: Tape Op Magazine
+      publisher: Tape Op Magazine
+      site: "https://tapeop.com/"
+      rss: "https://tapeop.com/feed/"
+    - name: Music Business Worldwide
+      publisher: Music Business Worldwide
+      site: "https://www.musicbusinessworldwide.com/"
+      rss: "https://www.musicbusinessworldwide.com/feed/"
+    - name: FACT Magazine
+      publisher: FACT Magazine
+      site: "https://www.factmag.com/"
+      rss: "https://www.factmag.com/feed/"
+    - name: MusicAlly (Music Ally)
+      publisher: Music Ally
+      site: "https://musically.com/"
+      rss: "https://musically.com/feed"
+    - name: CMU (Complete Music Update)
+      publisher: Complete Music Update
+      site: "https://completemusicupdate.com/"
+      rss: "https://completemusicupdate.com/feed"
+    - name: XLR8R
+      publisher: XLR8R
+      site: "https://xlr8r.com/"
+      rss: "https://xlr8r.com/feed"
+    - name: Electronic Sound
+      publisher: Electronic Sound
+      site: "https://electronicsound.co.uk/"
+      rss: "https://electronicsound.co.uk/feed"
+    - name: The Quietus
+      publisher: The Quietus
+      site: "https://thequietus.com/"
+      rss: "https://thequietus.com/feed"
+    - name: Stereogum
+      publisher: Stereogum
+      site: "https://stereogum.com/"
+      rss: "https://stereogum.com/feed"
+    - name: The Wire
+      publisher: The Wire
+      site: "https://thewire.co.uk/"
+      rss: "https://thewire.co.uk/rss"
+blogs:
+  title: Individual Blogs
+  desc: Individual blogs — Substack, Blogger and independent writers on synths, gear and production.
+  feeds:
+    - name: Modulations
+      publisher: Nick Lewis
+      site: "https://modulations.substack.com/"
+      rss: "https://modulations.substack.com/feed"
+    - name: Synth Sessions
+      publisher: Antfood & Avanti Singh (Antfood Labs)
+      site: "https://antfood.substack.com/"
+      rss: "https://antfood.substack.com/feed"
+    - name: Erik Explores
+      publisher: Erik Engheim
+      site: "https://erikexplores.substack.com/"
+      rss: "https://erikexplores.substack.com/feed"
+    - name: Modulators (Deep Cuts)
+      publisher: Oliver Kemp
+      site: "https://deepcutswrites.substack.com/"
+      rss: "https://deepcutswrites.substack.com/feed"
+    - name: Dugan J
+      publisher: Dugan J
+      site: "https://duganj961.substack.com/"
+      rss: "https://duganj961.substack.com/feed"
+    - name: Echolocator
+      publisher: Tom Moon
+      site: "https://echolocator.substack.com/"
+      rss: "https://echolocator.substack.com/feed"
+    - name: Riri Verse
+      publisher: Riri
+      site: "https://theririverse.substack.com/"
+      rss: "https://theririverse.substack.com/feed"
+    - name: Love Music More
+      publisher: Scoobert Doobert
+      site: "https://lovemusicmore.substack.com/"
+      rss: "https://lovemusicmore.substack.com/feed"
+    - name: Trapital
+      publisher: Dan Runcie
+      site: "https://trapital.substack.com/"
+      rss: "https://trapital.substack.com/feed"
+    - name: The Honest Broker
+      publisher: Ted Gioia
+      site: "https://tedgioia.substack.com/"
+      rss: "https://tedgioia.substack.com/feed"
+    - name: KC Raver
+      publisher: Kansas City Raver
+      site: "https://kansascityraver.substack.com/"
+      rss: "https://kansascityraver.substack.com/feed"
+    - name: Matrixsynth
+      publisher: Matrixsynth
+      site: "https://matrixsynth.blogspot.com/"
+      rss: "https://matrixsynth.blogspot.com/feeds/posts/default"
+    - name: JonDent — Exploring Electronic Music
+      publisher: Jon Dent
+      site: "https://djjondent.blogspot.com/"
+      rss: "https://djjondent.blogspot.com/feeds/posts/default"
+    - name: Synth and Software
+      publisher: Gordon Reid
+      site: "https://synthandsoftware.com/"
+      rss: "https://synthandsoftware.com/feed"
+    - name: Modulate This
+      publisher: Modulate This
+      site: "https://modulatethis.com/"
+      rss: "https://modulatethis.com/feed"
+    - name: Magnetic Magazine
+      publisher: Magnetic Magazine
+      site: "https://magneticmag.com/"
+      rss: "https://magneticmag.com/feed"
+    - name: ADSR Sounds
+      publisher: ADSR Sounds
+      site: "https://adsrsounds.com/"
+      rss: "https://adsrsounds.com/feed"
+vendors:
+  title: Vendor Blogs
+  desc: From the makers themselves — developer blogs from the synth and plugin companies.
+  feeds:
+    - name: Analog Industries
+      publisher: Chris Randall (Audio Damage)
+      site: "https://analogindustries.com/"
+      rss: "https://analogindustries.com/feed"
+    - name: Intellijel
+      publisher: Intellijel
+      site: "https://intellijel.com/"
+      rss: "https://intellijel.com/feed"
+    - name: Polyend
+      publisher: Polyend
+      site: "https://polyend.com/"
+      rss: "https://polyend.com/feed"
+    - name: Sequential
+      publisher: Sequential
+      site: "https://sequential.com/"
+      rss: "https://sequential.com/feed"
+    - name: Soundtoys
+      publisher: Soundtoys
+      site: "https://soundtoys.com/"
+      rss: "https://soundtoys.com/feed"
+    - name: Eventide
+      publisher: Eventide Audio
+      site: "https://eventideaudio.com/"
+      rss: "https://eventideaudio.com/feed"
+linux-audio:
+  title: Linux Audio
+  desc: Linux audio — the software, the distros, and the people building audio on Linux.
+  feeds:
+    - name: Planet Linux Audio
+      publisher: Linux Audio community (planet aggregator)
+      site: "https://planet.linuxaudio.org/"
+      rss: "https://planet.linuxaudio.org/atom.xml"
+    - name: Ardour
+      publisher: Ardour project
+      site: "https://ardour.org/"
+      rss: "https://ardour.org/rss.xml"
+    - name: Ubuntu Studio
+      publisher: Ubuntu Studio
+      site: "https://ubuntustudio.org/"
+      rss: "https://ubuntustudio.org/feed/"
+    - name: AV Linux (bandshed.net)
+      publisher: Glen MacArthur / bandshed.net
+      site: "https://www.bandshed.net/"
+      rss: "https://www.bandshed.net/feed/"
+    - name: Libre Arts
+      publisher: Libre Arts
+      site: "https://librearts.org/"
+      rss: "https://librearts.org/index.xml"
+psytrance:
+  title: Psytrance
+  desc: Psytrance news, releases and culture.
+  feeds:
+    - name: Trancentral
+      publisher: Trancentral
+      site: "https://trancentral.tv/"
+      rss: "https://trancentral.tv/feed/"
+    - name: Psytrance.com
+      publisher: Psytrance.com
+      site: "https://psytrance.com/"
+      rss: "https://psytrance.com/feed/"
+    - name: ledtranceguy (Marc's Blog)
+      publisher: Marc / ledtranceguy.org
+      site: "https://ledtranceguy.org/"
+      rss: "https://ledtranceguy.org/atom.xml"
+idm:
+  title: IDM
+  desc: IDM — Intelligent Dance Music news, reviews and culture.
+  feeds:
+    - name: Igloo Magazine
+      publisher: Igloo Magazine
+      site: "https://igloomag.com/"
+      rss: "https://igloomag.com/feed/"
+    - name: Disquiet
+      publisher: Marc Weidenbaum / Disquiet
+      site: "https://disquiet.com/"
+      rss: "https://disquiet.com/feed/"
+    - name: Headphone Commute
+      publisher: Headphone Commute
+      site: "https://headphonecommute.com/"
+      rss: "https://headphonecommute.com/feed/"
+industrial:
+  title: Industrial
+  desc: Industrial music news, reviews and culture.
+  feeds:
+    - name: Side-Line
+      publisher: Side-Line Music Magazine
+      site: "https://www.side-line.com/"
+      rss: "https://www.side-line.com/feed/"
+    - name: "I Die: You Die"
+      publisher: "I Die: You Die (Bruce Lord & Alex Kennedy)"
+      site: "https://idieyoudie.com/"
+      rss: "https://idieyoudie.com/feed/"
+    - name: This Is Darkness
+      publisher: This Is Darkness
+      site: "https://thisisdarkness.com/"
+      rss: "https://thisisdarkness.com/feed/"
+    - name: Chain D.L.K.
+      publisher: Chain D.L.K.
+      site: "https://chaindlk.com/"
+      rss: "https://chaindlk.com/feed/"
+ebm:
+  title: EBM
+  desc: EBM — Electronic Body Music news and culture.
+  feeds:
+    - name: Electrozombies
+      publisher: Electrozombies
+      site: "https://electrozombies.com/"
+      rss: "https://electrozombies.com/feed/"
+gothic:
+  title: Gothic
+  desc: Gothic and post-punk news and culture.
+  feeds:
+    - name: Post-Punk.com
+      publisher: Post-Punk.com
+      site: "https://post-punk.com/"
+      rss: "https://post-punk.com/feed"
+industry-magazines:
+  title: Industry Magazines
+  desc: Music industry magazines — the wider music press.
+  feeds:
+    - name: Billboard
+      publisher: Billboard
+      site: "https://www.billboard.com/"
+      rss: "https://www.billboard.com/feed/"
+    - name: NME
+      publisher: NME
+      site: "https://www.nme.com/"
+      rss: "https://www.nme.com/feed/"
+    - name: Clash
+      publisher: Clash Magazine
+      site: "https://www.clashmusic.com/"
+      rss: "https://www.clashmusic.com/feed/"
+    - name: Consequence
+      publisher: Consequence
+      site: "https://www.consequence.net/"
+      rss: "https://www.consequence.net/feed/"
+    - name: The Line of Best Fit
+      publisher: The Line of Best Fit
+      site: "https://www.thelineofbestfit.com/"
+      rss: "https://www.thelineofbestfit.com/feed/"
+    - name: PopMatters
+      publisher: PopMatters
+      site: "https://www.popmatters.com/"
+      rss: "https://www.popmatters.com/feed/"
+    - name: Bandcamp Daily
+      publisher: Bandcamp Daily
+      site: "https://daily.bandcamp.com/"
+      rss: "https://daily.bandcamp.com/feed/"
+    - name: Dancing Astronaut
+      publisher: Dancing Astronaut
+      site: "https://dancingastronaut.com/"
+      rss: "https://dancingastronaut.com/feed/"
+    - name: EDM Identity
+      publisher: EDM Identity
+      site: "https://edmidentity.com/"
+      rss: "https://edmidentity.com/feed/"
+    - name: BrooklynVegan
+      publisher: BrooklynVegan
+      site: "https://www.brooklynvegan.com/"
+      rss: "https://www.brooklynvegan.com/feed/"
+    - name: Rolling Stone
+      publisher: Rolling Stone
+      site: "https://www.rollingstone.com/"
+      rss: "https://www.rollingstone.com/feed/"
+    - name: Nagamag
+      publisher: Nagamag
+      site: "https://nagamag.com/"
+      rss: "https://nagamag.com/feed/"
+algorave:
+  title: Algorave
+  desc: Algorave and live coding — music made by writing code in real time. Its own area, never mixed into the other lanes.
+  feeds:
+    - name: TOPLAP Blog
+      publisher: TOPLAP (live coding community)
+      site: "https://blog.toplap.org/"
+      rss: "https://blog.toplap.org/feed"
+    - name: SuperCollider
+      publisher: SuperCollider project
+      site: "https://supercollider.github.io/"
+      rss: "https://supercollider.github.io/feed.xml"
+    - name: Soniare
+      publisher: Soniare
+      site: "https://soniare.vercel.app/"
+      rss: "https://soniare.vercel.app/feed.xml"
+    - name: Algorave.dk
+      publisher: Live Coders Collective Copenhagen
+      site: "https://buttondown.email/"
+      rss: "https://buttondown.email/algorave-dk/rss"
+    - name: Strudel
+      publisher: Strudel project
+      site: "https://strudel.cc/"
+      rss: "https://strudel.cc/rss.xml"
+    - name: are.na — Algorave channel
+      publisher: are.na community
+      site: "https://www.are.na/"
+      rss: "https://www.are.na/clxvfo5gass/algorave-dxxfb8qyjvc/feed/rss"
+    - name: Chris McCormick
+      publisher: Chris McCormick
+      site: "https://mccormick.cx/"
+      rss: "https://mccormick.cx/news/tags/art.rss"
+    - name: Audio Developer Conference
+      publisher: Audio Developer Conference
+      site: "https://conference.audio.dev/"
+      rss: "https://conference.audio.dev/feed"

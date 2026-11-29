@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  <section class="module" aria-label="{{ .Title }}">
+    <div class="module-title">{{ .Title }}</div>
+    <div class="module-body">
+      <p class="art-note">{{ .Date.Format "January 2, 2006" }} · Signal Flow</p>
+      {{ .Content }}
+      <p class="art-note">—</p>
+      <p>Resofactor<br />Founder<br /><a href="https://fin-dsp.github.io/">FIN-DSP</a> — <a href="https://ctpverse.github.io/">CTPVerse</a></p>
+    </div>
+  </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}
