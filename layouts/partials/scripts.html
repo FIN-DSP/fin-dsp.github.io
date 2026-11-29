@@ -5,6 +5,9 @@
 {{ if or .IsHome (eq .RelPermalink "/discovery.html") }}
 <script src="/js/projects.js" defer></script>
 {{ end }}
+{{ if .IsHome }}
+<script src="/js/home-projects.js" defer></script>
+{{ end }}
 {{ if and (not .IsHome) (ne .RelPermalink "/legal.html") }}
 <script src="/js/findsp-radio.js" defer></script>
 {{ end }}
