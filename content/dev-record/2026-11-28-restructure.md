@@ -1,12 +1,13 @@
 ---
 title: "Restructure: three lanes, Syndication, Signal Flow, Dev Record"
 date: 2026-11-28
-summary: "Home is now a landing page; GitHub Discovery and Syndication are their own lanes; 95 feeds across 12 areas; Signal Flow and Dev Record launched."
+summary: "Home changed to landing page; GitHub Discovery and Syndication moved to own pages; 95 feeds across 12 areas; Signal Flow and Dev Record added."
 ---
 
-- Legal page and site tagline updated for the news aggregator role: syndicated news carried as title + excerpt under 200 words + link back, every feed vetted, no re-hosted commercial images, takedown covers news items.
-- Restructure: home is a small landing page (brand + Featured module). GitHub Discovery is its own page (/discovery.html) with categories as filters. Syndication is its own hub (/syndication.html) with 11 area pages and 81 feeds. Signal Flow blog launched.
-- Visual area added: 14 feeds for VJ and live visuals. Syndication total is now 95 feeds across 12 areas.
-- Feed list stored as YAML (data/feeds.yaml); fetched items stored as JSON (data/syndication.json). Fetch script at scripts/fetch_feeds.py. Twice-daily refresh runs through a GitHub Actions workflow (added through the GitHub web UI).
-- Dev Record launched: the flat technical record of site development, one entry per significant day.
+- Legal page updated. Site tagline updated.
+- Syndication rule: title + excerpt under 200 words + link back. Images not re-hosted. Takedown covers news items.
+- Home changed to landing page (brand + Featured module). GitHub Discovery moved to /discovery.html, categories as filters. Syndication moved to /syndication.html with 11 area pages, 81 feeds. Signal Flow blog added.
+- Visual area added: 14 feeds. Syndication total: 95 feeds, 12 areas.
+- Feed list: YAML (data/feeds.yaml). Fetched items: JSON (data/syndication.json). Fetch script: scripts/fetch_feeds.py. Twice-daily refresh via GitHub Actions workflow (added through GitHub web UI).
+- Dev Record added.
 - Discovery runs twice daily.
