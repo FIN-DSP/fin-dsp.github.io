@@ -1,79 +1,83 @@
 {
-  "generated_at": "2026-11-29",
+  "generated_at": "2026-11-30",
   "window_days": 30,
-  "since": "2026-10-30",
+  "since": "2026-10-31",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 56
+      "total": 54
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 314
+      "total": 310
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 384
+      "total": 375
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 595
+      "total": 590
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 282
+      "total": 278
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 13,
-      "total": 13
+      "count": 14,
+      "total": 14
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 813
+      "total": 797
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 152
+      "total": 148
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 60
+      "total": 58
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 224
+      "total": 220
     }
   ],
-  "candidates": 193,
-  "added": 3,
+  "candidates": 194,
+  "added": 8,
   "added_names": [
-    "iamkhalid2/serum-to-vital",
-    "ShahabSL/oktalith",
-    "H4noverF1ste/vstcatplus"
+    "estorillumen22235/synthesizer-v-studio-pro-vst3",
+    "MurilloYonamine/midi-studio",
+    "dskmusic/music-by-dsk",
+    "MNLLJJ/midi-to-flp-skill",
+    "pietrobolcato/tono",
+    "ramigb/ramiwebdaw",
+    "TIT-Audio/TIT-COMP",
+    "evadavevadave/davidian-schallmauer"
   ],
   "skipped": {
-    "no audio keyword in name/description": 2,
-    "already known": 188
+    "already known": 186
   },
   "rate_limited": false,
   "rate_limit_note": ""
