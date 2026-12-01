@@ -16,7 +16,6 @@
   if (!link || !img) return;
   var idx = 0;
   var timer = null;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(i) {
     idx = i;
     var s = sites[i];
@@ -33,7 +32,7 @@
     show(n);
   }
   function start() {
-    if (timer || reduceMotion) return;
+    if (timer) return;
     timer = setInterval(randomNext, 5000);
   }
   function stop() {
