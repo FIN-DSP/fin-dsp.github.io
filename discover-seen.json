@@ -75,6 +75,10 @@
     "date": "2026-11-19",
     "decision": "rejected: subscription tracker, not a music tracker"
   },
+  "BramFelipe160/neural-dsp-archetype-plini-x-vst3": {
+    "date": "2026-12-01",
+    "decision": "added"
+  },
   "CesareilGiulio/detroit-become-human-flowchart-tracker": {
     "date": "2026-11-19",
     "decision": "rejected: game flowchart tracker, not a music tracker"
@@ -109,6 +113,10 @@
   },
   "Dragjon/eigentone": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "Dunlap7535/harmor-daw-x64": {
+    "date": "2026-12-01",
     "decision": "added"
   },
   "EnterOutside/uad-plugin-filter": {
@@ -218,6 +226,10 @@
   "Kyusakino/flpbuild": {
     "date": "2026-11-25",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "LcNcMode/sysop-zero": {
+    "date": "2026-12-01",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "Luisga521/Galax-z": {
     "date": "2026-11-28",
@@ -427,6 +439,10 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "alejandrozarco/decorator": {
+    "date": "2026-12-01",
+    "decision": "added"
+  },
   "alibasimm1993/whalefeed": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
@@ -507,12 +523,20 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "ceruleanfinch/diva-daw": {
+    "date": "2026-12-01",
+    "decision": "added"
+  },
   "chmess/fm1-keyboard-academy": {
     "date": "2026-11-19",
     "decision": "added"
   },
   "claw-works/muser": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "clickhouse13/vital-pro-daw": {
+    "date": "2026-12-01",
     "decision": "added"
   },
   "codewithahsann/daw-synth-fl-studio-2026-producer-noraron": {
@@ -635,6 +659,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "foley91286/neural-dsp-archetype-nolly-x-pro-vst": {
+    "date": "2026-12-01",
+    "decision": "added"
+  },
   "fuad64246/reaper-daw": {
     "date": "2026-11-28",
     "decision": "added"
@@ -683,12 +711,20 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "indigoloaf466/fabfilter-volcano-3-daw": {
+    "date": "2026-12-01",
+    "decision": "rejected: commercial software repack"
+  },
   "innermost47/grm-guitar-vst": {
     "date": "2026-11-19",
     "decision": "added"
   },
   "inplugapp/free-plugins": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "invexis-live/drumstation-emulator-plugin": {
+    "date": "2026-12-01",
     "decision": "added"
   },
   "irregbex/crash-dump-analyzer": {
@@ -698,6 +734,10 @@
   "iwillenterausername/iridescent-flower": {
     "date": "2026-11-19",
     "decision": "added"
+  },
+  "jabar-reda/adkar": {
+    "date": "2026-12-01",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "jacob-sabella/mpc-vst-stompbox": {
     "date": "2026-11-19",
@@ -829,6 +869,10 @@
   },
   "mtm1978v-debug/GranularSynth": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "mtzvfilm/PRO8": {
+    "date": "2026-12-01",
     "decision": "added"
   },
   "muhaiminrejoneabir-ai/fl-studio-tadalen-beat-lab": {
@@ -993,6 +1037,10 @@
   },
   "smashburger-dev/synthexis": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "snipedune/neural-dsp-archetype-cory-wong-x-audio-suite": {
+    "date": "2026-12-01",
     "decision": "added"
   },
   "sorrelfox/reverblabr": {

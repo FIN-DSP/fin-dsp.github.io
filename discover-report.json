@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30",
+  "generated_at": "2026-12-01",
   "window_days": 30,
-  "since": "2026-10-31",
+  "since": "2026-11-01",
   "queries": [
     {
       "topic": "vst",
@@ -13,71 +13,74 @@
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 310
+      "total": 332
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 375
+      "total": 376
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 590
+      "total": 601
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 278
+      "total": 284
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 14,
-      "total": 14
+      "count": 12,
+      "total": 12
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 797
+      "total": 792
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 148
+      "total": 152
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 58
+      "total": 59
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 220
+      "total": 232
     }
   ],
-  "candidates": 194,
-  "added": 8,
+  "candidates": 192,
+  "added": 9,
   "added_names": [
-    "estorillumen22235/synthesizer-v-studio-pro-vst3",
-    "MurilloYonamine/midi-studio",
-    "dskmusic/music-by-dsk",
-    "MNLLJJ/midi-to-flp-skill",
-    "pietrobolcato/tono",
-    "ramigb/ramiwebdaw",
-    "TIT-Audio/TIT-COMP",
-    "evadavevadave/davidian-schallmauer"
+    "snipedune/neural-dsp-archetype-cory-wong-x-audio-suite",
+    "BramFelipe160/neural-dsp-archetype-plini-x-vst3",
+    "foley91286/neural-dsp-archetype-nolly-x-pro-vst",
+    "clickhouse13/vital-pro-daw",
+    "Dunlap7535/harmor-daw-x64",
+    "ceruleanfinch/diva-daw",
+    "invexis-live/drumstation-emulator-plugin",
+    "alejandrozarco/decorator",
+    "mtzvfilm/PRO8"
   ],
   "skipped": {
-    "already known": 186
+    "already known": 180,
+    "commercial software repack": 1,
+    "tracker topic, not a music tracker": 2
   },
   "rate_limited": false,
   "rate_limit_note": ""
