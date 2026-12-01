@@ -8,7 +8,8 @@
     { name: 'CTP Space Systems', url: 'https://ctp-space-systems.github.io/', img: '/assets/sites/ctp-space-systems-org-avatar.jpg' },
     { name: 'CTP-PSY', url: 'https://ctp-psy.github.io/', img: '/assets/sites/ctp-psy-org-avatar.jpg' },
     { name: 'CTPETEAMS', url: 'https://ctpeteams.github.io/', img: '/assets/sites/ctpeteams-logo-400.jpg' },
-    { name: 'CTPIDM', url: 'https://ctpidm.github.io/', img: '/assets/sites/ctpidm-org-avatar.jpg' }
+    { name: 'CTPIDM', url: 'https://ctpidm.github.io/', img: '/assets/sites/ctpidm-org-avatar.jpg' },
+    { name: 'CTPENN', url: 'https://ctpenn.github.io/', img: '/assets/sites/ctpenn-org-avatar.jpg' }
   ];
   var link = document.getElementById('ctpverse-sites-rotator-link');
   var img = document.getElementById('ctpverse-sites-rotator-img');
