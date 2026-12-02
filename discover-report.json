@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-02",
   "window_days": 30,
-  "since": "2026-11-01",
+  "since": "2026-11-02",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 54
+      "total": 62
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 332
+      "total": 339
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 376
+      "total": 378
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 601
+      "total": 631
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 284
+      "total": 288
     },
     {
       "topic": "audio-engine",
@@ -43,19 +43,19 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 792
+      "total": 801
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 152
+      "total": 159
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 59
+      "total": 71
     },
     {
       "topic": "juce",
@@ -65,22 +65,29 @@
     }
   ],
   "candidates": 192,
-  "added": 9,
+  "added": 14,
   "added_names": [
-    "snipedune/neural-dsp-archetype-cory-wong-x-audio-suite",
-    "BramFelipe160/neural-dsp-archetype-plini-x-vst3",
-    "foley91286/neural-dsp-archetype-nolly-x-pro-vst",
-    "clickhouse13/vital-pro-daw",
-    "Dunlap7535/harmor-daw-x64",
-    "ceruleanfinch/diva-daw",
-    "invexis-live/drumstation-emulator-plugin",
-    "alejandrozarco/decorator",
-    "mtzvfilm/PRO8"
+    "Spike848/BACKQUALIZER",
+    "xdma/DigitaktBridge",
+    "cipherhttp/ik-multimedia-t-racks-6-max-pro-vst",
+    "binaryhotfix/gullfoss-master-pro-vst",
+    "sydney648/neural-dsp-parallax-x-pro-vst",
+    "ternember/superior-drummer-3-daw",
+    "whatthebaud/vara-by-ear",
+    "slaygon/sidbase",
+    "kulbiq/agogica-composer",
+    "KhensuLabs/khensu-mixing",
+    "Jonahbkerr/jam-like-a-legend",
+    "Hanamauer/noiseforge",
+    "renzyxx/violino",
+    "esko997/thortracker"
   ],
   "skipped": {
-    "already known": 180,
     "commercial software repack": 1,
-    "tracker topic, not a music tracker": 2
+    "already known": 168,
+    "no audio keyword in name/description": 6,
+    "seen before: rejected: no audio keyword in name/description": 2,
+    "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""

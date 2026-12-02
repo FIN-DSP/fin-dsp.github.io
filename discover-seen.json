@@ -183,6 +183,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "Hanamauer/noiseforge": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "IAMSB-0/VBAudioDSPDropoutFix": {
     "date": "2026-11-19",
     "decision": "added"
@@ -215,9 +219,17 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "Jonahbkerr/jam-like-a-legend": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "Kareem-Shabaka/stutter-guard": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "KhensuLabs/khensu-mixing": {
+    "date": "2026-12-02",
+    "decision": "added"
   },
   "KylianV13/marvel-rivals-ue5-external-bounding-box-vebelan": {
     "date": "2026-11-25",
@@ -359,6 +371,10 @@
     "date": "2026-11-19",
     "decision": "rejected: game-deal tracker, not a music tracker"
   },
+  "Spike848/BACKQUALIZER": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "SysWidget/SysWidget": {
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -479,6 +495,10 @@
     "date": "2026-11-27",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "binaryhotfix/gullfoss-master-pro-vst": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "bit-wmike/fm1-companion": {
     "date": "2026-11-29",
     "decision": "added"
@@ -502,6 +522,10 @@
   "boykopovar/OpenFmod": {
     "date": "2026-11-19",
     "decision": "added"
+  },
+  "bramble-apps/echoes-pro-studio": {
+    "date": "2026-12-02",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "c-kick/hnl-vsts": {
     "date": "2026-11-27",
@@ -529,6 +553,10 @@
   },
   "chmess/fm1-keyboard-academy": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "cipherhttp/ik-multimedia-t-racks-6-max-pro-vst": {
+    "date": "2026-12-02",
     "decision": "added"
   },
   "claw-works/muser": {
@@ -611,6 +639,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "esko997/thortracker": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "estorillumen22235/synthesizer-v-studio-pro-vst3": {
     "date": "2026-11-30",
     "decision": "added"
@@ -674,6 +706,10 @@
   "gasparoff/rays": {
     "date": "2026-11-28",
     "decision": "added"
+  },
+  "golangheap470/waves-clarity-vx-pro-vst": {
+    "date": "2026-12-02",
+    "decision": "rejected: commercial software repack"
   },
   "hexamorphical/hypercut": {
     "date": "2026-11-25",
@@ -775,9 +811,17 @@
     "date": "2026-11-19",
     "decision": "rejected: archived/disabled/private"
   },
+  "juju35/ha-tracker-card": {
+    "date": "2026-12-02",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "jyxpi/open-libary": {
     "date": "2026-11-19",
     "decision": "added"
+  },
+  "kaboom748/ESP-AnalogRadio": {
+    "date": "2026-12-02",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "kingpinzero/kz-release-tracker": {
     "date": "2026-11-27",
@@ -801,6 +845,10 @@
   },
   "kostisdov/dsp-to-silicon": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "kulbiq/agogica-composer": {
+    "date": "2026-12-02",
     "decision": "added"
   },
   "kunitoki/retrace": {
@@ -835,6 +883,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "losava/Links-Toolbox": {
+    "date": "2026-12-02",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "maelswarm/fizzler": {
     "date": "2026-11-19",
     "decision": "added"
@@ -855,6 +907,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "michaelchagnon/reaper-remote-deck": {
+    "date": "2026-12-02",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "mike-kumar-lab1905z2/marvel-rivals-ue5-external-bounding-box-portable-x64": {
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -866,6 +922,10 @@
   "mo0kid/ravet": {
     "date": "2026-11-19",
     "decision": "added"
+  },
+  "mongio/stromboli-fm2": {
+    "date": "2026-12-02",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "mtm1978v-debug/GranularSynth": {
     "date": "2026-11-19",
@@ -910,6 +970,10 @@
   "nokogoat/ponzik": {
     "date": "2026-11-25",
     "decision": "added"
+  },
+  "nqddy/iceVM": {
+    "date": "2026-12-02",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "nurkert/OpenDJDecks": {
     "date": "2026-11-29",
@@ -979,6 +1043,10 @@
     "date": "2026-11-29",
     "decision": "added"
   },
+  "renzyxx/violino": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "retrohog/Aureon": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1031,6 +1099,10 @@
     "date": "2026-11-28",
     "decision": "added"
   },
+  "slaygon/sidbase": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "sloppyjoo/freeplay": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1055,12 +1127,20 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "sydney648/neural-dsp-parallax-x-pro-vst": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "taktwerk-labs/taktwerk-core": {
     "date": "2026-11-28",
     "decision": "added"
   },
   "tehguitarist/YREV57": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "ternember/superior-drummer-3-daw": {
+    "date": "2026-12-02",
     "decision": "added"
   },
   "the-gene-white/toontrack-superior-drummer-desktop": {
@@ -1119,12 +1199,20 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "whatthebaud/vara-by-ear": {
+    "date": "2026-12-02",
+    "decision": "added"
+  },
   "wiktor-jozwiak/haze": {
     "date": "2026-11-25",
     "decision": "rejected: no audio keyword in name/description"
   },
   "willren5/FAD_Engine": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "xdma/DigitaktBridge": {
+    "date": "2026-12-02",
     "decision": "added"
   },
   "xdma/third-planet": {
