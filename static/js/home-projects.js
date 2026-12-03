@@ -26,12 +26,13 @@
     scheduleFit();
   }
   /* Auto page size — the list fills the gap in the center column.
-     Measure one rendered item, work out how far the center column
-     falls short of the tallest sidebar, and grow PAGE by enough
-     rows to close that gap (clamped). Recomputed on resize and on
-     view change, so the list always fills the center column down
-     to the footer instead of a fixed count. It only ever grows —
-     it never shrinks the list back down. */
+     The bottom of the RIGHT column is the stop point: the list
+     grows until the center column reaches it, and never pushes
+     below it. Measure the tallest rendered item, work out how
+     many whole rows fit in the gap (rounded DOWN, so it never
+     overshoots), and grow PAGE by that many rows (clamped).
+     Recomputed on resize and on view change. It only ever
+     grows — it never shrinks the list back down. */
   function colH(cls) {
     var el = document.querySelector('.col-' + cls);
     return el ? el.offsetHeight : 0;
@@ -41,16 +42,25 @@
     if (!kids || kids.length < 2) return 1;
     return kids[0].offsetTop === kids[1].offsetTop ? 2 : 1;
   }
+  function maxItemH() {
+    var kids = listEl.children;
+    var m = 0;
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].offsetHeight > m) m = kids[i].offsetHeight;
+    }
+    return m;
+  }
   function computePageSize() {
     var kids = listEl.children;
     if (!kids || !kids.length) return PAGE;
-    var h = kids[0].offsetHeight;
+    var h = maxItemH();
     if (!h) return PAGE;
     var perRow = itemsPerRow();
-    var sideH = Math.max(colH('left'), colH('right'));
-    var deficit = sideH - colH('center');
+    var stopH = colH('right');
+    var deficit = stopH - colH('center');
     if (deficit <= 0) return PAGE;
-    var rows = Math.ceil(deficit / h);
+    var rows = Math.floor(deficit / h);
+    if (rows <= 0) return PAGE;
     var size = PAGE + rows * perRow;
     if (size < PAGE_MIN) size = PAGE_MIN;
     if (size > PAGE_MAX) size = PAGE_MAX;
