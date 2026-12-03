@@ -1419,6 +1419,9 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .mp-list button.is-active { font-weight: 700; color: var(--link); background: var(--blue-wash); }
       .mp-list button .g { color: var(--muted); font-size: 12px; }
       .art-search { margin-bottom: 12px; }
+      .art-search label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+      .art-page { display: inline-block; font-size: 14px; color: var(--text-2); margin: 0 10px; }
+      .art-actions .btn:disabled { opacity: .45; cursor: default; }
       .art-search input {
         width: 100%; padding: 8px 10px; font: inherit; font-size: 14px; min-height: 38px;
         background: var(--page); color: var(--text); border: 1px solid var(--border-soft);

@@ -127,8 +127,17 @@
         <section class="module" id="latest" aria-label="Latest projects">
           <div class="module-title">Latest Projects</div>
           <div class="module-body">
+            <div class="art-search">
+              <label for="homeProjSearch">Search projects</label>
+              <input type="search" id="homeProjSearch" placeholder="Search project names…" aria-label="Search project names" />
+            </div>
             <div id="homeProjectList">
               <p class="art-note">Loading the latest projects…</p>
+            </div>
+            <div class="art-actions">
+              <button type="button" class="btn" id="homeProjPrev" style="display:none;">← Previous</button>
+              <span class="art-page" id="homeProjPage" style="display:none;"></span>
+              <button type="button" class="btn" id="homeProjNext" style="display:none;">Next →</button>
             </div>
             <p><a href="/discovery.html">View all projects &rarr;</a></p>
           </div>

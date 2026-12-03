@@ -1,10 +1,18 @@
 /* Latest Projects (homepage) — reads projects.json at runtime, renders the
-   40 newest as compact news items, Space Systems style: date line, title,
-   one short line of description. */
+   newest as compact news items, Space Systems style: date line, title,
+   one short line of description. 10 per page with pagination and a name
+   search, so the list stops at the bottom of the right column instead of
+   running long. */
 (function () {
-  var COUNT = 40;
+  var PAGE = 10;
   var listEl = document.getElementById('homeProjectList');
   if (!listEl) return;
+  var prevBtn = document.getElementById('homeProjPrev');
+  var nextBtn = document.getElementById('homeProjNext');
+  var pageEl = document.getElementById('homeProjPage');
+  var searchEl = document.getElementById('homeProjSearch');
+  var all = [];
+  var page = 1;
 
   function field(a, names) {
     for (var i = 0; i < names.length; i++) {
@@ -17,61 +25,98 @@
     if (s.length > max) s = s.slice(0, max).replace(/\s+\S*$/, '') + '…';
     return s;
   }
+  function filtered() {
+    var items = all;
+    var q = searchEl ? (searchEl.value || '').toLowerCase().trim() : '';
+    if (q) {
+      items = items.filter(function (a) {
+        return String(field(a, ['name', 'title'])).toLowerCase().indexOf(q) > -1;
+      });
+    }
+    return items;
+  }
+  function render() {
+    var items = filtered();
+    var pages = Math.max(1, Math.ceil(items.length / PAGE));
+    if (page > pages) page = pages;
+    if (page < 1) page = 1;
+    var start = (page - 1) * PAGE;
+    var slice = items.slice(start, start + PAGE);
+    listEl.innerHTML = '';
+    if (!items.length) {
+      var p = document.createElement('p');
+      p.className = 'art-note';
+      p.textContent = all.length ? 'No projects match that search.' : 'No projects yet — check back soon.';
+      listEl.appendChild(p);
+    }
+    slice.forEach(function (a) {
+      var url = field(a, ['url', 'link']);
+      var item = document.createElement('article');
+      item.className = 'news-item';
+      var cat = field(a, ['category']);
+      var date = field(a, ['date', 'published', 'pubDate', 'updated']);
+      var dateTxt = '';
+      if (date) {
+        var d = new Date(date);
+        dateTxt = isNaN(d.getTime()) ? String(date) : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      }
+      var dateline = [dateTxt, cat].filter(Boolean).join(' · ');
+      if (dateline) {
+        var dl = document.createElement('div');
+        dl.className = 'date';
+        dl.textContent = dateline;
+        item.appendChild(dl);
+      }
+      var h = document.createElement('h3');
+      var name = field(a, ['name', 'title']) || url || 'Project';
+      if (url) {
+        var link = document.createElement('a');
+        link.href = url; link.target = '_blank'; link.rel = 'noopener';
+        link.textContent = name;
+        h.appendChild(link);
+      } else {
+        h.textContent = name;
+      }
+      item.appendChild(h);
+      var ex = oneLine(field(a, ['description', 'excerpt', 'summary']), 180);
+      if (ex) {
+        var para = document.createElement('p');
+        para.textContent = ex;
+        item.appendChild(para);
+      }
+      listEl.appendChild(item);
+    });
+    if (prevBtn && nextBtn && pageEl) {
+      var showPager = items.length > PAGE;
+      prevBtn.style.display = showPager ? '' : 'none';
+      nextBtn.style.display = showPager ? '' : 'none';
+      pageEl.style.display = showPager ? '' : 'none';
+      prevBtn.disabled = page <= 1;
+      nextBtn.disabled = page >= pages;
+      pageEl.textContent = 'Page ' + page + ' of ' + pages;
+    }
+  }
+  function goToPage(n) {
+    page = n;
+    render();
+    var mod = document.getElementById('latest');
+    if (mod && mod.scrollIntoView) mod.scrollIntoView({ block: 'start' });
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function () { if (page > 1) goToPage(page - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goToPage(page + 1); });
+  if (searchEl) searchEl.addEventListener('input', function () { page = 1; render(); });
 
   fetch('projects.json')
     .then(function (r) { if (!r.ok) throw new Error('projects'); return r.json(); })
     .then(function (data) {
       var arr = Array.isArray(data) ? data : (data.projects || data.items || []);
-      arr = arr.slice().sort(function (a, b) {
+      all = arr.slice().sort(function (a, b) {
         var da = new Date(field(a, ['date', 'published', 'pubDate', 'updated']) || 0).getTime() || 0;
         var db = new Date(field(b, ['date', 'published', 'pubDate', 'updated']) || 0).getTime() || 0;
         return db - da;
-      }).slice(0, COUNT);
-      listEl.innerHTML = '';
-      if (!arr.length) {
-        var p = document.createElement('p');
-        p.className = 'art-note';
-        p.textContent = 'No projects yet — check back soon.';
-        listEl.appendChild(p);
-        return;
-      }
-      arr.forEach(function (a) {
-        var url = field(a, ['url', 'link']);
-        var item = document.createElement('article');
-        item.className = 'news-item';
-        var cat = field(a, ['category']);
-        var date = field(a, ['date', 'published', 'pubDate', 'updated']);
-        var dateTxt = '';
-        if (date) {
-          var d = new Date(date);
-          dateTxt = isNaN(d.getTime()) ? String(date) : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-        }
-        var dateline = [dateTxt, cat].filter(Boolean).join(' · ');
-        if (dateline) {
-          var dl = document.createElement('div');
-          dl.className = 'date';
-          dl.textContent = dateline;
-          item.appendChild(dl);
-        }
-        var h = document.createElement('h3');
-        var name = field(a, ['name', 'title']) || url || 'Project';
-        if (url) {
-          var link = document.createElement('a');
-          link.href = url; link.target = '_blank'; link.rel = 'noopener';
-          link.textContent = name;
-          h.appendChild(link);
-        } else {
-          h.textContent = name;
-        }
-        item.appendChild(h);
-        var ex = oneLine(field(a, ['description', 'excerpt', 'summary']), 180);
-        if (ex) {
-          var para = document.createElement('p');
-          para.textContent = ex;
-          item.appendChild(para);
-        }
-        listEl.appendChild(item);
       });
+      page = 1;
+      render();
     })
     .catch(function () {
       listEl.innerHTML = '';
