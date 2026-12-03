@@ -6,7 +6,7 @@
    with the viewport. */
 (function () {
   var PAGE = 10;
-  var PAGE_MIN = 4, PAGE_MAX = 40, PAGER_RESERVE = 90;
+  var PAGE_MIN = 4, PAGE_MAX = 60;
   var listEl = document.getElementById('homeProjectList');
   if (!listEl) return;
   var prevBtn = document.getElementById('homeProjPrev');
@@ -25,11 +25,17 @@
     if (gridViewBtn) gridViewBtn.classList.toggle('is-active', grid);
     scheduleFit();
   }
-  /* Auto-fit page size — the list fills the vertical space below it.
-     Measure one rendered item, work out how many rows fit from the
-     list's top to the bottom of the viewport, and set PAGE to that
-     count (clamped). Recomputed on resize and on view change, so
-     the list always fills the space instead of a fixed count. */
+  /* Auto page size — the list fills the gap in the center column.
+     Measure one rendered item, work out how far the center column
+     falls short of the tallest sidebar, and grow PAGE by enough
+     rows to close that gap (clamped). Recomputed on resize and on
+     view change, so the list always fills the center column down
+     to the footer instead of a fixed count. It only ever grows —
+     it never shrinks the list back down. */
+  function colH(cls) {
+    var el = document.querySelector('.col-' + cls);
+    return el ? el.offsetHeight : 0;
+  }
   function itemsPerRow() {
     var kids = listEl.children;
     if (!kids || kids.length < 2) return 1;
@@ -41,20 +47,20 @@
     var h = kids[0].offsetHeight;
     if (!h) return PAGE;
     var perRow = itemsPerRow();
-    var top = listEl.getBoundingClientRect().top;
-    if (top < 0) top = 0;
-    var avail = window.innerHeight - top - PAGER_RESERVE;
-    if (avail < h) avail = h;
-    var rows = Math.max(1, Math.floor(avail / h));
-    var size = rows * perRow;
+    var sideH = Math.max(colH('left'), colH('right'));
+    var deficit = sideH - colH('center');
+    if (deficit <= 0) return PAGE;
+    var rows = Math.ceil(deficit / h);
+    var size = PAGE + rows * perRow;
     if (size < PAGE_MIN) size = PAGE_MIN;
     if (size > PAGE_MAX) size = PAGE_MAX;
     return size;
   }
   var fitTimer = null;
   function fitAndRender() {
-    var size = computePageSize();
-    if (size !== PAGE) {
+    for (var i = 0; i < 3; i++) {
+      var size = computePageSize();
+      if (size === PAGE) break;
       PAGE = size;
       render();
     }
