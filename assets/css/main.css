@@ -1425,6 +1425,9 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .view-toggle { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--text-2); }
       .view-toggle .btn { padding: 4px 10px; font-size: 13px; margin-top: 0; background: transparent; color: var(--text) !important; }
       .view-toggle .btn.is-active { background: var(--blue-wash); color: var(--text) !important; font-weight: 700; }
+      /* Convergence Medium: its blue-wash is a mid-tone that sits too close to
+         the dark text — use the light button background there instead. */
+      [data-theme="convergence-medium"] .view-toggle .btn.is-active { background: var(--btn-bg); }
       #homeProjectList.grid-view { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       #homeProjectList.grid-view .news-item { padding: 10px; border: 1px solid var(--border-faint); }
       #homeProjectList.grid-view .news-item:first-child { padding-top: 10px; }
