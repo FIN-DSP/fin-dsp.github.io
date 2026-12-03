@@ -1256,6 +1256,86 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
     --title-grad:linear-gradient(to bottom,#1e3a8a,#2563eb); --nav-bg:#1e3a8a; --strip-bg:#1e3a8a;
     --mark-bg:#ffffff; --mark-text:#1e3a8a; --hover-border:#2563eb;
   }
+/* ---------- CTP L-Files themes (Magazine only) ---------- */
+/* CTP L-Files News Dark — black background, white text, white borders. */
+[data-theme="l-files-dark"]{
+    color-scheme:dark;
+    --navy:#FFFFFF; --navy-dark:#FFFFFF; --blue:#FFFFFF; --blue-mid:#CCCCCC;
+    --blue-pale:#1A1A1A; --blue-wash:#111111; --blue-soft:#222222;
+    --page:#000000; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#E8E8E8; --muted:#CCCCCC; --line:#FFFFFF;
+    --outer:#000000; --surface:#111111; --heading:#FFFFFF; --link:#FFFFFF; --link-hover:#FFFFFF;
+    --border-soft:#FFFFFF; --border-faint:#666666; --input-bg:#000000; --input-focus:#222222;
+    --btn-bg:#FFFFFF; --btn-text:#000000; --header-grad:linear-gradient(to bottom,#333333 0%,#111111 45%,#000000 100%);
+    --title-grad:linear-gradient(to bottom,#222222,#000000); --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#000000; --mark-text:#FFFFFF; --hover-border:#FFFFFF;
+  }
+/* CTP L-Files News Light — black-and-white newspaper: white backgrounds, softer white panels, black borders. */
+[data-theme="l-files-white"]{
+    color-scheme:light;
+    --navy:#000000; --navy-dark:#000000; --blue:#000000; --blue-mid:#333333;
+    --blue-pale:#E8E8E8; --blue-wash:#F0F0F0; --blue-soft:#D8D8D8;
+    --page:#FFFFFF; --text:#000000; --text-2:#111111; --text-3:#222222; --muted:#444444; --line:#000000;
+    --outer:#FFFFFF; --surface:#FAFAFA; --heading:#000000; --link:#000000; --link-hover:#000000;
+    --border-soft:#000000; --border-faint:#CCCCCC; --input-bg:#FFFFFF; --input-focus:#F0F0F0;
+    --btn-bg:#000000; --btn-text:#FFFFFF; --header-grad:linear-gradient(to bottom,#FFFFFF 0%,#F0F0F0 45%,#E8E8E8 100%);
+    --title-grad:linear-gradient(to bottom,#F0F0F0,#E8E8E8); --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#000000; --mark-text:#FFFFFF; --hover-border:#000000;
+  }
+/* CTP L-Files Edition — palette of the CTP energy units spheres:
+   deep navy-black #000010 / #102030 / #203040, glowing white #FFFFFF / #F0F0F0
+   (warm white #E9E6DE), electric blue #2393D5 / #289EDB, steel blue #69A0C1. */
+/* CTP L-Files Light — the white end. */
+[data-theme="l-files-ctp-light"]{
+    color-scheme:light;
+    --navy:#102030; --navy-dark:#000010; --blue:#2393D5; --blue-mid:#289EDB;
+    --blue-pale:#D6E0EB; --blue-wash:#E9E6DE; --blue-soft:#C9D6E2;
+    --page:#F0F0F0; --text:#000010; --text-2:#102030; --text-3:#203040; --muted:#3A4A5A; --line:#2393D5;
+    --outer:#FFFFFF; --surface:#FFFFFF; --heading:#102030; --link:#1B7AB8; --link-hover:#000010;
+    --border-soft:#69A0C1; --border-faint:#C9D6E2; --input-bg:#FFFFFF; --input-focus:#F0F0F0;
+    --btn-bg:#E9E6DE; --btn-text:#000010; --header-grad:linear-gradient(to bottom,#289EDB 0%,#2393D5 45%,#102030 100%);
+    --title-grad:linear-gradient(to bottom,#2393D5,#102030); --nav-bg:#000010; --strip-bg:#000010;
+    --mark-bg:#000010; --mark-text:#FFFFFF; --hover-border:#2393D5;
+  }
+/* CTP L-Files Medium — between light and dark. Masthead name/tag overridden
+   (as in ctp-phase-i / club-ctp): --heading is dark for the light strips, so
+   the masthead wordmark needs light text on its dark --outer. */
+[data-theme="l-files-ctp-medium"]{
+    color-scheme:light;
+    --navy:#102030; --navy-dark:#000010; --blue:#1B7AB8; --blue-mid:#2393D5;
+    --blue-pale:#8FB4CC; --blue-wash:#B8CFDE; --blue-soft:#9DB8CC;
+    --page:#A8C4D8; --text:#000010; --text-2:#000010; --text-3:#102030; --muted:#203040; --line:#102030;
+    --outer:#102030; --surface:#CDDCE9; --heading:#000010; --link:#102030; --link-hover:#000010;
+    --border-soft:#5A7A94; --border-faint:#8FB4CC; --input-bg:#EAF2F8; --input-focus:#FFFFFF;
+    --btn-bg:#203040; --btn-text:#F0F0F0; --header-grad:linear-gradient(to bottom,#2393D5 0%,#102030 45%,#000010 100%);
+    --title-grad:linear-gradient(to bottom,#102030,#000010); --nav-bg:#000010; --strip-bg:#000010;
+    --mark-bg:#000010; --mark-text:#E9E6DE; --hover-border:#2393D5;
+  }
+  [data-theme="l-files-ctp-medium"] .masthead .wordmark .name{color:#F0F0F0}
+  [data-theme="l-files-ctp-medium"] .masthead .wordmark .tag{color:#69A0C1}
+/* CTP L-Files Medium Dark. */
+[data-theme="l-files-ctp-medium-dark"]{
+    color-scheme:dark;
+    --navy:#289EDB; --navy-dark:#69A0C1; --blue:#289EDB; --blue-mid:#2393D5;
+    --blue-pale:#102030; --blue-wash:#102030; --blue-soft:#203040;
+    --page:#102030; --text:#F0F0F0; --text-2:#E9E6DE; --text-3:#D6E0EB; --muted:#9DB8CC; --line:#2393D5;
+    --outer:#000010; --surface:#203040; --heading:#69A0C1; --link:#69A0C1; --link-hover:#FFFFFF;
+    --border-soft:#3A5A74; --border-faint:#203040; --input-bg:#000010; --input-focus:#102030;
+    --btn-bg:#102030; --btn-text:#F0F0F0; --header-grad:linear-gradient(to bottom,#2393D5 0%,#102030 45%,#000010 100%);
+    --title-grad:linear-gradient(to bottom,#102030,#000010); --nav-bg:#000010; --strip-bg:#000010;
+    --mark-bg:#000010; --mark-text:#69A0C1; --hover-border:#289EDB;
+  }
+/* CTP L-Files Dark — the deep navy-black end. */
+[data-theme="l-files-ctp-dark"]{
+    color-scheme:dark;
+    --navy:#289EDB; --navy-dark:#69A0C1; --blue:#289EDB; --blue-mid:#2393D5;
+    --blue-pale:#102030; --blue-wash:#102030; --blue-soft:#203040;
+    --page:#000010; --text:#FFFFFF; --text-2:#F0F0F0; --text-3:#E9E6DE; --muted:#9DB8CC; --line:#2393D5;
+    --outer:#000000; --surface:#102030; --heading:#F0F0F0; --link:#289EDB; --link-hover:#FFFFFF;
+    --border-soft:#2A4A64; --border-faint:#102030; --input-bg:#000010; --input-focus:#102030;
+    --btn-bg:#102030; --btn-text:#FFFFFF; --header-grad:linear-gradient(to bottom,#2393D5 0%,#102030 45%,#000010 100%);
+    --title-grad:linear-gradient(to bottom,#102030,#000010); --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#000010; --mark-text:#F0F0F0; --hover-border:#289EDB;
+  }
 .club-tier { padding:8px 0; border-bottom:1px solid var(--border-faint); }
       .club-tier:last-of-type { border-bottom:none; }
       .club-tier .t-head { display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; }
