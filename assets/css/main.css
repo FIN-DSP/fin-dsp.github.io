@@ -1423,8 +1423,8 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .art-page { display: inline-block; font-size: 14px; color: var(--text-2); margin: 0 10px; }
       .art-actions .btn:disabled { opacity: .45; cursor: default; }
       .view-toggle { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--text-2); }
-      .view-toggle .btn { padding: 4px 10px; font-size: 13px; }
-      .view-toggle .btn.is-active { background: var(--blue-wash); font-weight: 700; }
+      .view-toggle .btn { padding: 4px 10px; font-size: 13px; margin-top: 0; background: transparent; color: var(--text) !important; }
+      .view-toggle .btn.is-active { background: var(--blue-wash); color: var(--text) !important; font-weight: 700; }
       #homeProjectList.grid-view { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       #homeProjectList.grid-view .news-item { padding: 10px; border: 1px solid var(--border-faint); }
       #homeProjectList.grid-view .news-item:first-child { padding-top: 10px; }
