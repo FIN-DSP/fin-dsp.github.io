@@ -1426,3 +1426,5 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .paypal-word .pay{color:#003087}
       .paypal-word .pal{color:#009cde}
     
+/* Long unbroken URLs must wrap on narrow screens, not run off the page. */
+.module-body a { overflow-wrap: anywhere; }
