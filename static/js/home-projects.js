@@ -50,10 +50,23 @@
     }
     return m;
   }
+  /* Row pitch: the vertical space one row actually occupies,
+     margins and grid gaps included — measured from the tops of
+     two items in successive rows, so the fill math never
+     under-counts and pushes the list past the stop point. */
+  function rowPitch() {
+    var kids = listEl.children;
+    if (!kids || !kids.length) return 0;
+    var top0 = kids[0].offsetTop;
+    for (var i = 1; i < kids.length; i++) {
+      if (kids[i].offsetTop > top0) return kids[i].offsetTop - top0;
+    }
+    return maxItemH();
+  }
   function computePageSize() {
     var kids = listEl.children;
     if (!kids || !kids.length) return PAGE;
-    var h = maxItemH();
+    var h = rowPitch();
     if (!h) return PAGE;
     var perRow = itemsPerRow();
     var stopH = colH('right');
