@@ -1422,6 +1422,16 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .art-search label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
       .art-page { display: inline-block; font-size: 14px; color: var(--text-2); margin: 0 10px; }
       .art-actions .btn:disabled { opacity: .45; cursor: default; }
+      .view-toggle { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--text-2); }
+      .view-toggle .btn { padding: 4px 10px; font-size: 13px; }
+      .view-toggle .btn.is-active { background: var(--blue-wash); font-weight: 700; }
+      #homeProjectList.grid-view { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      #homeProjectList.grid-view .news-item { padding: 10px; border: 1px solid var(--border-faint); }
+      #homeProjectList.grid-view .news-item:first-child { padding-top: 10px; }
+      #homeProjectList.grid-view .news-item:last-child { border-bottom: 1px solid var(--border-faint); padding-bottom: 10px; }
+      @media (max-width: 700px) {
+        #homeProjectList.grid-view { grid-template-columns: 1fr; }
+      }
       .art-search input {
         width: 100%; padding: 8px 10px; font: inherit; font-size: 14px; min-height: 38px;
         background: var(--page); color: var(--text); border: 1px solid var(--border-soft);

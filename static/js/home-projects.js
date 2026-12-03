@@ -11,8 +11,20 @@
   var nextBtn = document.getElementById('homeProjNext');
   var pageEl = document.getElementById('homeProjPage');
   var searchEl = document.getElementById('homeProjSearch');
+  var listViewBtn = document.getElementById('homeProjListView');
+  var gridViewBtn = document.getElementById('homeProjGridView');
   var all = [];
   var page = 1;
+
+  /* List / Grid view — grid shows the projects two across as cards. */
+  function setView(grid) {
+    if (listEl) listEl.classList.toggle('grid-view', grid);
+    if (listViewBtn) listViewBtn.classList.toggle('is-active', !grid);
+    if (gridViewBtn) gridViewBtn.classList.toggle('is-active', grid);
+  }
+  if (listViewBtn) listViewBtn.addEventListener('click', function () { setView(false); });
+  if (gridViewBtn) gridViewBtn.addEventListener('click', function () { setView(true); });
+  setView(true);
 
   function field(a, names) {
     for (var i = 0; i < names.length; i++) {
