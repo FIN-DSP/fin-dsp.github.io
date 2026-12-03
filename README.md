@@ -1,5 +1,13 @@
 # fin-dsp.github.io
-FIN-DSP — open-source audio DSP, curated from GitHub, SourceForge, and the abandonware shelf. Commercial releases to come.
+FIN-DSP site
+
+The public website of FIN-DSP, open-source audio DSP, curated from GitHub, SourceForge, and the abandonware shelf. Commercial releases to come.
+
+Live site: https://fin-dsp.github.io/
+
+FIN-DSP is part of the CTPVerse, a network of sites built around Conscious Translational Physics (CTP). The site presents open-source audio DSP, curated from GitHub, SourceForge, and the abandonware shelf.
+
+Part of the CTPVerse: https://ctpverse.github.io/
 
 ## CTPVerse sites
 
