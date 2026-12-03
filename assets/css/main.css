@@ -1281,6 +1281,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
     --title-grad:linear-gradient(to bottom,#F0F0F0,#E8E8E8); --nav-bg:#000000; --strip-bg:#000000;
     --mark-bg:#000000; --mark-text:#FFFFFF; --hover-border:#000000;
   }
+  [data-theme="l-files-white"] .block-title{color:#000000; text-shadow:none}
 /* CTP L-Files Edition — palette of the CTP energy units spheres:
    deep navy-black #000010 / #102030 / #203040, glowing white #FFFFFF / #F0F0F0
    (warm white #E9E6DE), electric blue #2393D5 / #289EDB, steel blue #69A0C1. */
