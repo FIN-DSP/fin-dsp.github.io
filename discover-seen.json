@@ -143,6 +143,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "FabioPavanetto/vmapper": {
+    "date": "2026-12-03",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "FartyPants/fm1-nachtfahrt": {
     "date": "2026-11-19",
     "decision": "added"
@@ -162,6 +166,10 @@
   "GNUbase/GNUbase": {
     "date": "2026-11-19",
     "decision": "added"
+  },
+  "GigaKnightrun26014/Reaper-DAW-rpocket-2026": {
+    "date": "2026-12-03",
+    "decision": "rejected: commercial software repack"
   },
   "Grashopr-888/meteora-releases": {
     "date": "2026-11-19",
@@ -259,6 +267,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "Mackyar/StickBend": {
+    "date": "2026-12-03",
+    "decision": "added"
+  },
   "Mapelisin/Harmonia": {
     "date": "2026-11-25",
     "decision": "added"
@@ -278,6 +290,10 @@
   "MhkaPR/domtrack": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "MiraalwaveFearless/respocket-FabFilter-2026": {
+    "date": "2026-12-03",
+    "decision": "rejected: not a software project (keygen)"
   },
   "MitPitt/birdspeech": {
     "date": "2026-11-19",
@@ -326,6 +342,10 @@
   "Putrasantoso4/native-instruments-traktor-pro-4": {
     "date": "2026-11-29",
     "decision": "added"
+  },
+  "QAQ271911/port-watch": {
+    "date": "2026-12-03",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "QueryNet/n-track-studio-10": {
     "date": "2026-11-29",
@@ -403,6 +423,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "ToQuartzlord/BouncitRaw-rpocket": {
+    "date": "2026-12-03",
+    "decision": "added"
+  },
   "TrKeyboarder/tr-ai-daw": {
     "date": "2026-11-25",
     "decision": "added"
@@ -421,6 +445,10 @@
   },
   "Vuulgaris/syncrackd": {
     "date": "2026-11-27",
+    "decision": "added"
+  },
+  "Welthulk/DrumMachine.jl": {
+    "date": "2026-12-03",
     "decision": "added"
   },
   "WindServiceIdentify/ableton-production-bench": {
@@ -474,6 +502,10 @@
   "antonberg-03c8/battlefield-6-external-2d-minimap-radar-portable-x64": {
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "apdesch/remove-silence": {
+    "date": "2026-12-03",
+    "decision": "added"
   },
   "arslanandrew/baby-audio-parallel-aggressor": {
     "date": "2026-11-25",
@@ -589,6 +621,18 @@
   },
   "d-studio-labs/d-studio": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "dataforte-audio/eclectic-mistress": {
+    "date": "2026-12-03",
+    "decision": "added"
+  },
+  "dataforte-audio/overbrew": {
+    "date": "2026-12-03",
+    "decision": "added"
+  },
+  "dataforte-audio/unfazed": {
+    "date": "2026-12-03",
     "decision": "added"
   },
   "davidcristianpetrea/thebetterspot": {
@@ -795,6 +839,10 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "jdesfossez/h7600-control": {
+    "date": "2026-12-03",
+    "decision": "added"
+  },
   "jeffwebb-to/mpc-sample-tracker": {
     "date": "2026-11-19",
     "decision": "added"
@@ -886,6 +934,14 @@
   "losava/Links-Toolbox": {
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "luigirossi-music/fm1-tonic": {
+    "date": "2026-12-03",
+    "decision": "added"
+  },
+  "mackie1985/SKUNK": {
+    "date": "2026-12-03",
+    "decision": "added"
   },
   "maelswarm/fizzler": {
     "date": "2026-11-19",
@@ -987,12 +1043,20 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "omar00050/sukrify": {
+    "date": "2026-12-03",
+    "decision": "added"
+  },
   "onedevinap/tempester": {
     "date": "2026-11-27",
     "decision": "added"
   },
   "orange303-afk/sonicator": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "oti4me/modulith": {
+    "date": "2026-12-03",
     "decision": "added"
   },
   "owoevan-dev/music-skill": {
@@ -1067,6 +1131,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "romanticamaj/awesome-audio-dev-toolkit": {
+    "date": "2026-12-03",
+    "decision": "added"
+  },
   "sAkirawTendo0/ableton-live-tanoron-music-studio": {
     "date": "2026-11-27",
     "decision": "added"
@@ -1110,6 +1178,10 @@
   "smashburger-dev/synthexis": {
     "date": "2026-11-19",
     "decision": "added"
+  },
+  "sneeker/iceVM": {
+    "date": "2026-12-03",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "snipedune/neural-dsp-archetype-cory-wong-x-audio-suite": {
     "date": "2026-12-01",

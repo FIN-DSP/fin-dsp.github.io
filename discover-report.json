@@ -1,92 +1,91 @@
 {
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-03",
   "window_days": 30,
-  "since": "2026-11-02",
+  "since": "2026-11-03",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 62
+      "total": 56
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 339
+      "total": 336
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 378
+      "total": 386
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 631
+      "total": 636
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 288
+      "total": 287
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 12,
-      "total": 12
+      "count": 13,
+      "total": 13
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 801
+      "total": 820
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 159
+      "total": 172
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 71
+      "total": 72
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 232
+      "total": 233
     }
   ],
-  "candidates": 192,
-  "added": 14,
+  "candidates": 193,
+  "added": 13,
   "added_names": [
-    "Spike848/BACKQUALIZER",
-    "xdma/DigitaktBridge",
-    "cipherhttp/ik-multimedia-t-racks-6-max-pro-vst",
-    "binaryhotfix/gullfoss-master-pro-vst",
-    "sydney648/neural-dsp-parallax-x-pro-vst",
-    "ternember/superior-drummer-3-daw",
-    "whatthebaud/vara-by-ear",
-    "slaygon/sidbase",
-    "kulbiq/agogica-composer",
-    "KhensuLabs/khensu-mixing",
-    "Jonahbkerr/jam-like-a-legend",
-    "Hanamauer/noiseforge",
-    "renzyxx/violino",
-    "esko997/thortracker"
+    "omar00050/sukrify",
+    "dataforte-audio/overbrew",
+    "romanticamaj/awesome-audio-dev-toolkit",
+    "dataforte-audio/unfazed",
+    "mackie1985/SKUNK",
+    "jdesfossez/h7600-control",
+    "apdesch/remove-silence",
+    "dataforte-audio/eclectic-mistress",
+    "oti4me/modulith",
+    "ToQuartzlord/BouncitRaw-rpocket",
+    "luigirossi-music/fm1-tonic",
+    "Welthulk/DrumMachine.jl",
+    "Mackyar/StickBend"
   ],
   "skipped": {
+    "no audio keyword in name/description": 2,
+    "not a software project (keygen)": 1,
+    "already known": 175,
     "commercial software repack": 1,
-    "already known": 168,
-    "no audio keyword in name/description": 6,
-    "seen before: rejected: no audio keyword in name/description": 2,
     "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,

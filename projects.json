@@ -1,5 +1,37 @@
 [
   {
+    "name": "sukrify",
+    "title": "sukrify",
+    "full_name": "omar00050/sukrify",
+    "description": "Sokra is a mobile-first blood glucose tracker for people with diabetes and the people who care for them. It supports completely local use (no account), or an account-backed mode with multi-device sync, public doctor-facing profiles, realtime updates, QR sharing, and Arabic/English PDF reports.",
+    "excerpt": "Sokra is a mobile-first blood glucose tracker for people with diabetes and the people who care for them. It supports completely local use (no account), or an account-backed mode with multi-device sync, public doctor-facing profiles, realtime updates, QR sharing, and Arabic/English PDF reports.",
+    "url": "https://github.com/omar00050/sukrify",
+    "repo": "omar00050/sukrify",
+    "source": "omar00050/sukrify",
+    "date": "2026-12-02",
+    "category": "Tools",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "omar00050/sukrify"
+  },
+  {
+    "name": "overbrew",
+    "title": "overbrew",
+    "full_name": "dataforte-audio/overbrew",
+    "description": "Overbrew is an LV2/VST3/CLAP/JACK/AU emulation of the 1970s Interfax Harmonic Percolator hybrid germanium/silicon fuzz",
+    "excerpt": "Overbrew is an LV2/VST3/CLAP/JACK/AU emulation of the 1970s Interfax Harmonic Percolator hybrid germanium/silicon fuzz",
+    "url": "https://github.com/dataforte-audio/overbrew",
+    "repo": "dataforte-audio/overbrew",
+    "source": "dataforte-audio/overbrew",
+    "date": "2026-12-02",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/dataforte-audio/overbrew/main/screenshot.png",
+    "image_credit": "dataforte-audio/overbrew \u00b7 own screenshot",
+    "feed": "dataforte-audio/overbrew"
+  },
+  {
     "name": "BACKQUALIZER",
     "title": "BACKQUALIZER",
     "full_name": "Spike848/BACKQUALIZER",
@@ -30,6 +62,38 @@
     "image": "",
     "image_credit": "",
     "feed": "xdma/DigitaktBridge"
+  },
+  {
+    "name": "awesome-audio-dev-toolkit",
+    "title": "awesome-audio-dev-toolkit",
+    "full_name": "romanticamaj/awesome-audio-dev-toolkit",
+    "description": "Task-indexed list of open-source audio development tools: DAWs, audio editors, DSP effects and synthesis, JUCE / Web Audio plugin frameworks, audio-programming lists. EN / \u7e41\u4e2d, JSON for agents.",
+    "excerpt": "Task-indexed list of open-source audio development tools: DAWs, audio editors, DSP effects and synthesis, JUCE / Web Audio plugin frameworks, audio-programming lists. EN / \u7e41\u4e2d, JSON for agents.",
+    "url": "https://github.com/romanticamaj/awesome-audio-dev-toolkit",
+    "repo": "romanticamaj/awesome-audio-dev-toolkit",
+    "source": "romanticamaj/awesome-audio-dev-toolkit",
+    "date": "2026-11-30",
+    "category": "DAWs",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "romanticamaj/awesome-audio-dev-toolkit"
+  },
+  {
+    "name": "unfazed",
+    "title": "unfazed",
+    "full_name": "dataforte-audio/unfazed",
+    "description": "Unfazed is an LV2/VST3/CLAP/JACK/AU emulation of the MXR Phase 90 / EVH90 four-stage JFET phaser",
+    "excerpt": "Unfazed is an LV2/VST3/CLAP/JACK/AU emulation of the MXR Phase 90 / EVH90 four-stage JFET phaser",
+    "url": "https://github.com/dataforte-audio/unfazed",
+    "repo": "dataforte-audio/unfazed",
+    "source": "dataforte-audio/unfazed",
+    "date": "2026-11-30",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/dataforte-audio/unfazed/main/screenshot.png",
+    "image_credit": "dataforte-audio/unfazed \u00b7 own screenshot",
+    "feed": "dataforte-audio/unfazed"
   },
   {
     "name": "ik-multimedia-t-racks-6-max-pro-vst",
@@ -288,6 +352,22 @@
     "feed": "ShahabSL/oktalith"
   },
   {
+    "name": "SKUNK",
+    "title": "SKUNK",
+    "full_name": "mackie1985/SKUNK",
+    "description": "Free & open-source guitar amp simulator (VST3 / AU / Standalone)",
+    "excerpt": "Free & open-source guitar amp simulator (VST3 / AU / Standalone)",
+    "url": "https://github.com/mackie1985/SKUNK",
+    "repo": "mackie1985/SKUNK",
+    "source": "mackie1985/SKUNK",
+    "date": "2026-11-28",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/mackie1985/SKUNK/main/docs/bass300.png",
+    "image_credit": "mackie1985/SKUNK \u00b7 own screenshot",
+    "feed": "mackie1985/SKUNK"
+  },
+  {
     "name": "vara-by-ear",
     "title": "vara-by-ear",
     "full_name": "whatthebaud/vara-by-ear",
@@ -462,6 +542,22 @@
     "image": "",
     "image_credit": "",
     "feed": "drtranceypants/hypnomix-daw"
+  },
+  {
+    "name": "h7600-control",
+    "title": "h7600-control",
+    "full_name": "jdesfossez/h7600-control",
+    "description": "Control app/plugin to manage the Eventide H7600 via MIDI",
+    "excerpt": "Control app/plugin to manage the Eventide H7600 via MIDI",
+    "url": "https://github.com/jdesfossez/h7600-control",
+    "repo": "jdesfossez/h7600-control",
+    "source": "jdesfossez/h7600-control",
+    "date": "2026-11-26",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "jdesfossez/h7600-control"
   },
   {
     "name": "reaper-daw",
@@ -672,6 +768,22 @@
     "feed": "kunitoki/retrace"
   },
   {
+    "name": "remove-silence",
+    "title": "remove-silence",
+    "full_name": "apdesch/remove-silence",
+    "description": "Remove Silence is a local, offline app that finds and removes pauses in audio and video. Review and fine-tune cuts on a frame-accurate timeline, then export edited media or project files for Premiere, Resolve, Final Cut Pro, and more. This code was built with Claude Opus 5.5.",
+    "excerpt": "Remove Silence is a local, offline app that finds and removes pauses in audio and video. Review and fine-tune cuts on a frame-accurate timeline, then export edited media or project files for Premiere, Resolve, Final Cut Pro, and more. This code was built with Claude Opus 5.5.",
+    "url": "https://github.com/apdesch/remove-silence",
+    "repo": "apdesch/remove-silence",
+    "source": "apdesch/remove-silence",
+    "date": "2026-11-24",
+    "category": "Audio Engines",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "apdesch/remove-silence"
+  },
+  {
     "name": "tono",
     "title": "tono",
     "full_name": "pietrobolcato/tono",
@@ -766,6 +878,22 @@
     "image": "",
     "image_credit": "",
     "feed": "arslanandrew/baby-audio-parallel-aggressor"
+  },
+  {
+    "name": "eclectic-mistress",
+    "title": "eclectic-mistress",
+    "full_name": "dataforte-audio/eclectic-mistress",
+    "description": "Eclectic Mistress is an LV2/VST3/CLAP/JACK/AU emulation of the 1976 Electro-Harmonix Electric Mistress flanger",
+    "excerpt": "Eclectic Mistress is an LV2/VST3/CLAP/JACK/AU emulation of the 1976 Electro-Harmonix Electric Mistress flanger",
+    "url": "https://github.com/dataforte-audio/eclectic-mistress",
+    "repo": "dataforte-audio/eclectic-mistress",
+    "source": "dataforte-audio/eclectic-mistress",
+    "date": "2026-11-23",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/dataforte-audio/eclectic-mistress/main/screenshot.png",
+    "image_credit": "dataforte-audio/eclectic-mistress \u00b7 own screenshot",
+    "feed": "dataforte-audio/eclectic-mistress"
   },
   {
     "name": "MUVMNT-LFO",
@@ -976,6 +1104,22 @@
     "feed": "TrKeyboarder/tr-ai-daw"
   },
   {
+    "name": "modulith",
+    "title": "modulith",
+    "full_name": "oti4me/modulith",
+    "description": "A free, open-source modular software synthesizer (VST3, AU, standalone) with Modulith FX",
+    "excerpt": "A free, open-source modular software synthesizer (VST3, AU, standalone) with Modulith FX",
+    "url": "https://github.com/oti4me/modulith",
+    "repo": "oti4me/modulith",
+    "source": "oti4me/modulith",
+    "date": "2026-11-21",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "oti4me/modulith"
+  },
+  {
     "name": "Bitwig-Studio-Enterprise-Complete-Edition",
     "title": "Bitwig-Studio-Enterprise-Complete-Edition",
     "full_name": "Finandvanquish/Bitwig-Studio-Enterprise-Complete-Edition",
@@ -1054,6 +1198,22 @@
     "image": "",
     "image_credit": "",
     "feed": "ColdSimens78/l2t-copilot"
+  },
+  {
+    "name": "BouncitRaw-rpocket",
+    "title": "BouncitRaw-rpocket",
+    "full_name": "ToQuartzlord/BouncitRaw-rpocket",
+    "description": "Free one-knob stereo echo plugin for macOS and Windows. macOS: AU, VST3, CLAP, AAX, Standalone (Apple Silicon native). Windows: VST3, CLAP, Standalone. Instant tempo-synced bounce.",
+    "excerpt": "Free one-knob stereo echo plugin for macOS and Windows. macOS: AU, VST3, CLAP, AAX, Standalone (Apple Silicon native). Windows: VST3, CLAP, Standalone. Instant tempo-synced bounce.",
+    "url": "https://github.com/ToQuartzlord/BouncitRaw-rpocket",
+    "repo": "ToQuartzlord/BouncitRaw-rpocket",
+    "source": "ToQuartzlord/BouncitRaw-rpocket",
+    "date": "2026-11-20",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "ToQuartzlord/BouncitRaw-rpocket"
   },
   {
     "name": "Kollapse",
@@ -1760,6 +1920,22 @@
     "feed": "jakehandy/h1"
   },
   {
+    "name": "fm1-tonic",
+    "title": "fm1-tonic",
+    "full_name": "luigirossi-music/fm1-tonic",
+    "description": "FM1 TONIC: Drum Synthesizer (version 1.4)",
+    "excerpt": "FM1 TONIC: Drum Synthesizer (version 1.4)",
+    "url": "https://github.com/luigirossi-music/fm1-tonic",
+    "repo": "luigirossi-music/fm1-tonic",
+    "source": "luigirossi-music/fm1-tonic",
+    "date": "2026-11-17",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/luigirossi-music/fm1-tonic/main/docs/arp_k2_autoscroll_k4_octave.png",
+    "image_credit": "luigirossi-music/fm1-tonic \u00b7 own screenshot",
+    "feed": "luigirossi-music/fm1-tonic"
+  },
+  {
     "name": "chiptracker",
     "title": "chiptracker",
     "full_name": "TemmieDola/chiptracker",
@@ -2030,6 +2206,22 @@
     "image": "",
     "image_credit": "",
     "feed": "Siryu6/openrig-fx"
+  },
+  {
+    "name": "DrumMachine.jl",
+    "title": "DrumMachine.jl",
+    "full_name": "Welthulk/DrumMachine.jl",
+    "description": "Step sequencer for drum practice in Julia: grooves, WAV export, Roland TD-27 recording and playback",
+    "excerpt": "Step sequencer for drum practice in Julia: grooves, WAV export, Roland TD-27 recording and playback",
+    "url": "https://github.com/Welthulk/DrumMachine.jl",
+    "repo": "Welthulk/DrumMachine.jl",
+    "source": "Welthulk/DrumMachine.jl",
+    "date": "2026-11-14",
+    "category": "Tools",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/Welthulk/DrumMachine.jl/main/docs/metronome-de.png",
+    "image_credit": "Welthulk/DrumMachine.jl \u00b7 own screenshot",
+    "feed": "Welthulk/DrumMachine.jl"
   },
   {
     "name": "adhesive",
@@ -2734,6 +2926,22 @@
     "image": "",
     "image_credit": "",
     "feed": "sloppyjoo/freeplay"
+  },
+  {
+    "name": "StickBend",
+    "title": "StickBend",
+    "full_name": "Mackyar/StickBend",
+    "description": "Play your keyboard, bend with your thumb. Free VST3/CLAP plugin that turns a game controller into pitch bend and MIDI CC. By Macky Ar.",
+    "excerpt": "Play your keyboard, bend with your thumb. Free VST3/CLAP plugin that turns a game controller into pitch bend and MIDI CC. By Macky Ar.",
+    "url": "https://github.com/Mackyar/StickBend",
+    "repo": "Mackyar/StickBend",
+    "source": "Mackyar/StickBend",
+    "date": "2026-11-05",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/Mackyar/StickBend/main/docs/about.png",
+    "image_credit": "Mackyar/StickBend \u00b7 own screenshot",
+    "feed": "Mackyar/StickBend"
   },
   {
     "name": "thortracker",
