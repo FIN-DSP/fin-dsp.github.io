@@ -9,7 +9,8 @@
     { name: 'CTP-PSY', url: 'https://ctp-psy.github.io/', img: '/assets/sites/ctp-psy-org-avatar.jpg' },
     { name: 'CTPETEAMS', url: 'https://ctpeteams.github.io/', img: '/assets/sites/ctpeteams-logo-400.jpg' },
     { name: 'CTPIDM', url: 'https://ctpidm.github.io/', img: '/assets/sites/ctpidm-org-avatar.jpg' },
-    { name: 'CTPENN', url: 'https://ctpenn.github.io/', img: '/assets/sites/ctpenn-org-avatar.jpg' }
+    { name: 'CTPENN', url: 'https://ctpenn.github.io/', img: '/assets/sites/ctpenn-org-avatar.jpg' },
+    { name: 'Club CTP', url: 'https://club-ctp.github.io/', img: '/assets/sites/club-ctp-logo.png' }
   ];
   var link = document.getElementById('ctpverse-sites-rotator-link');
   var img = document.getElementById('ctpverse-sites-rotator-img');
