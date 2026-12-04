@@ -123,6 +123,50 @@
   var genreLinkEl = document.getElementById("mpGenreLink");
   var sourceEl = document.getElementById("mpSourceLink");
   var statusEl = document.getElementById("mpStatus");
+  var fallbackEl = document.getElementById("mpFallback");
+  var fallbackNameEl = document.getElementById("mpFallbackName");
+  var fallbackLinkEl = document.getElementById("mpFallbackLink");
+  /* Load watchdog: the laut.fm iframe paints the browser's white error page
+     when its document fails to load, and the iframe's own background does not
+     cover it. If the frame has not fired load ~10s after a src change, hide
+     it and show the dark fallback instead. */
+  var loadTimer = null;
+  var WATCHDOG_MS = 10000;
+  /* Latched by the probe: once a load is known to have failed, the iframe's
+     load event (which Chrome also fires for its own error page, usually
+     AFTER the probe rejects) must not resurrect the white void. Reset on
+     every new station / theme reload. */
+  var loadFailed = false;
+  function showFallback(){
+    if(loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
+    if(frame) frame.style.display = "none";
+    if(fallbackEl) fallbackEl.hidden = false;
+    if(statusEl) statusEl.textContent = "Player unreachable — listen on laut.fm";
+  }
+  function showPlayer(){
+    if(loadFailed) return;
+    if(loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
+    if(frame) frame.style.display = "";
+    if(fallbackEl) fallbackEl.hidden = true;
+    if(statusEl) statusEl.textContent = "Stream loaded — press play";
+  }
+  function armWatchdog(){
+    if(loadTimer) clearTimeout(loadTimer);
+    loadTimer = setTimeout(showFallback, WATCHDOG_MS);
+  }
+  /* Reachability probe: Chrome fires an iframe's load event even for its own
+     error page, so the watchdog timer alone cannot catch a fast failure
+     (DNS / connection refused) — the load event clears the timer and the
+     white error page stays. A no-cors fetch of the same widget URL resolves
+     when the server answers and rejects when it is unreachable, which is
+     the case the white void comes from. */
+  function probePlayer(url){
+    if(!window.fetch) return;
+    try {
+      fetch(url, { mode: "no-cors" }).then(function(){ /* server answered; load event / watchdog decide the rest */ }, function(){ loadFailed = true; showFallback(); });
+    } catch(e){ /* fetch threw synchronously; the watchdog still covers a hang */ }
+  }
+  frame.addEventListener("load", showPlayer);
   var prevBtn = document.getElementById("mpPrev");
   var nextBtn = document.getElementById("mpNext");
   /* Default station: Abstrait, first station of the Chillout & Lounge group. */
@@ -130,14 +174,20 @@
   function loadStation(i){
     idx = (i + STATIONS.length) % STATIONS.length;
     var s = STATIONS[idx];
-    frame.src = widgetURL(s.id);
+    var url = widgetURL(s.id);
+    loadFailed = false;
+    frame.src = url;
     if(groupEl) groupEl.textContent = s.group;
     if(channelEl) channelEl.textContent = s.name;
     if(genreTextEl) genreTextEl.textContent = s.genre;
     var ch = "https://laut.fm/" + s.id;
     if(genreLinkEl) genreLinkEl.href = ch;
     if(sourceEl){ sourceEl.href = ch; sourceEl.textContent = "stream.laut.fm/" + s.id; }
+    if(fallbackNameEl) fallbackNameEl.textContent = s.name;
+    if(fallbackLinkEl) fallbackLinkEl.href = ch;
     if(statusEl) statusEl.textContent = "Stream loaded — press play";
+    armWatchdog();
+    probePlayer(url);
   }
   if(prevBtn) prevBtn.addEventListener("click", function(){ loadStation(idx - 1); });
   if(nextBtn) nextBtn.addEventListener("click", function(){ loadStation(idx + 1); });
@@ -147,7 +197,7 @@
     var lastTheme = document.documentElement.getAttribute("data-theme");
     new MutationObserver(function(){
       var t = document.documentElement.getAttribute("data-theme");
-      if(t !== lastTheme){ lastTheme = t; frame.src = widgetURL(STATIONS[idx].id); }
+      if(t !== lastTheme){ lastTheme = t; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 })();

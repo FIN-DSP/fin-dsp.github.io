@@ -14,6 +14,11 @@
               <button type="button" class="mp-nav" id="mpNext" aria-label="Next station">&#8250;</button>
             </div>
             <iframe id="mpWidget" class="mp-widget" title="CTP Music — laut.fm player" allow="autoplay"></iframe>
+            <div class="mp-fallback" id="mpFallback" hidden>
+              <div class="mp-fallback-name" id="mpFallbackName">Abstrait</div>
+              <div class="mp-fallback-text">Player unreachable — listen on laut.fm</div>
+              <a id="mpFallbackLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">Listen on laut.fm</a>
+            </div>
             <div class="mp-status" id="mpStatus">Stream loaded — press play</div>
             <div class="mp-source"><a id="mpSourceLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">stream.laut.fm/abstrait</a></div>
             <p class="mp-note">Player is <a href="https://laut.fm/" target="_blank" rel="noopener">laut.fm</a>'s own — the stream plays inside their widget, not ours.</p>
