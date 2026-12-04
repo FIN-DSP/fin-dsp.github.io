@@ -179,6 +179,10 @@
     "date": "2026-11-19",
     "decision": "rejected: game tracker (Hearthstone), not a music tracker"
   },
+  "GuillaumeGTHB/RG2W-The-Open-Source-Guitar": {
+    "date": "2026-12-04",
+    "decision": "added"
+  },
   "H4noverF1ste/vstcatplus": {
     "date": "2026-11-29",
     "decision": "added"
@@ -218,6 +222,10 @@
   "Ismael-kaiser/beethoven-craft": {
     "date": "2026-11-27",
     "decision": "added"
+  },
+  "JHR-deve/NekoPlayer": {
+    "date": "2026-12-04",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "JackMechem/marbble": {
     "date": "2026-11-19",
@@ -311,9 +319,17 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "NoiZeeToyZ/vcv-fuzz-action": {
+    "date": "2026-12-04",
+    "decision": "added"
+  },
   "Panic-Signals/Deckard": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "Patchtable/Patchtable": {
+    "date": "2026-12-04",
+    "decision": "added"
   },
   "PeepChain/PeepChain": {
     "date": "2026-11-28",
@@ -370,6 +386,10 @@
   "Sadykhzadeh/goby": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "SailmakerSave/portwatch-vi-toolkit": {
+    "date": "2026-12-04",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "Saya50775/ghostty-terminal-multiplexer": {
     "date": "2026-11-28",
@@ -755,6 +775,10 @@
     "date": "2026-12-02",
     "decision": "rejected: commercial software repack"
   },
+  "hellquist413/SKIFT": {
+    "date": "2026-12-04",
+    "decision": "added"
+  },
   "hexamorphical/hypercut": {
     "date": "2026-11-25",
     "decision": "added"
@@ -790,6 +814,10 @@
   "ilyasmaoe/ghast-terminal-multiplexer": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "incho-ai-music/chatdaw": {
+    "date": "2026-12-04",
+    "decision": "added"
   },
   "indigoloaf466/fabfilter-volcano-3-daw": {
     "date": "2026-12-01",
@@ -985,6 +1013,10 @@
   },
   "mtm1978v-debug/GranularSynth": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "mtyas/fm1-room": {
+    "date": "2026-12-04",
     "decision": "added"
   },
   "mtzvfilm/PRO8": {

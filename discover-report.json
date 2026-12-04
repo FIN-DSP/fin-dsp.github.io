@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03",
+  "generated_at": "2026-12-04",
   "window_days": 30,
-  "since": "2026-11-03",
+  "since": "2026-11-04",
   "queries": [
     {
       "topic": "vst",
@@ -13,49 +13,49 @@
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 336
+      "total": 348
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 386
+      "total": 384
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 636
+      "total": 640
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 287
+      "total": 289
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 13,
-      "total": 13
+      "count": 12,
+      "total": 12
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 820
+      "total": 745
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 172
+      "total": 168
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 72
+      "total": 74
     },
     {
       "topic": "juce",
@@ -64,28 +64,19 @@
       "total": 233
     }
   ],
-  "candidates": 193,
-  "added": 13,
+  "candidates": 192,
+  "added": 6,
   "added_names": [
-    "omar00050/sukrify",
-    "dataforte-audio/overbrew",
-    "romanticamaj/awesome-audio-dev-toolkit",
-    "dataforte-audio/unfazed",
-    "mackie1985/SKUNK",
-    "jdesfossez/h7600-control",
-    "apdesch/remove-silence",
-    "dataforte-audio/eclectic-mistress",
-    "oti4me/modulith",
-    "ToQuartzlord/BouncitRaw-rpocket",
-    "luigirossi-music/fm1-tonic",
-    "Welthulk/DrumMachine.jl",
-    "Mackyar/StickBend"
+    "incho-ai-music/chatdaw",
+    "Patchtable/Patchtable",
+    "GuillaumeGTHB/RG2W-The-Open-Source-Guitar",
+    "mtyas/fm1-room",
+    "NoiZeeToyZ/vcv-fuzz-action",
+    "hellquist413/SKIFT"
   ],
   "skipped": {
-    "no audio keyword in name/description": 2,
-    "not a software project (keygen)": 1,
-    "already known": 175,
-    "commercial software repack": 1,
+    "already known": 184,
+    "no audio keyword in name/description": 1,
     "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
