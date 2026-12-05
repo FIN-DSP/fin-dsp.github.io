@@ -1296,6 +1296,12 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="l-files-white"] .site-head h1{color:#000000; text-shadow:none}
   [data-theme="l-files-white"] .site-head .tagline{color:#444444; text-shadow:none}
   [data-theme="l-files-white"] .head-right{color:#000000; text-shadow:none}
+  .head-right{margin-left:auto; text-align:right; color:#ffffff; font-size:11.5px; text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .signin-area .signin-btn,.signin-area .join-btn{display:inline-block; padding:7px 14px; border-radius:4px; font-size:12.5px; letter-spacing:.05em; text-decoration:none; text-shadow:none; font-weight:bold}
+  .signin-area .signin-btn{border:1px solid var(--border-soft); background:var(--btn-bg); color:var(--btn-text); margin-right:8px}
+  .signin-area .join-btn{border:1px solid var(--link); background:var(--link); color:var(--surface)}
+  .signin-area .signin-note{margin-top:6px; font-size:11px; color:#9fb4e8; text-shadow:none}
+  .signin-area .signin-note a{color:#dfe8ff; text-decoration:underline}
   [data-theme="l-files-white"] .club-banner{color:#000000; text-shadow:none}
 /* CTP L-Files Edition — palette of the CTP energy units spheres:
    deep navy-black #000010 / #102030 / #203040, glowing white #FFFFFF / #F0F0F0
