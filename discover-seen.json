@@ -107,6 +107,10 @@
     "date": "2026-11-19",
     "decision": "rejected: visual-novel launcher tracker, not a music tracker"
   },
+  "Darcy-1024/svelte-music-panel": {
+    "date": "2026-12-05",
+    "decision": "added"
+  },
   "DimkaRapirka/GuitarCraft-Desktop": {
     "date": "2026-11-25",
     "decision": "rejected: no audio keyword in name/description"
@@ -231,6 +235,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "JanTurek/TurVJ": {
+    "date": "2026-12-05",
+    "decision": "added"
+  },
   "Joe-Heffer/faust-pedalkit": {
     "date": "2026-11-19",
     "decision": "added"
@@ -322,6 +330,10 @@
   "NatikChhabra/riffhouse": {
     "date": "2026-11-27",
     "decision": "added"
+  },
+  "NeutronManagerTempo/crypto-portfolio-tracker": {
+    "date": "2026-12-05",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "NoiZeeToyZ/vcv-fuzz-action": {
     "date": "2026-12-04",
@@ -495,6 +507,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "Ztraqto/Ferritron": {
+    "date": "2026-12-05",
+    "decision": "added"
+  },
   "Zzzzzpt/Machinedrum-USR-byDrelva": {
     "date": "2026-12-05",
     "decision": "added"
@@ -541,6 +557,10 @@
   },
   "arslanandrew/baby-audio-parallel-aggressor": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "askitcommv-bit/rustguitar": {
+    "date": "2026-12-05",
     "decision": "added"
   },
   "audivane/dsp": {
@@ -755,6 +775,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "ewceniza9009/soundgig": {
+    "date": "2026-12-05",
+    "decision": "added"
+  },
   "fazilirak/Music": {
     "date": "2026-11-19",
     "decision": "added"
@@ -814,6 +838,10 @@
   "iLiranS/Aurelia": {
     "date": "2026-11-25",
     "decision": "added"
+  },
+  "iWannaBeIvaa/simple-roblox-account-tracker": {
+    "date": "2026-12-05",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "iamkhalid2/serum-to-vital": {
     "date": "2026-11-29",
@@ -907,6 +935,10 @@
     "date": "2026-11-19",
     "decision": "rejected: archived/disabled/private"
   },
+  "jprodrigues70/fiscalzinho": {
+    "date": "2026-12-05",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "juju35/ha-tracker-card": {
     "date": "2026-12-02",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -918,6 +950,10 @@
   "kaboom748/ESP-AnalogRadio": {
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "khanglvm/soniclaunch": {
+    "date": "2026-12-05",
+    "decision": "added"
   },
   "kingpinzero/kz-release-tracker": {
     "date": "2026-11-27",
@@ -1243,6 +1279,10 @@
     "date": "2026-12-01",
     "decision": "added"
   },
+  "soorough/linkdrop": {
+    "date": "2026-12-05",
+    "decision": "added"
+  },
   "sorrelfox/reverblabr": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1270,6 +1310,10 @@
   "ternember/superior-drummer-3-daw": {
     "date": "2026-12-02",
     "decision": "added"
+  },
+  "testd1111/HS-Reconnector": {
+    "date": "2026-12-05",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "the-gene-white/toontrack-superior-drummer-desktop": {
     "date": "2026-11-19",

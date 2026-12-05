@@ -7,76 +7,77 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 54
+      "total": 57
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 349
+      "total": 354
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 383
+      "total": 392
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 651
+      "total": 687
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 289
+      "total": 295
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 13,
-      "total": 13
+      "count": 16,
+      "total": 16
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 633
+      "total": 649
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 163
+      "total": 176
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 76
+      "total": 77
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 233
+      "total": 239
     }
   ],
-  "candidates": 193,
-  "added": 4,
+  "candidates": 196,
+  "added": 7,
   "added_names": [
-    "vraheja463/kilohearts-slice-eq",
-    "Lucisferre666/Morvoth-N-Amp",
-    "Zzzzzpt/Machinedrum-USR-byDrelva",
-    "femifleming/nabra"
+    "khanglvm/soniclaunch",
+    "Darcy-1024/svelte-music-panel",
+    "JanTurek/TurVJ",
+    "askitcommv-bit/rustguitar",
+    "soorough/linkdrop",
+    "ewceniza9009/soundgig",
+    "Ztraqto/Ferritron"
   ],
   "skipped": {
-    "already known": 180,
-    "no audio keyword in name/description": 4,
-    "seen before: rejected: no audio keyword in name/description": 4,
-    "tracker topic, not a music tracker": 1
+    "already known": 185,
+    "tracker topic, not a music tracker": 4
   },
   "rate_limited": false,
   "rate_limit_note": ""
