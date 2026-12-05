@@ -358,6 +358,17 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
         .masthead .wordmark .name { font-size: 24px; }
         .hero .hero-name { font-size: 21px; }
         .featured img { width: 150px; height: 150px; }
+        /* Mobile Featured rotator: phones get the 720px variants, so the
+           2048px webps are never fetched at phone width — the browser only
+           downloads the background-image of the winning rule. */
+        .feat-dev { background-image: url("/assets/banners/feat-developers-720.webp"); }
+        .feat-art { background-image: url("/assets/banners/feat-artists-720.webp"); }
+        .feat-prod { background-image: url("/assets/banners/feat-product-720.webp"); }
+        .feat-rel { background-image: url("/assets/banners/feat-release-720.webp"); }
+        .feat-radio { background-image: url("/assets/banners/feat-radio-720.webp"); }
+        .feat-soft { background-image: url("/assets/banners/feat-software-720.webp"); }
+        .feat-edit { background-image: url("/assets/banners/feat-editorial-720.webp"); }
+        .feat-elek { background-image: url("/assets/banners/feat-elektronika-720.webp"); }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
