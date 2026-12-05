@@ -259,6 +259,10 @@
     "date": "2026-12-01",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "Lucisferre666/Morvoth-N-Amp": {
+    "date": "2026-12-05",
+    "decision": "added"
+  },
   "Luisga521/Galax-z": {
     "date": "2026-11-28",
     "decision": "rejected: no audio keyword in name/description"
@@ -479,12 +483,20 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "XOCA67/izotope-ozone-11-advanced": {
+    "date": "2026-12-05",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "Xeayy/FatTrace": {
     "date": "2026-11-19",
     "decision": "rejected: disk-growth tracker, not a music tracker"
   },
   "ZerpaLuis/ableton-live-balemir-music-studio": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "Zzzzzpt/Machinedrum-USR-byDrelva": {
+    "date": "2026-12-05",
     "decision": "added"
   },
   "abektes/a22": {
@@ -703,6 +715,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "elyasmengroup2021-collab/kilohearts-faturator": {
+    "date": "2026-12-05",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "esko997/thortracker": {
     "date": "2026-12-02",
     "decision": "added"
@@ -745,6 +761,10 @@
   },
   "fdivitto/FabGL2": {
     "date": "2026-11-28",
+    "decision": "added"
+  },
+  "femifleming/nabra": {
+    "date": "2026-12-05",
     "decision": "added"
   },
   "femifleming/sleepcousonique": {
@@ -1010,6 +1030,10 @@
   "mongio/stromboli-fm2": {
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "mrchandrayee/six-details-one-tracker": {
+    "date": "2026-12-05",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "mtm1978v-debug/GranularSynth": {
     "date": "2026-11-19",
@@ -1303,6 +1327,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "vraheja463/kilohearts-slice-eq": {
+    "date": "2026-12-05",
+    "decision": "added"
+  },
   "whatthebaud/vara-by-ear": {
     "date": "2026-12-02",
     "decision": "added"
@@ -1327,6 +1355,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "yasmineln2002-byte/kilohearts-multipass": {
+    "date": "2026-12-05",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "yasuyuki-baba/synth1x": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1334,6 +1366,10 @@
   "yoendy545/battlefield-6-external-2d-minimap-radar-jakamir": {
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "yue784/folia-kotlin": {
+    "date": "2026-12-05",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "yuuhipro/PiezoPlay": {
     "date": "2026-11-29",

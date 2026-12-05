@@ -128,6 +128,38 @@
     "feed": "xdma/DigitaktBridge"
   },
   {
+    "name": "kilohearts-slice-eq",
+    "title": "kilohearts-slice-eq",
+    "full_name": "vraheja463/kilohearts-slice-eq",
+    "description": "Modular slice-based multiband EQ for expressive sound shaping and visual workflow",
+    "excerpt": "Modular slice-based multiband EQ for expressive sound shaping and visual workflow",
+    "url": "https://github.com/vraheja463/kilohearts-slice-eq",
+    "repo": "vraheja463/kilohearts-slice-eq",
+    "source": "vraheja463/kilohearts-slice-eq",
+    "date": "2026-11-30",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "vraheja463/kilohearts-slice-eq"
+  },
+  {
+    "name": "Morvoth-N-Amp",
+    "title": "Morvoth-N-Amp",
+    "full_name": "Lucisferre666/Morvoth-N-Amp",
+    "description": "Guitar amp, dual-IR cab & FX suite for Windows (VST3, AAX, Standalone) powered by NAM (AVX2 / AVX)",
+    "excerpt": "Guitar amp, dual-IR cab & FX suite for Windows (VST3, AAX, Standalone) powered by NAM (AVX2 / AVX)",
+    "url": "https://github.com/Lucisferre666/Morvoth-N-Amp",
+    "repo": "Lucisferre666/Morvoth-N-Amp",
+    "source": "Lucisferre666/Morvoth-N-Amp",
+    "date": "2026-11-30",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "Lucisferre666/Morvoth-N-Amp"
+  },
+  {
     "name": "awesome-audio-dev-toolkit",
     "title": "awesome-audio-dev-toolkit",
     "full_name": "romanticamaj/awesome-audio-dev-toolkit",
@@ -2400,6 +2432,22 @@
     "feed": "dnlbtz/mbp143-audio"
   },
   {
+    "name": "Machinedrum-USR-byDrelva",
+    "title": "Machinedrum-USR-byDrelva",
+    "full_name": "Zzzzzpt/Machinedrum-USR-byDrelva",
+    "description": "USR synths and effects for the Elektron Machinedrum (MDX X20 firmware), with tools to build, test and send them",
+    "excerpt": "USR synths and effects for the Elektron Machinedrum (MDX X20 firmware), with tools to build, test and send them",
+    "url": "https://github.com/Zzzzzpt/Machinedrum-USR-byDrelva",
+    "repo": "Zzzzzpt/Machinedrum-USR-byDrelva",
+    "source": "Zzzzzpt/Machinedrum-USR-byDrelva",
+    "date": "2026-11-13",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/Zzzzzpt/Machinedrum-USR-byDrelva/main/docs/banner.jpg",
+    "image_credit": "Zzzzzpt/Machinedrum-USR-byDrelva \u00b7 own screenshot",
+    "feed": "Zzzzzpt/Machinedrum-USR-byDrelva"
+  },
+  {
     "name": "fm-1-chimera-vocal",
     "title": "fm-1-chimera-vocal",
     "full_name": "shan-sherif/fm-1-chimera-vocal",
@@ -2654,6 +2702,22 @@
     "image": "",
     "image_credit": "",
     "feed": "Bongorian/yadokari"
+  },
+  {
+    "name": "nabra",
+    "title": "nabra",
+    "full_name": "femifleming/nabra",
+    "description": "The Nabra, Peter Blasser's knobless tapestry synthesizer, as a VST3/AU/LV2 instrument and desktop app for macOS, Windows and Linux",
+    "excerpt": "The Nabra, Peter Blasser's knobless tapestry synthesizer, as a VST3/AU/LV2 instrument and desktop app for macOS, Windows and Linux",
+    "url": "https://github.com/femifleming/nabra",
+    "repo": "femifleming/nabra",
+    "source": "femifleming/nabra",
+    "date": "2026-11-09",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "femifleming/nabra"
   },
   {
     "name": "noiseforge",

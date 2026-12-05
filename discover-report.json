@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-05",
   "window_days": 30,
-  "since": "2026-11-04",
+  "since": "2026-11-05",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 56
+      "total": 54
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 348
+      "total": 349
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 384
+      "total": 383
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 640
+      "total": 651
     },
     {
       "topic": "daw",
@@ -36,26 +36,26 @@
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 12,
-      "total": 12
+      "count": 13,
+      "total": 13
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 745
+      "total": 633
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 168
+      "total": 163
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 74
+      "total": 76
     },
     {
       "topic": "juce",
@@ -64,19 +64,18 @@
       "total": 233
     }
   ],
-  "candidates": 192,
-  "added": 6,
+  "candidates": 193,
+  "added": 4,
   "added_names": [
-    "incho-ai-music/chatdaw",
-    "Patchtable/Patchtable",
-    "GuillaumeGTHB/RG2W-The-Open-Source-Guitar",
-    "mtyas/fm1-room",
-    "NoiZeeToyZ/vcv-fuzz-action",
-    "hellquist413/SKIFT"
+    "vraheja463/kilohearts-slice-eq",
+    "Lucisferre666/Morvoth-N-Amp",
+    "Zzzzzpt/Machinedrum-USR-byDrelva",
+    "femifleming/nabra"
   ],
   "skipped": {
-    "already known": 184,
-    "no audio keyword in name/description": 1,
+    "already known": 180,
+    "no audio keyword in name/description": 4,
+    "seen before: rejected: no audio keyword in name/description": 4,
     "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
