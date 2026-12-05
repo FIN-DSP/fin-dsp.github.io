@@ -217,14 +217,16 @@
       });
       shown = PAGE;
       if (countEl) countEl.textContent = all.length + ' projects in the current edition';
-      render();
+      if (listEl) render();
     })
     .catch(function () {
-      listEl.innerHTML = '';
-      var p = document.createElement('p');
-      p.className = 'art-note';
-      p.textContent = 'The latest projects are loading — please refresh in a moment.';
-      listEl.appendChild(p);
+      if (listEl) {
+        listEl.innerHTML = '';
+        var p = document.createElement('p');
+        p.className = 'art-note';
+        p.textContent = 'The latest projects are loading — please refresh in a moment.';
+        listEl.appendChild(p);
+      }
       if (countEl) countEl.textContent = 'Loading…';
     });
 })();
