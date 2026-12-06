@@ -12,10 +12,10 @@ the first 8 hex of the md5 of the RAW article link. The area template
 (layouts/syndication/area.html) derives the same slug in Hugo, so the
 two must never drift apart: change one, change the other.
 
-The fetcher (scripts/fetch_feeds.py) regenerates syndication.json on
-its runs; it does NOT regenerate these pages. After a fetch that adds
-new items, re-run this script to create pages for them (it only writes
-missing/changed files, and never deletes).
+The fetcher (scripts/fetch_feeds.py) runs this script automatically at
+the end of a successful fetch (best-effort, via subprocess), so new
+items get pages without a manual step. A manual re-run still works the
+same way (it only writes missing/changed files, and never deletes).
 
 Usage:
   python3 scripts/generate_syndication_pages.py

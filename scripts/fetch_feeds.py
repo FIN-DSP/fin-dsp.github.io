@@ -27,12 +27,18 @@ Images are stored in static/assets/syndication/<slug>/<file>.jpg
 Run from the repo root: python3 scripts/fetch_feeds.py
 Designed to run in GitHub Actions twice daily; also runnable by hand.
 NOT stdlib-only: requests + PyYAML + Pillow (see the workflow file).
+
+After writing data/syndication.json, this runs
+scripts/generate_syndication_pages.py (best-effort, subprocess) so new
+items get local article pages automatically; a generator failure is
+logged and never breaks the fetch or changes its exit status.
 """
 import hashlib
 import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -900,6 +906,34 @@ def _attach_image(item, area_title, stats, results, log):
     results.append(res)
 
 
+def _generate_article_pages():
+    """Run the syndication page generator so new items get local pages.
+
+    Best-effort: a generator failure is logged and never breaks the
+    fetch or changes its exit status. Subprocess, not in-process — the
+    generator calls sys.exit(1) on a slug collision, which would kill
+    the fetcher if imported. Runs after syndication.json is written,
+    so new pages also carry any image the fetcher just attached.
+    """
+    script = os.path.join(ROOT, "scripts", "generate_syndication_pages.py")
+    try:
+        proc = subprocess.run(
+            [sys.executable, script],
+            capture_output=True, text=True, timeout=300)
+    except Exception as e:  # noqa: BLE001 - generator is best-effort
+        print(f"page generation skipped ({e})")
+        return
+    out = (proc.stdout or "").strip()
+    err = (proc.stderr or "").strip()
+    if out:
+        print("page generation: " + out.replace("\n", " | "))
+    if proc.returncode != 0:
+        print(f"page generation FAILED (exit {proc.returncode})"
+              + (f": {err}" if err else ""))
+    elif err:
+        print("page generation warnings: " + err.replace("\n", " | "))
+
+
 def main():
     with open(FEEDS_YAML) as f:
         feeds = yaml.safe_load(f)
@@ -968,6 +1002,7 @@ def main():
              image_stats["no_match"], image_stats["rejected_weak_match"],
              image_stats["failed"], image_stats["skipped_by_cap"],
              image_stats["skipped_known"]))
+    _generate_article_pages()
     return 0
 
 
