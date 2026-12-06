@@ -852,6 +852,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
   /* CTPETEAMS: module title headers take the triangle blue, on a dark strip so they read. */
 [data-theme="ctpeteams"] .block-title{color:#5ED0F0}
+  [data-theme="ctpeteams"] .masthead .wordmark .name{color:#5ED0F0}
   /* CTPENN — Midnight black-and-white, title and mark letters in the lighter orange (#F0A75E). Default template for CTPENN. */
 [data-theme="ctpenn"]{
     color-scheme:dark;
@@ -866,6 +867,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
   /* CTPENN: module title headers take the lighter orange, on a dark strip so they read. */
 [data-theme="ctpenn"] .block-title{color:#F0A75E}
+  [data-theme="ctpenn"] .masthead .wordmark .name{color:#F0A75E}
   /* Masthead sync: title matches the CTP mark box (--mark-text). */
   [data-theme="midnight"] .masthead .wordmark .name{color:#E0E0E0}
 [data-theme="tecknotronic-psy"]{
