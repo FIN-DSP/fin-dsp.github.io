@@ -1,5 +1,37 @@
 [
   {
+    "name": "zaagbaker",
+    "title": "zaagbaker",
+    "full_name": "singularitycmplx/zaagbaker",
+    "description": "Hard dance kick synthesizer VST plugin",
+    "excerpt": "Hard dance kick synthesizer VST plugin",
+    "url": "https://github.com/singularitycmplx/zaagbaker",
+    "repo": "singularitycmplx/zaagbaker",
+    "source": "singularitycmplx/zaagbaker",
+    "date": "2026-12-05",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "singularitycmplx/zaagbaker"
+  },
+  {
+    "name": "box4",
+    "title": "box4",
+    "full_name": "patrickiel/box4",
+    "description": "VST3 plugin and standalone app that runs the original firmware of the DL4, MM4 and FM4 stompboxes: an 8051 + DSP56300 emulator, not a model",
+    "excerpt": "VST3 plugin and standalone app that runs the original firmware of the DL4, MM4 and FM4 stompboxes: an 8051 + DSP56300 emulator, not a model",
+    "url": "https://github.com/patrickiel/box4",
+    "repo": "patrickiel/box4",
+    "source": "patrickiel/box4",
+    "date": "2026-12-05",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/patrickiel/box4/main/docs/dl4.png",
+    "image_credit": "patrickiel/box4 \u00b7 own screenshot",
+    "feed": "patrickiel/box4"
+  },
+  {
     "name": "soniclaunch",
     "title": "soniclaunch",
     "full_name": "khanglvm/soniclaunch",
@@ -94,6 +126,22 @@
     "image": "",
     "image_credit": "",
     "feed": "GuillaumeGTHB/RG2W-The-Open-Source-Guitar"
+  },
+  {
+    "name": "afterglow-juce",
+    "title": "afterglow-juce",
+    "full_name": "miraclesupernova/afterglow-juce",
+    "description": "Afterglow JUCE SDK",
+    "excerpt": "Afterglow JUCE SDK",
+    "url": "https://github.com/miraclesupernova/afterglow-juce",
+    "repo": "miraclesupernova/afterglow-juce",
+    "source": "miraclesupernova/afterglow-juce",
+    "date": "2026-12-02",
+    "category": "Frameworks",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "miraclesupernova/afterglow-juce"
   },
   {
     "name": "rustguitar",
@@ -446,6 +494,22 @@
     "image": "",
     "image_credit": "",
     "feed": "estorillumen22235/synthesizer-v-studio-pro-vst3"
+  },
+  {
+    "name": "winutil-windows-11-optimizer-pro",
+    "title": "winutil-windows-11-optimizer-pro",
+    "full_name": "nestor2260/winutil-windows-11-optimizer-pro",
+    "description": "WinUtil Windows 11 Optimizer (v2.4.2) \u2014 Portable Studio Workstation Suite, VST3 / CAD Plugin Pack, Runtime Patcher & Presets for Windows 10/11 x64.",
+    "excerpt": "WinUtil Windows 11 Optimizer (v2.4.2) \u2014 Portable Studio Workstation Suite, VST3 / CAD Plugin Pack, Runtime Patcher & Presets for Windows 10/11 x64.",
+    "url": "https://github.com/nestor2260/winutil-windows-11-optimizer-pro",
+    "repo": "nestor2260/winutil-windows-11-optimizer-pro",
+    "source": "nestor2260/winutil-windows-11-optimizer-pro",
+    "date": "2026-11-29",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "nestor2260/winutil-windows-11-optimizer-pro"
   },
   {
     "name": "vcv-fuzz-action",

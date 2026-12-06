@@ -1067,6 +1067,10 @@
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "miraclesupernova/afterglow-juce": {
+    "date": "2026-12-06",
+    "decision": "added"
+  },
   "mitoisgrowing/rummage": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1109,6 +1113,10 @@
   },
   "negg0s/aether-dsp": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "nestor2260/winutil-windows-11-optimizer-pro": {
+    "date": "2026-12-06",
     "decision": "added"
   },
   "nickmerich/i-am-choir-first-choir-skill": {
@@ -1166,6 +1174,10 @@
   "owoevan-dev/music-skill": {
     "date": "2026-11-19",
     "decision": "rejected: not a software project (agent skill)"
+  },
+  "patrickiel/box4": {
+    "date": "2026-12-06",
+    "decision": "added"
   },
   "pcdlin/FMVibe": {
     "date": "2026-11-19",
@@ -1262,6 +1274,10 @@
   "shukrialiart-boop/reaper-daw": {
     "date": "2026-11-19",
     "decision": "rejected: commercial software repack (REAPER installer)"
+  },
+  "singularitycmplx/zaagbaker": {
+    "date": "2026-12-06",
+    "decision": "added"
   },
   "sjkim1127/Kymion": {
     "date": "2026-11-19",

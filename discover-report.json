@@ -7,31 +7,31 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 57
+      "total": 58
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 350
+      "total": 353
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 389
+      "total": 402
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 680
+      "total": 695
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 292
+      "total": 307
     },
     {
       "topic": "audio-engine",
@@ -43,35 +43,37 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 636
+      "total": 654
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 174
+      "total": 159
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 77
+      "total": 78
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 235
+      "total": 240
     }
   ],
   "candidates": 196,
-  "added": 1,
+  "added": 4,
   "added_names": [
-    "ghost-in-the-groove/ghostnote"
+    "singularitycmplx/zaagbaker",
+    "patrickiel/box4",
+    "miraclesupernova/afterglow-juce",
+    "nestor2260/winutil-windows-11-optimizer-pro"
   ],
   "skipped": {
-    "already known": 193,
-    "no audio keyword in name/description": 2
+    "already known": 192
   },
   "rate_limited": false,
   "rate_limit_note": ""
