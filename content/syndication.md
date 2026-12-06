@@ -3,7 +3,7 @@ title: "Syndication"
 url: "/syndication.html"
 ---
 
-Syndication is the music industry news side of FIN-DSP — the feeds we carry, grouped by area. Each area is its own page, and nothing is mixed across areas. Everything is carried as title + short excerpt + a prominent link back to the source. No images are re-hosted from these sources. See the [legal page](legal.html) for the syndication terms.
+Syndication is the music industry news side of FIN-DSP — the feeds we carry, grouped by area. Each area is its own page, and nothing is mixed across areas. Everything is carried as title + short excerpt + a prominent link back to the source. Images: where a public-domain image fits the story we use that; where none fits, the source's own image may be shown instead — stored in this repo and credited to the source. Nothing is hotlinked. See the [legal page](legal.html) for the syndication terms.
 
 - [Publications](syndication/publications.html) — commercial music publications, synth and gear news, pro audio and industry coverage.
 - [Individual Blogs](syndication/blogs.html) — Substack, Blogger and independent writers on synths, gear and production.
