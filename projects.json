@@ -1264,6 +1264,22 @@
     "feed": "iLiranS/Aurelia"
   },
   {
+    "name": "ghostnote",
+    "title": "ghostnote",
+    "full_name": "ghost-in-the-groove/ghostnote",
+    "description": "Free, open-source guitar tablature and score editor for Windows, macOS and Linux (C++23, Qt 6, JUCE)",
+    "excerpt": "Free, open-source guitar tablature and score editor for Windows, macOS and Linux (C++23, Qt 6, JUCE)",
+    "url": "https://github.com/ghost-in-the-groove/ghostnote",
+    "repo": "ghost-in-the-groove/ghostnote",
+    "source": "ghost-in-the-groove/ghostnote",
+    "date": "2026-11-22",
+    "category": "Frameworks",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "ghost-in-the-groove/ghostnote"
+  },
+  {
     "name": "rays",
     "title": "rays",
     "full_name": "gasparoff/rays",

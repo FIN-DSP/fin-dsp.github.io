@@ -675,6 +675,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "dataforte-audio/cheeky-ape": {
+    "date": "2026-12-06",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "dataforte-audio/eclectic-mistress": {
     "date": "2026-12-03",
     "decision": "added"
@@ -682,6 +686,10 @@
   "dataforte-audio/overbrew": {
     "date": "2026-12-03",
     "decision": "added"
+  },
+  "dataforte-audio/paulsshoe": {
+    "date": "2026-12-06",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "dataforte-audio/unfazed": {
     "date": "2026-12-03",
@@ -813,6 +821,10 @@
   },
   "gasparoff/rays": {
     "date": "2026-11-28",
+    "decision": "added"
+  },
+  "ghost-in-the-groove/ghostnote": {
+    "date": "2026-12-06",
     "decision": "added"
   },
   "golangheap470/waves-clarity-vx-pro-vst": {

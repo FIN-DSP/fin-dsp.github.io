@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-05",
+  "generated_at": "2026-12-06",
   "window_days": 30,
-  "since": "2026-11-05",
+  "since": "2026-11-06",
   "queries": [
     {
       "topic": "vst",
@@ -13,25 +13,25 @@
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 354
+      "total": 350
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 392
+      "total": 389
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 687
+      "total": 680
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 295
+      "total": 292
     },
     {
       "topic": "audio-engine",
@@ -43,13 +43,13 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 649
+      "total": 636
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 176
+      "total": 174
     },
     {
       "topic": "lv2",
@@ -61,23 +61,17 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 239
+      "total": 235
     }
   ],
   "candidates": 196,
-  "added": 7,
+  "added": 1,
   "added_names": [
-    "khanglvm/soniclaunch",
-    "Darcy-1024/svelte-music-panel",
-    "JanTurek/TurVJ",
-    "askitcommv-bit/rustguitar",
-    "soorough/linkdrop",
-    "ewceniza9009/soundgig",
-    "Ztraqto/Ferritron"
+    "ghost-in-the-groove/ghostnote"
   ],
   "skipped": {
-    "already known": 185,
-    "tracker topic, not a music tracker": 4
+    "already known": 193,
+    "no audio keyword in name/description": 2
   },
   "rate_limited": false,
   "rate_limit_note": ""
