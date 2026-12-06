@@ -1504,6 +1504,14 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .article-card .a-thumb { float: left; width: 140px; height: 105px; margin: 4px 12px 6px 0; border: 1px solid var(--border-soft); line-height: 0; }
       .article-card .a-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .article-card .a-credit { clear: left; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+
+      /* ---------- Syndication cards — golden article format ----------
+         Title on top (template order), thumb floated left with the excerpt
+         wrapping around it, source link cleared to the bottom. Same
+         compact thumb as the Magazine: 120x90, whole image visible. */
+      .article-card.synd-card .a-thumb { width: 120px; height: 90px; }
+      .article-card.synd-card .a-thumb img { object-fit: contain; object-position: left center; }
+      .article-card.synd-card .a-more { display: block; clear: both; }
     
       /* CTP Music — laut.fm widget + station toggle (replaces the old custom <audio> player) */
       #ctp-music { background: var(--blue-wash); }

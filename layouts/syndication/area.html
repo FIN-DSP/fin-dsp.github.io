@@ -13,10 +13,10 @@
       <p class="art-note">{{ len .items }} latest items from {{ len .feeds }} sources in this area. Excerpt + link only — read the full story at the source.</p>
       {{ range .items }}
       {{ $item := . }}
-      <article class="article-card">
+      <article class="article-card synd-card">
         <div class="a-meta">{{ .source }}{{ with .date }} · {{ . }}{{ end }}</div>
-        {{ with $item.image }}<div class="a-thumb"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
         <h3><a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+        {{ with $item.image }}<div class="a-thumb"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
         {{ with .excerpt }}<p>{{ . }}</p>{{ end }}
         {{ if $item.image }}<p class="a-credit">Image: {{ $item.image_credit }}{{ with $item.image_source_url }} — via <a href="{{ . }}" target="_blank" rel="noopener">{{ $item.image_source_label }}</a>{{ end }}</p>{{ end }}
         <a class="a-more" href="{{ .link }}" target="_blank" rel="noopener">Read more at {{ .source }}</a>
