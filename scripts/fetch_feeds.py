@@ -13,10 +13,10 @@ a deterministic relevance score against the item title + area before
 download (a failed candidate tries the next one, max 3; if none passes
 the item stays a text card). NASA own-images are the fallback for
 space topics only, same gate. Only when no cleared candidate passes do
-we fall back to the feed entry's own image (enclosure / media:content /
-media:thumbnail, else the first <img> in the entry), downloaded and
-stored in-repo — never hotlinked — with a visible credit naming the
-source. Outcomes are recorded in data/syndication-image-log.json, so a
+we fall back to the feed entry's own image (never when the scorer
+errored — then we do not know a cleared candidate would not have
+passed), downloaded and stored in-repo — never hotlinked — with a
+visible credit naming the source. Outcomes are recorded in data/syndication-image-log.json, so a
 decided item is never re-searched on later runs; cap-skipped items ARE
 logged, so they are retried on the next run instead of vanishing.
 
@@ -488,14 +488,16 @@ def find_image_for_item(title, link, topic, slug, feed_image_url="",
     rejected = []
     excluded = set()
     tries = 0
+    scorer_errored = False
 
     def check(candidate, query):
         """Score one candidate. Returns (passed, detail)."""
-        nonlocal tries
+        nonlocal tries, scorer_errored
         try:
             score, detail = relevance_score(title, topic, candidate)
         except Exception as e:  # noqa: BLE001 - scorer is best-effort
             print(f"  relevance check failed ({e}); treating as no match")
+            scorer_errored = True
             detail = {"score": None, "shared_words": [],
                       "shared_phrases": [], "passed": False,
                       "reason": "scorer_error"}
@@ -593,9 +595,11 @@ def find_image_for_item(title, link, topic, slug, feed_image_url="",
                           "local_path": dest})
             return entry
     # Feed-image fallback (his call, Dec 6, 2026): only when no cleared
-    # image attached. The feed's own image, downloaded and stored
-    # in-repo — never hotlinked — and credited to the source.
-    if feed_image_url:
+    # image attached AND the cleared search genuinely failed — never
+    # when the scorer errored (then we do not know a cleared candidate
+    # would not have passed). The feed's own image, downloaded and
+    # stored in-repo — never hotlinked — and credited to the source.
+    if feed_image_url and not scorer_errored:
         feed_result = {
             "source": "feed",
             "title": f"{feed_source} image for: {title}",
@@ -640,7 +644,10 @@ def find_image_for_item(title, link, topic, slug, feed_image_url="",
              "queries_tried": tried,
              "date_checked": time.strftime("%Y-%m-%d")}
     if rejected:
-        entry["no_match_reason"] = "weak_match"
+        if any(r.get("reason") == "scorer_error" for r in rejected):
+            entry["no_match_reason"] = "scorer_error"
+        else:
+            entry["no_match_reason"] = "weak_match"
         entry["rejected"] = rejected
     return entry
 
