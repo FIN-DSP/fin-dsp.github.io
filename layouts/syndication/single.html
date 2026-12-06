@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+<section class="module" aria-label="{{ .Title }}">
+<div class="module-title">{{ .Title }}</div>
+{{ if .Params.image }}
+<figure class="article-image">
+<img src="{{ .Params.image }}" alt="{{ .Title }}" loading="lazy">
+<figcaption class="a-credit">Image: {{ .Params.image_credit }} — {{ .Params.image_license }}, via <a href="{{ .Params.image_source_url }}" target="_blank" rel="noopener">{{ .Params.image_source_label | default "source" }}</a></figcaption>
+</figure>
+{{ end }}
+<div class="module-body article-body">{{ .Content }}</div>
+</section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}

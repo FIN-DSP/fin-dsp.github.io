@@ -13,10 +13,17 @@
       <p class="art-note">{{ len .items }} latest items from {{ len .feeds }} sources in this area. Excerpt + link only — read the full story at the source.</p>
       {{ range .items }}
       {{ $item := . }}
+      {{/* Local-page slug — MUST match scripts/generate_syndication_pages.py
+           slugify (title words, first 60 chars, + first 8 hex of the md5
+           of the RAW article link). Change one, change the other. */}}
+      {{ $slugBase := trim (substr (trim (replaceRE "[^a-z0-9]+" "-" (lower .title)) "-") 0 60) "-" }}
+      {{ if eq $slugBase "" }}{{ $slugBase = "story" }}{{ end }}
+      {{ $slug := printf "%s-%s" $slugBase (substr (md5 .link) 0 8) }}
+      {{ $local := printf "/syndication/%s/" $slug }}
       <article class="article-card synd-card">
         <div class="a-meta">{{ .source }}{{ with .date }} · {{ . }}{{ end }}</div>
-        <h3><a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
-        {{ with $item.image }}<div class="a-thumb"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
+        <h3><a href="{{ $local }}">{{ .title }}</a></h3>
+        {{ with $item.image }}<div class="a-thumb"><a href="{{ $local }}"><img src="{{ . }}" alt="" loading="lazy"></a></div>{{ end }}
         {{ with .excerpt }}<p>{{ . }}</p>{{ end }}
         {{ if $item.image }}<p class="a-credit">Image: {{ $item.image_credit }}{{ with $item.image_source_url }} — via <a href="{{ . }}" target="_blank" rel="noopener">{{ $item.image_source_label }}</a>{{ end }}</p>{{ end }}
         <a class="a-more" href="{{ .link }}" target="_blank" rel="noopener">Read more at {{ .source }}</a>
