@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-06",
+  "generated_at": "2026-12-07",
   "window_days": 30,
-  "since": "2026-11-06",
+  "since": "2026-11-07",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 58
+      "total": 61
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 353
+      "total": 359
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 402
+      "total": 397
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 695
+      "total": 688
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 307
+      "total": 299
     },
     {
       "topic": "audio-engine",
@@ -43,37 +43,35 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 654
+      "total": 640
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 159
+      "total": 162
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 78
+      "total": 76
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 240
+      "total": 241
     }
   ],
   "candidates": 196,
-  "added": 4,
+  "added": 2,
   "added_names": [
-    "singularitycmplx/zaagbaker",
-    "patrickiel/box4",
-    "miraclesupernova/afterglow-juce",
-    "nestor2260/winutil-windows-11-optimizer-pro"
+    "LineSheriffCatalog/Kilohearts-Phase-Plant",
+    "licawaca/omip"
   ],
   "skipped": {
-    "already known": 192
+    "already known": 194
   },
   "rate_limited": false,
   "rate_limit_note": ""

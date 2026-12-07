@@ -267,6 +267,10 @@
     "date": "2026-12-01",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "LineSheriffCatalog/Kilohearts-Phase-Plant": {
+    "date": "2026-12-07",
+    "decision": "added"
+  },
   "Lucisferre666/Morvoth-N-Amp": {
     "date": "2026-12-05",
     "decision": "added"
@@ -1009,6 +1013,10 @@
   },
   "li-Ko-Ko/Lingfeng": {
     "date": "2026-11-27",
+    "decision": "added"
+  },
+  "licawaca/omip": {
+    "date": "2026-12-07",
     "decision": "added"
   },
   "liviux/Start-up-tracker": {

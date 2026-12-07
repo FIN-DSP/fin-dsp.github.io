@@ -1,5 +1,21 @@
 [
   {
+    "name": "Kilohearts-Phase-Plant",
+    "title": "Kilohearts-Phase-Plant",
+    "full_name": "LineSheriffCatalog/Kilohearts-Phase-Plant",
+    "description": "phase plant synthesizer vst setup windows \u2014 Kilohearts Phase Plant for Windows 11 and 10. Direct download, install steps and setup guide.",
+    "excerpt": "phase plant synthesizer vst setup windows \u2014 Kilohearts Phase Plant for Windows 11 and 10. Direct download, install steps and setup guide.",
+    "url": "https://github.com/LineSheriffCatalog/Kilohearts-Phase-Plant",
+    "repo": "LineSheriffCatalog/Kilohearts-Phase-Plant",
+    "source": "LineSheriffCatalog/Kilohearts-Phase-Plant",
+    "date": "2026-12-06",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "LineSheriffCatalog/Kilohearts-Phase-Plant"
+  },
+  {
     "name": "zaagbaker",
     "title": "zaagbaker",
     "full_name": "singularitycmplx/zaagbaker",
@@ -830,6 +846,22 @@
     "image": "",
     "image_credit": "",
     "feed": "drtranceypants/hypnomix-daw"
+  },
+  {
+    "name": "omip",
+    "title": "omip",
+    "full_name": "licawaca/omip",
+    "description": "\u97f3\u9891\u8f6c MIDI / \u94a2\u7434\u6252\u8c31\u4e0e\u97f3\u6e90\u5206\u79bb Windows \u684c\u9762\u5de5\u5177 | Audio to MIDI, Piano Transcription & Stem Separation (BS-RoFormer, Ensemble Pro, MuScriptor, Aria-AMT, Transkun 2.0)",
+    "excerpt": "\u97f3\u9891\u8f6c MIDI / \u94a2\u7434\u6252\u8c31\u4e0e\u97f3\u6e90\u5206\u79bb Windows \u684c\u9762\u5de5\u5177 | Audio to MIDI, Piano Transcription & Stem Separation (BS-RoFormer, Ensemble Pro, MuScriptor, Aria-AMT, Transkun 2.0)",
+    "url": "https://github.com/licawaca/omip",
+    "repo": "licawaca/omip",
+    "source": "licawaca/omip",
+    "date": "2026-11-26",
+    "category": "Tools",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "licawaca/omip"
   },
   {
     "name": "h7600-control",
