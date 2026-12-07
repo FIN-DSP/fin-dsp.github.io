@@ -1,4 +1,4 @@
-/* FIN-DSP — extracted verbatim from index.html <style> (57 themes).
+/* FIN-DSP — extracted verbatim from index.html <style> (59 themes).
    Only change: url("assets/...") -> url("/assets/...") (8 paths) because
    this file is served from /css/main.min.css, not inline. Theme colours,
    labels and the 4 masthead overrides are untouched. */
@@ -853,6 +853,24 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTPETEAMS: module title headers take the triangle blue, on a dark strip so they read. */
 [data-theme="ctpeteams"] .block-title{color:#5ED0F0}
   [data-theme="ctpeteams"] .masthead .wordmark .name{color:#5ED0F0}
+  /* CTPETEAMS II — Midnight black, blue primary (#5ED0F0) with orange accent (#F0A75E), blue lines. Alternate CTPETEAMS variant. */
+[data-theme="ctpeteams-ii"]{
+    color-scheme:dark;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
+    --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#5ED0F0;
+    --outer:#000000; --surface:#111111; --heading:#F0A75E; --link:#F0A75E; --link-hover:#FFFFFF;
+    --border-soft:#333333; --border-faint:#111111; --input-bg:#000000; --input-focus:#111111;
+    --btn-bg:#111111; --btn-text:#E8E8E8;
+    --header-grad:#000000;
+    --title-grad:linear-gradient(to bottom,#222222,#000000);
+    --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#5ED0F0; --mark-text:#000000; --title-text:#5ED0F0; --hover-border:#5ED0F0;
+    --degree-1:#4ADE80; --degree-1-bg:#1b3a17; --degree-1-text:#8fd08a; --degree-2:#F5B544; --degree-2-bg:#3a2605; --degree-2-text:#f0a75e; --degree-3:#C084FC; --degree-3-bg:#2c1840; --degree-3-text:#c9a3e8;
+  }
+  /* CTPETEAMS II: module title headers take the triangle blue, on a dark strip so they read. */
+  [data-theme="ctpeteams-ii"] .block-title{color:#5ED0F0}
+  [data-theme="ctpeteams-ii"] .masthead .wordmark .name{color:#5ED0F0}
   /* CTPENN — Midnight black-and-white, title and mark letters in the lighter orange (#F0A75E). Default template for CTPENN. */
 [data-theme="ctpenn"]{
     color-scheme:dark;
@@ -868,6 +886,24 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTPENN: module title headers take the lighter orange, on a dark strip so they read. */
 [data-theme="ctpenn"] .block-title{color:#F0A75E}
   [data-theme="ctpenn"] .masthead .wordmark .name{color:#F0A75E}
+  /* CTPENN II — Midnight black, orange primary (#F0A75E) with blue accent (#5ED0F0), blue lines. Alternate CTPENN variant. */
+[data-theme="ctpenn-ii"]{
+    color-scheme:dark;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
+    --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#5ED0F0;
+    --outer:#000000; --surface:#111111; --heading:#5ED0F0; --link:#5ED0F0; --link-hover:#FFFFFF;
+    --border-soft:#333333; --border-faint:#111111; --input-bg:#000000; --input-focus:#111111;
+    --btn-bg:#111111; --btn-text:#E8E8E8;
+    --header-grad:#000000;
+    --title-grad:linear-gradient(to bottom,#222222,#000000);
+    --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#F0A75E; --mark-text:#000000; --title-text:#F0A75E; --hover-border:#5ED0F0;
+    --degree-1:#4ADE80; --degree-1-bg:#1b3a17; --degree-1-text:#8fd08a; --degree-2:#F5B544; --degree-2-bg:#3a2605; --degree-2-text:#f0a75e; --degree-3:#C084FC; --degree-3-bg:#2c1840; --degree-3-text:#c9a3e8;
+  }
+  /* CTPENN II: module title headers take the lighter orange, on a dark strip so they read. */
+  [data-theme="ctpenn-ii"] .block-title{color:#F0A75E}
+  [data-theme="ctpenn-ii"] .masthead .wordmark .name{color:#F0A75E}
   /* Masthead sync: title matches the CTP mark box (--mark-text). */
   [data-theme="midnight"] .masthead .wordmark .name{color:#E0E0E0}
 [data-theme="tecknotronic-psy"]{
