@@ -202,14 +202,17 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
         content: ""; position: absolute; inset: 0;
         background: linear-gradient(180deg, rgba(0,0,0,.30) 0%, rgba(0,0,0,.62) 100%);
       }
-      .feat-dev { background-image: url("/assets/banners/feat-developers.webp"); }
-      .feat-art { background-image: url("/assets/banners/feat-artists.webp"); }
-      .feat-prod { background-image: url("/assets/banners/feat-product.webp"); }
-      .feat-rel { background-image: url("/assets/banners/feat-release.webp"); }
-      .feat-radio { background-image: url("/assets/banners/feat-radio.webp"); }
-      .feat-soft { background-image: url("/assets/banners/feat-software.webp"); }
-      .feat-edit { background-image: url("/assets/banners/feat-editorial.webp"); }
-      .feat-elek { background-image: url("/assets/banners/feat-elektronika.webp"); }
+      /* Featured backgrounds load lazily: the image rule only applies once
+         JS adds .bg-on to a slide (current slide + the next one), so the
+         browser does not download all 8 banner backgrounds on page load. */
+      .feat-slide.bg-on.feat-dev { background-image: url("/assets/banners/feat-developers.webp"); }
+      .feat-slide.bg-on.feat-art { background-image: url("/assets/banners/feat-artists.webp"); }
+      .feat-slide.bg-on.feat-prod { background-image: url("/assets/banners/feat-product.webp"); }
+      .feat-slide.bg-on.feat-rel { background-image: url("/assets/banners/feat-release.webp"); }
+      .feat-slide.bg-on.feat-radio { background-image: url("/assets/banners/feat-radio.webp"); }
+      .feat-slide.bg-on.feat-soft { background-image: url("/assets/banners/feat-software.webp"); }
+      .feat-slide.bg-on.feat-edit { background-image: url("/assets/banners/feat-editorial.webp"); }
+      .feat-slide.bg-on.feat-elek { background-image: url("/assets/banners/feat-elektronika.webp"); }
       .feat-title {
         display: block; position: relative; z-index: 1;
         font-family: "Rajdhani", sans-serif; font-size: 30px; font-weight: 700;
@@ -356,19 +359,26 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
         .col-right { order: 3; width: 100%; }
         .layout .module { width: 100%; }
         .masthead .wordmark .name { font-size: 24px; }
+        /* Mobile load: the hero padding ring uses the 800px banner (13KB)
+           instead of the full 2048px one (160KB) — same image, and on
+           phones the banner <img> itself already serves the 800px file,
+           so the full version is never fetched at phone width. Desktop
+           keeps the full version, shared with the banner <img>. */
+        .hero { background-image: url("/assets/ctp-eos/ctp-eos-horz-banner-800.jpg"); }
         .hero .hero-name { font-size: 21px; }
         .featured img { width: 150px; height: 150px; }
         /* Mobile Featured rotator: phones get the 720px variants, so the
            2048px webps are never fetched at phone width — the browser only
-           downloads the background-image of the winning rule. */
-        .feat-dev { background-image: url("/assets/banners/feat-developers-720.webp"); }
-        .feat-art { background-image: url("/assets/banners/feat-artists-720.webp"); }
-        .feat-prod { background-image: url("/assets/banners/feat-product-720.webp"); }
-        .feat-rel { background-image: url("/assets/banners/feat-release-720.webp"); }
-        .feat-radio { background-image: url("/assets/banners/feat-radio-720.webp"); }
-        .feat-soft { background-image: url("/assets/banners/feat-software-720.webp"); }
-        .feat-edit { background-image: url("/assets/banners/feat-editorial-720.webp"); }
-        .feat-elek { background-image: url("/assets/banners/feat-elektronika-720.webp"); }
+           downloads the background-image of the winning rule. Same .bg-on
+           gating as the desktop rules above: no slide downloads until shown. */
+        .feat-slide.bg-on.feat-dev { background-image: url("/assets/banners/feat-developers-720.webp"); }
+        .feat-slide.bg-on.feat-art { background-image: url("/assets/banners/feat-artists-720.webp"); }
+        .feat-slide.bg-on.feat-prod { background-image: url("/assets/banners/feat-product-720.webp"); }
+        .feat-slide.bg-on.feat-rel { background-image: url("/assets/banners/feat-release-720.webp"); }
+        .feat-slide.bg-on.feat-radio { background-image: url("/assets/banners/feat-radio-720.webp"); }
+        .feat-slide.bg-on.feat-soft { background-image: url("/assets/banners/feat-software-720.webp"); }
+        .feat-slide.bg-on.feat-edit { background-image: url("/assets/banners/feat-editorial-720.webp"); }
+        .feat-slide.bg-on.feat-elek { background-image: url("/assets/banners/feat-elektronika-720.webp"); }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }

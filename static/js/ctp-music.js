@@ -117,6 +117,13 @@
   }
   var frame = document.getElementById("mpWidget");
   if(!frame) return;
+  /* Mobile load: the laut.fm widget is below the fold on phones, so its
+     first load waits until the CTP Music module nears the viewport instead
+     of downloading on page load. The module's own text (station, genre,
+     links) is already in the HTML, so nothing looks empty meanwhile; the
+     iframe keeps its themed background until the widget paints. */
+  var widgetLoaded = false;
+  var initialLoadDone = false;
   var groupEl = document.getElementById("mpGroup");
   var channelEl = document.getElementById("mpChannel");
   var genreTextEl = document.getElementById("mpGenreText");
@@ -176,6 +183,7 @@
     var s = STATIONS[idx];
     var url = widgetURL(s.id);
     loadFailed = false;
+    widgetLoaded = true;
     frame.src = url;
     if(groupEl) groupEl.textContent = s.group;
     if(channelEl) channelEl.textContent = s.name;
@@ -191,13 +199,28 @@
   }
   if(prevBtn) prevBtn.addEventListener("click", function(){ loadStation(idx - 1); });
   if(nextBtn) nextBtn.addEventListener("click", function(){ loadStation(idx + 1); });
-  loadStation(idx);
-  /* Rebuild the player when the theme changes, so it keeps matching. */
+  /* First load waits until the player module nears the viewport. */
+  function loadInitial(){
+    if(initialLoadDone) return;
+    initialLoadDone = true;
+    if(!widgetLoaded) loadStation(idx);
+  }
+  var mpModule = document.getElementById("ctp-music");
+  if(mpModule && window.IntersectionObserver){
+    var mpObserver = new IntersectionObserver(function(entries){
+      if(entries[0] && entries[0].isIntersecting){ mpObserver.disconnect(); loadInitial(); }
+    }, { rootMargin: "400px" });
+    mpObserver.observe(mpModule);
+  } else {
+    loadInitial();
+  }
+  /* Rebuild the player when the theme changes, so it keeps matching —
+     only once the widget has actually loaded. */
   if(window.MutationObserver){
     var lastTheme = document.documentElement.getAttribute("data-theme");
     new MutationObserver(function(){
       var t = document.documentElement.getAttribute("data-theme");
-      if(t !== lastTheme){ lastTheme = t; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
+      if(t !== lastTheme){ lastTheme = t; if(!widgetLoaded) return; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 })();

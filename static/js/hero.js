@@ -123,8 +123,18 @@
     dotsWrap.appendChild(b);
     return b;
   });
+  /* Mobile load: slide backgrounds are gated behind .bg-on in CSS, so the
+     browser downloads no banner until its slide is shown. Load the current
+     slide's background plus the next one's, so the next slide is painted
+     before it slides in (6s interval gives it time on slow data). */
+  function loadBg(i){
+    var s = slides[(i + slides.length) % slides.length];
+    if(s) s.classList.add('bg-on');
+  }
+  loadBg(0); loadBg(1);
   function go(i){
     idx = (i + slides.length) % slides.length;
+    loadBg(idx); loadBg(idx + 1);
     track.style.transform = 'translateX(-' + (idx * 100) + '%)';
     dots.forEach(function(d, j){ d.classList.toggle('is-active', j === idx); });
   }
