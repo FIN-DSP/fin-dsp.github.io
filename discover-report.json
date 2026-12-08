@@ -7,25 +7,25 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 59
+      "total": 60
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 346
+      "total": 356
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 402
+      "total": 418
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 685
+      "total": 705
     },
     {
       "topic": "daw",
@@ -43,41 +43,40 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 631
+      "total": 653
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 163
+      "total": 180
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 68
+      "total": 69
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 235
+      "total": 240
     }
   ],
   "candidates": 198,
   "added": 6,
   "added_names": [
-    "OpticLoopRecapture/cableguys-shaperbox-3-vst",
-    "giutr909/LOUDNA",
-    "igorbannicov/redwing",
-    "deckcast/core",
-    "WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker",
-    "EVDA-Nitori/Touhou-MIDI-Collection-Reissued"
+    "djgene01/ChipTuneStudio",
+    "patrickiel/prism-spiral",
+    "MihirShrivastav/nam-evo-plugin",
+    "aaronstrachardt/EQPlugin",
+    "rkkeepstrack/innate",
+    "studiokrause/iso-recorder"
   ],
   "skipped": {
-    "already known": 190,
-    "commercial software repack": 1,
-    "no audio keyword in name/description": 1
+    "already known": 191,
+    "not a software project (crack)": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""

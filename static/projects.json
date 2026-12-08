@@ -1,5 +1,21 @@
 [
   {
+    "name": "ChipTuneStudio",
+    "title": "ChipTuneStudio",
+    "full_name": "djgene01/ChipTuneStudio",
+    "description": "Compose retro game music for 14 emulated sound chips (NES, Game Boy, C64, Genesis, SNES, OPL3...) plus a polyphonic synth - with a built-in MCP server so Claude can compose, mix and export.",
+    "excerpt": "Compose retro game music for 14 emulated sound chips (NES, Game Boy, C64, Genesis, SNES, OPL3...) plus a polyphonic synth - with a built-in MCP server so Claude can compose, mix and export.",
+    "url": "https://github.com/djgene01/ChipTuneStudio",
+    "repo": "djgene01/ChipTuneStudio",
+    "source": "djgene01/ChipTuneStudio",
+    "date": "2026-12-08",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/djgene01/ChipTuneStudio/main/docs/screenshot.png",
+    "image_credit": "djgene01/ChipTuneStudio \u00b7 own screenshot",
+    "feed": "djgene01/ChipTuneStudio"
+  },
+  {
     "name": "cableguys-shaperbox-3-vst",
     "title": "cableguys-shaperbox-3-vst",
     "full_name": "OpticLoopRecapture/cableguys-shaperbox-3-vst",
@@ -30,6 +46,22 @@
     "image": "",
     "image_credit": "",
     "feed": "giutr909/LOUDNA"
+  },
+  {
+    "name": "prism-spiral",
+    "title": "prism-spiral",
+    "full_name": "patrickiel/prism-spiral",
+    "description": "Pitch-shifting harmonizer with a magic feedback loop. Free VST3, AU, LV2 and standalone for Windows, macOS and Linux.",
+    "excerpt": "Pitch-shifting harmonizer with a magic feedback loop. Free VST3, AU, LV2 and standalone for Windows, macOS and Linux.",
+    "url": "https://github.com/patrickiel/prism-spiral",
+    "repo": "patrickiel/prism-spiral",
+    "source": "patrickiel/prism-spiral",
+    "date": "2026-12-06",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/patrickiel/prism-spiral/main/docs/screenshot-advanced.png",
+    "image_credit": "patrickiel/prism-spiral \u00b7 own screenshot",
+    "feed": "patrickiel/prism-spiral"
   },
   {
     "name": "redwing",
@@ -592,6 +624,38 @@
     "feed": "estorillumen22235/synthesizer-v-studio-pro-vst3"
   },
   {
+    "name": "nam-evo-plugin",
+    "title": "nam-evo-plugin",
+    "full_name": "MihirShrivastav/nam-evo-plugin",
+    "description": "Efficient plugin for running Neural Amp Modeler A2 models, powered by namturbo AVX2 with 2x/4x oversampling support, modular stereo/split chain, IR loader, smart noise gate and Auto-LUFS.",
+    "excerpt": "Efficient plugin for running Neural Amp Modeler A2 models, powered by namturbo AVX2 with 2x/4x oversampling support, modular stereo/split chain, IR loader, smart noise gate and Auto-LUFS.",
+    "url": "https://github.com/MihirShrivastav/nam-evo-plugin",
+    "repo": "MihirShrivastav/nam-evo-plugin",
+    "source": "MihirShrivastav/nam-evo-plugin",
+    "date": "2026-11-29",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "MihirShrivastav/nam-evo-plugin"
+  },
+  {
+    "name": "EQPlugin",
+    "title": "EQPlugin",
+    "full_name": "aaronstrachardt/EQPlugin",
+    "description": "8-band parametric equalizer (CLAP plugin & standalone) built with C++20, DSPlib, and JUCE.",
+    "excerpt": "8-band parametric equalizer (CLAP plugin & standalone) built with C++20, DSPlib, and JUCE.",
+    "url": "https://github.com/aaronstrachardt/EQPlugin",
+    "repo": "aaronstrachardt/EQPlugin",
+    "source": "aaronstrachardt/EQPlugin",
+    "date": "2026-11-29",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "aaronstrachardt/EQPlugin"
+  },
+  {
     "name": "winutil-windows-11-optimizer-pro",
     "title": "winutil-windows-11-optimizer-pro",
     "full_name": "nestor2260/winutil-windows-11-optimizer-pro",
@@ -798,6 +862,22 @@
     "image": "",
     "image_credit": "",
     "feed": "QueryNet/n-track-studio-10"
+  },
+  {
+    "name": "innate",
+    "title": "innate",
+    "full_name": "rkkeepstrack/innate",
+    "description": "An open-source guitar amp plugin for heavy music. CLAP and VST3 for Linux, Windows and macOS, written in Rust.",
+    "excerpt": "An open-source guitar amp plugin for heavy music. CLAP and VST3 for Linux, Windows and macOS, written in Rust.",
+    "url": "https://github.com/rkkeepstrack/innate",
+    "repo": "rkkeepstrack/innate",
+    "source": "rkkeepstrack/innate",
+    "date": "2026-11-27",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "rkkeepstrack/innate"
   },
   {
     "name": "sidbase",
@@ -2782,6 +2862,22 @@
     "image": "https://raw.githubusercontent.com/femifleming/sleepcousonique/main/docs/array-demo.png",
     "image_credit": "femifleming/sleepcousonique \u00b7 own screenshot",
     "feed": "femifleming/sleepcousonique"
+  },
+  {
+    "name": "iso-recorder",
+    "title": "iso-recorder",
+    "full_name": "studiokrause/iso-recorder",
+    "description": "ISO Recorder - record up to 16 video channels with audio at once (Windows, Qt 6, GStreamer)",
+    "excerpt": "ISO Recorder - record up to 16 video channels with audio at once (Windows, Qt 6, GStreamer)",
+    "url": "https://github.com/studiokrause/iso-recorder",
+    "repo": "studiokrause/iso-recorder",
+    "source": "studiokrause/iso-recorder",
+    "date": "2026-11-12",
+    "category": "Tools",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/studiokrause/iso-recorder/main/docs/icon.png",
+    "image_credit": "studiokrause/iso-recorder \u00b7 own screenshot",
+    "feed": "studiokrause/iso-recorder"
   },
   {
     "name": "WinLinx",

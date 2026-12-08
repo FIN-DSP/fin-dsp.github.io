@@ -323,6 +323,10 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "MihirShrivastav/nam-evo-plugin": {
+    "date": "2026-12-08",
+    "decision": "added"
+  },
   "MiraalwaveFearless/respocket-FabFilter-2026": {
     "date": "2026-12-03",
     "decision": "rejected: not a software project (keygen)"
@@ -535,6 +539,10 @@
     "date": "2026-12-05",
     "decision": "added"
   },
+  "aaronstrachardt/EQPlugin": {
+    "date": "2026-12-08",
+    "decision": "added"
+  },
   "abektes/a22": {
     "date": "2026-11-25",
     "decision": "added"
@@ -695,6 +703,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "dKruger93/spectrasonics-omnisphere-2-pro": {
+    "date": "2026-12-08",
+    "decision": "rejected: not a software project (crack)"
+  },
   "dataforte-audio/cheeky-ape": {
     "date": "2026-12-06",
     "decision": "rejected: no audio keyword in name/description"
@@ -738,6 +750,10 @@
   "dfedez920912/AniVexa": {
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "djgene01/ChipTuneStudio": {
+    "date": "2026-12-08",
+    "decision": "added"
   },
   "dnlbtz/mbp143-audio": {
     "date": "2026-11-19",
@@ -1215,6 +1231,10 @@
     "date": "2026-12-06",
     "decision": "added"
   },
+  "patrickiel/prism-spiral": {
+    "date": "2026-12-08",
+    "decision": "added"
+  },
   "pcdlin/FMVibe": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1273,6 +1293,10 @@
   },
   "rivercore136/softube-tube-tech-cl-1b": {
     "date": "2026-11-29",
+    "decision": "added"
+  },
+  "rkkeepstrack/innate": {
+    "date": "2026-12-08",
     "decision": "added"
   },
   "robcawley/bruiser": {
@@ -1353,6 +1377,10 @@
   },
   "stdevMac/orb-audio": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "studiokrause/iso-recorder": {
+    "date": "2026-12-08",
     "decision": "added"
   },
   "suitux/Backspn": {
