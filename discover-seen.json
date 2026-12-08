@@ -43,6 +43,10 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "Asaiuta/Sumi": {
+    "date": "2026-12-08",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "Azylume/nocturne": {
     "date": "2026-11-19",
     "decision": "rejected: VJ (visual) instrument, not audio software"
@@ -121,6 +125,10 @@
   },
   "Dunlap7535/harmor-daw-x64": {
     "date": "2026-12-01",
+    "decision": "added"
+  },
+  "EVDA-Nitori/Touhou-MIDI-Collection-Reissued": {
+    "date": "2026-12-08",
     "decision": "added"
   },
   "EnterOutside/uad-plugin-filter": {
@@ -343,6 +351,10 @@
     "date": "2026-12-04",
     "decision": "added"
   },
+  "OpticLoopRecapture/cableguys-shaperbox-3-vst": {
+    "date": "2026-12-08",
+    "decision": "added"
+  },
   "Panic-Signals/Deckard": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
@@ -489,6 +501,10 @@
   },
   "Welthulk/DrumMachine.jl": {
     "date": "2026-12-03",
+    "decision": "added"
+  },
+  "WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker": {
+    "date": "2026-12-08",
     "decision": "added"
   },
   "WindServiceIdentify/ableton-production-bench": {
@@ -707,6 +723,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "deckcast/core": {
+    "date": "2026-12-08",
+    "decision": "added"
+  },
   "dev-universe/fender-studio-pro-mcp": {
     "date": "2026-11-27",
     "decision": "added"
@@ -831,6 +851,10 @@
     "date": "2026-12-06",
     "decision": "added"
   },
+  "giutr909/LOUDNA": {
+    "date": "2026-12-08",
+    "decision": "added"
+  },
   "golangheap470/waves-clarity-vx-pro-vst": {
     "date": "2026-12-02",
     "decision": "rejected: commercial software repack"
@@ -865,6 +889,10 @@
   },
   "idlefoundry/highstead": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "igorbannicov/redwing": {
+    "date": "2026-12-08",
     "decision": "added"
   },
   "ijnekenamay/PocketEuclidean": {
@@ -1434,6 +1462,10 @@
   "xelloss120/VcabDenoise": {
     "date": "2026-11-25",
     "decision": "added"
+  },
+  "y-essine/fl-studio-linux": {
+    "date": "2026-12-08",
+    "decision": "rejected: commercial software repack"
   },
   "yasmineln2002-byte/kilohearts-multipass": {
     "date": "2026-12-05",

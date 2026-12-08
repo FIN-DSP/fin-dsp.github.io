@@ -1,77 +1,83 @@
 {
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-08",
   "window_days": 30,
-  "since": "2026-11-07",
+  "since": "2026-11-08",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 61
+      "total": 59
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 359
+      "total": 346
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 397
+      "total": 402
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 688
+      "total": 685
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 299
+      "total": 300
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 16,
-      "total": 16
+      "count": 18,
+      "total": 18
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 640
+      "total": 631
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 162
+      "total": 163
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 76
+      "total": 68
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 241
+      "total": 235
     }
   ],
-  "candidates": 196,
-  "added": 2,
+  "candidates": 198,
+  "added": 6,
   "added_names": [
-    "LineSheriffCatalog/Kilohearts-Phase-Plant",
-    "licawaca/omip"
+    "OpticLoopRecapture/cableguys-shaperbox-3-vst",
+    "giutr909/LOUDNA",
+    "igorbannicov/redwing",
+    "deckcast/core",
+    "WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker",
+    "EVDA-Nitori/Touhou-MIDI-Collection-Reissued"
   ],
   "skipped": {
-    "already known": 194
+    "already known": 190,
+    "commercial software repack": 1,
+    "no audio keyword in name/description": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
