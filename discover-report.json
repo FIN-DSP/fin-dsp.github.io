@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-09",
   "window_days": 30,
-  "since": "2026-11-08",
+  "since": "2026-11-09",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 60
+      "total": 59
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 356
+      "total": 349
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 418
+      "total": 393
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 705
+      "total": 689
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 300
+      "total": 289
     },
     {
       "topic": "audio-engine",
@@ -43,40 +43,37 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 653
+      "total": 640
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 180
+      "total": 177
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 69
+      "total": 66
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 240
+      "total": 236
     }
   ],
   "candidates": 198,
-  "added": 6,
+  "added": 1,
   "added_names": [
-    "djgene01/ChipTuneStudio",
-    "patrickiel/prism-spiral",
-    "MihirShrivastav/nam-evo-plugin",
-    "aaronstrachardt/EQPlugin",
-    "rkkeepstrack/innate",
-    "studiokrause/iso-recorder"
+    "SpacekidLabs/pv-synth"
   ],
   "skipped": {
-    "already known": 191,
-    "not a software project (crack)": 1
+    "already known": 188,
+    "no audio keyword in name/description": 2,
+    "seen before: rejected: no audio keyword in name/description": 1,
+    "tracker topic, not a music tracker": 6
   },
   "rate_limited": false,
   "rate_limit_note": ""

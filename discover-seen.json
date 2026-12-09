@@ -139,6 +139,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "EssenceTempo/geometry-dash-stats-tracker": {
+    "date": "2026-12-09",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "EvanBoyar/doppstop": {
     "date": "2026-11-19",
     "decision": "added"
@@ -343,6 +347,10 @@
     "date": "2026-11-30",
     "decision": "added"
   },
+  "Nanopicollar/tbh-taskbar-hero-tracker": {
+    "date": "2026-12-09",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "NatikChhabra/riffhouse": {
     "date": "2026-11-27",
     "decision": "added"
@@ -407,6 +415,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "Rectanglevanmanor84/dead-by-daylight-build-tracker": {
+    "date": "2026-12-09",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "RenasDemirbas/SoundBit": {
     "date": "2026-11-19",
     "decision": "added"
@@ -443,6 +455,10 @@
     "date": "2026-11-29",
     "decision": "added"
   },
+  "SpacekidLabs/pv-synth": {
+    "date": "2026-12-09",
+    "decision": "added"
+  },
   "SpecialistCrush/epic-free-games-tracker": {
     "date": "2026-11-19",
     "decision": "rejected: game-deal tracker, not a music tracker"
@@ -450,6 +466,10 @@
   "Spike848/BACKQUALIZER": {
     "date": "2026-12-02",
     "decision": "added"
+  },
+  "SteelPurserPuzzle/tarkov-spt-quest-tracker": {
+    "date": "2026-12-09",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "SysWidget/SysWidget": {
     "date": "2026-11-25",
@@ -639,6 +659,10 @@
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "bsalgueiro/legacy-remote": {
+    "date": "2026-12-09",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "c-kick/hnl-vsts": {
     "date": "2026-11-27",
     "decision": "added"
@@ -751,6 +775,10 @@
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "diskmothplank/football-manager-27-transfer-tracker": {
+    "date": "2026-12-09",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "djgene01/ChipTuneStudio": {
     "date": "2026-12-08",
     "decision": "added"
@@ -851,6 +879,10 @@
     "date": "2026-12-01",
     "decision": "added"
   },
+  "fuad1502/samble": {
+    "date": "2026-12-09",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "fuad64246/reaper-daw": {
     "date": "2026-11-28",
     "decision": "added"
@@ -874,6 +906,10 @@
   "golangheap470/waves-clarity-vx-pro-vst": {
     "date": "2026-12-02",
     "decision": "rejected: commercial software repack"
+  },
+  "grottoguruhallway/limbus-company-mirror-dungeon-tracker": {
+    "date": "2026-12-09",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "hellquist413/SKIFT": {
     "date": "2026-12-04",

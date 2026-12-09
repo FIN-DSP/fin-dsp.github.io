@@ -1008,6 +1008,22 @@
     "feed": "drtranceypants/hypnomix-daw"
   },
   {
+    "name": "pv-synth",
+    "title": "pv-synth",
+    "full_name": "SpacekidLabs/pv-synth",
+    "description": "Playable phase vocoder instrument: scrub, freeze and smear samples in real time (VST3/CLAP, Rust, nih-plug).",
+    "excerpt": "Playable phase vocoder instrument: scrub, freeze and smear samples in real time (VST3/CLAP, Rust, nih-plug).",
+    "url": "https://github.com/SpacekidLabs/pv-synth",
+    "repo": "SpacekidLabs/pv-synth",
+    "source": "SpacekidLabs/pv-synth",
+    "date": "2026-11-26",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/SpacekidLabs/pv-synth/main/docs/screenshot-drop.png",
+    "image_credit": "SpacekidLabs/pv-synth \u00b7 own screenshot",
+    "feed": "SpacekidLabs/pv-synth"
+  },
+  {
     "name": "omip",
     "title": "omip",
     "full_name": "licawaca/omip",
