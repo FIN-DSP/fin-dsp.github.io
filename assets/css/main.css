@@ -1007,6 +1007,83 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
   /* Masthead sync: title matches the CTP mark box (--mark-text). */
   [data-theme="cdomain-dark"] .masthead .wordmark .name{color:#f0f4ff}
+  /* ===== The 5 C-domain Singularity themes — palette sampled from the Singularity infographic: deep navy #051626 / #0A1D2C, steel panels #12293D / #1A3141, luminous cyan #3ED2E8, teal #1FA8C4 / #0F6B80, ice-white text. No red hues. ===== */
+  /* C-DOMAIN SINGULARITY — bg #0A1D2C, panels #12293D, primary cyan #3ED2E8, text #E6F5FA */
+[data-theme="cdomain-singularity"]{
+    color-scheme:dark;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --blue-pale:#14455C; --blue-wash:#0A1D2C; --blue-soft:#0F3A4E;
+    --page:#0A1D2C; --text:#E6F5FA; --text-2:#E6F5FA; --text-3:#FFFFFF; --muted:#9DBFD0; --line:#3ED2E8;
+    --outer:#051626; --surface:#12293D; --heading:#FFFFFF; --link:#3ED2E8; --link-hover:#FFFFFF;
+    --border-soft:#2A5A70; --border-faint:#14455C; --input-bg:#051626; --input-focus:#0F3A4E;
+    --btn-bg:#14455C; --btn-text:#E6F5FA; --header-grad:linear-gradient(to bottom,#1FA8C4 0%,#0F3A4E 45%,#051626 100%);
+    --title-grad:linear-gradient(to bottom,#0F3A4E,#12293D); --nav-bg:#051626; --strip-bg:#051626;
+    --mark-bg:#3ED2E8; --mark-text:#051626; --title-text:#3ED2E8; --hover-border:#3ED2E8;
+  }
+  /* C-DOMAIN SINGULARITY: module title headers take the singularity cyan, on a dark strip so they read. */
+  /* Masthead sync: title matches the CTP mark box (--mark-text). */
+  [data-theme="cdomain-singularity"] .masthead .wordmark .name{color:#3ED2E8}
+  /* C-DOMAIN SINGULARITY LIGHT — bg #E4F2F7, panels white, primary #0B6E84 with #1FA8C4 accents, text #0A2536 */
+[data-theme="cdomain-singularity-light"]{
+    color-scheme:light;
+    --navy:#0A2536; --navy-dark:#051626; --blue:#0B6E84; --blue-mid:#1FA8C4;
+    --blue-pale:#BFDCE8; --blue-wash:#E4F2F7; --blue-soft:#9DBFD0;
+    --page:#E4F2F7; --text:#0A2536; --text-2:#0A2536; --text-3:#051626; --muted:#0F3A4E; --line:#1FA8C4;
+    --outer:#9DBFD0; --surface:#FFFFFF; --heading:#0A2536; --link:#0B6E84; --link-hover:#051626;
+    --border-soft:#7FA8BC; --border-faint:#BFDCE8; --input-bg:#FFFFFF; --input-focus:#E4F2F7;
+    --btn-bg:#BFDCE8; --btn-text:#0A2536; --header-grad:linear-gradient(to bottom,#0F3A4E 0%,#0A1D2C 45%,#051626 100%);
+    --title-grad:linear-gradient(to bottom,#0F3A4E,#0A1D2C); --nav-bg:#051626; --strip-bg:#051626;
+    --mark-bg:#0A2536; --mark-text:#E4F2F7; --title-text:#E6F5FA; --hover-border:#1FA8C4;
+  }
+  /* C-DOMAIN SINGULARITY LIGHT: module title headers take the deep teal, so they read on white. */
+  /* Masthead sync: title matches the CTP mark box (--mark-text). */
+  [data-theme="cdomain-singularity-light"] .masthead .wordmark .name{color:#E6F5FA}
+  /* C-DOMAIN SINGULARITY MEDIUM — bg #8FB6C6, panels #C7DEE8, primary #0B4A5E, text #0A2536 */
+[data-theme="cdomain-singularity-medium"]{
+    color-scheme:light;
+    --navy:#0B4A5E; --navy-dark:#051626; --blue:#0B4A5E; --blue-mid:#0B6E84;
+    --blue-pale:#A8C9D8; --blue-wash:#BFDCE8; --blue-soft:#8FB6C6;
+    --page:#8FB6C6; --text:#0A2536; --text-2:#0A2536; --text-3:#051626; --muted:#0F3A4E; --line:#0F6B80;
+    --outer:#0B4A5E; --surface:#C7DEE8; --heading:#0A2536; --link:#0B4A5E; --link-hover:#051626;
+    --border-soft:#5E8296; --border-faint:#8FB6C6; --input-bg:#E4F2F7; --input-focus:#FFFFFF;
+    --btn-bg:#E4F2F7; --btn-text:#0A2536; --header-grad:linear-gradient(to bottom,#14455C 0%,#0F3A4E 45%,#0A1D2C 100%);
+    --title-grad:linear-gradient(to bottom,#0F3A4E,#0A1D2C); --nav-bg:#051626; --strip-bg:#051626;
+    --mark-bg:#0B4A5E; --mark-text:#8FB6C6; --title-text:#E6F5FA; --hover-border:#1FA8C4;
+  }
+  /* C-DOMAIN SINGULARITY MEDIUM: module title headers take the deep teal, so they read on the mid panels. */
+  /* Masthead sync: title matches the CTP mark box (--mark-text). */
+  [data-theme="cdomain-singularity-medium"] .masthead .wordmark .name{color:#E6F5FA}
+  /* C-DOMAIN SINGULARITY MEDIUM DARK — bg #0F3A4E, panels #14455C, primary #3ED2E8, text #D8EEF5 */
+[data-theme="cdomain-singularity-medium-dark"]{
+    color-scheme:dark;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --blue-pale:#14455C; --blue-wash:#0A1D2C; --blue-soft:#0F3A4E;
+    --page:#0F3A4E; --text:#D8EEF5; --text-2:#D8EEF5; --text-3:#E6F5FA; --muted:#9DBFD0; --line:#3ED2E8;
+    --outer:#051626; --surface:#14455C; --heading:#E6F5FA; --link:#3ED2E8; --link-hover:#FFFFFF;
+    --border-soft:#2A5A70; --border-faint:#0F3A4E; --input-bg:#0A1D2C; --input-focus:#14455C;
+    --btn-bg:#0F3A4E; --btn-text:#D8EEF5; --header-grad:linear-gradient(to bottom,#1FA8C4 0%,#14455C 45%,#051626 100%);
+    --title-grad:linear-gradient(to bottom,#14455C,#0F3A4E); --nav-bg:#051626; --strip-bg:#051626;
+    --mark-bg:#3ED2E8; --mark-text:#0F3A4E; --title-text:#3ED2E8; --hover-border:#3ED2E8;
+  }
+  /* C-DOMAIN SINGULARITY MEDIUM DARK: module title headers take the singularity cyan, on a dark strip so they read. */
+  /* Masthead sync: title matches the CTP mark box (--mark-text). */
+  [data-theme="cdomain-singularity-medium-dark"] .masthead .wordmark .name{color:#3ED2E8}
+  /* C-DOMAIN SINGULARITY DARK — bg #051626, panels #0A1D2C, primary #3ED2E8, text #FFFFFF */
+[data-theme="cdomain-singularity-dark"]{
+    color-scheme:dark;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --blue-pale:#0F3A4E; --blue-wash:#051626; --blue-soft:#0A1D2C;
+    --page:#051626; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#E6F5FA; --muted:#9DBFD0; --line:#3ED2E8;
+    --outer:#000000; --surface:#0A1D2C; --heading:#FFFFFF; --link:#3ED2E8; --link-hover:#FFFFFF;
+    --border-soft:#14455C; --border-faint:#0F3A4E; --input-bg:#051626; --input-focus:#0A1D2C;
+    --btn-bg:#0F3A4E; --btn-text:#FFFFFF; --header-grad:linear-gradient(to bottom,#1FA8C4 0%,#0F3A4E 45%,#051626 100%);
+    --title-grad:linear-gradient(to bottom,#0F3A4E,#051626); --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#3ED2E8; --mark-text:#051626; --title-text:#3ED2E8; --hover-border:#3ED2E8;
+  }
+  /* C-DOMAIN SINGULARITY DARK: module title headers take the singularity cyan, on a dark strip so they read. */
+  /* Masthead sync: title matches the CTP mark box (--mark-text). */
+  [data-theme="cdomain-singularity-dark"] .masthead .wordmark .name{color:#3ED2E8}
+
 [data-theme="frey-light"]{
     color-scheme:light;
     --navy:#294155; --navy-dark:#12283b; --blue:#294155; --blue-mid:#3a5364;
