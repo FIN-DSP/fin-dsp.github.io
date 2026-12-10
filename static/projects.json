@@ -1,5 +1,37 @@
 [
   {
+    "name": "ableton-live-vejalor-music-studio",
+    "title": "ableton-live-vejalor-music-studio",
+    "full_name": "Wiraddapa/ableton-live-vejalor-music-studio",
+    "description": "Ableton Live Vejalor Music Studio launches clip combinations and arranges clips on a timeline.",
+    "excerpt": "Ableton Live Vejalor Music Studio launches clip combinations and arranges clips on a timeline.",
+    "url": "https://github.com/Wiraddapa/ableton-live-vejalor-music-studio",
+    "repo": "Wiraddapa/ableton-live-vejalor-music-studio",
+    "source": "Wiraddapa/ableton-live-vejalor-music-studio",
+    "date": "2026-12-09",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "Wiraddapa/ableton-live-vejalor-music-studio"
+  },
+  {
+    "name": "grm-studio",
+    "title": "grm-studio",
+    "full_name": "innermost47/grm-studio",
+    "description": "A physical-modeling DAW where every instrument plays and resonates together in one shared binaural room. Solved from measured acoustics via GRM networks\u2014never sampled. C++20, AGPL-3.0.",
+    "excerpt": "A physical-modeling DAW where every instrument plays and resonates together in one shared binaural room. Solved from measured acoustics via GRM networks\u2014never sampled. C++20, AGPL-3.0.",
+    "url": "https://github.com/innermost47/grm-studio",
+    "repo": "innermost47/grm-studio",
+    "source": "innermost47/grm-studio",
+    "date": "2026-12-09",
+    "category": "DAWs",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "innermost47/grm-studio"
+  },
+  {
     "name": "ChipTuneStudio",
     "title": "ChipTuneStudio",
     "full_name": "djgene01/ChipTuneStudio",
@@ -126,6 +158,22 @@
     "image": "",
     "image_credit": "",
     "feed": "LineSheriffCatalog/Kilohearts-Phase-Plant"
+  },
+  {
+    "name": "LozeBridge",
+    "title": "LozeBridge",
+    "full_name": "lozedotjb/LozeBridge",
+    "description": "Bridge 32/64-bit Windows VST2/VST3 and Intel Mac plug-ins to run natively on Apple Silicon (VST2, VST3 & AU).",
+    "excerpt": "Bridge 32/64-bit Windows VST2/VST3 and Intel Mac plug-ins to run natively on Apple Silicon (VST2, VST3 & AU).",
+    "url": "https://github.com/lozedotjb/LozeBridge",
+    "repo": "lozedotjb/LozeBridge",
+    "source": "lozedotjb/LozeBridge",
+    "date": "2026-12-05",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "lozedotjb/LozeBridge"
   },
   {
     "name": "zaagbaker",
@@ -256,6 +304,22 @@
     "feed": "GuillaumeGTHB/RG2W-The-Open-Source-Guitar"
   },
   {
+    "name": "serum-finder",
+    "title": "serum-finder",
+    "full_name": "eternalyouthy/serum-finder",
+    "description": "Offline VST3 plugin for Xfer Serum 1 & 2. Drop any audio sample to find matching presets in your local libraries, powered by a custom 2.5M-param timbre encoder (186k Serum renders), CQT spectrograms, and CLAP. Preview Top-7 matches and drag them straight into Serum. Idea by iBenji; coded with Claude & Gemini, ML and orchestrated by me.",
+    "excerpt": "Offline VST3 plugin for Xfer Serum 1 & 2. Drop any audio sample to find matching presets in your local libraries, powered by a custom 2.5M-param timbre encoder (186k Serum renders), CQT spectrograms, and CLAP. Preview Top-7 matches and drag them straight into Serum. Idea by iBenji; coded with Claude & Gemini, ML and orchestrated by me.",
+    "url": "https://github.com/eternalyouthy/serum-finder",
+    "repo": "eternalyouthy/serum-finder",
+    "source": "eternalyouthy/serum-finder",
+    "date": "2026-12-02",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "eternalyouthy/serum-finder"
+  },
+  {
     "name": "afterglow-juce",
     "title": "afterglow-juce",
     "full_name": "miraclesupernova/afterglow-juce",
@@ -350,6 +414,22 @@
     "image": "",
     "image_credit": "",
     "feed": "Spike848/BACKQUALIZER"
+  },
+  {
+    "name": "amr-client-ios",
+    "title": "amr-client-ios",
+    "full_name": "1orgar/amr-client-ios",
+    "description": "Native SwiftUI & Liquid Glass iOS/iPadOS remote for AMR (Audio & Music Remote) \u2014 Pure OLED UI, Signal Path telemetry, StandBy TV mode, Inline Booklets & Live Activities.",
+    "excerpt": "Native SwiftUI & Liquid Glass iOS/iPadOS remote for AMR (Audio & Music Remote) \u2014 Pure OLED UI, Signal Path telemetry, StandBy TV mode, Inline Booklets & Live Activities.",
+    "url": "https://github.com/1orgar/amr-client-ios",
+    "repo": "1orgar/amr-client-ios",
+    "source": "1orgar/amr-client-ios",
+    "date": "2026-12-01",
+    "category": "DSP",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "1orgar/amr-client-ios"
   },
   {
     "name": "fm1-room",
@@ -622,6 +702,22 @@
     "image": "",
     "image_credit": "",
     "feed": "estorillumen22235/synthesizer-v-studio-pro-vst3"
+  },
+  {
+    "name": "eq",
+    "title": "eq",
+    "full_name": "perc-17/eq",
+    "description": "8-band parametric equalizer (CLAP plugin & standalone) built with C++20, DSPlib, and JUCE.",
+    "excerpt": "8-band parametric equalizer (CLAP plugin & standalone) built with C++20, DSPlib, and JUCE.",
+    "url": "https://github.com/perc-17/eq",
+    "repo": "perc-17/eq",
+    "source": "perc-17/eq",
+    "date": "2026-11-29",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "perc-17/eq"
   },
   {
     "name": "nam-evo-plugin",
@@ -1008,6 +1104,22 @@
     "feed": "drtranceypants/hypnomix-daw"
   },
   {
+    "name": "Samoyed-Music",
+    "title": "Samoyed-Music",
+    "full_name": "Samoyed0107/Samoyed-Music",
+    "description": "\u5f00\u6e90 Android \u7b2c\u4e09\u65b9\u97f3\u4e50\u64ad\u653e\u5668\uff0c\u652f\u6301\u9177\u72d7\u97f3\u4e50 / \u9177\u72d7\u6982\u5ff5\u7248\u53cc\u540e\u7aef\u53ca Phone / Pad \u72ec\u7acb\u54cd\u5e94\u5f0f\u5e03\u5c40\u3002Open-source Android music player with dual KuGou & KuGou Lite backends and adaptive phone/tablet layouts, built with Kotlin & Jetpack Compose.",
+    "excerpt": "\u5f00\u6e90 Android \u7b2c\u4e09\u65b9\u97f3\u4e50\u64ad\u653e\u5668\uff0c\u652f\u6301\u9177\u72d7\u97f3\u4e50 / \u9177\u72d7\u6982\u5ff5\u7248\u53cc\u540e\u7aef\u53ca Phone / Pad \u72ec\u7acb\u54cd\u5e94\u5f0f\u5e03\u5c40\u3002Open-source Android music player with dual KuGou & KuGou Lite backends and adaptive phone/tablet layouts, built with Kotlin & Jetpack Compose.",
+    "url": "https://github.com/Samoyed0107/Samoyed-Music",
+    "repo": "Samoyed0107/Samoyed-Music",
+    "source": "Samoyed0107/Samoyed-Music",
+    "date": "2026-11-26",
+    "category": "DSP",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "Samoyed0107/Samoyed-Music"
+  },
+  {
     "name": "pv-synth",
     "title": "pv-synth",
     "full_name": "SpacekidLabs/pv-synth",
@@ -1262,6 +1374,22 @@
     "image": "",
     "image_credit": "",
     "feed": "kunitoki/retrace"
+  },
+  {
+    "name": "better-smc-mixer",
+    "title": "better-smc-mixer",
+    "full_name": "doctorsolberg/better-smc-mixer",
+    "description": "Open-source firmware for the M-Vave SMC-Mixer: presets, pages, Shift layer, fader pickup and encoder acceleration over USB and Bluetooth MIDI, set up live in a browser editor",
+    "excerpt": "Open-source firmware for the M-Vave SMC-Mixer: presets, pages, Shift layer, fader pickup and encoder acceleration over USB and Bluetooth MIDI, set up live in a browser editor",
+    "url": "https://github.com/doctorsolberg/better-smc-mixer",
+    "repo": "doctorsolberg/better-smc-mixer",
+    "source": "doctorsolberg/better-smc-mixer",
+    "date": "2026-11-24",
+    "category": "Tools",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "doctorsolberg/better-smc-mixer"
   },
   {
     "name": "remove-silence",
@@ -2318,6 +2446,22 @@
     "image": "",
     "image_credit": "",
     "feed": "rncbc/qjackctl"
+  },
+  {
+    "name": "mend",
+    "title": "mend",
+    "full_name": "LukeHarrison1990/mend",
+    "description": "Free, open-source audio repair suite: standalone editor plus VST3, CLAP, LV2 and AU plugins for Windows, macOS and Linux.",
+    "excerpt": "Free, open-source audio repair suite: standalone editor plus VST3, CLAP, LV2 and AU plugins for Windows, macOS and Linux.",
+    "url": "https://github.com/LukeHarrison1990/mend",
+    "repo": "LukeHarrison1990/mend",
+    "source": "LukeHarrison1990/mend",
+    "date": "2026-11-18",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/LukeHarrison1990/mend/main/docs/audio-settings.png",
+    "image_credit": "LukeHarrison1990/mend \u00b7 own screenshot",
+    "feed": "LukeHarrison1990/mend"
   },
   {
     "name": "jam-like-a-legend",

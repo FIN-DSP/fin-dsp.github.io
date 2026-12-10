@@ -1,4 +1,8 @@
 {
+  "1orgar/amr-client-ios": {
+    "date": "2026-12-10",
+    "decision": "added"
+  },
   "28spawn/Icarus": {
     "date": "2026-11-27",
     "decision": "added"
@@ -114,6 +118,10 @@
   "Darcy-1024/svelte-music-panel": {
     "date": "2026-12-05",
     "decision": "added"
+  },
+  "Dhanapal-T/marvel-rivals-ue5-external-bounding-box-cebalen": {
+    "date": "2026-12-10",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "DimkaRapirka/GuitarCraft-Desktop": {
     "date": "2026-11-25",
@@ -259,6 +267,10 @@
     "date": "2026-12-02",
     "decision": "added"
   },
+  "Kanaeasda-cloud/UTK-WiFi-MapHub": {
+    "date": "2026-12-10",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "Kareem-Shabaka/stutter-guard": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
@@ -290,6 +302,10 @@
   "Luisga521/Galax-z": {
     "date": "2026-11-28",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "LukeHarrison1990/mend": {
+    "date": "2026-12-10",
+    "decision": "added"
   },
   "MDMAchine/hs-link": {
     "date": "2026-11-19",
@@ -439,6 +455,10 @@
     "date": "2026-12-04",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "Samoyed0107/Samoyed-Music": {
+    "date": "2026-12-10",
+    "decision": "added"
+  },
   "Saya50775/ghostty-terminal-multiplexer": {
     "date": "2026-11-28",
     "decision": "rejected: no audio keyword in name/description"
@@ -534,6 +554,10 @@
   "WindServiceIdentify/ableton-production-bench": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "Wiraddapa/ableton-live-vejalor-music-studio": {
+    "date": "2026-12-10",
+    "decision": "added"
   },
   "Wirtexxx/plugin-sorter": {
     "date": "2026-11-19",
@@ -787,6 +811,14 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "doctorsolberg/better-smc-mixer": {
+    "date": "2026-12-10",
+    "decision": "added"
+  },
+  "dongjee45-blip/battlefield-6-external-2d-minimap-radar-kajaven": {
+    "date": "2026-12-10",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "drtranceypants/hypnomix-daw": {
     "date": "2026-11-27",
     "decision": "added"
@@ -821,6 +853,10 @@
   },
   "estorillumen22235/synthesizer-v-studio-pro-vst3": {
     "date": "2026-11-30",
+    "decision": "added"
+  },
+  "eternalyouthy/serum-finder": {
+    "date": "2026-12-10",
     "decision": "added"
   },
   "evadavevadave/davidian-bi-lumen": {
@@ -971,6 +1007,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "innermost47/grm-studio": {
+    "date": "2026-12-10",
+    "decision": "added"
+  },
   "inplugapp/free-plugins": {
     "date": "2026-11-25",
     "decision": "added"
@@ -1119,6 +1159,10 @@
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "lozedotjb/LozeBridge": {
+    "date": "2026-12-10",
+    "decision": "added"
+  },
   "luigirossi-music/fm1-tonic": {
     "date": "2026-12-03",
     "decision": "added"
@@ -1255,6 +1299,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "orlandinialle12/RoomCurve": {
+    "date": "2026-12-10",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "oti4me/modulith": {
     "date": "2026-12-03",
     "decision": "added"
@@ -1273,6 +1321,10 @@
   },
   "pcdlin/FMVibe": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "perc-17/eq": {
+    "date": "2026-12-10",
     "decision": "added"
   },
   "philipb7681/ableton-production-bench": {
