@@ -1044,18 +1044,33 @@
     else nextTrack();
   });
   /* Lower-bar preset controls (Visualizer mode only): previous preset and
-     random preset. The forward arrow above already does next preset. */
+     random preset. The forward arrow above already does next preset.
+     Guard: only act when the strip visualizer is actually live, so a
+     tap cannot set a preset name with no visual behind it. */
   if (stripVizPrevBtn) stripVizPrevBtn.addEventListener('click', function (e) {
     e.stopPropagation();
+    if (stripMode !== 'viz' || !stripViz) return;
     vizSetPreset(vizPresetIdx - 1);
   });
   if (stripVizRandomBtn) stripVizRandomBtn.addEventListener('click', function (e) {
     e.stopPropagation();
+    if (stripMode !== 'viz' || !stripViz) return;
     var names = vizNames();
     if (!names.length) return;
-    var n = vizPresetIdx;
+    /* Prefer a preset already loaded in memory so the switch is instant
+       (no shard fetch, no half-loaded glitch). Fall back to any preset. */
+    var loaded = window.BUTTERCHURN_PRESETS ? Object.keys(window.BUTTERCHURN_PRESETS) : [];
+    var pool = loaded.length > 1 ? loaded : names;
+    var name = pool[Math.floor(Math.random() * pool.length)];
+    var n = names.indexOf(name);
+    if (n === -1) n = vizPresetIdx;
     if (names.length > 1) {
-      do { n = Math.floor(Math.random() * names.length); } while (n === vizPresetIdx);
+      var guard = 0;
+      while (n === vizPresetIdx && guard++ < 10) {
+        name = pool[Math.floor(Math.random() * pool.length)];
+        n = names.indexOf(name);
+        if (n === -1) n = vizPresetIdx;
+      }
     }
     vizSetPreset(n);
   });
