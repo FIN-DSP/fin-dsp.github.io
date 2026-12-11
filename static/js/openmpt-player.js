@@ -74,6 +74,14 @@
   }
 
   function getCtx() {
+    /* Prefer the shared (classic) context when it is set. If we already
+       created our own context but nothing is playing yet (no node),
+       switch to the shared one — otherwise wakeAudio resumes the classic
+       context while we sit on a separate suspended one and the track
+       hangs with no audio. Once a node exists (playing) do not switch. */
+    if (sharedCtx && (!ctx || (!node && ctx !== sharedCtx))) {
+      ctx = sharedCtx;
+    }
     if (!ctx) {
       /* Both engines on one AudioContext when the classic engine has
          already created one — that is what lets a single visualizer tap

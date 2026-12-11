@@ -376,12 +376,31 @@
               format: t.ext, engine: 'openmpt'
             };
             emit('track', lastTrack);
-            setStatus('Ready — playing.');
-            loadErrors = 0;
-            window.OpenMPT.play();
-            noteDuration(t.path, info.duration);
-            stripAttachAudio();
-            stripNowPlaying(true);
+            /* Resume the shared context first — OpenMPT renders only
+               while the context runs. If play() fails, say so instead
+               of claiming "Ready — playing" while the track hangs. */
+            var ctx = mod && mod.context;
+            var startOpenMPT = function () {
+              if (window.OpenMPT && OpenMPT.useAudioContext && ctx) {
+                try { OpenMPT.useAudioContext(ctx); } catch (e) {}
+              }
+              var started = window.OpenMPT.play();
+              if (!started) {
+                setStatus('Could not start playback — tap Play to retry.');
+                loadFailed();
+                return;
+              }
+              setStatus('Ready — playing.');
+              loadErrors = 0;
+              noteDuration(t.path, info.duration);
+              stripAttachAudio();
+              stripNowPlaying(true);
+            };
+            if (ctx && ctx.state === 'suspended') {
+              try { ctx.resume().then(startOpenMPT, startOpenMPT); } catch (e) { startOpenMPT(); }
+            } else {
+              startOpenMPT();
+            }
           }, function (msg) {
             if (gen !== loadGen) return;
             setStatus(msg);
@@ -881,15 +900,18 @@
     if (stripEl) stripEl.removeAttribute('data-strip-live');
   }
   function stripAttachAudio() {
-    /* Keep the strip visualizer on the live output when the engine changes. */
-    if (!stripViz || stripMode !== 'viz') return;
-    var node = getAudioNode();
-    if (!node || node === stripVizNode) return;
-    try {
-      if (stripVizNode) stripViz.disconnectAudio();
-      stripViz.connectAudio(node);
-      stripVizNode = node;
-    } catch (e) {}
+    /* Keep the strip visuals on the live output when the engine changes. */
+    if (stripMode === 'viz' && stripViz) {
+      var node = getAudioNode();
+      if (node && node !== stripVizNode) {
+        try {
+          if (stripVizNode) stripViz.disconnectAudio();
+          stripViz.connectAudio(node);
+          stripVizNode = node;
+        } catch (e) {}
+      }
+    }
+    if (stripMode === 'analyzer') stripAttachAnalyzer();
   }
   function stripRenderLoop() {
     if (!stripViz || stripMode !== 'viz') return;
@@ -946,9 +968,13 @@
     }
     stripAnRaf = requestAnimationFrame(stripAnalyzerLoop);
   }
-  function stripStartAnalyzer() {
-    if (!mod || !mod.context || !stripAnCanvas || stripAnRaf) return;
-    stripSizeCanvas();
+  function stripAttachAnalyzer() {
+    /* (Re)connect the spectrum analyser to the live output node and make
+       sure its loop is running. The node changes when the engine changes
+       (classic <-> openmpt) and when OpenMPT first creates its gain node
+       on play() — without this the analyser stays on a stale/null node
+       and shows a flat line / no display, and switching modes hangs. */
+    if (stripMode !== 'analyzer' || !mod || !mod.context || !stripAnCanvas) return;
     try {
       if (!stripAnalyser) {
         stripAnalyser = mod.context.createAnalyser();
@@ -963,8 +989,13 @@
         stripAnNode = node;
       }
       if (stripEl) stripEl.setAttribute('data-strip-live', '1');
-      stripAnalyzerLoop();
+      if (!stripAnRaf) stripAnalyzerLoop();
     } catch (e) {}
+  }
+  function stripStartAnalyzer() {
+    if (!mod || !mod.context || !stripAnCanvas) return;
+    stripSizeCanvas();
+    stripAttachAnalyzer();
   }
   function stripSetMode(mode) {
     stripMode = mode;
