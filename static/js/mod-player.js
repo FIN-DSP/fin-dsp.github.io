@@ -382,7 +382,11 @@
     if (!treeEl) return;
     treeEl.innerHTML = '';
     var root = treeFromPaths(paths);
-    treeEl.appendChild(renderFolder(root, 'mods/'));
+    /* Prefix '' (not 'mods/'): queue paths are repo-relative
+       ('8bit_castle.mod', 'classics/track.xm'), so the tree row's
+       data-path must match exactly or the click lookup misses and
+       tapping a file name does nothing — at any folder depth. */
+    treeEl.appendChild(renderFolder(root, ''));
   }
 
   function renderFolder(node, prefix) {
