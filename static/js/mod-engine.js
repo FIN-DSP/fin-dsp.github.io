@@ -11,7 +11,7 @@
    play, so pages you never play from stay light. */
 (function () {
   if (window.MOD_ENGINE) return; /* singleton — never create a second one */
-  var MODS_BASE = 'https://fin-dsp.github.io/fin-dsp-mods/mods/';
+  var MODS_BASE = 'https://raw.githubusercontent.com/FIN-DSP/fin-dsp-mods/main/mods/'; /* mods live in the repo itself, NOT GitHub Pages (Dec 11, 2026) */
   var TREE_API = 'https://api.github.com/repos/FIN-DSP/fin-dsp-mods/git/trees/main?recursive=1';
   var INDEX_URL = MODS_BASE + 'index.json';
   var CLASSIC_EXTS = ['mod', 's3m', 'xm'];
