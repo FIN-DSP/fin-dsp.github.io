@@ -32,6 +32,10 @@
         #modStripTitle{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#e8ecf1;}
         #modStripMode{color:#8cff9e;white-space:nowrap;}
         .mod-strip-btn{background:linear-gradient(#3c414d,#262932);border:1px solid #000;color:#e8ecf1;border-radius:3px;padding:3px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+        /* SCALE in the lower bar — only in fullscreen, where the nav SCALE
+           button is hidden. Lets you cycle Full -> Narrow from fullscreen. */
+        .mod-strip-scale{display:none;}
+        #modStrip:fullscreen .mod-strip-scale{display:inline-block;}
         /* Preset controls on the lower bar — only in Visualizer mode. */
         .mod-strip-vizctl{display:none;align-items:center;gap:6px;flex:none;}
         .mod-strip[data-strip-mode="viz"] .mod-strip-vizctl{display:inline-flex;}
@@ -47,6 +51,7 @@
         <span class="mod-strip-vizctl">
           <button type="button" class="mod-strip-btn" id="modStripVizPrev" title="Previous preset">⏮</button>
           <button type="button" class="mod-strip-btn" id="modStripVizRandom" title="Random preset">RND</button>
+          <button type="button" class="mod-strip-btn" id="modStripVizNext" title="Next preset">⏭</button>
           <span id="modStripPreset" class="mod-strip-preset"></span>
           <input type="search" class="mod-strip-vizsearch" id="modStripVizSearchInput" placeholder="Search presets…" aria-label="Search visual presets" autocomplete="off" hidden>
           <button type="button" class="mod-strip-btn" id="modStripVizSearch" title="Search presets">SEARCH</button>
@@ -54,6 +59,7 @@
           <button type="button" class="mod-strip-btn" id="modStripVizFavs" title="Cycle favorites only">FAVS</button>
         </span>
         <span id="modStripMode">Visuals: Off</span>
+        <button type="button" class="mod-strip-btn mod-strip-scale" id="modStripScaleBtn" title="Top player size: Narrow, Half, or Full (fullscreen)">SCALE: Half</button>
         <button type="button" class="mod-strip-btn" id="modStripPlay" title="Play / pause">▶</button>
         <button type="button" class="mod-strip-btn" id="modStripNext" title="Next track">⏭</button>
       </div>

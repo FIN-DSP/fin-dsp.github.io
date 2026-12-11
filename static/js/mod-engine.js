@@ -165,6 +165,23 @@
     var q = openmptQueue; openmptQueue = [];
     q.forEach(function (f) { f(true); });
   }
+  /* Auto-advance watchdog: if a libopenmpt track reaches its end but the
+     WASM onEnded callback never fires (module with an internal loop, or a
+     missed callback), advance anyway. Guards against double-advance by
+     remembering the path it already moved on from. */
+  var advWatchPath = '';
+  setInterval(function () {
+    try {
+      if (!isPlaying() || repeat || localMode || engine !== 'openmpt') return;
+      if (!window.OpenMPT || !OpenMPT.hasModule()) return;
+      var pos = OpenMPT.position();
+      var dur = OpenMPT.duration();
+      if (!(dur > 0) || pos < dur - 0.5) return;
+      if (currentPath && currentPath === advWatchPath) return;
+      advWatchPath = currentPath || '';
+      nextTrack();
+    } catch (e) {}
+  }, 1000);
 
   /* ---- audio graph ---- */
   function wakeAudio(cb) {
@@ -340,6 +357,7 @@
     var gen = ++loadGen; /* only the latest Next/Prev press takes effect */
     localMode = false;
     currentPath = t.path;
+    advWatchPath = '';
     emit('track-change', { index: qi, path: t.path });
     setStatus('Loading ' + t.name + '…');
     /* Fetch first, swap later: the current track keeps playing until the
@@ -799,8 +817,10 @@
   var stripPlayBtn = document.getElementById('modStripPlay');
   var stripNextBtn = document.getElementById('modStripNext');
   var stripScaleBtn = document.getElementById('stripScaleToggle');
+  var stripScaleBarBtn = document.getElementById('modStripScaleBtn');
   var stripVizPrevBtn = document.getElementById('modStripVizPrev');
   var stripVizRandomBtn = document.getElementById('modStripVizRandom');
+  var stripVizNextBtn = document.getElementById('modStripVizNext');
   var stripPresetEl = document.getElementById('modStripPreset');
   var stripVizSearchBtn = document.getElementById('modStripVizSearch');
   var stripVizSearchInput = document.getElementById('modStripVizSearchInput');
@@ -932,6 +952,7 @@
     stripScale = v;
     if (stripEl) stripEl.setAttribute('data-strip-scale', v);
     if (stripScaleBtn) stripScaleBtn.textContent = 'SCALE: ' + stripScaleLabel();
+    if (stripScaleBarBtn) stripScaleBarBtn.textContent = 'SCALE: ' + stripScaleLabel();
     try { localStorage.setItem('fin-dsp-strip-scale', v); } catch (e) {}
     /* Full = fullscreen; anything else leaves fullscreen. */
     if (v === 'full') {
@@ -941,17 +962,25 @@
     } else {
       if (document.fullscreenElement) stripExitFullscreen();
     }
-    /* Let the canvas reflow to its new size, then resize the engine. */
-    requestAnimationFrame(function () { stripResizeToScale(); });
+    /* Let the canvas reflow to its new size, then resize the engine —
+       twice, so a scale change never leaves a stretched or half-drawn
+       frame behind (the glitch). */
+    requestAnimationFrame(function () {
+      stripResizeToScale();
+      requestAnimationFrame(stripResizeToScale);
+    });
   }
-  /* If the user leaves fullscreen (Esc), drop back to Half — Full only
-     lives while fullscreen. Also re-size the canvas to the new size. */
+  /* If the user leaves fullscreen (Esc), advance the cycle to Narrow —
+     the next mode after Full — instead of dropping back to Half. Dropping
+     to Half made Narrow unreachable: Full hides the nav SCALE button, so
+     Esc was the only way out, and it always landed back on Half. */
   document.addEventListener('fullscreenchange', function () {
     if (!document.fullscreenElement && stripScale === 'full') {
-      stripScale = 'half';
-      if (stripEl) stripEl.setAttribute('data-strip-scale', 'half');
-      if (stripScaleBtn) stripScaleBtn.textContent = 'SCALE: Half';
-      try { localStorage.setItem('fin-dsp-strip-scale', 'half'); } catch (e) {}
+      stripScale = 'narrow';
+      if (stripEl) stripEl.setAttribute('data-strip-scale', 'narrow');
+      if (stripScaleBtn) stripScaleBtn.textContent = 'SCALE: Narrow';
+      if (stripScaleBarBtn) stripScaleBarBtn.textContent = 'SCALE: Narrow';
+      try { localStorage.setItem('fin-dsp-strip-scale', 'narrow'); } catch (e) {}
     }
     stripResizeToScale();
   });
@@ -1108,16 +1137,21 @@
     e.stopPropagation();
     if (isPlaying()) pause(); else play();
   });
+  /* The lower-bar forward arrow is ALWAYS next track — never the preset.
+     (It used to advance the preset in Visualizer mode, which is why the
+     player seemed to not go to the next mod file: in Viz mode there was
+     no strip button for next track at all. The preset Next lives in the
+     viz controls now.) */
   if (stripNextBtn) stripNextBtn.addEventListener('click', function (e) {
     e.stopPropagation();
-    /* In Visualizer mode the forward arrow moves the visualizer to the
-       next preset (favorites only when FAVS is on); otherwise it skips
-       to the next track. */
-    if (stripMode === 'viz') {
-      if (stripFavOnly) { var fi = stripFavStep(1); if (fi !== -1) vizSetPreset(fi); }
-      else vizSetPreset(vizPresetIdx + 1);
-    }
-    else nextTrack();
+    nextTrack();
+  });
+  /* Next preset (Visualizer mode only) — the preset forward arrow. */
+  if (stripVizNextBtn) stripVizNextBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (stripMode !== 'viz' || !stripViz) return;
+    if (stripFavOnly) { var fi = stripFavStep(1); if (fi !== -1) vizSetPreset(fi); }
+    else vizSetPreset(vizPresetIdx + 1);
   });
   /* Lower-bar preset controls (Visualizer mode only): previous preset and
      random preset. The forward arrow above already does next preset.
@@ -1214,10 +1248,17 @@
   });
   stripFavUpdateUI();
   /* SCALE button (left of WIDTH in the nav): cycles Narrow -> Half -> Full (fullscreen) -> Narrow. */
-  if (stripScaleBtn) stripScaleBtn.addEventListener('click', function () {
+  function stripScaleCycle() {
     var i = stripScaleOrder.indexOf(stripScale);
     var next = stripScaleOrder[(i + 1) % stripScaleOrder.length];
     stripApplyScale(next);
+  }
+  if (stripScaleBtn) stripScaleBtn.addEventListener('click', stripScaleCycle);
+  /* Same SCALE control in the lower bar — only visible in fullscreen,
+     where the nav button is hidden, so Full can cycle on to Narrow. */
+  if (stripScaleBarBtn) stripScaleBarBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    stripScaleCycle();
   });
   /* Restore the saved top player scale (default Half). Full is never
      restored on load — fullscreen needs a user gesture. */
