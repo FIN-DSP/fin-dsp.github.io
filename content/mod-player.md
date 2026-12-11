@@ -11,6 +11,7 @@ url: "/mod-player.html"
             <style>
               #modTree ul.mod-tree-list{list-style:none;margin:4px 0;padding-left:18px;}
               #modTree>ul.mod-tree-list{padding-left:0;}
+              #modTree,#modQueue{max-height:320px;overflow-y:auto;border:1px solid var(--border-soft);}
               .mod-folder,.mod-file,.mod-queue-item{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border-soft);padding:6px 4px;color:var(--link);cursor:pointer;font:inherit;}
               .mod-folder{color:var(--text);font-weight:700;}
               .mod-file:hover,.mod-queue-item:hover,.mod-folder:hover{background:var(--blue-wash);}

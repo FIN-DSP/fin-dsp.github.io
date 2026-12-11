@@ -398,6 +398,7 @@
       btn.addEventListener('click', function () {
         if (!sub) {
           sub = renderFolder(node.children[name], prefix + name + '/');
+          sub.style.display = 'none';
           li.appendChild(sub);
         }
         var open = sub.style.display !== 'none';
