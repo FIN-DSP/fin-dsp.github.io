@@ -41,6 +41,8 @@
   var vizShuffleEl = document.getElementById('modVizShuffle');
   var vizSkinEl = document.getElementById('modVizSkin');
   var vizFullBtn = document.getElementById('modVizFull');
+  var vizSearchEl = document.getElementById('modVizSearch');
+  var vizSearchResultsEl = document.getElementById('modVizSearchResults');
   if (!statusEl || !treeEl) return; /* not the player page */
 
   var vuTimer = null;
@@ -51,6 +53,8 @@
   var vizRaf = 0;
   var vizShuffle = false;
   var vizSkin = 'site';
+  var vizSearchMatches = []; /* indices into E.viz.names() shown as results */
+  var vizSearchActive = -1;  /* highlighted result, -1 = none */
   var unsubs = [];
   var tornDown = false;
 
@@ -305,6 +309,64 @@
     var n = vizRandomIdx(E.viz.getIdx());
     if (n !== -1) vizLoadPreset(n, 2);
   }
+  /* ---- preset search: substring filter over the full library ---- */
+  function vizSearchClose() {
+    if (vizSearchResultsEl) vizSearchResultsEl.hidden = true;
+    vizSearchMatches = [];
+    vizSearchActive = -1;
+  }
+  function vizUpdateSearchPlaceholder() {
+    if (!vizSearchEl) return;
+    var n = E.viz.names().length;
+    vizSearchEl.placeholder = n > 0 ? 'Search ' + n.toLocaleString() + ' presets…' : 'Search presets…';
+  }
+  function vizSearchUpdate() {
+    if (!vizSearchEl || !vizSearchResultsEl) return;
+    var q = (vizSearchEl.value || '').trim().toLowerCase();
+    vizSearchResultsEl.innerHTML = '';
+    if (!q) { vizSearchClose(); return; }
+    var names = E.viz.names();
+    var all = [];
+    for (var i = 0; i < names.length; i++) {
+      if (names[i].toLowerCase().indexOf(q) !== -1) all.push(i);
+    }
+    vizSearchMatches = all.slice(0, 30);
+    vizSearchActive = -1;
+    var count = document.createElement('div');
+    count.className = 'mp-vizcount';
+    count.textContent = all.length
+      ? all.length.toLocaleString() + ' match' + (all.length === 1 ? '' : 'es') + (all.length > 30 ? ' — showing first 30' : '')
+      : 'No presets match "' + q + '".';
+    vizSearchResultsEl.appendChild(count);
+    for (var k = 0; k < vizSearchMatches.length; k++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = names[idx];
+        b.addEventListener('click', function () {
+          vizLoadPreset(idx, 2);
+          if (vizSearchEl) vizSearchEl.value = names[idx];
+          vizSearchClose();
+        });
+        vizSearchResultsEl.appendChild(b);
+      })(vizSearchMatches[k]);
+    }
+    vizSearchResultsEl.hidden = false;
+  }
+  function vizSearchHighlight() {
+    if (!vizSearchResultsEl) return;
+    var btns = vizSearchResultsEl.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', i === vizSearchActive);
+    if (vizSearchActive >= 0 && btns[vizSearchActive]) {
+      try { btns[vizSearchActive].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+  }
+  function vizSearchPick(idx) {
+    if (idx == null) return;
+    vizLoadPreset(idx, 2);
+    if (vizSearchEl) vizSearchEl.value = E.viz.names()[idx];
+    vizSearchClose();
+  }
   function vizApplySkin(name) {
     vizSkin = name || 'site';
     if (vizPane) vizPane.setAttribute('data-vizskin', vizSkin);
@@ -352,6 +414,7 @@
           }
         }
         vizOn = true;
+        vizUpdateSearchPlaceholder();
         vizAttachAudio();
         vizRenderLoop();
       });
@@ -370,6 +433,32 @@
     if (vizNextBtn) vizNextBtn.addEventListener('click', vizNextPreset);
     if (vizPrevBtn) vizPrevBtn.addEventListener('click', vizPrevPreset);
     if (vizRandomBtn) vizRandomBtn.addEventListener('click', vizRandomPreset);
+    if (vizSearchEl) {
+      vizSearchEl.addEventListener('input', vizSearchUpdate);
+      vizSearchEl.addEventListener('focus', function () { vizUpdateSearchPlaceholder(); if (vizSearchEl.value) vizSearchUpdate(); });
+      vizSearchEl.addEventListener('blur', function () { setTimeout(vizSearchClose, 150); });
+      vizSearchEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { vizSearchClose(); vizSearchEl.blur(); return; }
+        if (!vizSearchResultsEl || vizSearchResultsEl.hidden) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (vizSearchMatches.length) {
+            vizSearchActive = Math.min(vizSearchActive + 1, vizSearchMatches.length - 1);
+            vizSearchHighlight();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (vizSearchMatches.length) {
+            vizSearchActive = Math.max(vizSearchActive - 1, 0);
+            vizSearchHighlight();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          var idx = vizSearchActive >= 0 ? vizSearchMatches[vizSearchActive] : vizSearchMatches[0];
+          vizSearchPick(idx);
+        }
+      });
+    }
     if (vizShuffleEl) vizShuffleEl.addEventListener('change', function (e) {
       vizShuffle = e.target.checked;
       try { localStorage.setItem('fin-dsp-viz-shuffle', vizShuffle ? '1' : '0'); } catch (e2) {}
@@ -440,6 +529,7 @@
     subscribe();
     bindTransport();
     bindViz();
+    vizUpdateSearchPlaceholder();
     bindLocalFiles();
     /* Restore the window from the engine's current state (a track may
        already be playing from another page). */
