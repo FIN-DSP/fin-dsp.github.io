@@ -805,8 +805,10 @@
       if (stripAnCanvas.height !== ah) stripAnCanvas.height = ah;
     }
   }
-  /* ---- top player scale: Narrow / Half (16:9, CTPCEA-style aspect-ratio
-     height). Full was too big. The SCALE button sits left of WIDTH. ---- */
+  /* ---- top player scale: Narrow / Half. The width always spans the
+     site (WIDTH setting); SCALE adjusts the VERTICAL only — height from
+     width via aspect-ratio (CTPCEA-style). Narrow = quarter of 16:9
+     height, Half = half of 16:9 height. The SCALE button sits left of WIDTH. ---- */
   var stripScale = 'half'; /* 'narrow' | 'half' */
   var stripScaleOrder = ['narrow', 'half'];
   function stripScaleLabel() {
