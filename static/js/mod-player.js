@@ -40,6 +40,7 @@
   var vizRandomBtn = document.getElementById('modVizRandom');
   var vizShuffleEl = document.getElementById('modVizShuffle');
   var vizSkinEl = document.getElementById('modVizSkin');
+  var vizScaleEl = document.getElementById('modVizScale');
   var vizFullBtn = document.getElementById('modVizFull');
   var vizSearchEl = document.getElementById('modVizSearch');
   var vizSearchResultsEl = document.getElementById('modVizSearchResults');
@@ -645,6 +646,33 @@
     if (vizPane) vizPane.setAttribute('data-vizskin', vizSkin);
     try { localStorage.setItem('fin-dsp-viz-skin', vizSkin); } catch (e) {}
   }
+  /* ---- visualizer scale: Narrow / Half / Full (full = 16:9, full width).
+     Sets the pane's data-vizscale (CSS sizes the pane); then resizes the
+     running engine to the new width so it stays crisp. ---- */
+  function vizApplyScale(value) {
+    var v = value || (vizScaleEl ? vizScaleEl.value : 'full') || 'full';
+    if (v !== 'narrow' && v !== 'half' && v !== 'full') v = 'full';
+    if (vizPane) vizPane.setAttribute('data-vizscale', v);
+    if (vizScaleEl) vizScaleEl.value = v;
+    try { localStorage.setItem('fin-dsp-viz-scale', v); } catch (e) {}
+    /* Let the pane reflow to its new width, then resize the engine. */
+    requestAnimationFrame(function () { vizResizeToPane(); });
+  }
+  function vizResizeToPane() {
+    if (!vizOn) return;
+    if (pmEngine === 'projectm') {
+      if (!pmCanvas || !pmInited || !pmResizeFn) return;
+      var w = pmCanvas.clientWidth || 640;
+      var h = Math.round(w * 9 / 16);
+      pmCanvas.width = w; pmCanvas.height = h;
+      try { pmResizeFn(w, h); } catch (e) {}
+      return;
+    }
+    if (!viz || !vizCanvas) return;
+    var w2 = vizCanvas.clientWidth || 640;
+    var h2 = Math.round(w2 * 9 / 16);
+    try { if (viz.setRendererSize) viz.setRendererSize(w2, h2); } catch (e) {}
+  }
   /* ---- projectM (alternate visualizer, Koel's single-threaded wasm) ----
      Koel's build is NOT threaded (no SharedArrayBuffer), so it runs on
      GitHub Pages with no COOP/COEP headers — unlike the ford442 fork's
@@ -996,12 +1024,15 @@
       try { localStorage.setItem('fin-dsp-viz-shuffle', vizShuffle ? '1' : '0'); } catch (e2) {}
     });
     if (vizSkinEl) vizSkinEl.addEventListener('change', function (e) { vizApplySkin(e.target.value); });
+    if (vizScaleEl) vizScaleEl.addEventListener('change', function (e) { vizApplyScale(e.target.value); });
     try {
       if (vizShuffleEl && localStorage.getItem('fin-dsp-viz-shuffle') === '1') {
         vizShuffle = true; vizShuffleEl.checked = true;
       }
       var savedSkin = localStorage.getItem('fin-dsp-viz-skin');
       if (savedSkin && vizSkinEl) { vizSkinEl.value = savedSkin; vizApplySkin(savedSkin); }
+      var savedScale = localStorage.getItem('fin-dsp-viz-scale');
+      if (savedScale) vizApplyScale(savedScale);
       var savedEngine = localStorage.getItem('fin-dsp-viz-engine');
       if (savedEngine === 'projectm' || savedEngine === 'butterchurn') pmEngine = savedEngine;
       if (vizEngineEl) vizEngineEl.value = pmEngine;
