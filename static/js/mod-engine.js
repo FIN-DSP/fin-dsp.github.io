@@ -1,4 +1,4 @@
-/* MOD Radio engine — the persistent player for FIN-DSP.
+/* FIN-DSP MOD Non-Radio engine — the persistent player for FIN-DSP.
    This is the part of the MOD player that must survive navigation:
    the audio engines, the library/queue, the transport state and the
    header strip (Off -> Visualizer -> Spectrum analyzer). It loads once
@@ -1123,7 +1123,7 @@
     try {
       sessionStorage.setItem('fin-dsp-now-playing', JSON.stringify({ title: title, playing: !!playing, path: currentPath }));
     } catch (e) {}
-    if (stripTitleEl) stripTitleEl.textContent = 'MOD Radio — ' + title + (playing ? '' : ' · paused');
+    if (stripTitleEl) stripTitleEl.textContent = 'FIN-DSP MOD Non-Radio — ' + title + (playing ? '' : ' · paused');
   }
   /* Strip wiring: click the strip cycles Off -> Visualizer -> Analyzer. */
   if (stripEl) stripEl.setAttribute('data-strip-mode', stripMode);
@@ -1280,7 +1280,7 @@
     var saved = null;
     try { saved = JSON.parse(sessionStorage.getItem('fin-dsp-now-playing') || 'null'); } catch (e) {}
     if (saved && saved.title && stripTitleEl) {
-      stripTitleEl.textContent = 'MOD Radio — ' + saved.title + (saved.playing ? '' : ' · paused');
+      stripTitleEl.textContent = 'FIN-DSP MOD Non-Radio — ' + saved.title + (saved.playing ? '' : ' · paused');
     }
   })();
 

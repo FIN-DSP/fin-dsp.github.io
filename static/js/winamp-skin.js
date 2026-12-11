@@ -1,4 +1,4 @@
-/* Light .wsz reader for FIN-DSP MOD Radio.
+/* Light .wsz reader for FIN-DSP MOD Non-Radio.
    Winamp 2 (.wsz) / QMMP skins are zips of bitmaps + config. This reads
    one and dresses our player in the skin's colors and main-window
    bitmap — the player itself stays ours: same transport, playlist,

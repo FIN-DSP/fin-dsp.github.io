@@ -1,4 +1,4 @@
-/* Mod Player window — the UI layer for FIN-DSP MOD Radio.
+/* Mod Player window — the UI layer for FIN-DSP MOD Non-Radio.
    All playback lives in the persistent engine (mod-engine.js), which
    survives navigation so the music never stops. This file only renders
    the window (library tree, playlist, LCD, VU, the big visualizer

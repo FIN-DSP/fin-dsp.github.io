@@ -1,6 +1,6 @@
 ---
 title: "Mod Player"
-description: "FIN-DSP Mod Player and MOD Radio — play tracker modules in your browser: the hosted library from the fin-dsp-mods repo, or drop your own .MOD, .S3M, .XM, .IT and more. Pure Web Audio, no emulation."
+description: "FIN-DSP Mod Player and FIN-DSP MOD Non-Radio — play tracker modules in your browser: the hosted library from the fin-dsp-mods repo, or drop your own .MOD, .S3M, .XM, .IT and more. Pure Web Audio, no emulation."
 url: "/mod-player.html"
 ---
 
@@ -8,7 +8,7 @@ url: "/mod-player.html"
           <div class="module-title">Mod Player</div>
           <div class="module-body">
             <style>
-              /* FIN-DSP MOD Radio — Winamp / QMMP style player skin.
+              /* FIN-DSP MOD Non-Radio — Winamp / QMMP style player skin.
                  An homage in style only: dark media-player chrome, green
                  LCD display, beveled transport. No Winamp artwork or logo.
                  The player window keeps its own dark panel colors in every
@@ -120,7 +120,7 @@ url: "/mod-player.html"
               .mp-about summary{cursor:pointer;color:var(--link);font-size:14px;}
             </style>
             <div class="mp-window">
-              <div class="mp-titlebar"><span class="mp-dot"></span><span>FIN-DSP MOD Radio</span><span class="mp-ver">MOD Radio · Web Audio</span></div>
+              <div class="mp-titlebar"><span class="mp-dot"></span><span>FIN-DSP MOD Non-Radio</span><span class="mp-ver">FIN-DSP MOD Non-Radio · Web Audio</span></div>
               <div class="mp-display">
                 <div class="mp-lcd">
                   <div class="mp-lcd-title" id="modTitleWrap"><span id="modTitle">—</span></div>
@@ -154,7 +154,7 @@ url: "/mod-player.html"
               <div class="mp-vizbar"><span id="modVizPreset">Visuals off.</span><label class="mp-vizengine">Visualizer <select id="modVizEngine" aria-label="Visualizer engine"><option value="butterchurn">Butterchurn</option><option value="projectm">projectM</option></select></label><button type="button" class="mp-btn" id="modVizPrev" title="Previous visual preset">⏮ Prev preset</button><button type="button" class="mp-btn" id="modVizNext" title="Next visual preset">Next preset ⏭</button><button type="button" class="mp-btn" id="modVizRandom" title="Jump to a random visual preset">⚄ Random</button><label class="mp-vizsearch">Search <input type="search" id="modVizSearch" placeholder="Search presets…" aria-label="Search visual presets" autocomplete="off"></label><label class="mp-toggle"><input type="checkbox" id="modVizShuffle"> Shuffle presets</label><label class="mp-vizskin">Skin <select id="modVizSkin" aria-label="Visualizer skin"><option value="site">Site theme</option><option value="classic">Winamp Classic</option><option value="amber">Amber</option><option value="ice">Ice</option></select></label><button type="button" class="mp-btn" id="modVizFull" title="Fullscreen visuals">⛶ Fullscreen</button><div class="mp-vizresults" id="modVizSearchResults" hidden></div></div>
             </div>
             <div class="mp-playlist">
-              <div class="mp-pl-titlebar"><span>MOD Radio — hosted library</span><span class="mp-pl-count" id="modTreeNote">Loading library…</span></div>
+              <div class="mp-pl-titlebar"><span>FIN-DSP MOD Non-Radio — hosted library</span><span class="mp-pl-count" id="modTreeNote">Loading library…</span></div>
               <p class="art-note" style="padding:8px 10px 0;">The library lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo and plays like a radio station: pick a track and it auto-advances to the next one, shuffled if you like. The file list below is read live from the repo, so modules added to the repo show up here without a page rebuild. Starter set: 12 Public Domain modules from Mod Archive, composers credited. Click any track — it starts playing.</p>
               <div id="modTree"></div>
               <div class="mp-pl-titlebar"><span>★ Favorites</span><span class="mp-pl-count" id="modFavCount">No favorites yet</span></div>
@@ -174,7 +174,7 @@ url: "/mod-player.html"
             <p class="art-note">Local files play on the built-in engine (.mod, .s3m, .xm only). For .it and the other formats, use the hosted library above.</p>
             <details class="mp-about">
               <summary>About this player</summary>
-              <p class="art-note">Pick a track below and it plays — nothing to load first, just like Winamp: click a name in the library, or hit Play and the first track starts. Back / Forward seek within the playing track — one pattern position on the built-in engine, 10 seconds on libopenmpt. Repeat loops the current track (radio auto-advance pauses while Repeat is on). Click the time readout to toggle elapsed / remaining. The ✦ Visual button opens MilkDrop-style visuals driven by the playing track — it is also the on/off toggle. Prev / Next step through presets, Random jumps to one, Shuffle presets picks them at random like Winamp, and the Skin picker dresses the visualizer separately from the site theme. Winamp skins: pick one from the FIN-DSP/fin-dsp-skins repo in the Winamp skin picker, or load a .wsz from your computer — the player keeps its own transport and engines and just wears the skin's colors. QMMP skins are the same .wsz format. A MOD Radio strip sits between the masthead and the nav on every page: click it to cycle Off → Visualizer → Spectrum analyzer. It shows what's playing even after you navigate away; tap the title to come back to the player. The music keeps playing while you move between pages — the player never reloads, so a track carries across the whole site, and the strip's Play and Next buttons work from any page.</p>
+              <p class="art-note">Pick a track below and it plays — nothing to load first, just like Winamp: click a name in the library, or hit Play and the first track starts. Back / Forward seek within the playing track — one pattern position on the built-in engine, 10 seconds on libopenmpt. Repeat loops the current track (radio auto-advance pauses while Repeat is on). Click the time readout to toggle elapsed / remaining. The ✦ Visual button opens MilkDrop-style visuals driven by the playing track — it is also the on/off toggle. Prev / Next step through presets, Random jumps to one, Shuffle presets picks them at random like Winamp, and the Skin picker dresses the visualizer separately from the site theme. Winamp skins: pick one from the FIN-DSP/fin-dsp-skins repo in the Winamp skin picker, or load a .wsz from your computer — the player keeps its own transport and engines and just wears the skin's colors. QMMP skins are the same .wsz format. A FIN-DSP MOD Non-Radio strip sits between the masthead and the nav on every page: click it to cycle Off → Visualizer → Spectrum analyzer. It shows what's playing even after you navigate away; tap the title to come back to the player. The music keeps playing while you move between pages — the player never reloads, so a track carries across the whole site, and the strip's Play and Next buttons work from any page.</p>
               <p class="art-note">Two engines: the built-in player handles .MOD, .S3M and .XM; libopenmpt (WASM, vendored on this site) handles .IT, .STM, .669, .ULT, .FAR, .MDL, .DMF, .DBM, .AMF, .MED, .MTM, .OKT and .MPTM. Nothing is uploaded: local files play locally in your browser.</p>
               <p class="art-note">Player code: webaudio-mod-player by Noora Halme et al., MIT licence — <a href="https://github.com/electronoora/webaudio-mod-player" target="_blank" rel="noopener">electronoora/webaudio-mod-player</a>, vendored here under assets/js/modplayer/. libopenmpt (WASM) vendored here under assets/js/openmpt/ from the <a href="https://github.com/demozoo/cowbell" target="_blank" rel="noopener">Cowbell project</a> (MIT); libopenmpt itself is BSD licensed. Visuals: butterchurn 2.6.7 (MIT) with 14 presets from butterchurn-presets 2.4.7, vendored under assets/js/butterchurn/. No CDN — all engines load from this site. Renoise .xrns files are not tracker modules a browser can play (zipped XML + samples, a modern DAW format) and are not supported.</p>
             </details>
