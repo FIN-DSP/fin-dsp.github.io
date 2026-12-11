@@ -61,7 +61,8 @@
   var vizRaf = 0;
   var vizShuffle = false;
   var vizAutoTimer = 0; /* auto-shuffle timer: advances the preset while playing */
-  var VIZ_AUTO_MS = 20000; /* preset auto-advance every 20s (MilkDrop-style) */
+  var VIZ_AUTO_BASE_MS = 16000; /* MilkDrop 2 default: 16s per preset */
+  var VIZ_AUTO_JITTER_MS = 10000; /* plus a random extra of up to 10s, drawn once per preset */
   var vizSkin = 'site';
   var vizSearchMatches = []; /* indices into E.viz.names() shown as results */
   var vizSearchActive = -1;  /* highlighted result, -1 = none */
@@ -572,7 +573,9 @@
   function vizAutoSchedule() {
     vizAutoStop();
     if (!vizOn) return;
-    vizAutoTimer = setTimeout(vizAutoTick, VIZ_AUTO_MS);
+    /* MilkDrop 2 default: 16s plus a random extra of up to 10s, drawn once per preset. */
+    var ms = VIZ_AUTO_BASE_MS + Math.floor(Math.random() * (VIZ_AUTO_JITTER_MS + 1));
+    vizAutoTimer = setTimeout(vizAutoTick, ms);
   }
   function vizAutoTick() {
     vizAutoTimer = 0;
