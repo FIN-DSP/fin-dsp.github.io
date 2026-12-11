@@ -17,7 +17,7 @@
   var CLASSIC_EXTS = ['mod', 's3m', 'xm'];
   var OPENMPT_EXTS = ['it', 'stm', '669', 'ult', 'far', 'mdl', 'dmf', 'dbm', 'amf', 'med', 'mmd', 'mtm', 'okt', 'mptm'];
   var CLASSIC_FILES = ['/assets/js/modplayer/utils.js', '/assets/js/modplayer/pt.js', '/assets/js/modplayer/st3.js', '/assets/js/modplayer/ft2.js', '/assets/js/modplayer/player.js'];
-  var OPENMPT_FILE = '/assets/js/openmpt-player.js';
+  var OPENMPT_FILE = '/js/openmpt-player.js'; /* file lives in static/js/, so Hugo serves it at /js/ — NOT /assets/js/ (Dec 11, 2026: the /assets/ path 404'd, so every .it/.mptm/.dbm track failed to load) */
   /* Last-resort fallback if both the tree API and index.json are
      unreachable — the 12-track Public Domain starter set. */
   var STARTER = [
