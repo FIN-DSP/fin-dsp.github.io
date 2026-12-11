@@ -71,6 +71,19 @@
     return (t.title || t.name) + (t.artist ? ' — ' + t.artist : '');
   }
 
+  function wakeAudio() {
+    /* Create/resume the Web Audio context inside the tap/click gesture.
+       The classic engine builds its context lazily after the file fetch,
+       so on phones it starts suspended and the track loads silently —
+       the tap looks like it did nothing. Waking it here, in the gesture,
+       makes the tap actually play. OpenMPT resumes its own context in
+       getCtx() when it plays. */
+    try {
+      if (typeof mod.createContext === 'function' && !mod.context) mod.createContext();
+      if (mod.context && mod.context.state === 'suspended') mod.context.resume();
+    } catch (e) {}
+  }
+
   /* ---- classic-engine callbacks ---- */
   mod.onReady = function () {
     /* A track has loaded and is starting: clear the 'manual' latch left
@@ -162,11 +175,13 @@
     mod.state = 'ready.';
     mod.loading = false;
     mod.onReady();
+    if (mod.context && mod.context.state === 'suspended') mod.context.resume();
     if (mod.autostart) mod.play();
     return true;
   }
 
   function loadLocal(file) {
+    wakeAudio();
     var ext = extOf(file.name);
     if (!isClassic(ext)) {
       setStatus('Local files use the built-in player — .mod, .s3m or .xm. For .it and other formats, use the hosted library below (libopenmpt).');
@@ -201,6 +216,7 @@
 
   function playIndex(i) {
     if (!queue.length) { setStatus('The library is empty.'); return; }
+    wakeAudio();
     if (i < 0) i = queue.length - 1;
     if (i >= queue.length) i = 0;
     qi = i;
@@ -448,6 +464,7 @@
 
   /* ---- transport wiring ---- */
   document.getElementById('modPlay').addEventListener('click', function () {
+    wakeAudio();
     if (engine === 'openmpt' && window.OpenMPT) {
       if (OpenMPT.isPaused()) { OpenMPT.pause(); setStatus('Playing.'); }
       else if (!OpenMPT.hasModule()) { playIndex(qi === -1 ? 0 : qi); }
