@@ -594,7 +594,21 @@
 
   /* ---- visualization helpers (shared by the pane viz + the strip viz) ---- */
   var vizPresetIdx = -1;
+  /* Big preset library (FIN-DSP/fin-dsp-presets repo, NOT the site repo):
+     presets-index.json lists every preset name in sorted order; the preset
+     at position i lives in shard floor(i / shardSize). Shards are fetched
+     on demand from raw.githubusercontent.com and merged into
+     window.BUTTERCHURN_PRESETS. The small vendored presets.js (14 presets)
+     stays as the fallback when the library cannot be reached. */
+  var PRESETS_BASE = 'https://raw.githubusercontent.com/FIN-DSP/fin-dsp-presets/main/';
+  var vizIndex = null;        /* ordered preset names from the library */
+  var vizIndexMap = null;     /* name -> shard file, e.g. 'shards/shard-015.json' */
+  var vizIndexState = 'idle'; /* idle | loading | ready | failed */
+  var vizIndexQueue = [];     /* callbacks waiting on the index */
+  var vizShardsLoading = {};  /* shard file -> [callbacks] while fetching */
+  var vizShardsLoaded = {};   /* shard file -> true once merged */
   function vizNames() {
+    if (vizIndex && vizIndex.length) return vizIndex;
     if (window.BUTTERCHURN_PRESETS) return Object.keys(window.BUTTERCHURN_PRESETS);
     return [];
   }
@@ -603,17 +617,79 @@
     if (window.butterchurn.createVisualizer) return window.butterchurn;
     return window.butterchurn.default || null;
   }
+  function vizLoadIndex(cb) {
+    if (vizIndexState === 'ready') { cb(true); return; }
+    if (vizIndexState === 'failed') { cb(false); return; }
+    vizIndexQueue.push(cb);
+    if (vizIndexState === 'loading') return;
+    vizIndexState = 'loading';
+    fetch(PRESETS_BASE + 'presets-index.json').then(function (r) {
+      if (!r.ok) throw new Error('index HTTP ' + r.status);
+      return r.json();
+    }).then(function (idx) {
+      if (!idx || !Array.isArray(idx.names) || !idx.names.length || !idx.shardSize) throw new Error('bad index');
+      vizIndex = idx.names;
+      vizIndexMap = {};
+      var shardSize = idx.shardSize;
+      for (var i = 0; i < vizIndex.length; i++) {
+        vizIndexMap[vizIndex[i]] = 'shards/shard-' + String(Math.floor(i / shardSize)).padStart(3, '0') + '.json';
+      }
+      vizIndexState = 'ready';
+      var q = vizIndexQueue; vizIndexQueue = [];
+      q.forEach(function (f) { try { f(true); } catch (e) {} });
+    }).catch(function () {
+      vizIndexState = 'failed';
+      var q = vizIndexQueue; vizIndexQueue = [];
+      q.forEach(function (f) { try { f(false); } catch (e) {} });
+    });
+  }
+  function vizFetchShard(shardFile, cb) {
+    if (vizShardsLoaded[shardFile]) { cb(true); return; }
+    if (vizShardsLoading[shardFile]) { vizShardsLoading[shardFile].push(cb); return; }
+    vizShardsLoading[shardFile] = [cb];
+    fetch(PRESETS_BASE + shardFile).then(function (r) {
+      if (!r.ok) throw new Error('shard HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      if (!window.BUTTERCHURN_PRESETS) window.BUTTERCHURN_PRESETS = {};
+      for (var k in data) {
+        if (!window.BUTTERCHURN_PRESETS[k]) window.BUTTERCHURN_PRESETS[k] = data[k];
+      }
+      vizShardsLoaded[shardFile] = true;
+      var q = vizShardsLoading[shardFile]; delete vizShardsLoading[shardFile];
+      q.forEach(function (f) { try { f(true); } catch (e) {} });
+    }).catch(function () {
+      var q = vizShardsLoading[shardFile]; delete vizShardsLoading[shardFile];
+      q.forEach(function (f) { try { f(false); } catch (e) {} });
+    });
+  }
   function vizLoadScripts(cb) {
-    if (window.butterchurn && window.BUTTERCHURN_PRESETS) { cb(true); return; }
+    /* Load the viz scripts, and the big preset index in parallel.
+       The index is best effort (8s cap): the viz still starts from the
+       small local presets.js if the library cannot be reached. */
+    var done = false;
+    function finish(ok) { if (!done) { done = true; cb(ok); } }
+    var scriptsReady = !!(window.butterchurn && window.BUTTERCHURN_PRESETS);
+    var indexReady = (vizIndexState === 'ready' || vizIndexState === 'failed');
+    function maybeFinish() { if (scriptsReady && indexReady) finish(true); }
+    if (!indexReady) {
+      var indexTimer = setTimeout(function () { indexReady = true; maybeFinish(); }, 8000);
+      vizLoadIndex(function () { clearTimeout(indexTimer); indexReady = true; maybeFinish(); });
+    }
+    if (scriptsReady) {
+      maybeFinish();
+      return;
+    }
     var need = [];
     if (!window.butterchurn) need.push('/assets/js/butterchurn/butterchurn.min.js');
     if (!window.BUTTERCHURN_PRESETS) need.push('/assets/js/butterchurn/presets.js');
+    if (!need.length) { scriptsReady = true; maybeFinish(); return; }
     var left = need.length, ok = true;
     need.forEach(function (src) {
       var s = document.createElement('script');
       s.src = src;
-      s.onload = function () { if (--left === 0) cb(ok); };
-      s.onerror = function () { ok = false; if (--left === 0) cb(false); };
+      s.onload = function () { if (--left === 0) { scriptsReady = true; maybeFinish(); } };
+      s.onerror = function () { ok = false; if (--left === 0) { scriptsReady = true; maybeFinish(); } };
       document.head.appendChild(s);
     });
   }
@@ -622,10 +698,30 @@
     if (!names.length) return null;
     vizPresetIdx = ((idx % names.length) + names.length) % names.length;
     var name = names[vizPresetIdx];
-    if (stripViz && stripMode === 'viz') {
-      try { stripViz.loadPreset(window.BUTTERCHURN_PRESETS[name], blend == null ? 2 : blend); } catch (e) {}
+    var myIdx = vizPresetIdx;
+    var preset = window.BUTTERCHURN_PRESETS ? window.BUTTERCHURN_PRESETS[name] : null;
+    if (preset) {
+      if (stripViz && stripMode === 'viz') {
+        try { stripViz.loadPreset(preset, blend == null ? 2 : blend); } catch (e) {}
+      }
+      emit('preset', { idx: vizPresetIdx, name: name });
+      return name;
     }
-    emit('preset', { idx: vizPresetIdx, name: name });
+    /* Preset not loaded yet — it lives in a library shard. Fetch the shard,
+       then apply it (and re-emit so the pane viz follows). */
+    var shard = vizIndexMap ? vizIndexMap[name] : null;
+    if (shard) {
+      vizFetchShard(shard, function (ok) {
+        if (!ok) return;
+        if (vizPresetIdx !== myIdx) return; /* user moved on already */
+        var p = window.BUTTERCHURN_PRESETS ? window.BUTTERCHURN_PRESETS[name] : null;
+        if (!p) return;
+        if (stripViz && stripMode === 'viz') {
+          try { stripViz.loadPreset(p, blend == null ? 2 : blend); } catch (e) {}
+        }
+        emit('preset', { idx: vizPresetIdx, name: name });
+      });
+    }
     return name;
   }
 
