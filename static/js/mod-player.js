@@ -60,6 +60,8 @@
   var vizAttachedNode = null;
   var vizRaf = 0;
   var vizShuffle = false;
+  var vizAutoTimer = 0; /* auto-shuffle timer: advances the preset while playing */
+  var VIZ_AUTO_MS = 20000; /* preset auto-advance every 20s (MilkDrop-style) */
   var vizSkin = 'site';
   var vizSearchMatches = []; /* indices into E.viz.names() shown as results */
   var vizSearchActive = -1;  /* highlighted result, -1 = none */
@@ -560,6 +562,23 @@
     var n = vizRandomIdx(E.viz.getIdx());
     if (n !== -1) vizLoadPreset(n, 2);
   }
+  /* ---- preset auto-shuffle: advance the preset on a timer while the
+     visualizer is on and music is playing (MilkDrop-style). Respects
+     the Shuffle toggle via vizNextPreset (random when on, sequential
+     when off). Manual Next/Prev/Random reset the countdown. ---- */
+  function vizAutoStop() {
+    if (vizAutoTimer) { clearTimeout(vizAutoTimer); vizAutoTimer = 0; }
+  }
+  function vizAutoSchedule() {
+    vizAutoStop();
+    if (!vizOn) return;
+    vizAutoTimer = setTimeout(vizAutoTick, VIZ_AUTO_MS);
+  }
+  function vizAutoTick() {
+    vizAutoTimer = 0;
+    if (vizOn && E.isPlaying()) vizNextPreset();
+    vizAutoSchedule();
+  }
   /* ---- preset search: substring filter over the full library ---- */
   function vizSearchClose() {
     if (vizSearchResultsEl) vizSearchResultsEl.hidden = true;
@@ -791,6 +810,7 @@
         try { if (pmResizeFn) pmResizeFn(w, h); } catch (e) {}
       }
       vizOn = true;
+      vizAutoSchedule();
       pmAttachAudio();
       var startIdx = pmIdx >= 0 ? pmIdx : Math.floor(Math.random() * pmNames.length);
       pmLoadPreset(startIdx);
@@ -919,6 +939,7 @@
           vizLoadPreset(E.viz.getIdx(), 0);
         }
         vizOn = true;
+        vizAutoSchedule();
         vizUpdateSearchPlaceholder();
         vizAttachAudio();
         vizRenderLoop();
@@ -927,6 +948,7 @@
   }
   function vizDisable() {
     vizOn = false;
+    vizAutoStop();
     if (vizRaf) { cancelAnimationFrame(vizRaf); vizRaf = 0; }
     pmDestroy();
     if (vizPane) vizPane.hidden = true;
@@ -936,9 +958,9 @@
     if (vizBtn) vizBtn.addEventListener('click', function () {
       if (vizOn) vizDisable(); else vizEnable();
     });
-    if (vizNextBtn) vizNextBtn.addEventListener('click', vizNextPreset);
-    if (vizPrevBtn) vizPrevBtn.addEventListener('click', vizPrevPreset);
-    if (vizRandomBtn) vizRandomBtn.addEventListener('click', vizRandomPreset);
+    if (vizNextBtn) vizNextBtn.addEventListener('click', function () { vizNextPreset(); vizAutoSchedule(); });
+    if (vizPrevBtn) vizPrevBtn.addEventListener('click', function () { vizPrevPreset(); vizAutoSchedule(); });
+    if (vizRandomBtn) vizRandomBtn.addEventListener('click', function () { vizRandomPreset(); vizAutoSchedule(); });
     if (vizEngineEl) vizEngineEl.addEventListener('change', function (e) { pmSetEngine(e.target.value); });
     if (vizSearchEl) {
       vizSearchEl.addEventListener('input', vizSearchUpdate);
