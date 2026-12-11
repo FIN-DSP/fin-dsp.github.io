@@ -42,6 +42,19 @@
         .mod-strip-preset{color:#8cff9e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;}
         .mod-strip-vizsearch{background:#0a0b0e;border:1px solid #555;color:#e8ecf1;border-radius:3px;padding:3px 6px;font:inherit;font-size:12px;width:150px;}
         .mod-strip-btn.on{background:linear-gradient(#2f6b3a,#1e4a26);border-color:#39d353;color:#c8ffd2;}
+        /* Mobile (Dec 11, 2026): the strip bar overflowed 390px and pushed
+           the Next-track button off the right edge. Tighten spacing and
+           hide the preset name + the Visuals mode label on narrow screens
+           (the green dot already shows the visualizer is live) so Play /
+           Next track always fit. The search input also shrinks. */
+        @media (max-width: 640px) {
+          .mod-strip-bar{gap:6px;padding:5px 8px;}
+          .mod-strip-btn{padding:2px 5px;font-size:11px;}
+          .mod-strip-vizctl{gap:4px;}
+          .mod-strip-preset{display:none;}
+          #modStripMode{display:none;}
+          .mod-strip-vizsearch{width:100px;}
+        }
       </style>
       <canvas id="modStripCanvas" width="640" height="96"></canvas>
       <canvas id="modStripAnCanvas" width="640" height="96"></canvas>
