@@ -777,6 +777,7 @@
   var stripModeEl = document.getElementById('modStripMode');
   var stripPlayBtn = document.getElementById('modStripPlay');
   var stripNextBtn = document.getElementById('modStripNext');
+  var stripScaleBtn = document.getElementById('stripScaleToggle');
   var stripMode = 'off'; /* 'off' | 'viz' | 'analyzer' — click cycles */
   var stripViz = null;
   var stripVizNode = null;
@@ -803,6 +804,39 @@
       if (stripAnCanvas.width !== aw) stripAnCanvas.width = aw;
       if (stripAnCanvas.height !== ah) stripAnCanvas.height = ah;
     }
+  }
+  /* ---- top player scale: Narrow / Half / Full (full = 16:9, big video
+     at the top, above the nav). Height follows width via aspect-ratio
+     (CTPCEA-style). The SCALE button sits next to WIDTH in the nav. ---- */
+  var stripScale = 'full'; /* 'narrow' | 'half' | 'full' */
+  var stripScaleOrder = ['narrow', 'half', 'full'];
+  function stripScaleLabel() {
+    return stripScale === 'narrow' ? 'Narrow' : stripScale === 'half' ? 'Half' : 'Full';
+  }
+  function stripApplyScale(value) {
+    var v = value || 'full';
+    if (v !== 'narrow' && v !== 'half' && v !== 'full') v = 'full';
+    stripScale = v;
+    if (stripEl) stripEl.setAttribute('data-strip-scale', v);
+    if (stripScaleBtn) stripScaleBtn.textContent = 'SCALE: ' + stripScaleLabel();
+    try { localStorage.setItem('fin-dsp-strip-scale', v); } catch (e) {}
+    /* Let the canvas reflow to its new width, then resize the engine. */
+    requestAnimationFrame(function () { stripResizeToScale(); });
+  }
+  function stripResizeToScale() {
+    if (stripMode === 'off') return;
+    if (stripMode === 'viz') {
+      if (!stripCanvas) return;
+      var w = stripCanvas.clientWidth || 640;
+      var h = stripCanvas.clientHeight || 96;
+      if (stripViz && stripViz.setRendererSize) {
+        try { stripViz.setRendererSize(w, h); } catch (e) {}
+      } else {
+        stripSizeCanvas();
+      }
+      return;
+    }
+    if (stripMode === 'analyzer') stripSizeCanvas();
   }
   function stripStopVisuals() {
     if (stripRaf) { cancelAnimationFrame(stripRaf); stripRaf = 0; }
@@ -937,6 +971,20 @@
     if (stripMode === 'viz') vizSetPreset(vizPresetIdx + 1);
     else nextTrack();
   });
+  /* SCALE button (next to WIDTH in the nav): cycles Full -> Narrow -> Half -> Full. */
+  if (stripScaleBtn) stripScaleBtn.addEventListener('click', function () {
+    var i = stripScaleOrder.indexOf(stripScale);
+    var next = stripScaleOrder[(i + 1) % stripScaleOrder.length];
+    stripApplyScale(next);
+  });
+  /* Restore the saved top player scale (default Full). */
+  try {
+    var savedScale = localStorage.getItem('fin-dsp-strip-scale');
+    if (savedScale === 'narrow' || savedScale === 'half' || savedScale === 'full') stripApplyScale(savedScale);
+    else stripApplyScale('full');
+  } catch (e) {
+    stripApplyScale('full');
+  }
   window.addEventListener('resize', function () {
     if (stripMode === 'off') return;
     if (stripResizeT) clearTimeout(stripResizeT);
