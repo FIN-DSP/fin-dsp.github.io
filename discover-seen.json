@@ -159,6 +159,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "FIN-DSP/fin-dsp-mods": {
+    "date": "2026-12-11",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp.github.io": {
     "date": "2026-11-19",
     "decision": "rejected: the FIN-DSP site repo itself, not a project"
@@ -343,6 +347,14 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "Michi71/Donald_D500": {
+    "date": "2026-12-11",
+    "decision": "added"
+  },
+  "Michi71/Kong_M100": {
+    "date": "2026-12-11",
+    "decision": "added"
+  },
   "MihirShrivastav/nam-evo-plugin": {
     "date": "2026-12-08",
     "decision": "added"
@@ -423,6 +435,10 @@
     "date": "2026-12-03",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "QuartzNautilusTruss/RobRun-Account-Dashboard": {
+    "date": "2026-12-11",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "QueryNet/n-track-studio-10": {
     "date": "2026-11-29",
     "decision": "added"
@@ -501,6 +517,10 @@
   },
   "TIT-Audio/TIT-COMP": {
     "date": "2026-11-30",
+    "decision": "added"
+  },
+  "Tayhirro/fl-native-bridge": {
+    "date": "2026-12-11",
     "decision": "added"
   },
   "Tekkiech/jdsp4mac": {
@@ -717,6 +737,10 @@
   },
   "cipherhttp/ik-multimedia-t-racks-6-max-pro-vst": {
     "date": "2026-12-02",
+    "decision": "added"
+  },
+  "claeslanng/flow-fmx-host": {
+    "date": "2026-12-11",
     "decision": "added"
   },
   "claw-works/muser": {
@@ -943,6 +967,10 @@
     "date": "2026-12-02",
     "decision": "rejected: commercial software repack"
   },
+  "groovesheet/groovesheet-plugins": {
+    "date": "2026-12-11",
+    "decision": "added"
+  },
   "grottoguruhallway/limbus-company-mirror-dungeon-tracker": {
     "date": "2026-12-09",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -1139,6 +1167,10 @@
     "date": "2026-12-07",
     "decision": "added"
   },
+  "lichess12345/EasyAudio": {
+    "date": "2026-12-11",
+    "decision": "added"
+  },
   "liviux/Start-up-tracker": {
     "date": "2026-11-19",
     "decision": "rejected: startup tracker, not a music tracker"
@@ -1201,6 +1233,10 @@
   },
   "miraclesupernova/afterglow-juce": {
     "date": "2026-12-06",
+    "decision": "added"
+  },
+  "miskibin/awesome-free-vst": {
+    "date": "2026-12-11",
     "decision": "added"
   },
   "mitoisgrowing/rummage": {
@@ -1283,6 +1319,10 @@
     "date": "2026-11-19",
     "decision": "rejected: game companion tracker, not a music tracker"
   },
+  "obhateion/brickpad": {
+    "date": "2026-12-11",
+    "decision": "added"
+  },
   "odoare/StairwellToHeaven": {
     "date": "2026-11-25",
     "decision": "added"
@@ -1313,6 +1353,10 @@
   },
   "patrickiel/box4": {
     "date": "2026-12-06",
+    "decision": "added"
+  },
+  "patrickiel/echodock": {
+    "date": "2026-12-11",
     "decision": "added"
   },
   "patrickiel/prism-spiral": {
@@ -1594,6 +1638,10 @@
   "yoendy545/battlefield-6-external-2d-minimap-radar-jakamir": {
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "yue784/Folia-kotlin-android": {
+    "date": "2026-12-11",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "yue784/folia-kotlin": {
     "date": "2026-12-05",

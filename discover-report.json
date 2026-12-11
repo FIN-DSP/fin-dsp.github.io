@@ -1,86 +1,87 @@
 {
-  "generated_at": "2026-12-10",
+  "generated_at": "2026-12-11",
   "window_days": 30,
-  "since": "2026-11-10",
+  "since": "2026-11-11",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 64
+      "total": 63
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 358
+      "total": 348
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 397
+      "total": 409
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 692
+      "total": 703
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 295
+      "total": 304
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 19,
-      "total": 19
+      "count": 18,
+      "total": 18
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 635
+      "total": 645
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 172
+      "total": 164
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 66
+      "total": 65
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 240
+      "total": 226
     }
   ],
-  "candidates": 199,
-  "added": 9,
+  "candidates": 198,
+  "added": 10,
   "added_names": [
-    "Wiraddapa/ableton-live-vejalor-music-studio",
-    "innermost47/grm-studio",
-    "lozedotjb/LozeBridge",
-    "eternalyouthy/serum-finder",
-    "1orgar/amr-client-ios",
-    "perc-17/eq",
-    "Samoyed0107/Samoyed-Music",
-    "doctorsolberg/better-smc-mixer",
-    "LukeHarrison1990/mend"
+    "FIN-DSP/fin-dsp-mods",
+    "miskibin/awesome-free-vst",
+    "groovesheet/groovesheet-plugins",
+    "patrickiel/echodock",
+    "lichess12345/EasyAudio",
+    "Michi71/Kong_M100",
+    "Michi71/Donald_D500",
+    "Tayhirro/fl-native-bridge",
+    "claeslanng/flow-fmx-host",
+    "obhateion/brickpad"
   ],
   "skipped": {
-    "already known": 186,
+    "already known": 187,
     "no audio keyword in name/description": 1,
-    "tracker topic, not a music tracker": 3
+    "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""

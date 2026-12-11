@@ -1,5 +1,37 @@
 [
   {
+    "name": "fin-dsp-mods",
+    "title": "fin-dsp-mods",
+    "full_name": "FIN-DSP/fin-dsp-mods",
+    "description": "MOD tracker music library for FIN-DSP MOD Radio \u2014 .mod / .xm / .it / .s3m files, free to share. Served as static files; played in-browser by the FIN-DSP MOD Radio player.",
+    "excerpt": "MOD tracker music library for FIN-DSP MOD Radio \u2014 .mod / .xm / .it / .s3m files, free to share. Served as static files; played in-browser by the FIN-DSP MOD Radio player.",
+    "url": "https://github.com/FIN-DSP/fin-dsp-mods",
+    "repo": "FIN-DSP/fin-dsp-mods",
+    "source": "FIN-DSP",
+    "date": "2026-12-11",
+    "category": "Libraries",
+    "origin": "FIN-DSP",
+    "image": "",
+    "image_credit": "",
+    "feed": "FIN-DSP"
+  },
+  {
+    "name": "awesome-free-vst",
+    "title": "awesome-free-vst",
+    "full_name": "miskibin/awesome-free-vst",
+    "description": "Free VST3 plugins (open source first), each one tested in a real DAW host on Windows and Linux, with screenshots and pinned downloads.",
+    "excerpt": "Free VST3 plugins (open source first), each one tested in a real DAW host on Windows and Linux, with screenshots and pinned downloads.",
+    "url": "https://github.com/miskibin/awesome-free-vst",
+    "repo": "miskibin/awesome-free-vst",
+    "source": "miskibin/awesome-free-vst",
+    "date": "2026-12-09",
+    "category": "DAWs",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/miskibin/awesome-free-vst/main/screenshots/aeolus-linux-x64.png",
+    "image_credit": "miskibin/awesome-free-vst \u00b7 own screenshot",
+    "feed": "miskibin/awesome-free-vst"
+  },
+  {
     "name": "ableton-live-vejalor-music-studio",
     "title": "ableton-live-vejalor-music-studio",
     "full_name": "Wiraddapa/ableton-live-vejalor-music-studio",
@@ -46,6 +78,38 @@
     "image": "https://raw.githubusercontent.com/djgene01/ChipTuneStudio/main/docs/screenshot.png",
     "image_credit": "djgene01/ChipTuneStudio \u00b7 own screenshot",
     "feed": "djgene01/ChipTuneStudio"
+  },
+  {
+    "name": "groovesheet-plugins",
+    "title": "groovesheet-plugins",
+    "full_name": "groovesheet/groovesheet-plugins",
+    "description": "GrooveSheet, the AI sheet music assistant, as a plugin for ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor and Cline, with 17 free local music tools (no account)",
+    "excerpt": "GrooveSheet, the AI sheet music assistant, as a plugin for ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor and Cline, with 17 free local music tools (no account)",
+    "url": "https://github.com/groovesheet/groovesheet-plugins",
+    "repo": "groovesheet/groovesheet-plugins",
+    "source": "groovesheet/groovesheet-plugins",
+    "date": "2026-12-07",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "groovesheet/groovesheet-plugins"
+  },
+  {
+    "name": "echodock",
+    "title": "echodock",
+    "full_name": "patrickiel/echodock",
+    "description": "VST3 / AU / standalone plugin that runs the original ToneCore Echo Park DSP program on an emulated DSP56364. Bring your own firmware.",
+    "excerpt": "VST3 / AU / standalone plugin that runs the original ToneCore Echo Park DSP program on an emulated DSP56364. Bring your own firmware.",
+    "url": "https://github.com/patrickiel/echodock",
+    "repo": "patrickiel/echodock",
+    "source": "patrickiel/echodock",
+    "date": "2026-12-07",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/patrickiel/echodock/main/docs/echodock.png",
+    "image_credit": "patrickiel/echodock \u00b7 own screenshot",
+    "feed": "patrickiel/echodock"
   },
   {
     "name": "cableguys-shaperbox-3-vst",
@@ -240,6 +304,22 @@
     "feed": "Darcy-1024/svelte-music-panel"
   },
   {
+    "name": "EasyAudio",
+    "title": "EasyAudio",
+    "full_name": "lichess12345/EasyAudio",
+    "description": "Open-source VST3 restoration/mastering plugin for AI-generated & codec-damaged audio: HPSS shimmer cleaner, resonance suppressor, resynthesis (sub, harmonics, Maag-style air band), analog motion, tri-band waveshaper/clipper with ADAA, linear-phase M/S EQ & stereo tools. JUCE 8 / C++17.",
+    "excerpt": "Open-source VST3 restoration/mastering plugin for AI-generated & codec-damaged audio: HPSS shimmer cleaner, resonance suppressor, resynthesis (sub, harmonics, Maag-style air band), analog motion, tri-band waveshaper/clipper with ADAA, linear-phase M/S EQ & stereo tools. JUCE 8 / C++17.",
+    "url": "https://github.com/lichess12345/EasyAudio",
+    "repo": "lichess12345/EasyAudio",
+    "source": "lichess12345/EasyAudio",
+    "date": "2026-12-04",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "lichess12345/EasyAudio"
+  },
+  {
     "name": "TurVJ",
     "title": "TurVJ",
     "full_name": "JanTurek/TurVJ",
@@ -414,6 +494,22 @@
     "image": "",
     "image_credit": "",
     "feed": "Spike848/BACKQUALIZER"
+  },
+  {
+    "name": "Kong_M100",
+    "title": "Kong_M100",
+    "full_name": "Michi71/Kong_M100",
+    "description": "ROM-free sample-and-synthesis workstation synthesizer (VST3/AU/CLAP/Standalone), inspired by the late-80s classics",
+    "excerpt": "ROM-free sample-and-synthesis workstation synthesizer (VST3/AU/CLAP/Standalone), inspired by the late-80s classics",
+    "url": "https://github.com/Michi71/Kong_M100",
+    "repo": "Michi71/Kong_M100",
+    "source": "Michi71/Kong_M100",
+    "date": "2026-12-01",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "Michi71/Kong_M100"
   },
   {
     "name": "amr-client-ios",
@@ -702,6 +798,22 @@
     "image": "",
     "image_credit": "",
     "feed": "estorillumen22235/synthesizer-v-studio-pro-vst3"
+  },
+  {
+    "name": "Donald_D500",
+    "title": "Donald_D500",
+    "full_name": "Michi71/Donald_D500",
+    "description": "ROM-free LA (Linear Arithmetic) synthesizer plugin -- VST3, AU, CLAP, Standalone (JUCE)",
+    "excerpt": "ROM-free LA (Linear Arithmetic) synthesizer plugin -- VST3, AU, CLAP, Standalone (JUCE)",
+    "url": "https://github.com/Michi71/Donald_D500",
+    "repo": "Michi71/Donald_D500",
+    "source": "Michi71/Donald_D500",
+    "date": "2026-11-29",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "Michi71/Donald_D500"
   },
   {
     "name": "eq",
@@ -1214,6 +1326,22 @@
     "image": "",
     "image_credit": "",
     "feed": "AIIO2/AIIO2-Audio-Stabilizer"
+  },
+  {
+    "name": "fl-native-bridge",
+    "title": "fl-native-bridge",
+    "full_name": "Tayhirro/fl-native-bridge",
+    "description": "Native C bridge into FL Studio's engine, exposed as MCP tools: full-state effect cloning, preset loading, arrangement switching",
+    "excerpt": "Native C bridge into FL Studio's engine, exposed as MCP tools: full-state effect cloning, preset loading, arrangement switching",
+    "url": "https://github.com/Tayhirro/fl-native-bridge",
+    "repo": "Tayhirro/fl-native-bridge",
+    "source": "Tayhirro/fl-native-bridge",
+    "date": "2026-11-25",
+    "category": "Effects",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/Tayhirro/fl-native-bridge/main/docs/demo.gif",
+    "image_credit": "Tayhirro/fl-native-bridge \u00b7 own screenshot",
+    "feed": "Tayhirro/fl-native-bridge"
   },
   {
     "name": "PRO8",
@@ -2592,6 +2720,22 @@
     "feed": "jakehandy/h1"
   },
   {
+    "name": "flow-fmx-host",
+    "title": "flow-fmx-host",
+    "full_name": "claeslanng/flow-fmx-host",
+    "description": "Windows VST3 host for Google Flow Music .fmx plugins. Use your Flow instruments and effects in FL Studio. By Claes Lanng Plugins.",
+    "excerpt": "Windows VST3 host for Google Flow Music .fmx plugins. Use your Flow instruments and effects in FL Studio. By Claes Lanng Plugins.",
+    "url": "https://github.com/claeslanng/flow-fmx-host",
+    "repo": "claeslanng/flow-fmx-host",
+    "source": "claeslanng/flow-fmx-host",
+    "date": "2026-11-17",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "claeslanng/flow-fmx-host"
+  },
+  {
     "name": "fm1-tonic",
     "title": "fm1-tonic",
     "full_name": "luigirossi-music/fm1-tonic",
@@ -3022,6 +3166,22 @@
     "image": "https://raw.githubusercontent.com/femifleming/sleepcousonique/main/docs/array-demo.png",
     "image_credit": "femifleming/sleepcousonique \u00b7 own screenshot",
     "feed": "femifleming/sleepcousonique"
+  },
+  {
+    "name": "brickpad",
+    "title": "brickpad",
+    "full_name": "obhateion/brickpad",
+    "description": "Sampler, synth and clip sequencer for the TrimUI Brick",
+    "excerpt": "Sampler, synth and clip sequencer for the TrimUI Brick",
+    "url": "https://github.com/obhateion/brickpad",
+    "repo": "obhateion/brickpad",
+    "source": "obhateion/brickpad",
+    "date": "2026-11-12",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "obhateion/brickpad"
   },
   {
     "name": "iso-recorder",
