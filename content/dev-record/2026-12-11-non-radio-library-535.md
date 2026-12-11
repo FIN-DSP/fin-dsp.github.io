@@ -1,0 +1,19 @@
+---
+title: "FIN-DSP MOD Non-Radio, library to 535 tracks, projectM, strip controls, attribution and removal"
+date: 2026-12-11
+summary: "MOD Radio renamed FIN-DSP MOD Non-Radio; the library grew from 76 to 535 tracks across five batches — public domain, CC-BY, DJ Nick and Neuro Dancer; projectM added as a second visualizer engine; the hang and no-graphics bugs fixed; SCALE, preset search and favorites finished in the strip; attribution and a removal-request system added."
+---
+
+- Renamed: "MOD Radio" is now "FIN-DSP MOD Non-Radio" everywhere it was a label — strip, player title, page text, Trackers link. Labels only, no logic changed. It is a tracker player, not a radio stream. The right-sidebar FIN-DSP Radio (laut.fm stations) keeps its name.
+- Library grew from 76 to 535 tracks, 58 artists, 386,703,498 bytes, across five batches today. Batch 2: +64 public-domain tracks (140 total). Batch 3: +66 public-domain tracks from Mod Archive pages 21–23 (206 total) — the public-domain listing ends at page 23. Batch 4: +120 CC-BY tracks from pages 1–3 (326 total). DJ Nick collection: +122 tracks from his MediaFire archive (448 total). Neuro Dancer collection: +87 tracks from his MediaFire archive (535 total). License mix: 206 Public Domain, 120 CC-BY, 122 DJ Nick, 87 Neuro Dancer.
+- DJ Nick and Neuro Dancer licenses are unconfirmed — no formal grant found in either archive. Both collections stay up by his decision, with the removal-request system as the safety net.
+- projectM added as a second visualizer engine in the player pane (Butterchurn stays the default and the strip engine). Koel projectM-WASM 1.0.0, projectM 4.1.8, single-threaded, vendored locally. 895 Milk presets from the Cream of the Crop set. Toggle switches engines; choice is remembered.
+- Hang and no-graphics fixed: the analyzer re-attaches to the live audio node on every track start, OpenMPT shares the classic player's AudioContext instead of suspending its own, and a failed play() now reports "Could not start playback — tap Play to retry" instead of a false "Ready — playing."
+- Auto-advance watchdog added: if a track reaches its end without the WASM onEnded firing, the player advances to the next track. Catches internal-loop modules.
+- SCALE finished in the strip bar: Narrow (64/9), Half (32/9), Full (fullscreen), default Half, saved. Full never restores on load. Narrow was unreachable and is restored — Esc from fullscreen advances to Narrow, and a SCALE button shows in the strip bar while fullscreen. Scale changes resize twice after reflow so no stretched or half-drawn frame.
+- Lower-bar preset controls finished: Prev preset, RND, Next preset, preset name, SEARCH (inline search across all 15,033 preset names, Enter jumps to best match, Esc closes), star favorites (max 20, FIFO, stored), FAVS (favorites-only cycling). RND prefers presets already loaded in memory so the switch is instant. Main forward arrow is always next track; preset Next is the separate strip button.
+- Preset auto-shuffle: MilkDrop timing, 16 seconds plus a random extra up to 10 seconds per preset, advances only while playing, respects Shuffle, manual changes reset the countdown. Works for Butterchurn and projectM.
+- Attribution in player details: a License row (CC-BY links to the deed) and a Source row linking to the Mod Archive page, shown when the index entry carries them. Composer already shown in the Track row.
+- Removal requests: a "Request removal of this track" link in every track's details, mailing findsp.audio@gmail.com with the title, artist, file path and library URL pre-filled. The library README carries the same address. Any rights-holder objection, that track comes out.
+- Trackers page live with a dynamic counter reading the library index — 535 tracks, 58 artists.
+- QMMP/Winamp skins: 76 skins in the picker, read live from the skins repo. Favorites, download and share on every track.
