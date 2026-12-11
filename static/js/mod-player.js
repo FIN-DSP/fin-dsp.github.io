@@ -441,6 +441,23 @@
       row('Instruments', d.instrumentCount);
     }
     if (d.sampleCount != null) row('Samples', d.sampleCount);
+    /* Removal request: pre-filled email to the site contact, track included. */
+    (function () {
+      var dt = document.createElement('dt');
+      dt.textContent = 'Removal';
+      var dd = document.createElement('dd');
+      var a = document.createElement('a');
+      var subj = 'Removal request: ' + d.title + (d.artist ? ' — ' + d.artist : '') + ' (' + d.name + ')';
+      var body = 'Track: ' + d.title + (d.artist ? ' — ' + d.artist : '') + '\n'
+        + 'File: ' + d.path + '\n'
+        + 'Library: https://github.com/FIN-DSP/fin-dsp-mods/tree/main/mods\n\n'
+        + 'Reason for removal:\n';
+      a.href = 'mailto:findsp.audio@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+      a.textContent = 'Request removal of this track';
+      dd.appendChild(a);
+      detailsEl.appendChild(dt);
+      detailsEl.appendChild(dd);
+    })();
   }
 
   /* ---- transport wiring (thin wrappers over the engine) ---- */
