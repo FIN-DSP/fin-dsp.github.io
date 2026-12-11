@@ -40,6 +40,11 @@ url: "/mod-player.html"
               .mp-toggle input{accent-color:#39d353;}
               .mp-vizpane{background:#101116;border:1px solid #000;box-shadow:0 0 0 1px #3a3d44;border-radius:4px;overflow:hidden;margin-bottom:12px;}
               .mp-vizpane canvas{display:block;width:100%;height:auto;background:#000;}
+              /* The author display:block above beats the UA [hidden] rule,
+                 so a hidden canvas needs this to actually disappear. */
+              .mp-vizpane canvas[hidden]{display:none;}
+              .mp-vizengine{color:#c6ccd6;font-size:12px;display:flex;align-items:center;gap:4px;}
+              .mp-vizengine select{background:#262932;color:#e8ecf1;border:1px solid #000;border-radius:3px;padding:4px 6px;font:inherit;font-size:12px;}
               .mp-vizbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#1b1d22;color:#c6ccd6;font-size:12px;}
               #modVizPreset{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;color:#8cff9e;min-width:0;}
               /* Narrow screens: the preset name gets its own row instead
@@ -50,6 +55,7 @@ url: "/mod-player.html"
               .mp-vizsearch{color:#c6ccd6;font-size:12px;display:flex;align-items:center;gap:4px;}
               .mp-vizsearch input{background:#262932;color:#e8ecf1;border:1px solid #000;border-radius:3px;padding:4px 6px;font:inherit;font-size:12px;width:170px;}
               .mp-vizsearch input::placeholder{color:#9aa3b2;}
+              .mp-vizsearch input:disabled{opacity:.55;cursor:not-allowed;}
               .mp-vizresults{flex:1 1 100%;background:#101116;border:1px solid #000;border-radius:3px;max-height:220px;overflow-y:auto;}
               .mp-vizresults .mp-vizcount{padding:6px 8px;color:#9aa3b2;font-size:11px;border-bottom:1px solid #23262b;}
               .mp-vizresults button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #23262b;padding:6px 8px;color:#c6ccd6;cursor:pointer;font:inherit;font-size:12px;}
@@ -144,7 +150,8 @@ url: "/mod-player.html"
             </div>
             <div class="mp-vizpane" id="modVizPane" data-vizskin="site" hidden>
               <canvas id="modVizCanvas" width="640" height="360"></canvas>
-              <div class="mp-vizbar"><span id="modVizPreset">Visuals off.</span><button type="button" class="mp-btn" id="modVizPrev" title="Previous visual preset">⏮ Prev preset</button><button type="button" class="mp-btn" id="modVizNext" title="Next visual preset">Next preset ⏭</button><button type="button" class="mp-btn" id="modVizRandom" title="Jump to a random visual preset">⚄ Random</button><label class="mp-vizsearch">Search <input type="search" id="modVizSearch" placeholder="Search presets…" aria-label="Search visual presets" autocomplete="off"></label><label class="mp-toggle"><input type="checkbox" id="modVizShuffle"> Shuffle presets</label><label class="mp-vizskin">Skin <select id="modVizSkin" aria-label="Visualizer skin"><option value="site">Site theme</option><option value="classic">Winamp Classic</option><option value="amber">Amber</option><option value="ice">Ice</option></select></label><button type="button" class="mp-btn" id="modVizFull" title="Fullscreen visuals">⛶ Fullscreen</button><div class="mp-vizresults" id="modVizSearchResults" hidden></div></div>
+              <canvas id="modPmCanvas" width="640" height="360" hidden></canvas>
+              <div class="mp-vizbar"><span id="modVizPreset">Visuals off.</span><label class="mp-vizengine">Visualizer <select id="modVizEngine" aria-label="Visualizer engine"><option value="butterchurn">Butterchurn</option><option value="projectm">projectM</option></select></label><button type="button" class="mp-btn" id="modVizPrev" title="Previous visual preset">⏮ Prev preset</button><button type="button" class="mp-btn" id="modVizNext" title="Next visual preset">Next preset ⏭</button><button type="button" class="mp-btn" id="modVizRandom" title="Jump to a random visual preset">⚄ Random</button><label class="mp-vizsearch">Search <input type="search" id="modVizSearch" placeholder="Search presets…" aria-label="Search visual presets" autocomplete="off"></label><label class="mp-toggle"><input type="checkbox" id="modVizShuffle"> Shuffle presets</label><label class="mp-vizskin">Skin <select id="modVizSkin" aria-label="Visualizer skin"><option value="site">Site theme</option><option value="classic">Winamp Classic</option><option value="amber">Amber</option><option value="ice">Ice</option></select></label><button type="button" class="mp-btn" id="modVizFull" title="Fullscreen visuals">⛶ Fullscreen</button><div class="mp-vizresults" id="modVizSearchResults" hidden></div></div>
             </div>
             <div class="mp-playlist">
               <div class="mp-pl-titlebar"><span>MOD Radio — hosted library</span><span class="mp-pl-count" id="modTreeNote">Loading library…</span></div>

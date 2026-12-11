@@ -43,6 +43,8 @@
   var vizFullBtn = document.getElementById('modVizFull');
   var vizSearchEl = document.getElementById('modVizSearch');
   var vizSearchResultsEl = document.getElementById('modVizSearchResults');
+  var vizEngineEl = document.getElementById('modVizEngine');
+  var pmCanvas = document.getElementById('modPmCanvas');
   var favBtn = document.getElementById('modFavBtn');
   var downloadBtn = document.getElementById('modDownload');
   var shareBtn = document.getElementById('modShare');
@@ -61,6 +63,33 @@
   var vizSkin = 'site';
   var vizSearchMatches = []; /* indices into E.viz.names() shown as results */
   var vizSearchActive = -1;  /* highlighted result, -1 = none */
+  /* projectM (alternate visualizer engine, Koel's single-threaded wasm).
+     The .milk preset list lives in FIN-DSP/fin-dsp-presets-milk (NOT the
+     site repo); the engine js+wasm are vendored under
+     static/assets/js/projectm/. Butterchurn stays the default. */
+  var MILK_BASE = 'https://raw.githubusercontent.com/FIN-DSP/fin-dsp-presets-milk/main/';
+  var PM_JS = '/assets/js/projectm/koel_projectm.js';
+  var PM_WASM_DIR = '/assets/js/projectm/';
+  var pmEngine = 'butterchurn'; /* 'butterchurn' | 'projectm' — remembered */
+  var pmModule = null;          /* Koel Emscripten Module (window-persisted) */
+  var pmInitFn = null;          /* cwrap'd koel_projectm_init (ccall is NOT exported) */
+  var pmLoadPresetFn = null;    /* cwrap'd koel_projectm_load_preset */
+  var pmResizeFn = null;        /* cwrap'd koel_projectm_resize */
+  var pmDestroyFn = null;       /* cwrap'd koel_projectm_destroy */
+  var pmModuleState = 'idle';   /* idle | loading | ready | failed */
+  var pmModuleQueue = [];
+  var pmNames = [];             /* [{name, file}] from milk-index.json */
+  var pmIdx = -1;
+  var pmIndexState = 'idle';    /* idle | loading | ready | failed */
+  var pmIndexQueue = [];
+  var pmPresetCache = {};       /* file -> .milk text */
+  var pmRaf = 0;
+  var pmAnalyser = null;        /* AnalyserNode feeding PCM to projectM */
+  var pmAnData = null;          /* Float32Array time-domain samples */
+  var pmAnNode = null;          /* audio node connected to pmAnalyser */
+  var pmPcmBuf = 0;             /* wasm heap buffer for PCM */
+  var pmPcmBufLen = 0;
+  var pmInited = false;         /* projectM instance + GL context live */
   var deepLinked = false;    /* ?track= deep link plays once, on library load */
   var FAV_KEY = 'fin-dsp-favorites';
   var favs = [];
@@ -469,10 +498,20 @@
     } catch (e) {}
   }
   function vizLoadPreset(idx, blend) {
+    if (pmEngine === 'projectm') { pmLoadPreset(idx); return; }
     var name = E.viz.setIdx(idx, blend);
     if (!viz || !name) return;
+    var preset = window.BUTTERCHURN_PRESETS ? window.BUTTERCHURN_PRESETS[name] : null;
+    if (!preset) {
+      /* Preset lives in a library shard that hasn't loaded yet — do NOT
+         call loadPreset(undefined): it sets this.preset = undefined and
+         corrupts butterchurn so every later loadPreset throws. The engine
+         emits 'preset' when the shard arrives and the listener applies it. */
+      if (vizPresetEl) vizPresetEl.textContent = name + ' — loading…';
+      return;
+    }
     try {
-      viz.loadPreset(window.BUTTERCHURN_PRESETS[name], blend == null ? 2 : blend);
+      viz.loadPreset(preset, blend == null ? 2 : blend);
       if (vizPresetEl) vizPresetEl.textContent = name;
     } catch (e) {}
   }
@@ -485,6 +524,7 @@
     return n;
   }
   function vizNextPreset() {
+    if (pmEngine === 'projectm') { pmNextPreset(); return; }
     if (!viz) return;
     if (vizShuffle) {
       var n = vizRandomIdx(E.viz.getIdx());
@@ -493,8 +533,12 @@
       vizLoadPreset(E.viz.getIdx() + 1, 2);
     }
   }
-  function vizPrevPreset() { if (viz) vizLoadPreset(E.viz.getIdx() - 1, 2); }
+  function vizPrevPreset() {
+    if (pmEngine === 'projectm') { pmPrevPreset(); return; }
+    if (viz) vizLoadPreset(E.viz.getIdx() - 1, 2);
+  }
   function vizRandomPreset() {
+    if (pmEngine === 'projectm') { pmRandomPreset(); return; }
     if (!viz) return;
     var n = vizRandomIdx(E.viz.getIdx());
     if (n !== -1) vizLoadPreset(n, 2);
@@ -562,13 +606,183 @@
     if (vizPane) vizPane.setAttribute('data-vizskin', vizSkin);
     try { localStorage.setItem('fin-dsp-viz-skin', vizSkin); } catch (e) {}
   }
-  function vizRenderLoop() {
-    if (!vizOn || !viz) return;
-    try { viz.render(); } catch (e) {}
-    vizRaf = requestAnimationFrame(vizRenderLoop);
+  /* ---- projectM (alternate visualizer, Koel's single-threaded wasm) ----
+     Koel's build is NOT threaded (no SharedArrayBuffer), so it runs on
+     GitHub Pages with no COOP/COEP headers — unlike the ford442 fork's
+     threaded builds, which need cross-origin isolation. The wrapper API
+     (koel/projectm-wasm, projectM v4.1.8): init(selector, w, h) creates a
+     WebGL2 context on the canvas; load_preset takes the .milk TEXT;
+     add_pcm takes mono float samples; render draws a frame. */
+  function pmLoadModule(cb) {
+    if (window.__finDspPmModule) { pmModule = window.__finDspPmModule; cb(true); return; }
+    if (pmModule) { cb(true); return; }
+    if (pmModuleState === 'ready') { cb(true); return; }
+    if (pmModuleState === 'failed') { cb(false); return; }
+    pmModuleQueue.push(cb);
+    if (pmModuleState === 'loading') return;
+    pmModuleState = 'loading';
+    function pmModuleFail() {
+      pmModuleState = 'failed';
+      var q = pmModuleQueue; pmModuleQueue = [];
+      q.forEach(function (f) { try { f(false); } catch (e) {} });
+    }
+    function pmStartModule() {
+      if (!window.KoelProjectM) { pmModuleFail(); return; }
+      try {
+        var p = window.KoelProjectM({
+          locateFile: function (path) { return PM_WASM_DIR + path; }
+        });
+        p.then(function (mod) {
+          pmModule = mod;
+          window.__finDspPmModule = mod; /* wasm runtime survives pjax */
+          /* cwrap IS exported; ccall is NOT — wrap once here. */
+          pmInitFn = mod.cwrap('koel_projectm_init', 'number', ['string', 'number', 'number']);
+          pmLoadPresetFn = mod.cwrap('koel_projectm_load_preset', null, ['string']);
+          pmResizeFn = mod.cwrap('koel_projectm_resize', null, ['number', 'number']);
+          pmDestroyFn = mod.cwrap('koel_projectm_destroy', null, []);
+          pmModuleState = 'ready';
+          var q = pmModuleQueue; pmModuleQueue = [];
+          q.forEach(function (f) { try { f(true); } catch (e) {} });
+        }, function () { pmModuleFail(); });
+      } catch (e) { pmModuleFail(); }
+    }
+    if (!window.KoelProjectM) {
+      var s = document.createElement('script');
+      s.src = PM_JS;
+      s.onload = pmStartModule;
+      s.onerror = pmModuleFail;
+      document.head.appendChild(s);
+    } else {
+      pmStartModule();
+    }
   }
-  function vizEnable() {
-    if (vizOn) return;
+  function pmLoadIndex(cb) {
+    if (pmIndexState === 'ready') { cb(true); return; }
+    if (pmIndexState === 'failed') { cb(false); return; }
+    pmIndexQueue.push(cb);
+    if (pmIndexState === 'loading') return;
+    pmIndexState = 'loading';
+    fetch(MILK_BASE + 'milk-index.json').then(function (r) {
+      if (!r.ok) throw new Error('milk index HTTP ' + r.status);
+      return r.json();
+    }).then(function (idx) {
+      if (!idx || !Array.isArray(idx.presets) || !idx.presets.length) throw new Error('bad milk index');
+      pmNames = idx.presets;
+      pmIndexState = 'ready';
+      var q = pmIndexQueue; pmIndexQueue = [];
+      q.forEach(function (f) { try { f(true); } catch (e) {} });
+    }).catch(function () {
+      pmIndexState = 'failed';
+      var q = pmIndexQueue; pmIndexQueue = [];
+      q.forEach(function (f) { try { f(false); } catch (e) {} });
+    });
+  }
+  function pmVizError(msg) {
+    if (vizPresetEl) vizPresetEl.textContent = msg;
+    if (vizBtn) vizBtn.classList.remove('is-active');
+  }
+  function pmAttachAudio() {
+    if (!pmInited) return;
+    var ctx = E.getContext();
+    var node = E.getAudioNode();
+    if (!ctx || !node) return;
+    if (!pmAnalyser) {
+      pmAnalyser = ctx.createAnalyser();
+      pmAnalyser.fftSize = 2048;
+      pmAnData = new Float32Array(pmAnalyser.fftSize);
+    }
+    if (node === pmAnNode) return;
+    try {
+      if (pmAnNode) pmAnNode.disconnect(pmAnalyser);
+      node.connect(pmAnalyser);
+      pmAnNode = node;
+    } catch (e) {}
+  }
+  function pmLoadPreset(idx) {
+    if (!pmNames.length || !pmModule || !pmInited) return;
+    pmIdx = ((idx % pmNames.length) + pmNames.length) % pmNames.length;
+    var p = pmNames[pmIdx];
+    var myIdx = pmIdx;
+    if (vizPresetEl) vizPresetEl.textContent = p.name;
+    var cached = pmPresetCache[p.file];
+    if (cached) {
+      try { if (pmLoadPresetFn) pmLoadPresetFn(cached); } catch (e) {}
+      return;
+    }
+    fetch(MILK_BASE + 'milk/' + p.file).then(function (r) {
+      if (!r.ok) throw new Error('milk HTTP ' + r.status);
+      return r.text();
+    }).then(function (text) {
+      pmPresetCache[p.file] = text;
+      if (pmIdx !== myIdx) return; /* user moved on already */
+      try { if (pmLoadPresetFn) pmLoadPresetFn(text); } catch (e) {}
+    }).catch(function () {
+      if (pmIdx === myIdx && vizPresetEl) vizPresetEl.textContent = p.name + ' — could not load';
+    });
+  }
+  function pmRandomIdx(except) {
+    if (!pmNames.length) return -1;
+    if (pmNames.length === 1) return 0;
+    var n;
+    do { n = Math.floor(Math.random() * pmNames.length); } while (n === except);
+    return n;
+  }
+  function pmNextPreset() {
+    if (!pmInited) return;
+    if (vizShuffle) {
+      var n = pmRandomIdx(pmIdx);
+      if (n !== -1) pmLoadPreset(n);
+    } else {
+      pmLoadPreset(pmIdx + 1);
+    }
+  }
+  function pmPrevPreset() { if (pmInited) pmLoadPreset(pmIdx - 1); }
+  function pmRandomPreset() {
+    if (!pmInited) return;
+    var n = pmRandomIdx(pmIdx);
+    if (n !== -1) pmLoadPreset(n);
+  }
+  function pmRenderLoop() {
+    if (!vizOn || pmEngine !== 'projectm' || !pmInited || !pmModule) return;
+    try {
+      if (pmAnalyser && pmAnData) {
+        pmAnalyser.getFloatTimeDomainData(pmAnData);
+        if (!pmPcmBuf || pmPcmBufLen < pmAnData.length) {
+          if (pmPcmBuf) { try { pmModule._free(pmPcmBuf); } catch (e) {} }
+          pmPcmBuf = pmModule._malloc(pmAnData.length * 4);
+          pmPcmBufLen = pmAnData.length;
+        }
+        pmModule.HEAPF32.set(pmAnData, pmPcmBuf >> 2);
+        pmModule._koel_projectm_add_pcm(pmPcmBuf, pmAnData.length);
+      }
+      pmModule._koel_projectm_render();
+    } catch (e) {}
+    pmRaf = requestAnimationFrame(pmRenderLoop);
+  }
+  function pmStart() {
+    if (!pmModule || !pmNames.length || !pmCanvas) return;
+    try {
+      var w = (pmCanvas.clientWidth) || 640;
+      var h = Math.round(w * 9 / 16) || 360;
+      pmCanvas.width = w;
+      pmCanvas.height = h;
+      if (!pmInited) {
+        var rc = pmInitFn ? pmInitFn('#modPmCanvas', w, h) : -1;
+        if (rc !== 0) { pmVizError('projectM could not start WebGL on this canvas.'); return; }
+        pmInited = true;
+      } else {
+        try { if (pmResizeFn) pmResizeFn(w, h); } catch (e) {}
+      }
+      vizOn = true;
+      pmAttachAudio();
+      var startIdx = pmIdx >= 0 ? pmIdx : Math.floor(Math.random() * pmNames.length);
+      pmLoadPreset(startIdx);
+      pmRenderLoop();
+    } catch (e) {
+      pmVizError('projectM could not start in this browser.');
+    }
+  }
+  function pmEnable() {
     E.wakeAudio(function (ok) {
       var ctx = E.getContext();
       if (!ok || !ctx) {
@@ -578,6 +792,85 @@
       }
       if (vizPane) vizPane.hidden = false;
       if (vizBtn) vizBtn.classList.add('is-active');
+      if (vizCanvas) vizCanvas.hidden = true;
+      if (pmCanvas) pmCanvas.hidden = false;
+      pmUpdateSearchState();
+      var modOk = false, idxOk = false, done = false;
+      function maybeStart() {
+        if (done || !modOk || !idxOk) return;
+        done = true;
+        pmStart();
+      }
+      pmLoadModule(function (ok) { modOk = ok; if (!ok) pmVizError('projectM could not load in this browser.'); maybeStart(); });
+      pmLoadIndex(function (ok) { idxOk = ok; if (!ok) pmVizError('The projectM preset list could not load.'); maybeStart(); });
+    });
+  }
+  function pmDestroy() {
+    if (pmRaf) { cancelAnimationFrame(pmRaf); pmRaf = 0; }
+    if (pmInited && pmModule) {
+      try { if (pmDestroyFn) pmDestroyFn(); } catch (e) {}
+      pmInited = false;
+    }
+    if (pmPcmBuf && pmModule) {
+      try { pmModule._free(pmPcmBuf); } catch (e) {}
+      pmPcmBuf = 0;
+      pmPcmBufLen = 0;
+    }
+  }
+  function pmSetEngine(name) {
+    if (name !== 'butterchurn' && name !== 'projectm') return;
+    if (name === pmEngine) return;
+    pmEngine = name;
+    try { localStorage.setItem('fin-dsp-viz-engine', name); } catch (e) {}
+    if (vizEngineEl) vizEngineEl.value = name;
+    pmUpdateSearchState();
+    if (!vizOn) return; /* just records the preference */
+    /* Switch live: stop the current engine, start the other. */
+    if (vizRaf) { cancelAnimationFrame(vizRaf); vizRaf = 0; }
+    pmDestroy();
+    if (name === 'projectm') {
+      if (vizCanvas) vizCanvas.hidden = true;
+      if (pmCanvas) pmCanvas.hidden = false;
+      pmEnable();
+    } else {
+      if (pmCanvas) pmCanvas.hidden = true;
+      if (vizCanvas) vizCanvas.hidden = false;
+      vizStartButterchurn();
+    }
+  }
+  function pmUpdateSearchState() {
+    if (!vizSearchEl) return;
+    var isPm = pmEngine === 'projectm';
+    vizSearchEl.disabled = isPm;
+    if (isPm) {
+      vizSearchEl.placeholder = 'Search is Butterchurn-only';
+      vizSearchClose();
+    } else {
+      vizUpdateSearchPlaceholder();
+    }
+  }
+  function vizRenderLoop() {
+    if (!vizOn || !viz) return;
+    try { viz.render(); } catch (e) {}
+    vizRaf = requestAnimationFrame(vizRenderLoop);
+  }
+  function vizEnable() {
+    if (vizOn) return;
+    if (pmEngine === 'projectm') { pmEnable(); return; }
+    vizStartButterchurn();
+  }
+  function vizStartButterchurn() {
+    E.wakeAudio(function (ok) {
+      var ctx = E.getContext();
+      if (!ok || !ctx) {
+        if (vizPane) vizPane.hidden = false;
+        if (vizPresetEl) vizPresetEl.textContent = 'Visuals need audio — press play first.';
+        return;
+      }
+      if (vizPane) vizPane.hidden = false;
+      if (vizBtn) vizBtn.classList.add('is-active');
+      if (pmCanvas) pmCanvas.hidden = true;
+      if (vizCanvas) vizCanvas.hidden = false;
       E.viz.loadScripts(function (ok2) {
         var lib = E.viz.lib();
         if (!ok2 || !lib || !lib.createVisualizer) {
@@ -602,6 +895,11 @@
             viz = null;
             return;
           }
+        } else {
+          /* Reopen on the butterchurn preset already showing (e.g. after
+             switching back from projectM), so the name line matches the
+             canvas instead of keeping the projectM preset name. */
+          vizLoadPreset(E.viz.getIdx(), 0);
         }
         vizOn = true;
         vizUpdateSearchPlaceholder();
@@ -613,6 +911,7 @@
   function vizDisable() {
     vizOn = false;
     if (vizRaf) { cancelAnimationFrame(vizRaf); vizRaf = 0; }
+    pmDestroy();
     if (vizPane) vizPane.hidden = true;
     if (vizBtn) vizBtn.classList.remove('is-active');
   }
@@ -623,6 +922,7 @@
     if (vizNextBtn) vizNextBtn.addEventListener('click', vizNextPreset);
     if (vizPrevBtn) vizPrevBtn.addEventListener('click', vizPrevPreset);
     if (vizRandomBtn) vizRandomBtn.addEventListener('click', vizRandomPreset);
+    if (vizEngineEl) vizEngineEl.addEventListener('change', function (e) { pmSetEngine(e.target.value); });
     if (vizSearchEl) {
       vizSearchEl.addEventListener('input', vizSearchUpdate);
       vizSearchEl.addEventListener('focus', function () { vizUpdateSearchPlaceholder(); if (vizSearchEl.value) vizSearchUpdate(); });
@@ -660,6 +960,10 @@
       }
       var savedSkin = localStorage.getItem('fin-dsp-viz-skin');
       if (savedSkin && vizSkinEl) { vizSkinEl.value = savedSkin; vizApplySkin(savedSkin); }
+      var savedEngine = localStorage.getItem('fin-dsp-viz-engine');
+      if (savedEngine === 'projectm' || savedEngine === 'butterchurn') pmEngine = savedEngine;
+      if (vizEngineEl) vizEngineEl.value = pmEngine;
+      pmUpdateSearchState();
     } catch (e) {}
     if (vizFullBtn) vizFullBtn.addEventListener('click', function () {
       if (!vizPane) return;
@@ -701,6 +1005,7 @@
       updateFavBtn();
       renderDetails();
       vizAttachAudio();
+      pmAttachAudio();
     }));
     unsubs.push(E.on('track-change', function () { highlightCurrent(); }));
     unsubs.push(E.on('status', function (d) { if (statusEl) statusEl.textContent = d.text; }));
@@ -710,6 +1015,7 @@
        never show different presets. */
     unsubs.push(E.on('preset', function (d) {
       if (!vizOn || !viz || !d || !d.name) return;
+      if (pmEngine === 'projectm') return; /* projectM has its own presets */
       if (vizPresetEl && vizPresetEl.textContent === d.name) return; /* already showing it */
       try {
         viz.loadPreset(window.BUTTERCHURN_PRESETS[d.name], 2);

@@ -365,9 +365,9 @@
           if (!ok) { setStatus('Could not load the libopenmpt engine.'); loadFailed(); return; }
           lastTrack = { title: trackLabel(t), info: 'Format: ' + t.ext.toUpperCase() + ' · Engine: libopenmpt (WASM)', format: t.ext, engine: 'openmpt' };
           emit('track', lastTrack);
+          stopAll('manual');   // stop the old engine BEFORE loadBuffer creates the new module — otherwise stopAll inside onReady destroys the new modulePtr
           window.OpenMPT.loadBuffer(buf, function (info) {
             if (gen !== loadGen) return;
-            stopAll('manual');
             engine = 'openmpt';
             stopReason = '';
             lastTrack = {
@@ -839,8 +839,12 @@
         var names = vizNames();
         if (names.length) {
           var idx = vizPresetIdx >= 0 ? vizPresetIdx : Math.floor(Math.random() * names.length);
-          vizPresetIdx = idx; /* remember what is actually showing, so Next advances from here */
-          stripViz.loadPreset(window.BUTTERCHURN_PRESETS[names[idx]], 0);
+          /* Route through vizSetPreset, NOT a direct loadPreset: the random
+             starting preset is usually a library shard that hasn't loaded
+             yet, and loadPreset(undefined) corrupts butterchurn so every
+             later preset change throws. vizSetPreset fetches the shard and
+             applies it when it arrives. */
+          vizSetPreset(idx, 0);
         }
         var node = getAudioNode();
         if (node && node !== stripVizNode) {
