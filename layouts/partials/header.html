@@ -13,12 +13,12 @@
 
     <div class="mod-strip" id="modStrip" data-strip-mode="off" data-strip-scale="half">
       <style>
-        .mod-strip{background:#0a0b0e;border-bottom:1px solid #000;cursor:pointer;}
+        .mod-strip{background:#0a0b0e;border-bottom:1px solid #000;cursor:pointer;padding:0;margin:0;}
         /* Top player visual: width always spans the site (WIDTH setting);
            SCALE adjusts the VERTICAL only, height from width via
            aspect-ratio (CTPCEA-style). Narrow / Half in-page;
-           Full = FULLSCREEN. */
-        .mod-strip canvas{display:none;width:100%;height:auto;background:#000;}
+           Full = FULLSCREEN. No padding around the display area. */
+        .mod-strip canvas{display:none;width:100%;height:auto;background:#000;margin:0;padding:0;}
         #modStrip[data-strip-scale="narrow"] canvas{aspect-ratio:64/9;}
         #modStrip[data-strip-scale="half"] canvas{aspect-ratio:32/9;}
         #modStrip:fullscreen{display:flex;flex-direction:column;background:#000;}
@@ -32,12 +32,21 @@
         #modStripTitle{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#e8ecf1;}
         #modStripMode{color:#8cff9e;white-space:nowrap;}
         .mod-strip-btn{background:linear-gradient(#3c414d,#262932);border:1px solid #000;color:#e8ecf1;border-radius:3px;padding:3px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+        /* Preset controls on the lower bar — only in Visualizer mode. */
+        .mod-strip-vizctl{display:none;align-items:center;gap:6px;flex:none;}
+        .mod-strip[data-strip-mode="viz"] .mod-strip-vizctl{display:inline-flex;}
+        .mod-strip-preset{color:#8cff9e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;}
       </style>
       <canvas id="modStripCanvas" width="640" height="96"></canvas>
       <canvas id="modStripAnCanvas" width="640" height="96"></canvas>
       <div class="mod-strip-bar">
         <span class="mod-strip-dot"></span>
         <span id="modStripTitle">MOD Radio — nothing playing yet.</span>
+        <span class="mod-strip-vizctl">
+          <button type="button" class="mod-strip-btn" id="modStripVizPrev" title="Previous preset">⏮</button>
+          <button type="button" class="mod-strip-btn" id="modStripVizRandom" title="Random preset">RND</button>
+          <span id="modStripPreset" class="mod-strip-preset"></span>
+        </span>
         <span id="modStripMode">Visuals: Off</span>
         <button type="button" class="mod-strip-btn" id="modStripPlay" title="Play / pause">▶</button>
         <button type="button" class="mod-strip-btn" id="modStripNext" title="Next track">⏭</button>

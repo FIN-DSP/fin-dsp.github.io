@@ -761,6 +761,7 @@
     if (!names.length) return null;
     vizPresetIdx = ((idx % names.length) + names.length) % names.length;
     var name = names[vizPresetIdx];
+    if (stripPresetEl) stripPresetEl.textContent = name;
     var myIdx = vizPresetIdx;
     var preset = window.BUTTERCHURN_PRESETS ? window.BUTTERCHURN_PRESETS[name] : null;
     if (preset) {
@@ -797,6 +798,9 @@
   var stripPlayBtn = document.getElementById('modStripPlay');
   var stripNextBtn = document.getElementById('modStripNext');
   var stripScaleBtn = document.getElementById('stripScaleToggle');
+  var stripVizPrevBtn = document.getElementById('modStripVizPrev');
+  var stripVizRandomBtn = document.getElementById('modStripVizRandom');
+  var stripPresetEl = document.getElementById('modStripPreset');
   var stripMode = 'off'; /* 'off' | 'viz' | 'analyzer' — click cycles */
   var stripViz = null;
   var stripVizNode = null;
@@ -1038,6 +1042,22 @@
        next preset; otherwise it skips to the next track. */
     if (stripMode === 'viz') vizSetPreset(vizPresetIdx + 1);
     else nextTrack();
+  });
+  /* Lower-bar preset controls (Visualizer mode only): previous preset and
+     random preset. The forward arrow above already does next preset. */
+  if (stripVizPrevBtn) stripVizPrevBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    vizSetPreset(vizPresetIdx - 1);
+  });
+  if (stripVizRandomBtn) stripVizRandomBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var names = vizNames();
+    if (!names.length) return;
+    var n = vizPresetIdx;
+    if (names.length > 1) {
+      do { n = Math.floor(Math.random() * names.length); } while (n === vizPresetIdx);
+    }
+    vizSetPreset(n);
   });
   /* SCALE button (left of WIDTH in the nav): cycles Narrow -> Half -> Full (fullscreen) -> Narrow. */
   if (stripScaleBtn) stripScaleBtn.addEventListener('click', function () {
