@@ -36,6 +36,8 @@
         .mod-strip-vizctl{display:none;align-items:center;gap:6px;flex:none;}
         .mod-strip[data-strip-mode="viz"] .mod-strip-vizctl{display:inline-flex;}
         .mod-strip-preset{color:#8cff9e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;}
+        .mod-strip-vizsearch{background:#0a0b0e;border:1px solid #555;color:#e8ecf1;border-radius:3px;padding:3px 6px;font:inherit;font-size:12px;width:150px;}
+        .mod-strip-btn.on{background:linear-gradient(#2f6b3a,#1e4a26);border-color:#39d353;color:#c8ffd2;}
       </style>
       <canvas id="modStripCanvas" width="640" height="96"></canvas>
       <canvas id="modStripAnCanvas" width="640" height="96"></canvas>
@@ -46,6 +48,10 @@
           <button type="button" class="mod-strip-btn" id="modStripVizPrev" title="Previous preset">⏮</button>
           <button type="button" class="mod-strip-btn" id="modStripVizRandom" title="Random preset">RND</button>
           <span id="modStripPreset" class="mod-strip-preset"></span>
+          <input type="search" class="mod-strip-vizsearch" id="modStripVizSearchInput" placeholder="Search presets…" aria-label="Search visual presets" autocomplete="off" hidden>
+          <button type="button" class="mod-strip-btn" id="modStripVizSearch" title="Search presets">SEARCH</button>
+          <button type="button" class="mod-strip-btn" id="modStripVizFav" title="Add current preset to favorites">☆</button>
+          <button type="button" class="mod-strip-btn" id="modStripVizFavs" title="Cycle favorites only">FAVS</button>
         </span>
         <span id="modStripMode">Visuals: Off</span>
         <button type="button" class="mod-strip-btn" id="modStripPlay" title="Play / pause">▶</button>

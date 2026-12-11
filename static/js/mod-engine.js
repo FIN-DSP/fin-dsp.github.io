@@ -762,6 +762,7 @@
     vizPresetIdx = ((idx % names.length) + names.length) % names.length;
     var name = names[vizPresetIdx];
     if (stripPresetEl) stripPresetEl.textContent = name;
+    stripFavUpdateUI();
     var myIdx = vizPresetIdx;
     var preset = window.BUTTERCHURN_PRESETS ? window.BUTTERCHURN_PRESETS[name] : null;
     if (preset) {
@@ -801,6 +802,77 @@
   var stripVizPrevBtn = document.getElementById('modStripVizPrev');
   var stripVizRandomBtn = document.getElementById('modStripVizRandom');
   var stripPresetEl = document.getElementById('modStripPreset');
+  var stripVizSearchBtn = document.getElementById('modStripVizSearch');
+  var stripVizSearchInput = document.getElementById('modStripVizSearchInput');
+  var stripVizFavBtn = document.getElementById('modStripVizFav');
+  var stripVizFavsBtn = document.getElementById('modStripVizFavs');
+  /* ---- preset favorites: a stored sequence (cue) of up to 20 presets.
+     The old MilkDrop shuffle kept shifting the mood to presets he did not
+     like, and there was no stored sequence. Favorites fix that: mark the
+     presets you like, then FAVS runs through just those, in order. ---- */
+  var stripFavKey = 'fin-dsp-viz-preset-favorites';
+  var stripFavMax = 20;
+  var stripFavList = [];
+  var stripFavOnly = false;
+  try {
+    var rawFav = localStorage.getItem(stripFavKey);
+    if (rawFav) { var parsed = JSON.parse(rawFav); if (Array.isArray(parsed)) stripFavList = parsed.slice(0, stripFavMax); }
+    stripFavOnly = localStorage.getItem('fin-dsp-viz-preset-favsonly') === '1';
+  } catch (e) {}
+  function stripFavSave() {
+    try { localStorage.setItem(stripFavKey, JSON.stringify(stripFavList)); } catch (e) {}
+    try { localStorage.setItem('fin-dsp-viz-preset-favsonly', stripFavOnly ? '1' : '0'); } catch (e) {}
+  }
+  function stripFavHas(name) { return stripFavList.indexOf(name) !== -1; }
+  function stripFavUpdateUI() {
+    var names = vizNames();
+    var cur = (vizPresetIdx >= 0 && vizPresetIdx < names.length) ? names[vizPresetIdx] : '';
+    if (stripVizFavBtn) {
+      stripVizFavBtn.textContent = cur && stripFavHas(cur) ? '★' : '☆';
+      stripVizFavBtn.title = cur && stripFavHas(cur) ? 'Remove current preset from favorites' : 'Add current preset to favorites';
+    }
+    if (stripVizFavsBtn) {
+      stripVizFavsBtn.textContent = stripFavList.length ? 'FAVS ' + stripFavList.length : 'FAVS';
+      stripVizFavsBtn.classList.toggle('on', stripFavOnly);
+      stripVizFavsBtn.title = stripFavOnly ? 'Favorites only — ON (tap to run all presets)' : 'Cycle favorites only (' + stripFavList.length + ' saved)';
+    }
+  }
+  function stripFavToggle() {
+    var names = vizNames();
+    var cur = (vizPresetIdx >= 0 && vizPresetIdx < names.length) ? names[vizPresetIdx] : '';
+    if (!cur) return;
+    var i = stripFavList.indexOf(cur);
+    if (i !== -1) stripFavList.splice(i, 1);
+    else {
+      stripFavList.push(cur);
+      while (stripFavList.length > stripFavMax) stripFavList.shift();
+    }
+    stripFavSave();
+    stripFavUpdateUI();
+  }
+  /* Next/previous favorite in the stored sequence (wraps). Returns the
+     full-list index, or -1 when there are no favorites. */
+  function stripFavStep(dir) {
+    if (!stripFavList.length) return -1;
+    var names = vizNames();
+    var cur = (vizPresetIdx >= 0 && vizPresetIdx < names.length) ? names[vizPresetIdx] : '';
+    var pos = stripFavList.indexOf(cur);
+    var next;
+    if (pos === -1) next = dir > 0 ? 0 : stripFavList.length - 1;
+    else next = (pos + dir + stripFavList.length) % stripFavList.length;
+    var idx = names.indexOf(stripFavList[next]);
+    return idx === -1 ? -1 : idx;
+  }
+  function stripFavRandom() {
+    if (!stripFavList.length) return -1;
+    var names = vizNames();
+    var cur = (vizPresetIdx >= 0 && vizPresetIdx < names.length) ? names[vizPresetIdx] : '';
+    var pool = stripFavList.filter(function (n) { return n !== cur; });
+    if (!pool.length) pool = stripFavList.slice();
+    var name = pool[Math.floor(Math.random() * pool.length)];
+    var idx = names.indexOf(name);
+    return idx === -1 ? -1 : idx;
+  }
   var stripMode = 'off'; /* 'off' | 'viz' | 'analyzer' — click cycles */
   var stripViz = null;
   var stripVizNode = null;
@@ -1039,8 +1111,12 @@
   if (stripNextBtn) stripNextBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     /* In Visualizer mode the forward arrow moves the visualizer to the
-       next preset; otherwise it skips to the next track. */
-    if (stripMode === 'viz') vizSetPreset(vizPresetIdx + 1);
+       next preset (favorites only when FAVS is on); otherwise it skips
+       to the next track. */
+    if (stripMode === 'viz') {
+      if (stripFavOnly) { var fi = stripFavStep(1); if (fi !== -1) vizSetPreset(fi); }
+      else vizSetPreset(vizPresetIdx + 1);
+    }
     else nextTrack();
   });
   /* Lower-bar preset controls (Visualizer mode only): previous preset and
@@ -1050,11 +1126,13 @@
   if (stripVizPrevBtn) stripVizPrevBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     if (stripMode !== 'viz' || !stripViz) return;
-    vizSetPreset(vizPresetIdx - 1);
+    if (stripFavOnly) { var fi = stripFavStep(-1); if (fi !== -1) vizSetPreset(fi); }
+    else vizSetPreset(vizPresetIdx - 1);
   });
   if (stripVizRandomBtn) stripVizRandomBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     if (stripMode !== 'viz' || !stripViz) return;
+    if (stripFavOnly) { var fr = stripFavRandom(); if (fr !== -1) vizSetPreset(fr); return; }
     var names = vizNames();
     if (!names.length) return;
     /* Prefer a preset already loaded in memory so the switch is instant
@@ -1074,6 +1152,67 @@
     }
     vizSetPreset(n);
   });
+  /* SEARCH: show a small search box in the lower bar; type to filter
+     presets, Enter jumps to the best match, Esc closes it. */
+  var stripSearchMatches = [];
+  function stripSearchClose() {
+    if (stripVizSearchInput) { stripVizSearchInput.hidden = true; stripVizSearchInput.value = ''; }
+    if (stripPresetEl) {
+      var names = vizNames();
+      stripPresetEl.textContent = (vizPresetIdx >= 0 && vizPresetIdx < names.length) ? names[vizPresetIdx] : '';
+    }
+  }
+  if (stripVizSearchBtn) stripVizSearchBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (stripMode !== 'viz') return;
+    if (!stripVizSearchInput) return;
+    if (stripVizSearchInput.hidden) {
+      stripVizSearchInput.hidden = false;
+      stripVizSearchInput.focus();
+      stripVizSearchInput.select();
+    } else {
+      stripSearchClose();
+    }
+  });
+  if (stripVizSearchInput) {
+    stripVizSearchInput.addEventListener('click', function (e) { e.stopPropagation(); });
+    stripVizSearchInput.addEventListener('input', function () {
+      var q = stripVizSearchInput.value.trim().toLowerCase();
+      var names = vizNames();
+      if (!q) { stripSearchMatches = []; if (stripPresetEl) stripPresetEl.textContent = (vizPresetIdx >= 0 && vizPresetIdx < names.length) ? names[vizPresetIdx] : ''; return; }
+      stripSearchMatches = names.filter(function (n) { return n.toLowerCase().indexOf(q) !== -1; });
+      if (stripPresetEl) stripPresetEl.textContent = stripSearchMatches.length ? stripSearchMatches.length + ' match' + (stripSearchMatches.length === 1 ? '' : 'es') + ' — ' + stripSearchMatches[0] : 'No match';
+    });
+    stripVizSearchInput.addEventListener('keydown', function (e) {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        if (stripSearchMatches.length) {
+          var names = vizNames();
+          var idx = names.indexOf(stripSearchMatches[0]);
+          if (idx !== -1) vizSetPreset(idx);
+        }
+        stripSearchClose();
+      } else if (e.key === 'Escape') {
+        stripSearchClose();
+      }
+    });
+  }
+  /* FAV: star the current preset into the favorites cue (max 20).
+     FAVS: run through favorites only, in order — no mood-shifting. */
+  if (stripVizFavBtn) stripVizFavBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (stripMode !== 'viz' || !stripViz) return;
+    stripFavToggle();
+  });
+  if (stripVizFavsBtn) stripVizFavsBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (stripMode !== 'viz') return;
+    if (!stripFavList.length) return;
+    stripFavOnly = !stripFavOnly;
+    stripFavSave();
+    stripFavUpdateUI();
+  });
+  stripFavUpdateUI();
   /* SCALE button (left of WIDTH in the nav): cycles Narrow -> Half -> Full (fullscreen) -> Narrow. */
   if (stripScaleBtn) stripScaleBtn.addEventListener('click', function () {
     var i = stripScaleOrder.indexOf(stripScale);
