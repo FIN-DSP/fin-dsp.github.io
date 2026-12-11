@@ -1,4 +1,6 @@
 <script src="/js/main.js" defer></script>
+<script src="/js/mod-engine.js" defer></script>
+<script src="/js/mod-pjax.js" defer></script>
 <script src="/js/hero.js" defer></script>
 <script src="/js/ctp-music.js" defer></script>
 <script src="/js/sites-rotator.js" defer></script>
@@ -19,13 +21,9 @@
 <script src="/js/freesound.js" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/mod-player.html" }}
-<script src="/assets/js/modplayer/utils.js" defer></script>
-<script src="/assets/js/modplayer/pt.js" defer></script>
-<script src="/assets/js/modplayer/st3.js" defer></script>
-<script src="/assets/js/modplayer/ft2.js" defer></script>
-<script src="/assets/js/modplayer/player.js" defer></script>
-<script src="/js/openmpt-player.js" defer></script>
 <script src="/js/mod-player.js" defer></script>
+<script src="/assets/js/jszip/jszip.min.js" defer></script>
+<script src="/js/winamp-skin.js" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/music-search.html" }}
 <script src="/js/music-search.js" defer></script>

@@ -7,41 +7,128 @@ url: "/mod-player.html"
 <section class="module" id="mod-player" aria-label="Mod player">
           <div class="module-title">Mod Player</div>
           <div class="module-body">
-            <p>Pick a track below and it plays — nothing to load first, just like Winamp: click a name in the library, or hit Play and the first track starts. Two engines: the built-in player handles .MOD, .S3M and .XM; libopenmpt (WASM, vendored on this site) handles .IT, .STM, .669, .ULT, .FAR, .MDL, .DMF, .DBM, .AMF, .MED, .MTM, .OKT and .MPTM. You can also drop your own file at the bottom of the page — local files play locally in your browser, nothing is uploaded.</p>
             <style>
-              #modTree ul.mod-tree-list{list-style:none;margin:4px 0;padding-left:18px;}
+              /* FIN-DSP MOD Radio — Winamp / QMMP style player skin.
+                 An homage in style only: dark media-player chrome, green
+                 LCD display, beveled transport. No Winamp artwork or logo.
+                 The player window keeps its own dark panel colors in every
+                 site theme; text and links elsewhere use theme variables. */
+              .mp-window{background:#17181d;border:1px solid #000;box-shadow:0 0 0 1px #3a3d44,0 4px 14px rgba(0,0,0,.45);border-radius:4px;overflow:hidden;margin-bottom:12px;}
+              .mp-titlebar{display:flex;align-items:center;gap:8px;background:linear-gradient(#3a3f4a,#23262d);color:#e8ecf1;font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 10px;text-transform:uppercase;}
+              .mp-titlebar .mp-dot{width:9px;height:9px;border-radius:50%;background:#39d353;box-shadow:0 0 6px #39d353;flex:none;}
+              .mp-titlebar .mp-ver{margin-left:auto;font-weight:400;color:#9aa3b2;letter-spacing:0;font-size:11px;text-transform:none;}
+              .mp-display{padding:10px;background:#101116;}
+              .mp-lcd{background:#070a07;border:1px solid #000;box-shadow:inset 0 0 0 1px #23262b;border-radius:3px;padding:8px 10px;color:#7dff9b;font-family:ui-monospace,Menlo,Consolas,monospace;}
+              .mp-lcd-title{overflow:hidden;white-space:nowrap;font-size:17px;font-weight:700;color:#8cff9e;}
+              .mp-lcd-title span{display:inline-block;white-space:nowrap;}
+              .mp-lcd-title.scrolling span{animation:mp-scroll 12s linear infinite;}
+              @keyframes mp-scroll{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(-100%)}}
+              @media (prefers-reduced-motion:reduce){.mp-lcd-title.scrolling span{animation:none}}
+              .mp-lcd-row2{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#5fd97e;margin-top:4px;}
+              #modTime{cursor:pointer;color:#ffb000;font-weight:700;font-size:14px;white-space:nowrap;}
+              .mp-lcd-row3{font-size:11px;color:#4da95e;margin-top:2px;overflow-wrap:anywhere;}
+              .mp-vu{display:flex;gap:2px;align-items:flex-end;height:26px;margin:8px 0 0;}
+              .mp-vu-bar{background:linear-gradient(#7dff9b,#1fae4e);border-radius:1px 1px 0 0;}
+              .mp-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px;background:#1b1d22;border-top:1px solid #000;}
+              .mp-btn{background:linear-gradient(#3c414d,#262932);border:1px solid #000;box-shadow:0 1px 0 #4a505e inset,0 1px 2px rgba(0,0,0,.6);color:#e8ecf1;border-radius:3px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+              .mp-btn:hover{background:linear-gradient(#4a505e,#2e323c);}
+              .mp-btn:active{box-shadow:0 1px 3px rgba(0,0,0,.7) inset;transform:translateY(1px);}
+              .mp-btn.is-active{background:linear-gradient(#2f6b3a,#1d4d27);color:#b9ffcb;}
+              .mp-vol{display:flex;align-items:center;gap:6px;color:#c6ccd6;font-size:11px;font-weight:700;letter-spacing:.05em;margin-left:4px;}
+              .mp-vol input[type=range]{width:90px;accent-color:#39d353;}
+              .mp-toggle{color:#c6ccd6;font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;}
+              .mp-toggle input{accent-color:#39d353;}
+              .mp-vizpane{background:#101116;border:1px solid #000;box-shadow:0 0 0 1px #3a3d44;border-radius:4px;overflow:hidden;margin-bottom:12px;}
+              .mp-vizpane canvas{display:block;width:100%;height:auto;background:#000;}
+              .mp-vizbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#1b1d22;color:#c6ccd6;font-size:12px;}
+              #modVizPreset{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;color:#8cff9e;min-width:0;}
+              /* Narrow screens: the preset name gets its own row instead
+                 of being squeezed to a sliver between the buttons. */
+              @media (max-width:600px){#modVizPreset{flex:1 1 100%;}}
+              /* Visualizer skins — picked in the viz bar, independent of
+                 the site theme. "Site theme" is the default look above. */
+              .mp-vizskin{color:#c6ccd6;font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;}
+              .mp-vizskin select{background:#262932;color:#e8ecf1;border:1px solid #000;border-radius:3px;padding:4px 6px;font:inherit;font-size:12px;cursor:pointer;}
+              #modVizPane[data-vizskin="classic"]{box-shadow:0 0 0 1px #1fae4e;}
+              #modVizPane[data-vizskin="classic"] .mp-vizbar{background:#0a0f0a;}
+              #modVizPane[data-vizskin="classic"] #modVizPreset{color:#7dff9b;}
+              #modVizPane[data-vizskin="amber"]{box-shadow:0 0 0 1px #b97f10;}
+              #modVizPane[data-vizskin="amber"] .mp-vizbar{background:#171006;}
+              #modVizPane[data-vizskin="amber"] #modVizPreset{color:#ffb000;}
+              #modVizPane[data-vizskin="ice"]{box-shadow:0 0 0 1px #2b6f8f;}
+              #modVizPane[data-vizskin="ice"] .mp-vizbar{background:#0a1418;}
+              #modVizPane[data-vizskin="ice"] #modVizPreset{color:#7dcfff;}
+              .mp-skinbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#141519;border-top:1px solid #000;color:#c6ccd6;font-size:12px;}
+              .mp-skin-label{font-weight:700;letter-spacing:.05em;}
+              .mp-skinbar select{background:#262932;color:#e8ecf1;border:1px solid #000;border-radius:3px;padding:4px 6px;font:inherit;font-size:12px;cursor:pointer;max-width:220px;}
+              #modSkinName{color:#9aa3b2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;}
+              #modSkinPreview{width:96px;height:auto;border:1px solid #000;image-rendering:pixelated;}
+              /* Winamp skin — CSS vars set by winamp-skin.js on #mod-player. */
+              #mod-player.mp-skinned .mp-titlebar{background:var(--skin-title-bg);color:var(--skin-title-text);}
+              #mod-player.mp-skinned .mp-lcd{background:var(--skin-lcd-bg);color:var(--skin-lcd-text);}
+              #mod-player.mp-skinned .mp-lcd-title{color:var(--skin-lcd-text);}
+              #mod-player.mp-skinned .mp-lcd-row2{color:var(--skin-lcd-dim);}
+              #mod-player.mp-skinned .mp-lcd-row3{color:var(--skin-lcd-dim);}
+              #mod-player.mp-skinned .mp-vu-bar{background:linear-gradient(var(--skin-vu-lo),var(--skin-vu-hi));}
+              #mod-player.mp-skinned .mp-controls{background:var(--skin-ctrl-bg);}
+              #mod-player.mp-skinned .mp-btn.is-active{background:var(--skin-accent);}
+              #mod-player.mp-skinned .mod-file,#mod-player.mp-skinned .mod-queue-item{color:var(--skin-pl-text);}
+              #mod-player.mp-skinned .mod-file.is-active,#mod-player.mp-skinned .mod-queue-item.is-active{background:var(--skin-pl-selbg);color:var(--skin-pl-cur);}
+              .mp-playlist{background:#17181d;border:1px solid #000;box-shadow:0 0 0 1px #3a3d44;border-radius:4px;overflow:hidden;margin-bottom:12px;}
+              .mp-pl-titlebar{display:flex;gap:10px;background:linear-gradient(#3a3f4a,#23262d);color:#e8ecf1;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;}
+              .mp-pl-titlebar>span:first-child{flex:none;}
+              .mp-pl-titlebar .mp-pl-count{font-weight:400;color:#9aa3b2;text-transform:none;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+              #modTree,#modQueue{max-height:320px;overflow-y:auto;background:#101116;}
+              #modTree ul.mod-tree-list{list-style:none;margin:0;padding-left:18px;}
               #modTree>ul.mod-tree-list{padding-left:0;}
-              #modTree,#modQueue{max-height:320px;overflow-y:auto;border:1px solid var(--border-soft);}
-              .mod-folder,.mod-file,.mod-queue-item{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border-soft);padding:6px 4px;color:var(--link);cursor:pointer;font:inherit;}
-              .mod-folder{color:var(--text);font-weight:700;}
-              .mod-file:hover,.mod-queue-item:hover,.mod-folder:hover{background:var(--blue-wash);}
-              .mod-file.is-active,.mod-queue-item.is-active{background:var(--blue-wash);font-weight:700;}
-              .mod-dim{color:var(--muted);display:block;padding:6px 4px;}
-              .mod-queue-item .g{color:var(--muted);}
+              .mod-folder,.mod-file,.mod-queue-item{display:flex;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #23262b;padding:7px 8px;color:#c6ccd6;cursor:pointer;font:inherit;font-size:14px;gap:6px;align-items:baseline;}
+              .mod-folder{color:#e8ecf1;font-weight:700;}
+              .mod-file:hover,.mod-queue-item:hover,.mod-folder:hover{background:#1e2b22;}
+              .mod-file.is-active,.mod-queue-item.is-active{background:#12351c;color:#8cff9e;font-weight:700;}
+              .mod-dim{color:#666;display:block;padding:6px 8px;}
+              .mod-queue-item .qnum{color:#ffb000;flex:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;}
+              .mod-queue-item .qname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+              .mod-queue-item .g{color:#777;flex:none;font-size:12px;}
+              .mp-about{margin-top:4px;}
+              .mp-about summary{cursor:pointer;color:var(--link);font-size:14px;}
             </style>
-            <p class="art-note" id="modStatus">No module loaded.</p>
-            <p><b id="modTitle">—</b></p>
-            <p class="art-note" id="modInfo">Format: — · Channels: — · Patterns: — · Length: —</p>
-            <p class="art-note" id="modPos">Position: — · Row: —</p>
-            <div id="modVu" style="display:flex; gap:2px; align-items:flex-end; height:26px; margin:8px 0;"></div>
-            <div>
-              <button type="button" class="btn" id="modPrev" title="Previous track">⏮ Prev</button>
-              <button type="button" class="btn" id="modBack" title="Back — one pattern position on the built-in engine, 10 seconds on libopenmpt">⏪ Back</button>
-              <button type="button" class="btn" id="modPlay">Play</button>
-              <button type="button" class="btn" id="modPause">Pause</button>
-              <button type="button" class="btn" id="modFwd" title="Forward — one pattern position on the built-in engine, 10 seconds on libopenmpt">Fwd ⏩</button>
-              <button type="button" class="btn" id="modNext" title="Next track">Next ⏭</button>
-              <button type="button" class="btn" id="modStop">Stop</button>
-              <label style="margin-left:10px; font-size:14px;"><input type="checkbox" id="modShuffle" /> Shuffle</label>
-              <label style="margin-left:10px; font-size:14px;"><input type="checkbox" id="modRepeat" /> Repeat</label>
+            <div class="mp-window">
+              <div class="mp-titlebar"><span class="mp-dot"></span><span>FIN-DSP MOD Radio</span><span class="mp-ver">MOD Radio · Web Audio</span></div>
+              <div class="mp-display">
+                <div class="mp-lcd">
+                  <div class="mp-lcd-title" id="modTitleWrap"><span id="modTitle">—</span></div>
+                  <div class="mp-lcd-row2"><span id="modStatus">No module loaded.</span><span id="modTime" title="Click to toggle elapsed / remaining">0:00</span></div>
+                  <div class="mp-lcd-row3"><span id="modInfo">Format: — · Channels: — · Patterns: — · Length: —</span></div>
+                  <div class="mp-lcd-row3"><span id="modPos">Position: — · Row: —</span></div>
+                </div>
+                <div class="mp-vu" id="modVu"></div>
+              </div>
+              <div class="mp-controls">
+                <button type="button" class="mp-btn" id="modPrev" title="Previous track">⏮ Prev</button>
+                <button type="button" class="mp-btn" id="modBack" title="Back — one pattern position on the built-in engine, 10 seconds on libopenmpt">⏪ Back</button>
+                <button type="button" class="mp-btn" id="modPlay">▶ Play</button>
+                <button type="button" class="mp-btn" id="modPause">⏸ Pause</button>
+                <button type="button" class="mp-btn" id="modStop">⏹ Stop</button>
+                <button type="button" class="mp-btn" id="modFwd" title="Forward — one pattern position on the built-in engine, 10 seconds on libopenmpt">Fwd ⏩</button>
+                <button type="button" class="mp-btn" id="modNext" title="Next track">Next ⏭</button>
+                <button type="button" class="mp-btn" id="modVizBtn" title="Toggle MilkDrop-style visuals">✦ Visual</button>
+                <label class="mp-vol">VOL <input type="range" id="modVol" min="0" max="100" value="80" aria-label="Volume"></label>
+                <label class="mp-toggle"><input type="checkbox" id="modShuffle"> Shuffle</label>
+                <label class="mp-toggle"><input type="checkbox" id="modRepeat"> Repeat</label>
+              </div>
+              <div class="mp-skinbar"><span class="mp-skin-label">Winamp skin</span><select id="modSkinPick" aria-label="Pick a Winamp skin from the skins repo"><option value="">Default player skin</option></select><label class="mp-btn" for="modSkinFile" title="Load a .wsz / .zip skin from your computer">Load .wsz</label><input type="file" id="modSkinFile" accept=".wsz,.zip" style="display:none"><button type="button" class="mp-btn" id="modSkinReset" title="Back to the default player skin">Default</button><span id="modSkinName">Default player skin</span><img id="modSkinPreview" alt="" hidden></div>
             </div>
-            <p class="art-note" style="margin-top:12px;">Back / Forward seek within the playing track — one pattern position on the built-in engine, 10 seconds on libopenmpt. Repeat loops the current track (radio auto-advance pauses while Repeat is on).</p>
-            <h3 style="margin:16px 0 6px;">MOD Radio — hosted library</h3>
-            <p class="art-note">The library lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo and plays like a radio station: pick a track and it auto-advances to the next one, shuffled if you like. The file list below is read live from the repo, so modules added to the repo show up here without a page rebuild. Starter set: 12 Public Domain modules from Mod Archive, composers credited. Click any track — it starts playing.</p>
-            <p class="art-note" id="modTreeNote">Loading library…</p>
-            <div id="modTree"></div>
-            <h3 style="margin:16px 0 6px;">Playlist</h3>
-            <div id="modQueue"></div>
+            <div class="mp-vizpane" id="modVizPane" data-vizskin="site" hidden>
+              <canvas id="modVizCanvas" width="640" height="360"></canvas>
+              <div class="mp-vizbar"><span id="modVizPreset">Visuals off.</span><button type="button" class="mp-btn" id="modVizPrev" title="Previous visual preset">⏮ Prev preset</button><button type="button" class="mp-btn" id="modVizNext" title="Next visual preset">Next preset ⏭</button><button type="button" class="mp-btn" id="modVizRandom" title="Jump to a random visual preset">⚄ Random</button><label class="mp-toggle"><input type="checkbox" id="modVizShuffle"> Shuffle presets</label><label class="mp-vizskin">Skin <select id="modVizSkin" aria-label="Visualizer skin"><option value="site">Site theme</option><option value="classic">Winamp Classic</option><option value="amber">Amber</option><option value="ice">Ice</option></select></label><button type="button" class="mp-btn" id="modVizFull" title="Fullscreen visuals">⛶ Fullscreen</button></div>
+            </div>
+            <div class="mp-playlist">
+              <div class="mp-pl-titlebar"><span>MOD Radio — hosted library</span><span class="mp-pl-count" id="modTreeNote">Loading library…</span></div>
+              <p class="art-note" style="padding:8px 10px 0;">The library lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo and plays like a radio station: pick a track and it auto-advances to the next one, shuffled if you like. The file list below is read live from the repo, so modules added to the repo show up here without a page rebuild. Starter set: 12 Public Domain modules from Mod Archive, composers credited. Click any track — it starts playing.</p>
+              <div id="modTree"></div>
+              <div class="mp-pl-titlebar"><span>Playlist</span><span class="mp-pl-count">Click a track to play it</span></div>
+              <div id="modQueue"></div>
+            </div>
             <h3 style="margin:16px 0 6px;">Play a file from your computer</h3>
             <div id="dropZone" style="border:2px dashed var(--line); padding:22px 14px; text-align:center; margin:10px 0;">
               <p style="margin:0 0 8px;"><b>Drop a .mod, .s3m or .xm file here</b></p>
@@ -50,6 +137,11 @@ url: "/mod-player.html"
               <input type="file" id="modFile" accept=".mod,.s3m,.xm,.MOD,.S3M,.XM" style="display:none;" />
             </div>
             <p class="art-note">Local files play on the built-in engine (.mod, .s3m, .xm only). For .it and the other formats, use the hosted library above.</p>
-            <p class="art-note" style="margin-top:12px;">Player code: webaudio-mod-player by Noora Halme et al., MIT licence — <a href="https://github.com/electronoora/webaudio-mod-player" target="_blank" rel="noopener">electronoora/webaudio-mod-player</a>, vendored here under assets/js/modplayer/. libopenmpt (WASM) vendored here under assets/js/openmpt/ from the <a href="https://github.com/demozoo/cowbell" target="_blank" rel="noopener">Cowbell project</a> (MIT); libopenmpt itself is BSD licensed. No CDN — both engines load from this site. Renoise .xrns files are not tracker modules a browser can play (zipped XML + samples, a modern DAW format) and are not supported.</p>
+            <details class="mp-about">
+              <summary>About this player</summary>
+              <p class="art-note">Pick a track below and it plays — nothing to load first, just like Winamp: click a name in the library, or hit Play and the first track starts. Back / Forward seek within the playing track — one pattern position on the built-in engine, 10 seconds on libopenmpt. Repeat loops the current track (radio auto-advance pauses while Repeat is on). Click the time readout to toggle elapsed / remaining. The ✦ Visual button opens MilkDrop-style visuals driven by the playing track — it is also the on/off toggle. Prev / Next step through presets, Random jumps to one, Shuffle presets picks them at random like Winamp, and the Skin picker dresses the visualizer separately from the site theme. Winamp skins: pick one from the FIN-DSP/fin-dsp-skins repo in the Winamp skin picker, or load a .wsz from your computer — the player keeps its own transport and engines and just wears the skin's colors. QMMP skins are the same .wsz format. A MOD Radio strip sits between the masthead and the nav on every page: click it to cycle Off → Visualizer → Spectrum analyzer. It shows what's playing even after you navigate away; tap the title to come back to the player. The music keeps playing while you move between pages — the player never reloads, so a track carries across the whole site, and the strip's Play and Next buttons work from any page.</p>
+              <p class="art-note">Two engines: the built-in player handles .MOD, .S3M and .XM; libopenmpt (WASM, vendored on this site) handles .IT, .STM, .669, .ULT, .FAR, .MDL, .DMF, .DBM, .AMF, .MED, .MTM, .OKT and .MPTM. Nothing is uploaded: local files play locally in your browser.</p>
+              <p class="art-note">Player code: webaudio-mod-player by Noora Halme et al., MIT licence — <a href="https://github.com/electronoora/webaudio-mod-player" target="_blank" rel="noopener">electronoora/webaudio-mod-player</a>, vendored here under assets/js/modplayer/. libopenmpt (WASM) vendored here under assets/js/openmpt/ from the <a href="https://github.com/demozoo/cowbell" target="_blank" rel="noopener">Cowbell project</a> (MIT); libopenmpt itself is BSD licensed. Visuals: butterchurn 2.6.7 (MIT) with 14 presets from butterchurn-presets 2.4.7, vendored under assets/js/butterchurn/. No CDN — all engines load from this site. Renoise .xrns files are not tracker modules a browser can play (zipped XML + samples, a modern DAW format) and are not supported.</p>
+            </details>
           </div>
         </section>

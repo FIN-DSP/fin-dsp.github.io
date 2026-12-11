@@ -11,6 +11,31 @@
       </div>
     </header>
 
+    <div class="mod-strip" id="modStrip" data-strip-mode="off">
+      <style>
+        .mod-strip{background:#0a0b0e;border-bottom:1px solid #000;cursor:pointer;}
+        .mod-strip canvas{display:none;width:100%;height:96px;background:#000;}
+        .mod-strip[data-strip-live="1"][data-strip-mode="viz"] #modStripCanvas{display:block;}
+        .mod-strip[data-strip-live="1"][data-strip-mode="analyzer"] #modStripAnCanvas{display:block;}
+        .mod-strip-bar{display:flex;align-items:center;gap:10px;padding:5px 12px;color:#c6ccd6;font-size:12px;min-height:28px;}
+        .mod-strip-dot{width:8px;height:8px;border-radius:50%;background:#555;flex:none;}
+        .mod-strip[data-strip-mode="viz"] .mod-strip-dot,.mod-strip[data-strip-mode="analyzer"] .mod-strip-dot{background:#39d353;box-shadow:0 0 6px #39d353;}
+        #modStripTitle{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#e8ecf1;}
+        #modStripMode{color:#8cff9e;white-space:nowrap;}
+        .mod-strip-btn{background:linear-gradient(#3c414d,#262932);border:1px solid #000;color:#e8ecf1;border-radius:3px;padding:3px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+        @media (max-width:600px){.mod-strip canvas{height:64px;}}
+      </style>
+      <canvas id="modStripCanvas" width="640" height="96"></canvas>
+      <canvas id="modStripAnCanvas" width="640" height="96"></canvas>
+      <div class="mod-strip-bar">
+        <span class="mod-strip-dot"></span>
+        <span id="modStripTitle">MOD Radio — nothing playing yet.</span>
+        <span id="modStripMode">Visuals: Off</span>
+        <button type="button" class="mod-strip-btn" id="modStripPlay" title="Play / pause">▶</button>
+        <button type="button" class="mod-strip-btn" id="modStripNext" title="Next track">⏭</button>
+      </div>
+    </div>
+
 <nav class="topnav" aria-label="Main navigation">
       <div class="nav-links">
       <a href="/">Home</a>

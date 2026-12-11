@@ -99,7 +99,11 @@
   var heroNext = document.getElementById('heroNext');
   if(heroPrev){ heroPrev.addEventListener('click', function(){ goToHero(heroIdx - 1); start(); }); }
   if(heroNext){ heroNext.addEventListener('click', function(){ goToHero(heroIdx + 1); start(); }); }
-  document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); } else { start(); } });
+  function onHeroVis(){ if(document.hidden){ stop(); } else { start(); } }
+  document.addEventListener('visibilitychange', onHeroVis);
+  /* pjax teardown: stop the dissolve timer and drop the listener, so a
+     swap away does not leave a timer running on detached slides. */
+  if(window.__findspTeardowns) window.__findspTeardowns.push(function(){ stop(); document.removeEventListener('visibilitychange', onHeroVis); });
   start();
 })();
 
@@ -149,6 +153,9 @@
   function restart(){ start(); }
   if(prevBtn){ prevBtn.addEventListener('click', function(){ prev(); restart(); }); }
   if(nextBtn){ nextBtn.addEventListener('click', function(){ next(); restart(); }); }
-  document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); } else { start(); } });
+  function onFeatVis(){ if(document.hidden){ stop(); } else { start(); } }
+  document.addEventListener('visibilitychange', onFeatVis);
+  /* pjax teardown: stop the banner timer and drop the listener. */
+  if(window.__findspTeardowns) window.__findspTeardowns.push(function(){ stop(); document.removeEventListener('visibilitychange', onFeatVis); });
   start();
 })();

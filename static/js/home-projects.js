@@ -93,6 +93,12 @@
     fitTimer = setTimeout(fitAndRender, 200);
   }
   window.addEventListener('resize', scheduleFit);
+  /* pjax teardown: drop the window resize listener and any pending
+     fit, so a swap away does not re-render a detached project list. */
+  if (window.__findspTeardowns) window.__findspTeardowns.push(function () {
+    window.removeEventListener('resize', scheduleFit);
+    if (fitTimer) { clearTimeout(fitTimer); fitTimer = null; }
+  });
   if (listViewBtn) listViewBtn.addEventListener('click', function () { setView(false); });
   if (gridViewBtn) gridViewBtn.addEventListener('click', function () { setView(true); });
   setView(true);

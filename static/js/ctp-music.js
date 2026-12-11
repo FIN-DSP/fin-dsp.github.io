@@ -216,11 +216,20 @@
   }
   /* Rebuild the player when the theme changes, so it keeps matching —
      only once the widget has actually loaded. */
+  var themeObserver = null;
   if(window.MutationObserver){
     var lastTheme = document.documentElement.getAttribute("data-theme");
-    new MutationObserver(function(){
+    themeObserver = new MutationObserver(function(){
       var t = document.documentElement.getAttribute("data-theme");
       if(t !== lastTheme){ lastTheme = t; if(!widgetLoaded) return; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
+  /* pjax teardown: drop the theme + viewport observers and the load
+     watchdog, so a swap away does not rebuild a detached widget. */
+  if(window.__findspTeardowns) window.__findspTeardowns.push(function(){
+    if(themeObserver){ try { themeObserver.disconnect(); } catch(e){} }
+    if(typeof mpObserver !== "undefined" && mpObserver){ try { mpObserver.disconnect(); } catch(e){} }
+    if(loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
+  });
 })();

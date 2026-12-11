@@ -1,39 +1,23 @@
-/* Mod Player + MOD Radio — tracker module playback on FIN-DSP.
-   Engine 1 (built-in): webaudio-mod-player by Noora Halme et al., MIT —
-   plays .MOD, .S3M and .XM via Web Audio.
-   Engine 2 (added): libopenmpt (WASM), via js/openmpt-player.js —
-   plays .IT, .STM, .669, .ULT, .FAR, .MDL, .DMF, .DBM, .AMF, .MED,
-   .MMD, .MTM, .OKT, .MPTM and the classic formats too.
-   Hosted library lives in the FIN-DSP/fin-dsp-mods repo
-   (https://fin-dsp.github.io/fin-dsp-mods/mods/) — the player reads the
-   repo tree live from GitHub, so modules added to the repo show up
-   without a page rebuild. Local files still play from your computer;
-   nothing is uploaded. */
+/* Mod Player window — the UI layer for FIN-DSP MOD Radio.
+   All playback lives in the persistent engine (mod-engine.js), which
+   survives navigation so the music never stops. This file only renders
+   the window (library tree, playlist, LCD, VU, the big visualizer
+   pane, the skin picker) and binds it to the engine.
+   It is re-runnable: the pjax layer re-executes it whenever you land
+   on the player page, and it re-binds to the fresh DOM and the
+   already-running engine. A teardown (VU timer + engine subscriptions)
+   is registered so a swap away leaves nothing running. */
 (function () {
-  var MODS_BASE = 'https://fin-dsp.github.io/fin-dsp-mods/mods/';
-  var TREE_API = 'https://api.github.com/repos/FIN-DSP/fin-dsp-mods/git/trees/main?recursive=1';
-  var INDEX_URL = MODS_BASE + 'index.json';
-  var CLASSIC_EXTS = ['mod', 's3m', 'xm'];
-  var OPENMPT_EXTS = ['it', 'stm', '669', 'ult', 'far', 'mdl', 'dmf', 'dbm', 'amf', 'med', 'mmd', 'mtm', 'okt', 'mptm'];
-  /* Last-resort fallback if both the tree API and index.json are
-     unreachable — the 12-track Public Domain starter set. */
-  var STARTER = [
-    { path: '8bit_castle.mod', title: '8-bit Castle', artist: 'JAM' },
-    { path: 'absolu.mod', title: 'absolute xtc', artist: 'm0d' },
-    { path: 'allsort.mod', title: 'allsorts!', artist: 'm0d' },
-    { path: 'a_winter_kiss.xm', title: 'A Winter Kiss', artist: 'Drozerix' },
-    { path: 'aeolus.xm', title: 'AEOLUS', artist: 'JAM' },
-    { path: '4_rndd!.xm', title: '4_RNDD!', artist: 'Drozerix' },
-    { path: 'beyond_-_applefeelings.s3m', title: 'Apple feelings', artist: 'Beyond' },
-    { path: 'tr-simpsons.s3m', title: 'The Simpsons theme', artist: 'SoDa7' },
-    { path: 'tr-solarwar.s3m', title: 'SolarWars - IntroTune', artist: 'SoDa7' },
-    { path: '2100_a_tale.it', title: '2100: A tale', artist: 'Beyond' },
-    { path: 'atari_echo.it', title: 'atari_echo', artist: 'NEPTUNIUM237' },
-    { path: '82730-dawn.it', title: 'Dawn', artist: 'Beyond' }
-  ];
+  if (!window.MOD_ENGINE) return;
+  var E = window.MOD_ENGINE;
 
-  var mod = new Modplayer();
-  mod.setautostart(true);
+  /* Defensive: if a previous UI instance was not torn down (a swap
+     that skipped the registry), tear it down now. Idempotent. */
+  if (window.__modPlayerTeardown) {
+    try { window.__modPlayerTeardown(); } catch (e) {}
+    window.__modPlayerTeardown = null;
+  }
+
   var statusEl = document.getElementById('modStatus');
   var titleEl = document.getElementById('modTitle');
   var infoEl = document.getElementById('modInfo');
@@ -44,100 +28,92 @@
   var treeEl = document.getElementById('modTree');
   var treeNoteEl = document.getElementById('modTreeNote');
   var queueEl = document.getElementById('modQueue');
+  var timeEl = document.getElementById('modTime');
+  var titleWrapEl = document.getElementById('modTitleWrap');
+  var volEl = document.getElementById('modVol');
+  var vizBtn = document.getElementById('modVizBtn');
+  var vizPane = document.getElementById('modVizPane');
+  var vizCanvas = document.getElementById('modVizCanvas');
+  var vizPresetEl = document.getElementById('modVizPreset');
+  var vizNextBtn = document.getElementById('modVizNext');
+  var vizPrevBtn = document.getElementById('modVizPrev');
+  var vizRandomBtn = document.getElementById('modVizRandom');
+  var vizShuffleEl = document.getElementById('modVizShuffle');
+  var vizSkinEl = document.getElementById('modVizSkin');
+  var vizFullBtn = document.getElementById('modVizFull');
+  if (!statusEl || !treeEl) return; /* not the player page */
+
   var vuTimer = null;
+  var timeMode = 'elapsed'; /* 'elapsed' | 'remaining' */
+  var viz = null;
+  var vizOn = false;
+  var vizAttachedNode = null;
+  var vizRaf = 0;
+  var vizShuffle = false;
+  var vizSkin = 'site';
+  var unsubs = [];
+  var tornDown = false;
 
-  /* ---- radio state ---- */
-  var queue = [];          /* [{path, name, ext, title, artist}] */
-  var metaByPath = {};     /* path -> {title, artist, license} */
-  var qi = -1;             /* index into queue of current track */
-  var shuffle = false;
-  var engine = null;       /* 'classic' | 'openmpt' | null */
-  var localMode = false;   /* a dropped local file is playing */
-  var stopReason = '';     /* 'manual' suppresses radio auto-advance */
-  var loadErrors = 0;
-  var currentPath = null;
-
-  function setStatus(t) { statusEl.textContent = t; }
-  function extOf(name) { return (name.split('.').pop() || '').toLowerCase(); }
-  function isClassic(ext) { return CLASSIC_EXTS.indexOf(ext) !== -1; }
-  function isOpenMPT(ext) { return OPENMPT_EXTS.indexOf(ext) !== -1; }
-  function isPlayable(ext) { return isClassic(ext) || isOpenMPT(ext); }
   function fmtTime(s) {
     if (!isFinite(s) || s <= 0) return '—';
     var m = Math.floor(s / 60), ss = Math.floor(s % 60);
     return m + ':' + (ss < 10 ? '0' : '') + ss;
   }
+  function fmtClock(s) {
+    if (!isFinite(s) || s < 0) return '—';
+    var m = Math.floor(s / 60), ss = Math.floor(s % 60);
+    return m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function cleanText(v) {
+    return String(v || '').replace(/[\x00-\x1F\x7F]/g, '').replace(/\s+/g, ' ').trim();
+  }
   function trackLabel(t) {
-    return (t.title || t.name) + (t.artist ? ' — ' + t.artist : '');
+    return cleanText(t.title || t.name) + (t.artist ? ' — ' + cleanText(t.artist) : '');
   }
+  function extOf(name) { return (name.split('.').pop() || '').toLowerCase(); }
 
-  function wakeAudio() {
-    /* Create/resume the Web Audio context inside the tap/click gesture.
-       The classic engine builds its context lazily after the file fetch,
-       so on phones it starts suspended and the track loads silently —
-       the tap looks like it did nothing. Waking it here, in the gesture,
-       makes the tap actually play. OpenMPT resumes its own context in
-       getCtx() when it plays. */
-    try {
-      if (typeof mod.createContext === 'function' && !mod.context) mod.createContext();
-      if (mod.context && mod.context.state === 'suspended') mod.context.resume();
-    } catch (e) {}
-  }
-
-  /* ---- classic-engine callbacks ---- */
-  mod.onReady = function () {
-    /* A track has loaded and is starting: clear the 'manual' latch left
-       by playIndex's stopAll('manual'), so a later natural end of THIS
-       track can auto-advance. (Without this, the latch stayed set for
-       the whole track and blocked every auto-advance.) */
-    stopReason = '';
-    var t = queue[qi] || null;
-    titleEl.textContent = (mod.title || '(untitled module)') + (t && t.artist ? ' — ' + t.artist : '');
-    infoEl.textContent = 'Format: ' + (mod.format || '—').toUpperCase()
-      + ' · Channels: ' + (mod.channels || '—')
-      + ' · Patterns: ' + (mod.patterns || '—')
-      + ' · Length: ' + (mod.songlen || '—') + ' positions'
-      + ' · Engine: webaudio-mod-player';
-    setStatus('Ready — playing.');
-    loadErrors = 0;
-    startVu();
-  };
-  mod.onPlay = function () { setStatus('Playing.'); startVu(); };
-  mod.onStop = function () {
-    setStatus('Stopped.');
-    stopVu();
-    /* Natural end: the engine sets endofsong. Forced end: a forward
-       jump past the last position also stops the track (player.position
-       reaches songlen) — that counts as the track ending too. A manual
-       Stop mid-song has position < songlen, so it never advances. */
-    var natural = mod.endofsong ||
-      (mod.player && mod.songlen && mod.player.position >= mod.songlen);
-    var reason = stopReason;
-    stopReason = '';
-    if (natural && reason !== 'manual' && !localMode && engine === 'classic') {
-      nextTrack();
+  /* ---- LCD / VU (polls the engine every 250ms) ---- */
+  function updateLcdTime() {
+    if (!timeEl) return;
+    var st = E.getState();
+    var total = st.duration;
+    var el = st.elapsed || 0;
+    if (timeMode === 'remaining' && total) {
+      timeEl.textContent = '-' + fmtClock(Math.max(0, total - el)) + ' / ' + fmtClock(total);
+    } else if (timeMode === 'remaining') {
+      var vu = E.getVu();
+      timeEl.textContent = 'Pos ' + (vu.position || 0) + '/' + (vu.songlen || 0);
+    } else if (total) {
+      timeEl.textContent = fmtClock(el) + ' / ' + fmtClock(total);
+    } else {
+      timeEl.textContent = fmtClock(el);
     }
-  };
-
+  }
+  function updateMarquee() {
+    if (!titleWrapEl || !titleEl) return;
+    var need = titleEl.scrollWidth > titleWrapEl.clientWidth + 1;
+    titleWrapEl.classList.toggle('scrolling', need);
+  }
   function startVu() {
     if (vuTimer) return;
     vuTimer = setInterval(function () {
-      if (engine === 'openmpt') {
-        if (window.OpenMPT && OpenMPT.hasModule()) {
-          posEl.textContent = 'Position: ' + fmtTime(OpenMPT.position()) + ' / ' + fmtTime(OpenMPT.duration());
-        }
+      updateLcdTime();
+      updateMarquee();
+      var vu = E.getVu();
+      if (vu.kind === 'openmpt') {
+        if (posEl) posEl.textContent = 'Position: ' + fmtTime(vu.position) + ' / ' + fmtTime(vu.duration);
         return;
       }
-      if (!mod.playing) return;
-      var txt = 'Position: ' + (mod.position || 0) + '/' + (mod.songlen || 0)
-        + ' · Row: ' + (mod.row || 0)
-        + ' · Pattern: ' + (mod.currentpattern ? mod.currentpattern() : '—');
-      posEl.textContent = txt;
-      if (mod.chvu && mod.channels) {
+      if (!vu.playing) return;
+      if (posEl) {
+        posEl.textContent = 'Position: ' + (vu.position || 0) + '/' + (vu.songlen || 0)
+          + ' · Row: ' + (vu.row || 0) + ' · Pattern: ' + (vu.pattern || '—');
+      }
+      if (vuEl && vu.chvu && vu.channels) {
         var bars = '';
-        for (var c = 0; c < mod.channels; c++) {
-          var v = Math.min(1, Math.max(0, mod.chvu[c] || 0));
-          bars += '<span style="flex:1; background:var(--line); height:' + Math.max(2, Math.round(v * 26)) + 'px; display:block;"></span>';
+        for (var c = 0; c < vu.channels; c++) {
+          var v = Math.min(1, Math.max(0, vu.chvu[c] || 0));
+          bars += '<span class="mp-vu-bar" style="flex:1; height:' + Math.max(2, Math.round(v * 26)) + 'px; display:block;"></span>';
         }
         vuEl.innerHTML = bars;
       }
@@ -145,225 +121,7 @@
   }
   function stopVu() { if (vuTimer) { clearInterval(vuTimer); vuTimer = null; } }
 
-  /* ---- shared classic-engine buffer loader (local + hosted) ---- */
-  function parseClassic(buffer, ext, displayName) {
-    var player = null;
-    if (ext === 'mod') player = new Protracker();
-    else if (ext === 's3m') player = new Screamtracker();
-    else player = new Fasttracker();
-    mod.format = ext;
-    mod.player = player;
-    if (!player.parse(buffer)) {
-      setStatus('Could not parse ' + displayName + ' — not a valid ' + ext.toUpperCase() + ' file.');
-      return false;
-    }
-    mod.title = player.title;
-    mod.signature = player.signature;
-    mod.songlen = player.songlen;
-    mod.channels = player.channels;
-    mod.patterns = player.patterns;
-    mod.filter = player.filter;
-    if (mod.context) mod.setfilter(mod.filter);
-    mod.mixval = player.mixval;
-    mod.samplenames = new Array(32);
-    for (var i = 0; i < 32; i++) mod.samplenames[i] = '';
-    if (mod.format === 'xm' || mod.format === 'it') {
-      for (var j = 0; j < player.instrument.length; j++) mod.samplenames[j] = player.instrument[j].name;
-    } else {
-      for (var k = 0; k < player.sample.length; k++) mod.samplenames[k] = player.sample[k].name;
-    }
-    mod.state = 'ready.';
-    mod.loading = false;
-    mod.onReady();
-    if (mod.context && mod.context.state === 'suspended') mod.context.resume();
-    if (mod.autostart) mod.play();
-    return true;
-  }
-
-  function loadLocal(file) {
-    wakeAudio();
-    var ext = extOf(file.name);
-    if (!isClassic(ext)) {
-      setStatus('Local files use the built-in player — .mod, .s3m or .xm. For .it and other formats, use the hosted library below (libopenmpt).');
-      return;
-    }
-    stopAll('manual');
-    localMode = true;
-    engine = 'classic';
-    currentPath = null;
-    setStatus('Loading ' + file.name + '…');
-    var reader = new FileReader();
-    reader.onload = function () {
-      parseClassic(new Uint8Array(reader.result), ext, file.name);
-    };
-    reader.onerror = function () { setStatus('Could not read ' + file.name + '.'); };
-    reader.readAsArrayBuffer(file);
-  }
-
-  /* ---- hosted radio ---- */
-  function stopAll(reason) {
-    stopReason = reason || '';
-    if (engine === 'classic') {
-      mod.stop();
-    } else if (engine === 'openmpt' && window.OpenMPT) {
-      OpenMPT.stop();
-      setStatus('Stopped.');
-      stopVu();
-    }
-    engine = null;
-    vuEl.innerHTML = '';
-  }
-
-  function playIndex(i) {
-    if (!queue.length) { setStatus('The library is empty.'); return; }
-    wakeAudio();
-    if (i < 0) i = queue.length - 1;
-    if (i >= queue.length) i = 0;
-    qi = i;
-    var t = queue[qi];
-    localMode = false;
-    stopAll('manual');
-    currentPath = t.path;
-    highlightCurrent();
-    setStatus('Loading ' + t.name + '…');
-    fetch(MODS_BASE + t.path).then(function (resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.arrayBuffer();
-    }).then(function (buf) {
-      if (isClassic(t.ext)) {
-        engine = 'classic';
-        titleEl.textContent = trackLabel(t);
-        infoEl.textContent = 'Format: ' + t.ext.toUpperCase() + ' · Engine: webaudio-mod-player';
-        if (!parseClassic(new Uint8Array(buf), t.ext, t.name)) { loadFailed(); }
-      } else {
-        engine = 'openmpt';
-        titleEl.textContent = trackLabel(t);
-        infoEl.textContent = 'Format: ' + t.ext.toUpperCase() + ' · Engine: libopenmpt (WASM)';
-        window.OpenMPT.loadBuffer(buf, function (info) {
-          stopReason = ''; /* track loaded and starting — see onReady */
-          titleEl.textContent = (info.title || t.title || t.name) + (t.artist ? ' — ' + t.artist : '');
-          infoEl.textContent = 'Format: ' + t.ext.toUpperCase()
-            + ' · Duration: ' + fmtTime(info.duration)
-            + ' · Engine: libopenmpt (WASM)';
-          setStatus('Ready — playing.');
-          loadErrors = 0;
-          startVu();
-          window.OpenMPT.play();
-        }, function (msg) {
-          setStatus(msg);
-          loadFailed();
-        });
-      }
-    }).catch(function (err) {
-      setStatus('Could not load ' + t.name + ' (' + err.message + ').');
-      loadFailed();
-    });
-  }
-
-  function loadFailed() {
-    loadErrors++;
-    if (loadErrors < 3 && queue.length > 1) {
-      setTimeout(function () { nextTrack(); }, 800);
-    } else {
-      setStatus('Stopped — too many load errors.');
-    }
-  }
-
-  function nextTrack() {
-    if (!queue.length) return;
-    if (shuffle && queue.length > 1) {
-      var n;
-      do { n = Math.floor(Math.random() * queue.length); } while (n === qi);
-      playIndex(n);
-    } else {
-      playIndex(qi + 1);
-    }
-  }
-
-  function prevTrack() {
-    if (!queue.length) return;
-    playIndex(qi - 1);
-  }
-
-  function seekBy(delta) {
-    if (engine === 'classic') {
-      if (mod.player) mod.jump(delta > 0 ? 1 : -1);
-    } else if (engine === 'openmpt' && window.OpenMPT && OpenMPT.hasModule()) {
-      OpenMPT.seek(OpenMPT.position() + delta);
-    }
-  }
-
-  if (window.OpenMPT) {
-    OpenMPT.onEnded(function () {
-      setStatus('Stopped.');
-      stopVu();
-      if (!localMode && engine === 'openmpt') nextTrack();
-    });
-  }
-
-  /* ---- library tree (live from GitHub, index.json fallback) ---- */
-  function buildQueueFromPaths(paths) {
-    queue = [];
-    metaByPath = {};
-    paths.forEach(function (p) {
-      var name = p.split('/').pop();
-      var ext = extOf(name);
-      if (!isPlayable(ext)) return;
-      var m = metaByPath[p] || {};
-      queue.push({ path: p, name: name, ext: ext, title: m.title || name, artist: m.artist || '' });
-    });
-    renderQueue();
-  }
-
-  function loadIndexMeta() {
-    return fetch(INDEX_URL).then(function (resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.json();
-    }).then(function (data) {
-      (data.tracks || []).forEach(function (t) {
-        metaByPath[t.file] = { title: t.title, artist: t.artist, license: t.license };
-      });
-      return data;
-    });
-  }
-
-  function loadLibrary() {
-    if (!treeEl) return;
-    treeEl.textContent = 'Loading library…';
-    loadIndexMeta().catch(function () { /* meta is nice-to-have */ }).then(function () {
-      return fetch(TREE_API).then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      }).then(function (data) {
-        var paths = [];
-        (data.tree || []).forEach(function (e) {
-          if (e.type === 'blob' && e.path.indexOf('mods/') === 0) paths.push(e.path.slice(5));
-        });
-        /* Playable modules only — README.md, index.json and any other
-           non-module files in the repo never appear in the list. */
-        paths = paths.filter(function (p) { return isPlayable(extOf(p.split('/').pop())); });
-        if (!paths.length) throw new Error('empty tree');
-        renderTree(paths);
-        buildQueueFromPaths(paths);
-        treeNoteEl.textContent = 'Library — live from the fin-dsp-mods repo (' + paths.length + ' modules).';
-      });
-    }).catch(function () {
-      /* API unreachable — fall back to index.json, then the starter list. */
-      loadIndexMeta().then(function (data) {
-        var paths = (data.tracks || []).map(function (t) { return t.file; });
-        renderTree(paths);
-        buildQueueFromPaths(paths);
-        treeNoteEl.textContent = 'Library — from index.json (GitHub API unreachable).';
-      }).catch(function () {
-        var paths = STARTER.map(function (t) { return t.path; });
-        STARTER.forEach(function (t) { metaByPath[t.path] = { title: t.title, artist: t.artist }; });
-        renderTree(paths);
-        buildQueueFromPaths(paths);
-        treeNoteEl.textContent = 'Library — starter set only (GitHub API and index.json unreachable).';
-      });
-    });
-  }
-
+  /* ---- library tree + queue (rendered from the engine) ---- */
   function treeFromPaths(paths) {
     var root = { name: '', children: {}, files: [] };
     paths.forEach(function (p) {
@@ -377,18 +135,6 @@
     });
     return root;
   }
-
-  function renderTree(paths) {
-    if (!treeEl) return;
-    treeEl.innerHTML = '';
-    var root = treeFromPaths(paths);
-    /* Prefix '' (not 'mods/'): queue paths are repo-relative
-       ('8bit_castle.mod', 'classics/track.xm'), so the tree row's
-       data-path must match exactly or the click lookup misses and
-       tapping a file name does nothing — at any folder depth. */
-    treeEl.appendChild(renderFolder(root, ''));
-  }
-
   function renderFolder(node, prefix) {
     var ul = document.createElement('ul');
     ul.className = 'mod-tree-list';
@@ -412,11 +158,13 @@
       li.appendChild(btn);
       ul.appendChild(li);
     });
+    var queue = E.getQueue();
     node.files.sort().forEach(function (name) {
       var li = document.createElement('li');
       var ext = extOf(name);
       var full = prefix + name;
-      if (isPlayable(ext)) {
+      var playable = queue.some(function (t) { return t.path === full; });
+      if (playable) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'mod-file';
@@ -425,7 +173,7 @@
         b.addEventListener('click', function () {
           var idx = -1;
           for (var i = 0; i < queue.length; i++) { if (queue[i].path === full) { idx = i; break; } }
-          if (idx !== -1) playIndex(idx);
+          if (idx !== -1) E.playIndex(idx);
         });
         li.appendChild(b);
       } else {
@@ -438,84 +186,290 @@
     });
     return ul;
   }
-
+  function renderTree(paths) {
+    if (!treeEl) return;
+    treeEl.innerHTML = '';
+    treeEl.appendChild(renderFolder(treeFromPaths(paths), ''));
+  }
   function renderQueue() {
     if (!queueEl) return;
+    var queue = E.getQueue();
+    var st = E.getState();
     queueEl.innerHTML = '';
     queue.forEach(function (t, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'mod-queue-item';
       b.setAttribute('data-path', t.path);
+      var num = document.createElement('span');
+      num.className = 'qnum';
+      num.textContent = (i + 1) + '.';
       var nm = document.createElement('span');
+      nm.className = 'qname';
       nm.textContent = trackLabel(t);
       var fm = document.createElement('span');
       fm.className = 'g';
-      fm.textContent = ' — .' + t.ext;
+      var dur = st.durations[t.path];
+      fm.textContent = ' — .' + t.ext + (dur ? ' · ' + fmtTime(dur) : '');
+      b.appendChild(num);
       b.appendChild(nm);
       b.appendChild(fm);
-      b.addEventListener('click', function () { playIndex(i); });
+      b.addEventListener('click', function () { E.playIndex(i); });
       queueEl.appendChild(b);
     });
     highlightCurrent();
   }
-
   function highlightCurrent() {
+    var cur = E.getState().currentPath;
     var els = document.querySelectorAll('[data-path]');
     for (var i = 0; i < els.length; i++) {
-      els[i].classList.toggle('is-active', els[i].getAttribute('data-path') === currentPath);
+      els[i].classList.toggle('is-active', els[i].getAttribute('data-path') === cur);
     }
   }
 
-  /* ---- transport wiring ---- */
-  document.getElementById('modPlay').addEventListener('click', function () {
-    wakeAudio();
-    if (engine === 'openmpt' && window.OpenMPT) {
-      if (OpenMPT.isPaused()) { OpenMPT.pause(); setStatus('Playing.'); }
-      else if (!OpenMPT.hasModule()) { playIndex(qi === -1 ? 0 : qi); }
-    } else if (engine === 'classic') {
-      mod.play();
-    } else if (!localMode) {
-      playIndex(qi === -1 ? 0 : qi);
+  /* ---- transport wiring (thin wrappers over the engine) ---- */
+  function bindTransport() {
+    var playBtn = document.getElementById('modPlay');
+    var pauseBtn = document.getElementById('modPause');
+    var stopBtn = document.getElementById('modStop');
+    if (playBtn) playBtn.addEventListener('click', function () { E.play(); });
+    if (pauseBtn) pauseBtn.addEventListener('click', function () { E.pause(); });
+    if (stopBtn) stopBtn.addEventListener('click', function () { E.stop(); });
+    var prevBtn = document.getElementById('modPrev');
+    var nextBtn = document.getElementById('modNext');
+    if (prevBtn) prevBtn.addEventListener('click', function () { E.prev(); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { E.next(); });
+    var backBtn = document.getElementById('modBack');
+    var fwdBtn = document.getElementById('modFwd');
+    if (backBtn) backBtn.addEventListener('click', function () { E.seekBy(-10); });
+    if (fwdBtn) fwdBtn.addEventListener('click', function () { E.seekBy(10); });
+    var shEl = document.getElementById('modShuffle');
+    var repEl = document.getElementById('modRepeat');
+    if (shEl) {
+      shEl.checked = !!E.getState().shuffle;
+      shEl.addEventListener('change', function (e) { E.setShuffle(e.target.checked); });
+    }
+    if (repEl) {
+      repEl.checked = !!E.getState().repeat;
+      repEl.addEventListener('change', function (e) { E.setRepeat(e.target.checked); });
+    }
+    if (volEl) {
+      volEl.value = Math.round(E.getState().volume * 100);
+      volEl.addEventListener('input', function () { E.setVolume(volEl.value / 100); });
+    }
+    if (timeEl) timeEl.addEventListener('click', function () {
+      timeMode = timeMode === 'elapsed' ? 'remaining' : 'elapsed';
+      updateLcdTime();
+    });
+  }
+
+  /* ---- visualization pane (butterchurn, MilkDrop-style, vendored) ---- */
+  function vizAttachAudio() {
+    if (!viz || !vizOn) return;
+    var node = E.getAudioNode();
+    if (!node || node === vizAttachedNode) return;
+    try {
+      if (vizAttachedNode) viz.disconnectAudio(vizAttachedNode);
+      viz.connectAudio(node);
+      vizAttachedNode = node;
+    } catch (e) {}
+  }
+  function vizLoadPreset(idx, blend) {
+    var name = E.viz.setIdx(idx, blend);
+    if (!viz || !name) return;
+    try {
+      viz.loadPreset(window.BUTTERCHURN_PRESETS[name], blend == null ? 2 : blend);
+      if (vizPresetEl) vizPresetEl.textContent = name;
+    } catch (e) {}
+  }
+  function vizRandomIdx(except) {
+    var names = E.viz.names();
+    if (!names.length) return -1;
+    if (names.length === 1) return 0;
+    var n;
+    do { n = Math.floor(Math.random() * names.length); } while (n === except);
+    return n;
+  }
+  function vizNextPreset() {
+    if (!viz) return;
+    if (vizShuffle) {
+      var n = vizRandomIdx(E.viz.getIdx());
+      if (n !== -1) vizLoadPreset(n, 2);
     } else {
-      mod.play();
+      vizLoadPreset(E.viz.getIdx() + 1, 2);
     }
-  });
-  document.getElementById('modPause').addEventListener('click', function () {
-    if (engine === 'openmpt' && window.OpenMPT) {
-      OpenMPT.pause();
-      setStatus(OpenMPT.isPaused() ? 'Paused.' : 'Playing.');
-    } else if (mod.player) {
-      mod.pause();
-      setStatus('Paused.');
+  }
+  function vizPrevPreset() { if (viz) vizLoadPreset(E.viz.getIdx() - 1, 2); }
+  function vizRandomPreset() {
+    if (!viz) return;
+    var n = vizRandomIdx(E.viz.getIdx());
+    if (n !== -1) vizLoadPreset(n, 2);
+  }
+  function vizApplySkin(name) {
+    vizSkin = name || 'site';
+    if (vizPane) vizPane.setAttribute('data-vizskin', vizSkin);
+    try { localStorage.setItem('fin-dsp-viz-skin', vizSkin); } catch (e) {}
+  }
+  function vizRenderLoop() {
+    if (!vizOn || !viz) return;
+    try { viz.render(); } catch (e) {}
+    vizRaf = requestAnimationFrame(vizRenderLoop);
+  }
+  function vizEnable() {
+    if (vizOn) return;
+    E.wakeAudio(function (ok) {
+      var ctx = E.getContext();
+      if (!ok || !ctx) {
+        if (vizPane) vizPane.hidden = false;
+        if (vizPresetEl) vizPresetEl.textContent = 'Visuals need audio — press play first.';
+        return;
+      }
+      if (vizPane) vizPane.hidden = false;
+      if (vizBtn) vizBtn.classList.add('is-active');
+      E.viz.loadScripts(function (ok2) {
+        var lib = E.viz.lib();
+        if (!ok2 || !lib || !lib.createVisualizer) {
+          if (vizPresetEl) vizPresetEl.textContent = 'Visuals could not load in this browser.';
+          if (vizBtn) vizBtn.classList.remove('is-active');
+          return;
+        }
+        if (!viz) {
+          try {
+            var w = (vizCanvas && vizCanvas.clientWidth) || 640;
+            var h = Math.round(w * 9 / 16) || 360;
+            vizCanvas.width = w;
+            vizCanvas.height = h;
+            viz = lib.createVisualizer(ctx, vizCanvas, { width: w, height: h, pixelRatio: 1 });
+            vizLoadPreset(Math.floor(Math.random() * Math.max(1, E.viz.names().length)), 0);
+          } catch (e) {
+            if (vizPresetEl) vizPresetEl.textContent = 'WebGL visuals are not available in this browser.';
+            if (vizBtn) vizBtn.classList.remove('is-active');
+            viz = null;
+            return;
+          }
+        }
+        vizOn = true;
+        vizAttachAudio();
+        vizRenderLoop();
+      });
+    });
+  }
+  function vizDisable() {
+    vizOn = false;
+    if (vizRaf) { cancelAnimationFrame(vizRaf); vizRaf = 0; }
+    if (vizPane) vizPane.hidden = true;
+    if (vizBtn) vizBtn.classList.remove('is-active');
+  }
+  function bindViz() {
+    if (vizBtn) vizBtn.addEventListener('click', function () {
+      if (vizOn) vizDisable(); else vizEnable();
+    });
+    if (vizNextBtn) vizNextBtn.addEventListener('click', vizNextPreset);
+    if (vizPrevBtn) vizPrevBtn.addEventListener('click', vizPrevPreset);
+    if (vizRandomBtn) vizRandomBtn.addEventListener('click', vizRandomPreset);
+    if (vizShuffleEl) vizShuffleEl.addEventListener('change', function (e) {
+      vizShuffle = e.target.checked;
+      try { localStorage.setItem('fin-dsp-viz-shuffle', vizShuffle ? '1' : '0'); } catch (e2) {}
+    });
+    if (vizSkinEl) vizSkinEl.addEventListener('change', function (e) { vizApplySkin(e.target.value); });
+    try {
+      if (vizShuffleEl && localStorage.getItem('fin-dsp-viz-shuffle') === '1') {
+        vizShuffle = true; vizShuffleEl.checked = true;
+      }
+      var savedSkin = localStorage.getItem('fin-dsp-viz-skin');
+      if (savedSkin && vizSkinEl) { vizSkinEl.value = savedSkin; vizApplySkin(savedSkin); }
+    } catch (e) {}
+    if (vizFullBtn) vizFullBtn.addEventListener('click', function () {
+      if (!vizPane) return;
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      if (vizPane.requestFullscreen) vizPane.requestFullscreen();
+    });
+  }
+
+  /* ---- local files ---- */
+  function bindLocalFiles() {
+    if (dropZone) {
+      dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.style.borderColor = 'var(--link-hover)'; });
+      dropZone.addEventListener('dragleave', function () { dropZone.style.borderColor = ''; });
+      dropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropZone.style.borderColor = '';
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) E.loadLocal(f);
+      });
     }
-  });
-  document.getElementById('modStop').addEventListener('click', function () {
-    stopAll('manual');
-    setStatus('Stopped.');
-  });
-  document.getElementById('modPrev').addEventListener('click', function () { prevTrack(); });
-  document.getElementById('modNext').addEventListener('click', function () { nextTrack(); });
-  document.getElementById('modBack').addEventListener('click', function () { seekBy(-10); });
-  document.getElementById('modFwd').addEventListener('click', function () { seekBy(10); });
-  document.getElementById('modShuffle').addEventListener('change', function (e) { shuffle = e.target.checked; });
-  document.getElementById('modRepeat').addEventListener('change', function (e) {
-    mod.setrepeat(e.target.checked);
-    if (window.OpenMPT) OpenMPT.setRepeat(e.target.checked);
-  });
+    if (fileInput) fileInput.addEventListener('change', function () {
+      if (fileInput.files && fileInput.files[0]) E.loadLocal(fileInput.files[0]);
+    });
+  }
 
-  /* ---- local files (unchanged behaviour) ---- */
-  dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.style.borderColor = 'var(--link-hover)'; });
-  dropZone.addEventListener('dragleave', function () { dropZone.style.borderColor = ''; });
-  dropZone.addEventListener('drop', function (e) {
-    e.preventDefault();
-    dropZone.style.borderColor = '';
-    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    if (f) loadLocal(f);
-  });
-  fileInput.addEventListener('change', function () {
-    if (fileInput.files && fileInput.files[0]) loadLocal(fileInput.files[0]);
-  });
+  /* ---- engine events -> this window ---- */
+  function subscribe() {
+    unsubs.push(E.on('library', function (d) {
+      renderTree(d.paths);
+      renderQueue();
+      if (treeNoteEl) treeNoteEl.textContent = d.note;
+    }));
+    unsubs.push(E.on('track', function (t) {
+      if (titleEl) titleEl.textContent = t.title || '(untitled module)';
+      if (infoEl) infoEl.textContent = t.info || '';
+      highlightCurrent();
+      vizAttachAudio();
+    }));
+    unsubs.push(E.on('track-change', function () { highlightCurrent(); }));
+    unsubs.push(E.on('status', function (d) { if (statusEl) statusEl.textContent = d.text; }));
+    unsubs.push(E.on('duration', function () { renderQueue(); }));
+  }
 
-  loadLibrary();
+  /* ---- init (runs on full load and on every pjax arrival) ---- */
+  function init() {
+    subscribe();
+    bindTransport();
+    bindViz();
+    bindLocalFiles();
+    /* Restore the window from the engine's current state (a track may
+       already be playing from another page). */
+    var st = E.getState();
+    if (st.lastTrack) {
+      if (titleEl) titleEl.textContent = st.lastTrack.title || '(untitled module)';
+      if (infoEl) infoEl.textContent = st.lastTrack.info || '';
+    }
+    if (statusEl) statusEl.textContent = st.status || 'Ready.';
+    if (E.getLibraryPaths().length) {
+      renderTree(E.getLibraryPaths());
+      renderQueue();
+      if (treeNoteEl) treeNoteEl.textContent = E.getLibraryNote();
+    } else {
+      if (treeEl) treeEl.textContent = 'Loading library…';
+    }
+    E.loadLibrary();
+    highlightCurrent();
+    startVu();
+    updateLcdTime();
+  }
+
+  function teardown() {
+    if (tornDown) return;
+    tornDown = true;
+    stopVu();
+    vizDisable();
+    unsubs.forEach(function (off) { try { off(); } catch (e) {} });
+    unsubs = [];
+  }
+  window.__modPlayerTeardown = teardown;
+  if (window.__findspTeardowns) window.__findspTeardowns.push(teardown);
+
+  init();
+
+  /* Read-only handle for verification (headless checks, not UI). */
+  window.__modPlayerUI = function () {
+    return {
+      queueLen: E.getQueue().length,
+      currentPath: E.getState().currentPath,
+      playing: E.isPlaying(),
+      vizOn: vizOn,
+      treeRows: treeEl ? treeEl.querySelectorAll('button').length : 0,
+      queueRows: queueEl ? queueEl.querySelectorAll('button').length : 0
+    };
+  };
 })();

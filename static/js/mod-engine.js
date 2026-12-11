@@ -1,0 +1,858 @@
+/* MOD Radio engine — the persistent player for FIN-DSP.
+   This is the part of the MOD player that must survive navigation:
+   the audio engines, the library/queue, the transport state and the
+   header strip (Off -> Visualizer -> Spectrum analyzer). It loads once
+   per document and is NEVER re-run by the pjax layer, so the music
+   keeps playing while you move between pages.
+   The player window itself (library tree, playlist, LCD, VU, the big
+   visualizer pane, the skin picker) lives in mod-player.js and re-binds
+   to this engine whenever you land on the player page.
+   Engine files (webaudio-mod-player, libopenmpt) load lazily on first
+   play, so pages you never play from stay light. */
+(function () {
+  if (window.MOD_ENGINE) return; /* singleton — never create a second one */
+  var MODS_BASE = 'https://fin-dsp.github.io/fin-dsp-mods/mods/';
+  var TREE_API = 'https://api.github.com/repos/FIN-DSP/fin-dsp-mods/git/trees/main?recursive=1';
+  var INDEX_URL = MODS_BASE + 'index.json';
+  var CLASSIC_EXTS = ['mod', 's3m', 'xm'];
+  var OPENMPT_EXTS = ['it', 'stm', '669', 'ult', 'far', 'mdl', 'dmf', 'dbm', 'amf', 'med', 'mmd', 'mtm', 'okt', 'mptm'];
+  var CLASSIC_FILES = ['/assets/js/modplayer/utils.js', '/assets/js/modplayer/pt.js', '/assets/js/modplayer/st3.js', '/assets/js/modplayer/ft2.js', '/assets/js/modplayer/player.js'];
+  var OPENMPT_FILE = '/assets/js/openmpt-player.js';
+  /* Last-resort fallback if both the tree API and index.json are
+     unreachable — the 12-track Public Domain starter set. */
+  var STARTER = [
+    { path: '8bit_castle.mod', title: '8-bit Castle', artist: 'JAM' },
+    { path: 'absolu.mod', title: 'absolute xtc', artist: 'm0d' },
+    { path: 'allsort.mod', title: 'allsorts!', artist: 'm0d' },
+    { path: 'a_winter_kiss.xm', title: 'A Winter Kiss', artist: 'Drozerix' },
+    { path: 'aeolus.xm', title: 'AEOLUS', artist: 'JAM' },
+    { path: '4_rndd!.xm', title: '4_RNDD!', artist: 'Drozerix' },
+    { path: 'beyond_-_applefeelings.s3m', title: 'Apple feelings', artist: 'Beyond' },
+    { path: 'tr-simpsons.s3m', title: 'The Simpsons theme', artist: 'SoDa7' },
+    { path: 'tr-solarwar.s3m', title: 'SolarWars - IntroTune', artist: 'SoDa7' },
+    { path: '2100_a_tale.it', title: '2100: A tale', artist: 'Beyond' },
+    { path: 'atari_echo.it', title: 'atari_echo', artist: 'NEPTUNIUM237' },
+    { path: '82730-dawn.it', title: 'Dawn', artist: 'Beyond' }
+  ];
+
+  /* ---- state ---- */
+  var mod = null;            /* Modplayer instance, created after its files load */
+  var queue = [];            /* [{path, name, ext, title, artist}] */
+  var libraryPaths = [];     /* repo-relative paths, for the UI tree */
+  var libraryNote = '';
+  var metaByPath = {};       /* path -> {title, artist, license} */
+  var qi = -1;               /* index into queue of current track */
+  var shuffle = false;
+  var repeat = false;
+  var engine = null;         /* 'classic' | 'openmpt' | null */
+  var localMode = false;     /* a dropped local file is playing */
+  var stopReason = '';       /* 'manual' suppresses radio auto-advance */
+  var loadErrors = 0;
+  var currentPath = null;
+  var volGain = null;        /* GainNode on the classic engine's output */
+  var volWired = false;
+  var volume = 0.8;
+  var elapsedBase = 0;       /* seconds banked before the last pause */
+  var playStartCtx = 0;      /* context.currentTime when play (re)started */
+  var elapsedRunning = false;
+  var durationByPath = {};   /* path -> seconds */
+  var lastStatus = 'Ready.';
+  var lastTrack = null;      /* {title, info, format, engine} */
+  var classicState = 'idle'; /* idle | loading | ready | failed */
+  var classicQueue = [];
+  var openmptState = 'idle';
+  var openmptQueue = [];
+
+  /* ---- events (the player UI subscribes; the engine never touches UI) ---- */
+  var listeners = {};
+  function on(ev, cb) {
+    (listeners[ev] = listeners[ev] || []).push(cb);
+    return function off() {
+      var a = listeners[ev];
+      if (a) { var i = a.indexOf(cb); if (i !== -1) a.splice(i, 1); }
+    };
+  }
+  function emit(ev, data) {
+    var a = listeners[ev];
+    if (a) a.slice().forEach(function (cb) { try { cb(data); } catch (e) {} });
+  }
+  function setStatus(t) {
+    lastStatus = t;
+    emit('status', { text: t });
+  }
+
+  function extOf(name) { return (name.split('.').pop() || '').toLowerCase(); }
+  function isClassic(ext) { return CLASSIC_EXTS.indexOf(ext) !== -1; }
+  function isOpenMPT(ext) { return OPENMPT_EXTS.indexOf(ext) !== -1; }
+  function isPlayable(ext) { return isClassic(ext) || isOpenMPT(ext); }
+  function fmtTime(s) {
+    if (!isFinite(s) || s <= 0) return '—';
+    var m = Math.floor(s / 60), ss = Math.floor(s % 60);
+    return m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function cleanText(v) {
+    return String(v || '').replace(/[\x00-\x1F\x7F]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function trackLabel(t) {
+    return cleanText(t.title || t.name) + (t.artist ? ' — ' + cleanText(t.artist) : '');
+  }
+
+  /* ---- lazy engine-file loading (keeps non-player pages light) ---- */
+  function injectScripts(files, done) {
+    var i = 0;
+    function next(ok) {
+      if (!ok) { done(false); return; }
+      if (i >= files.length) { done(true); return; }
+      var s = document.createElement('script');
+      s.src = files[i++];
+      s.onload = function () { next(true); };
+      s.onerror = function () { next(false); };
+      document.head.appendChild(s);
+    }
+    next(true);
+  }
+  function ensureClassic(cb) {
+    if (classicState === 'ready') { cb(true); return; }
+    classicQueue.push(cb);
+    if (classicState === 'loading') return;
+    classicState = 'loading';
+    if (window.Modplayer) { classicReady(); return; }
+    injectScripts(CLASSIC_FILES, function (ok) {
+      if (ok && window.Modplayer) classicReady();
+      else {
+        classicState = 'failed';
+        var q = classicQueue; classicQueue = [];
+        q.forEach(function (f) { f(false); });
+      }
+    });
+  }
+  function classicReady() {
+    classicState = 'ready';
+    if (!mod) {
+      mod = new Modplayer();
+      mod.setautostart(true);
+      mod.onReady = onClassicReady;
+      mod.onPlay = function () { setStatus('Playing.'); };
+      mod.onStop = onClassicStop;
+    }
+    var q = classicQueue; classicQueue = [];
+    q.forEach(function (f) { f(true); });
+  }
+  function ensureOpenMPT(cb) {
+    if (openmptState === 'ready') { cb(true); return; }
+    openmptQueue.push(cb);
+    if (openmptState === 'loading') return;
+    openmptState = 'loading';
+    if (window.OpenMPT) { openmptReady(); return; }
+    injectScripts([OPENMPT_FILE], function (ok) {
+      if (ok && window.OpenMPT) openmptReady();
+      else {
+        openmptState = 'failed';
+        var q = openmptQueue; openmptQueue = [];
+        q.forEach(function (f) { f(false); });
+      }
+    });
+  }
+  function openmptReady() {
+    openmptState = 'ready';
+    if (window.OpenMPT && OpenMPT.onEnded) {
+      OpenMPT.onEnded(function () {
+        setStatus('Stopped.');
+        if (!localMode && engine === 'openmpt') nextTrack();
+      });
+    }
+    var q = openmptQueue; openmptQueue = [];
+    q.forEach(function (f) { f(true); });
+  }
+
+  /* ---- audio graph ---- */
+  function wakeAudio(cb) {
+    /* Create/resume the Web Audio context inside the tap/click gesture.
+       The classic engine builds its context lazily after the file fetch,
+       so on phones it starts suspended and the track loads silently —
+       the tap looks like it did nothing. Waking it here, in the gesture,
+       makes the tap actually play. */
+    ensureClassic(function (ok) {
+      if (!ok || !mod) { if (cb) cb(false); return; }
+      try {
+        if (typeof mod.createContext === 'function' && !mod.context) mod.createContext();
+        if (mod.context && mod.context.state === 'suspended') mod.context.resume();
+      } catch (e) {}
+      ensureVolume();
+      /* One audio graph for both engines: hand the classic context to
+         OpenMPT so the visualizer can tap either engine's output. */
+      if (window.OpenMPT && OpenMPT.useAudioContext && mod.context) {
+        try { OpenMPT.useAudioContext(mod.context); } catch (e) {}
+      }
+      stripMaybeStart();
+      if (cb) cb(true);
+    });
+  }
+  function ensureVolume() {
+    if (volWired || !mod || !mod.context || !mod.lowpassNode) return;
+    try {
+      var g = mod.context.createGain();
+      g.gain.value = volume;
+      mod.lowpassNode.disconnect();
+      mod.lowpassNode.connect(g);
+      g.connect(mod.context.destination);
+      volGain = g;
+      volWired = true;
+    } catch (e) {}
+  }
+  function setVolume(v) {
+    volume = Math.max(0, Math.min(1, v));
+    if (volGain) volGain.gain.value = volume;
+    if (window.OpenMPT && OpenMPT.setVolume) {
+      try { OpenMPT.setVolume(volume); } catch (e) {}
+    }
+    emit('volume', { volume: volume });
+  }
+
+  /* ---- time ---- */
+  function classicElapsed() {
+    if (!mod || !mod.context) return elapsedBase;
+    return elapsedBase + (elapsedRunning ? Math.max(0, mod.context.currentTime - playStartCtx) : 0);
+  }
+  function trackLength() {
+    if (engine === 'openmpt' && window.OpenMPT && OpenMPT.hasModule()) return OpenMPT.duration();
+    return null;
+  }
+  function noteDuration(path, dur) {
+    if (!dur || durationByPath[path] === dur) return;
+    durationByPath[path] = dur;
+    emit('duration', { path: path, duration: dur });
+  }
+
+  /* ---- classic-engine callbacks ---- */
+  function onClassicReady() {
+    stopReason = '';
+    elapsedBase = 0;
+    elapsedRunning = true;
+    if (mod.context) playStartCtx = mod.context.currentTime;
+    stripAttachAudio();
+    var t = queue[qi] || null;
+    lastTrack = {
+      title: (cleanText(mod.title) || '(untitled module)') + (t && t.artist ? ' — ' + cleanText(t.artist) : ''),
+      info: 'Format: ' + (mod.format || '—').toUpperCase()
+        + ' · Channels: ' + (mod.channels || '—')
+        + ' · Patterns: ' + (mod.patterns || '—')
+        + ' · Length: ' + (mod.songlen || '—') + ' positions'
+        + ' · Engine: webaudio-mod-player',
+      format: mod.format, engine: 'classic'
+    };
+    emit('track', lastTrack);
+    setStatus('Ready — playing.');
+    loadErrors = 0;
+    stripNowPlaying(true);
+  }
+  function onClassicStop() {
+    setStatus('Stopped.');
+    var natural = mod.endofsong ||
+      (mod.player && mod.songlen && mod.player.position >= mod.songlen);
+    var reason = stopReason;
+    stopReason = '';
+    if (natural && reason !== 'manual' && !localMode && engine === 'classic') {
+      nextTrack();
+    }
+  }
+
+  /* ---- shared classic-engine buffer loader (local + hosted) ---- */
+  function parseClassic(buffer, ext, displayName) {
+    var player = null;
+    if (ext === 'mod') player = new Protracker();
+    else if (ext === 's3m') player = new Screamtracker();
+    else player = new Fasttracker();
+    mod.format = ext;
+    mod.player = player;
+    if (!player.parse(buffer)) {
+      setStatus('Could not parse ' + displayName + ' — not a valid ' + ext.toUpperCase() + ' file.');
+      return false;
+    }
+    mod.title = player.title;
+    mod.signature = player.signature;
+    mod.songlen = player.songlen;
+    mod.channels = player.channels;
+    mod.patterns = player.patterns;
+    mod.filter = player.filter;
+    if (mod.context) mod.setfilter(mod.filter);
+    mod.mixval = player.mixval;
+    mod.samplenames = new Array(32);
+    for (var i = 0; i < 32; i++) mod.samplenames[i] = '';
+    if (mod.format === 'xm' || mod.format === 'it') {
+      for (var j = 0; j < player.instrument.length; j++) mod.samplenames[j] = player.instrument[j].name;
+    } else {
+      for (var k = 0; k < player.sample.length; k++) mod.samplenames[k] = player.sample[k].name;
+    }
+    mod.state = 'ready.';
+    mod.loading = false;
+    mod.onReady();
+    if (mod.context && mod.context.state === 'suspended') mod.context.resume();
+    ensureVolume();
+    if (mod.autostart) mod.play();
+    return true;
+  }
+
+  function loadLocal(file) {
+    var ext = extOf(file.name);
+    if (!isClassic(ext)) {
+      setStatus('Local files use the built-in player — .mod, .s3m or .xm. For .it and other formats, use the hosted library below (libopenmpt).');
+      return;
+    }
+    wakeAudio();
+    ensureClassic(function (ok) {
+      if (!ok) { setStatus('Could not load the classic engine.'); return; }
+      stopAll('manual');
+      localMode = true;
+      engine = 'classic';
+      currentPath = null;
+      setStatus('Loading ' + file.name + '…');
+      var reader = new FileReader();
+      reader.onload = function () { parseClassic(new Uint8Array(reader.result), ext, file.name); };
+      reader.onerror = function () { setStatus('Could not read ' + file.name + '.'); };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  /* ---- hosted radio ---- */
+  function stopAll(reason) {
+    stopReason = reason || '';
+    if (engine === 'classic' && mod) {
+      mod.stop();
+    } else if (engine === 'openmpt' && window.OpenMPT) {
+      OpenMPT.stop();
+      setStatus('Stopped.');
+    }
+    engine = null;
+  }
+
+  function playIndex(i) {
+    if (!queue.length) { setStatus('The library is empty.'); return; }
+    wakeAudio();
+    if (i < 0) i = queue.length - 1;
+    if (i >= queue.length) i = 0;
+    qi = i;
+    var t = queue[qi];
+    localMode = false;
+    stopAll('manual');
+    currentPath = t.path;
+    emit('track-change', { index: qi, path: t.path });
+    setStatus('Loading ' + t.name + '…');
+    fetch(MODS_BASE + t.path).then(function (resp) {
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.arrayBuffer();
+    }).then(function (buf) {
+      if (isClassic(t.ext)) {
+        ensureClassic(function (ok) {
+          if (!ok) { setStatus('Could not load the classic engine.'); loadFailed(); return; }
+          engine = 'classic';
+          lastTrack = { title: trackLabel(t), info: 'Format: ' + t.ext.toUpperCase() + ' · Engine: webaudio-mod-player', format: t.ext, engine: 'classic' };
+          emit('track', lastTrack);
+          if (!parseClassic(new Uint8Array(buf), t.ext, t.name)) { loadFailed(); }
+        });
+      } else {
+        ensureOpenMPT(function (ok) {
+          if (!ok) { setStatus('Could not load the libopenmpt engine.'); loadFailed(); return; }
+          engine = 'openmpt';
+          lastTrack = { title: trackLabel(t), info: 'Format: ' + t.ext.toUpperCase() + ' · Engine: libopenmpt (WASM)', format: t.ext, engine: 'openmpt' };
+          emit('track', lastTrack);
+          window.OpenMPT.loadBuffer(buf, function (info) {
+            stopReason = '';
+            lastTrack = {
+              title: (cleanText(info.title) || cleanText(t.title) || cleanText(t.name)) + (t.artist ? ' — ' + cleanText(t.artist) : ''),
+              info: 'Format: ' + t.ext.toUpperCase() + ' · Duration: ' + fmtTime(info.duration) + ' · Engine: libopenmpt (WASM)',
+              format: t.ext, engine: 'openmpt'
+            };
+            emit('track', lastTrack);
+            setStatus('Ready — playing.');
+            loadErrors = 0;
+            window.OpenMPT.play();
+            noteDuration(t.path, info.duration);
+            stripAttachAudio();
+            stripNowPlaying(true);
+          }, function (msg) {
+            setStatus(msg);
+            loadFailed();
+          });
+        });
+      }
+    }).catch(function (err) {
+      setStatus('Could not load ' + t.name + ' (' + err.message + ').');
+      loadFailed();
+    });
+  }
+
+  function loadFailed() {
+    loadErrors++;
+    if (loadErrors < 3 && queue.length > 1) {
+      setTimeout(function () { nextTrack(); }, 800);
+    } else {
+      setStatus('Stopped — too many load errors.');
+    }
+  }
+
+  function nextTrack() {
+    if (!queue.length) return;
+    if (shuffle && queue.length > 1) {
+      var n;
+      do { n = Math.floor(Math.random() * queue.length); } while (n === qi);
+      playIndex(n);
+    } else {
+      playIndex(qi + 1);
+    }
+  }
+  function prevTrack() {
+    if (!queue.length) return;
+    playIndex(qi - 1);
+  }
+
+  function seekBy(delta) {
+    if (engine === 'classic') {
+      if (mod && mod.player) mod.jump(delta > 0 ? 1 : -1);
+    } else if (engine === 'openmpt' && window.OpenMPT && OpenMPT.hasModule()) {
+      OpenMPT.seek(OpenMPT.position() + delta);
+    }
+  }
+
+  /* ---- transport (what the Play / Pause / Stop buttons do) ---- */
+  function play() {
+    wakeAudio();
+    if (engine === 'openmpt' && window.OpenMPT) {
+      if (OpenMPT.isPaused()) { OpenMPT.pause(); setStatus('Playing.'); }
+      else if (!OpenMPT.hasModule()) { playIndex(qi === -1 ? 0 : qi); }
+    } else if (engine === 'classic' && mod) {
+      if (mod.endofsong) elapsedBase = 0;
+      if (mod.context) playStartCtx = mod.context.currentTime;
+      elapsedRunning = true;
+      mod.play();
+    } else if (!localMode) {
+      playIndex(qi === -1 ? 0 : qi);
+    } else if (mod) {
+      mod.play();
+    }
+    emit('state', getState());
+  }
+  function pause() {
+    if (engine === 'openmpt' && window.OpenMPT) {
+      OpenMPT.pause();
+      setStatus(OpenMPT.isPaused() ? 'Paused.' : 'Playing.');
+    } else if (mod && mod.player) {
+      mod.pause();
+      if (mod.player.paused) {
+        if (mod.context && elapsedRunning) elapsedBase += mod.context.currentTime - playStartCtx;
+        elapsedRunning = false;
+        setStatus('Paused.');
+      } else {
+        if (mod.context) playStartCtx = mod.context.currentTime;
+        elapsedRunning = true;
+        setStatus('Playing.');
+      }
+    }
+    stripNowPlaying(isPlaying());
+    emit('state', getState());
+  }
+  function stop() {
+    stopAll('manual');
+    elapsedRunning = false;
+    elapsedBase = 0;
+    setStatus('Stopped.');
+    stripNowPlaying(false);
+    emit('state', getState());
+  }
+
+  /* ---- library (live from GitHub, index.json fallback) ---- */
+  function buildQueueFromPaths(paths) {
+    queue = [];
+    paths.forEach(function (p) {
+      var name = p.split('/').pop();
+      var ext = extOf(name);
+      if (!isPlayable(ext)) return;
+      var m = metaByPath[p] || {};
+      queue.push({ path: p, name: name, ext: ext, title: m.title || name, artist: m.artist || '' });
+    });
+  }
+  function loadIndexMeta() {
+    return fetch(INDEX_URL).then(function (resp) {
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.json();
+    }).then(function (data) {
+      (data.tracks || []).forEach(function (t) {
+        metaByPath[t.file] = { title: t.title, artist: t.artist, license: t.license };
+      });
+      return data;
+    });
+  }
+  var libraryState = 'idle';
+  function loadLibrary() {
+    if (libraryState === 'ready') { emit('library', { paths: libraryPaths, note: libraryNote, count: queue.length }); return; }
+    if (libraryState === 'loading') return;
+    libraryState = 'loading';
+    loadIndexMeta().catch(function () {}).then(function () {
+      return fetch(TREE_API).then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      }).then(function (data) {
+        var paths = [];
+        (data.tree || []).forEach(function (e) {
+          if (e.type === 'blob' && e.path.indexOf('mods/') === 0) paths.push(e.path.slice(5));
+        });
+        paths = paths.filter(function (p) { return isPlayable(extOf(p.split('/').pop())); });
+        if (!paths.length) throw new Error('empty tree');
+        libraryPaths = paths;
+        buildQueueFromPaths(paths);
+        libraryNote = 'Library — live from the fin-dsp-mods repo (' + paths.length + ' modules).';
+        libraryState = 'ready';
+        emit('library', { paths: libraryPaths, note: libraryNote, count: queue.length });
+      });
+    }).catch(function () {
+      loadIndexMeta().then(function (data) {
+        var paths = (data.tracks || []).map(function (t) { return t.file; });
+        libraryPaths = paths;
+        buildQueueFromPaths(paths);
+        libraryNote = 'Library — from index.json (GitHub API unreachable).';
+        libraryState = 'ready';
+        emit('library', { paths: libraryPaths, note: libraryNote, count: queue.length });
+      }).catch(function () {
+        var paths = STARTER.map(function (t) { return t.path; });
+        STARTER.forEach(function (t) { metaByPath[t.path] = { title: t.title, artist: t.artist }; });
+        libraryPaths = paths;
+        buildQueueFromPaths(paths);
+        libraryNote = 'Library — starter set only (GitHub API and index.json unreachable).';
+        libraryState = 'ready';
+        emit('library', { paths: libraryPaths, note: libraryNote, count: queue.length });
+      });
+    });
+  }
+
+  /* ---- state for the UI ---- */
+  function isPlaying() {
+    if (engine === 'classic' && mod) return !!mod.playing;
+    if (engine === 'openmpt' && window.OpenMPT) return OpenMPT.hasModule() && !OpenMPT.isPaused();
+    return false;
+  }
+  function getState() {
+    var t = queue[qi] || null;
+    var total = trackLength();
+    var el = 0;
+    if (engine === 'openmpt' && window.OpenMPT && OpenMPT.hasModule()) el = OpenMPT.position();
+    else if (engine === 'classic') el = classicElapsed();
+    return {
+      playing: isPlaying(),
+      engine: engine,
+      track: t,
+      trackLabel: t ? trackLabel(t) : (mod && mod.title ? cleanText(mod.title) : ''),
+      lastTrack: lastTrack,
+      status: lastStatus,
+      qi: qi,
+      queueLen: queue.length,
+      volume: volume,
+      shuffle: shuffle,
+      repeat: repeat,
+      localMode: localMode,
+      currentPath: currentPath,
+      elapsed: el,
+      duration: total,
+      durations: durationByPath
+    };
+  }
+  function getVu() {
+    if (engine === 'openmpt') {
+      if (window.OpenMPT && OpenMPT.hasModule()) {
+        return { kind: 'openmpt', position: OpenMPT.position(), duration: OpenMPT.duration() };
+      }
+      return { kind: 'openmpt', position: 0, duration: 0 };
+    }
+    if (!mod || !mod.playing) return { kind: 'classic', playing: false };
+    return {
+      kind: 'classic', playing: true,
+      position: mod.position || 0, songlen: mod.songlen || 0,
+      row: mod.row || 0, pattern: mod.currentpattern ? mod.currentpattern() : '—',
+      channels: mod.channels || 0, chvu: mod.chvu || []
+    };
+  }
+  function getAudioNode() {
+    if (engine === 'openmpt') {
+      return (window.OpenMPT && OpenMPT.getGainNode) ? OpenMPT.getGainNode() : null;
+    }
+    return volGain;
+  }
+  function getContext() { return mod ? mod.context : null; }
+
+  /* ---- visualization helpers (shared by the pane viz + the strip viz) ---- */
+  var vizPresetIdx = -1;
+  function vizNames() {
+    if (window.BUTTERCHURN_PRESETS) return Object.keys(window.BUTTERCHURN_PRESETS);
+    return [];
+  }
+  function vizLib() {
+    if (!window.butterchurn) return null;
+    if (window.butterchurn.createVisualizer) return window.butterchurn;
+    return window.butterchurn.default || null;
+  }
+  function vizLoadScripts(cb) {
+    if (window.butterchurn && window.BUTTERCHURN_PRESETS) { cb(true); return; }
+    var need = [];
+    if (!window.butterchurn) need.push('/assets/js/butterchurn/butterchurn.min.js');
+    if (!window.BUTTERCHURN_PRESETS) need.push('/assets/js/butterchurn/presets.js');
+    var left = need.length, ok = true;
+    need.forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { if (--left === 0) cb(ok); };
+      s.onerror = function () { ok = false; if (--left === 0) cb(false); };
+      document.head.appendChild(s);
+    });
+  }
+  function vizSetPreset(idx, blend) {
+    var names = vizNames();
+    if (!names.length) return null;
+    vizPresetIdx = ((idx % names.length) + names.length) % names.length;
+    var name = names[vizPresetIdx];
+    if (stripViz && stripMode === 'viz') {
+      try { stripViz.loadPreset(window.BUTTERCHURN_PRESETS[name], blend == null ? 2 : blend); } catch (e) {}
+    }
+    emit('preset', { idx: vizPresetIdx, name: name });
+    return name;
+  }
+
+  /* ---- header strip: Off -> Visualizer -> Spectrum analyzer ---- */
+  var stripEl = document.getElementById('modStrip');
+  var stripCanvas = document.getElementById('modStripCanvas');
+  var stripAnCanvas = document.getElementById('modStripAnCanvas');
+  var stripTitleEl = document.getElementById('modStripTitle');
+  var stripModeEl = document.getElementById('modStripMode');
+  var stripPlayBtn = document.getElementById('modStripPlay');
+  var stripNextBtn = document.getElementById('modStripNext');
+  var stripMode = 'off'; /* 'off' | 'viz' | 'analyzer' — click cycles */
+  var stripViz = null;
+  var stripVizNode = null;
+  var stripRaf = 0;
+  var stripAnalyser = null;
+  var stripAnNode = null;
+  var stripAnData = null;
+  var stripAnRaf = 0;
+  var stripResizeT = null;
+  try { stripMode = localStorage.getItem('fin-dsp-strip-mode') || 'off'; } catch (e) {}
+
+  function stripModeLabel() {
+    return stripMode === 'viz' ? 'Visualizer' : stripMode === 'analyzer' ? 'Analyzer' : 'Off';
+  }
+  function stripSizeCanvas() {
+    if (!stripCanvas) return;
+    var w = stripCanvas.clientWidth || 640;
+    var h = stripCanvas.clientHeight || 96;
+    if (stripCanvas.width !== w) stripCanvas.width = w;
+    if (stripCanvas.height !== h) stripCanvas.height = h;
+    if (stripAnCanvas) {
+      var aw = stripAnCanvas.clientWidth || 640;
+      var ah = stripAnCanvas.clientHeight || 96;
+      if (stripAnCanvas.width !== aw) stripAnCanvas.width = aw;
+      if (stripAnCanvas.height !== ah) stripAnCanvas.height = ah;
+    }
+  }
+  function stripStopVisuals() {
+    if (stripRaf) { cancelAnimationFrame(stripRaf); stripRaf = 0; }
+    if (stripAnRaf) { cancelAnimationFrame(stripAnRaf); stripAnRaf = 0; }
+    if (stripEl) stripEl.removeAttribute('data-strip-live');
+  }
+  function stripAttachAudio() {
+    /* Keep the strip visualizer on the live output when the engine changes. */
+    if (!stripViz || stripMode !== 'viz') return;
+    var node = getAudioNode();
+    if (!node || node === stripVizNode) return;
+    try {
+      if (stripVizNode) stripViz.disconnectAudio();
+      stripViz.connectAudio(node);
+      stripVizNode = node;
+    } catch (e) {}
+  }
+  function stripRenderLoop() {
+    if (!stripViz || stripMode !== 'viz') return;
+    try { stripViz.render(); } catch (e) {}
+    stripRaf = requestAnimationFrame(stripRenderLoop);
+  }
+  function stripStartViz() {
+    if (!mod || !mod.context || !stripCanvas || stripRaf) return;
+    stripSizeCanvas();
+    vizLoadScripts(function (ok) {
+      var lib = vizLib();
+      if (!ok || !lib || !lib.createVisualizer) return;
+      try {
+        var w = stripCanvas.width, h = stripCanvas.height;
+        if (!stripViz) {
+          stripViz = lib.createVisualizer(mod.context, stripCanvas, { width: w, height: h, pixelRatio: 1 });
+        }
+        var names = vizNames();
+        if (names.length) {
+          var idx = vizPresetIdx >= 0 ? vizPresetIdx : Math.floor(Math.random() * names.length);
+          stripViz.loadPreset(window.BUTTERCHURN_PRESETS[names[idx]], 0);
+        }
+        var node = getAudioNode();
+        if (node && node !== stripVizNode) {
+          if (stripVizNode) { try { stripViz.disconnectAudio(); } catch (e) {} }
+          try { stripViz.connectAudio(node); } catch (e) {}
+          stripVizNode = node;
+        }
+        if (stripEl) stripEl.setAttribute('data-strip-live', '1');
+        stripRenderLoop();
+      } catch (e) {}
+    });
+  }
+  function stripAnalyzerLoop() {
+    if (!stripAnalyser || stripMode !== 'analyzer' || !stripAnCanvas) return;
+    var ctx = stripAnCanvas.getContext('2d');
+    var w = stripAnCanvas.width, h = stripAnCanvas.height;
+    stripAnalyser.getByteFrequencyData(stripAnData);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+    var bars = 64;
+    var step = Math.floor(stripAnData.length / bars);
+    var bw = w / bars;
+    for (var i = 0; i < bars; i++) {
+      var v = stripAnData[i * step] / 255;
+      var bh = Math.max(1, Math.round(v * (h - 4)));
+      ctx.fillStyle = 'hsl(' + Math.round((i / bars) * 300) + ',100%,55%)';
+      ctx.fillRect(Math.floor(i * bw) + 1, h - bh, Math.max(1, Math.floor(bw) - 2), bh);
+    }
+    stripAnRaf = requestAnimationFrame(stripAnalyzerLoop);
+  }
+  function stripStartAnalyzer() {
+    if (!mod || !mod.context || !stripAnCanvas || stripAnRaf) return;
+    stripSizeCanvas();
+    try {
+      if (!stripAnalyser) {
+        stripAnalyser = mod.context.createAnalyser();
+        stripAnalyser.fftSize = 256;
+        stripAnalyser.smoothingTimeConstant = 0.8;
+        stripAnData = new Uint8Array(stripAnalyser.frequencyBinCount);
+      }
+      var node = getAudioNode();
+      if (node && node !== stripAnNode) {
+        if (stripAnNode) { try { stripAnNode.disconnect(stripAnalyser); } catch (e) {} }
+        try { node.connect(stripAnalyser); } catch (e) {}
+        stripAnNode = node;
+      }
+      if (stripEl) stripEl.setAttribute('data-strip-live', '1');
+      stripAnalyzerLoop();
+    } catch (e) {}
+  }
+  function stripSetMode(mode) {
+    stripMode = mode;
+    try { localStorage.setItem('fin-dsp-strip-mode', mode); } catch (e) {}
+    if (stripEl) stripEl.setAttribute('data-strip-mode', mode);
+    if (stripModeEl) stripModeEl.textContent = 'Visuals: ' + stripModeLabel();
+    stripStopVisuals();
+    if (mode === 'viz') stripStartViz();
+    else if (mode === 'analyzer') stripStartAnalyzer();
+  }
+  function stripMaybeStart() {
+    if (stripMode === 'off' || !mod || !mod.context) return;
+    if (stripMode === 'viz') stripStartViz();
+    else if (stripMode === 'analyzer') stripStartAnalyzer();
+  }
+  function stripNowPlaying(playing) {
+    var t = queue[qi] || null;
+    var title = t ? trackLabel(t) : (mod && mod.title ? cleanText(mod.title) : 'nothing playing yet.');
+    try {
+      sessionStorage.setItem('fin-dsp-now-playing', JSON.stringify({ title: title, playing: !!playing, path: currentPath }));
+    } catch (e) {}
+    if (stripTitleEl) stripTitleEl.textContent = 'MOD Radio — ' + title + (playing ? '' : ' · paused');
+  }
+  /* Strip wiring: click the strip cycles Off -> Visualizer -> Analyzer. */
+  if (stripEl) stripEl.setAttribute('data-strip-mode', stripMode);
+  if (stripModeEl) stripModeEl.textContent = 'Visuals: ' + stripModeLabel();
+  if (stripEl) stripEl.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    stripSetMode(stripMode === 'off' ? 'viz' : stripMode === 'viz' ? 'analyzer' : 'off');
+  });
+  if (stripPlayBtn) stripPlayBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (isPlaying()) pause(); else play();
+  });
+  if (stripNextBtn) stripNextBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    nextTrack();
+  });
+  window.addEventListener('resize', function () {
+    if (stripMode === 'off') return;
+    if (stripResizeT) clearTimeout(stripResizeT);
+    stripResizeT = setTimeout(function () { stripSizeCanvas(); }, 250);
+  });
+  /* Show the last now-playing track on load (from the player page's
+     session, or an earlier page in this tab). */
+  (function stripRestoreLabel() {
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('fin-dsp-now-playing') || 'null'); } catch (e) {}
+    if (saved && saved.title && stripTitleEl) {
+      stripTitleEl.textContent = 'MOD Radio — ' + saved.title + (saved.playing ? '' : ' · paused');
+    }
+  })();
+
+  /* ---- public API ---- */
+  window.MOD_ENGINE = {
+    on: on,
+    play: play,
+    pause: pause,
+    stop: stop,
+    next: nextTrack,
+    prev: prevTrack,
+    seekBy: seekBy,
+    playIndex: playIndex,
+    loadLocal: loadLocal,
+    loadLibrary: loadLibrary,
+    wakeAudio: wakeAudio,
+    setShuffle: function (b) { shuffle = !!b; },
+    setRepeat: function (b) {
+      repeat = !!b;
+      if (mod) { try { mod.setrepeat(repeat); } catch (e) {} }
+      if (window.OpenMPT) { try { OpenMPT.setRepeat(repeat); } catch (e) {} }
+    },
+    setVolume: setVolume,
+    getState: getState,
+    getVu: getVu,
+    getQueue: function () { return queue.slice(); },
+    getLibraryPaths: function () { return libraryPaths.slice(); },
+    getLibraryNote: function () { return libraryNote; },
+    isPlaying: isPlaying,
+    getAudioNode: getAudioNode,
+    getContext: getContext,
+    viz: {
+      loadScripts: vizLoadScripts,
+      lib: vizLib,
+      names: vizNames,
+      getIdx: function () { return vizPresetIdx; },
+      setIdx: vizSetPreset
+    },
+    strip: {
+      setMode: stripSetMode,
+      getMode: function () { return stripMode; }
+    }
+  };
+
+  /* Read-only handles for verification (headless checks, not UI). */
+  window.__modStrip = function () {
+    return {
+      mode: stripMode,
+      live: stripEl ? stripEl.getAttribute('data-strip-live') : null,
+      title: stripTitleEl ? stripTitleEl.textContent : '',
+      audioCtx: function () { return mod ? mod.context : null; },
+      analyser: function () { return stripAnalyser; }
+    };
+  };
+  window.__modEngine = function () {
+    return {
+      engine: engine,
+      qi: qi,
+      queueLen: queue.length,
+      playing: isPlaying(),
+      classicState: classicState,
+      openmptState: openmptState,
+      libraryState: libraryState,
+      hasContext: !!(mod && mod.context),
+      ctxState: mod && mod.context ? mod.context.state : null
+    };
+  };
+  window.__modRadioVolume = function () {
+    return volGain ? volGain.gain.value : null;
+  };
+})();

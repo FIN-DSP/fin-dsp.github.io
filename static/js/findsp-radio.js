@@ -153,4 +153,11 @@
   audio.addEventListener('pause', function () { if (started) { setPlayingUI(false); setState('Paused'); } });
   audio.addEventListener('error', function () { setStatus('Stream error — try another station'); setPlayingUI(false); setState('Error'); });
   renderList();
+  /* pjax teardown: stop the stream and the metadata timer when you
+     navigate away, so the radio does not keep playing under the MOD
+     player on the next page. */
+  if (window.__findspTeardowns) window.__findspTeardowns.push(function () {
+    try { audio.pause(); } catch (e) {}
+    stopMeta();
+  });
 })();

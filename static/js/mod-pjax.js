@@ -1,0 +1,127 @@
+/* FIN-DSP pjax navigation — the music never stops.
+   A normal page load destroys the Web Audio context, so moving
+   between pages used to stop the MOD player. This layer intercepts
+   internal link clicks, fetches the next page, and swaps only the
+   content (.layout) in place: the header (masthead, strip, nav), the
+   footer and every loaded script stay put, so the engine in
+   mod-engine.js keeps playing through the navigation.
+   Page scripts that belong to the new page are re-run (their tags are
+   re-inserted in order); scripts that own persistent state — main.js,
+   this file, and the engine — are never re-run. Scripts with timers
+   or listeners on swapped DOM register a teardown in
+   window.__findspTeardowns, which runs before every swap. */
+(function () {
+  if (window.__findspPjax) return;
+  window.__findspPjax = true;
+  window.__findspTeardowns = window.__findspTeardowns || [];
+
+  /* Scripts that are re-run after a swap (page content scripts, in the
+     order they appear in the fetched page). Everything else — the
+     theme/width controls, the engine, this layer — persists and is
+     never re-executed. */
+  var RERUN = [
+    'hero.js', 'sites-rotator.js', 'featured.js', 'ctp-music.js',
+    'projects.js', 'home-projects.js', 'findsp-radio.js',
+    'active-projects.js', 'freesound.js', 'music-search.js',
+    'mod-player.js', 'jszip.min.js', 'winamp-skin.js'
+  ];
+  function baseName(src) {
+    return (src || '').split('/').pop().split('?')[0];
+  }
+  function isRerun(src) { return RERUN.indexOf(baseName(src)) !== -1; }
+
+  function runTeardowns() {
+    var fns = window.__findspTeardowns.splice(0, window.__findspTeardowns.length);
+    fns.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+
+  function injectSequential(srcs, done) {
+    var i = 0;
+    function next() {
+      if (i >= srcs.length) { if (done) done(); return; }
+      var s = document.createElement('script');
+      s.src = srcs[i++];
+      s.async = false;
+      s.onload = next;
+      s.onerror = next;
+      document.head.appendChild(s);
+    }
+    next();
+  }
+
+  var currentFetch = null;
+  function navigate(url, push) {
+    var abs = new URL(url, window.location.href);
+    if (currentFetch) { try { currentFetch.abort(); } catch (e) {} }
+    var ctrl = new AbortController();
+    currentFetch = ctrl;
+    fetch(abs.href, { signal: ctrl.signal, credentials: 'same-origin' })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.text();
+      })
+      .then(function (html) {
+        if (ctrl.signal.aborted) return;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var newLayout = doc.querySelector('.layout');
+        var oldLayout = document.querySelector('.layout');
+        if (!newLayout || !oldLayout) {
+          /* A page without the standard layout — fall back to a full load. */
+          window.location.href = abs.href;
+          return;
+        }
+        runTeardowns();
+        oldLayout.replaceWith(document.importNode(newLayout, true));
+        if (doc.title) document.title = doc.title;
+        if (push) {
+          try { history.pushState({ pjax: true }, '', abs.href); } catch (e) {}
+        }
+        window.scrollTo(0, 0);
+        var srcs = [];
+        Array.prototype.forEach.call(doc.querySelectorAll('script[src]'), function (el) {
+          var src = el.getAttribute('src');
+          if (src && isRerun(src) && srcs.indexOf(src) === -1) srcs.push(src);
+        });
+        injectSequential(srcs);
+      })
+      .catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        /* A failed fetch must not strand the user — full load instead. */
+        window.location.href = abs.href;
+      });
+  }
+
+  function shouldPjax(a) {
+    if (!a || !a.href) return false;
+    if (a.target && a.target !== '_self') return false;
+    if (a.hasAttribute('download')) return false;
+    var url;
+    try { url = new URL(a.href, window.location.href); } catch (e) { return false; }
+    if (url.origin !== window.location.origin) return false;
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+    if (url.pathname === window.location.pathname && url.search === window.location.search) return false; /* same page (hash-only) */
+    /* Only site pages: .html, / or a trailing-slash path. Anything else
+       (a file, an asset) takes the normal full load. */
+    var p = url.pathname;
+    if (p === '/' || p.slice(-1) === '/' || p.slice(-5) === '.html') return true;
+    return false;
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a || !shouldPjax(a)) return;
+    e.preventDefault();
+    navigate(a.href, true);
+  });
+
+  window.addEventListener('popstate', function () {
+    navigate(window.location.href, false);
+  });
+
+  /* Read-only handle for verification (headless checks, not UI). */
+  window.__findspPjax = {
+    navigate: navigate,
+    teardowns: function () { return window.__findspTeardowns.length; }
+  };
+})();

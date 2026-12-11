@@ -43,11 +43,22 @@
   function stop() {
     if (timer) { clearInterval(timer); timer = null; }
   }
-  document.addEventListener('visibilitychange', function () {
+  function onSitesVis() {
     if (document.hidden) { stop(); } else { start(); }
-  });
+  }
+  document.addEventListener('visibilitychange', onSitesVis);
+  function onSitesMq() { show(idx); }
   show(0);
-  if(mq&&mq.addEventListener){ mq.addEventListener('change',function(){ show(idx); }); }
-  else if(mq&&mq.addListener){ mq.addListener(function(){ show(idx); }); }
+  if(mq&&mq.addEventListener){ mq.addEventListener('change', onSitesMq); }
+  else if(mq&&mq.addListener){ mq.addListener(onSitesMq); }
+  /* pjax teardown: stop the rotator timer and drop the listeners, so a
+     swap away does not leave a timer fetching images for a detached
+     sidebar. */
+  if(window.__findspTeardowns) window.__findspTeardowns.push(function(){
+    stop();
+    document.removeEventListener('visibilitychange', onSitesVis);
+    if(mq&&mq.removeEventListener){ mq.removeEventListener('change', onSitesMq); }
+    else if(mq&&mq.removeListener){ mq.removeListener(onSitesMq); }
+  });
   start();
 })();
