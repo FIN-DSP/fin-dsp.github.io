@@ -323,10 +323,13 @@
         (data.tree || []).forEach(function (e) {
           if (e.type === 'blob' && e.path.indexOf('mods/') === 0) paths.push(e.path.slice(5));
         });
+        /* Playable modules only — README.md, index.json and any other
+           non-module files in the repo never appear in the list. */
+        paths = paths.filter(function (p) { return isPlayable(extOf(p.split('/').pop())); });
         if (!paths.length) throw new Error('empty tree');
         renderTree(paths);
         buildQueueFromPaths(paths);
-        treeNoteEl.textContent = 'Library — live from the fin-dsp-mods repo (' + paths.length + ' files).';
+        treeNoteEl.textContent = 'Library — live from the fin-dsp-mods repo (' + paths.length + ' modules).';
       });
     }).catch(function () {
       /* API unreachable — fall back to index.json, then the starter list. */
