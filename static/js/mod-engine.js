@@ -805,17 +805,16 @@
       if (stripAnCanvas.height !== ah) stripAnCanvas.height = ah;
     }
   }
-  /* ---- top player scale: Narrow / Half / Full (full = 16:9, big video
-     at the top, above the nav). Height follows width via aspect-ratio
-     (CTPCEA-style). The SCALE button sits next to WIDTH in the nav. ---- */
-  var stripScale = 'full'; /* 'narrow' | 'half' | 'full' */
-  var stripScaleOrder = ['narrow', 'half', 'full'];
+  /* ---- top player scale: Narrow / Half (16:9, CTPCEA-style aspect-ratio
+     height). Full was too big. The SCALE button sits left of WIDTH. ---- */
+  var stripScale = 'half'; /* 'narrow' | 'half' */
+  var stripScaleOrder = ['narrow', 'half'];
   function stripScaleLabel() {
-    return stripScale === 'narrow' ? 'Narrow' : stripScale === 'half' ? 'Half' : 'Full';
+    return stripScale === 'narrow' ? 'Narrow' : 'Half';
   }
   function stripApplyScale(value) {
-    var v = value || 'full';
-    if (v !== 'narrow' && v !== 'half' && v !== 'full') v = 'full';
+    var v = value || 'half';
+    if (v !== 'narrow' && v !== 'half') v = 'half';
     stripScale = v;
     if (stripEl) stripEl.setAttribute('data-strip-scale', v);
     if (stripScaleBtn) stripScaleBtn.textContent = 'SCALE: ' + stripScaleLabel();
@@ -971,19 +970,19 @@
     if (stripMode === 'viz') vizSetPreset(vizPresetIdx + 1);
     else nextTrack();
   });
-  /* SCALE button (next to WIDTH in the nav): cycles Full -> Narrow -> Half -> Full. */
+  /* SCALE button (left of WIDTH in the nav): cycles Narrow -> Half -> Narrow. */
   if (stripScaleBtn) stripScaleBtn.addEventListener('click', function () {
     var i = stripScaleOrder.indexOf(stripScale);
     var next = stripScaleOrder[(i + 1) % stripScaleOrder.length];
     stripApplyScale(next);
   });
-  /* Restore the saved top player scale (default Full). */
+  /* Restore the saved top player scale (default Half). */
   try {
     var savedScale = localStorage.getItem('fin-dsp-strip-scale');
-    if (savedScale === 'narrow' || savedScale === 'half' || savedScale === 'full') stripApplyScale(savedScale);
-    else stripApplyScale('full');
+    if (savedScale === 'narrow' || savedScale === 'half') stripApplyScale(savedScale);
+    else stripApplyScale('half');
   } catch (e) {
-    stripApplyScale('full');
+    stripApplyScale('half');
   }
   window.addEventListener('resize', function () {
     if (stripMode === 'off') return;

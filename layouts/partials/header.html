@@ -11,15 +11,14 @@
       </div>
     </header>
 
-    <div class="mod-strip" id="modStrip" data-strip-mode="off" data-strip-scale="full">
+    <div class="mod-strip" id="modStrip" data-strip-mode="off" data-strip-scale="half">
       <style>
         .mod-strip{background:#0a0b0e;border-bottom:1px solid #000;cursor:pointer;}
         /* Top player visual: 16:9, height from width via aspect-ratio
-           (CTPCEA-style height scaling). SCALE sizes it: Narrow / Half / Full. */
+           (CTPCEA-style height scaling). SCALE sizes it: Narrow / Half. */
         .mod-strip canvas{display:none;width:100%;aspect-ratio:16/9;height:auto;background:#000;}
         #modStrip[data-strip-scale="narrow"] canvas{max-width:360px;margin-left:auto;margin-right:auto;}
         #modStrip[data-strip-scale="half"] canvas{max-width:50%;margin-left:auto;margin-right:auto;}
-        #modStrip[data-strip-scale="full"] canvas{max-width:none;}
         .mod-strip[data-strip-live="1"][data-strip-mode="viz"] #modStripCanvas{display:block;}
         .mod-strip[data-strip-live="1"][data-strip-mode="analyzer"] #modStripAnCanvas{display:block;}
         .mod-strip-bar{display:flex;align-items:center;gap:10px;padding:5px 12px;color:#c6ccd6;font-size:12px;min-height:28px;}
@@ -42,7 +41,6 @@
 
 <nav class="topnav" aria-label="Main navigation">
       <div class="nav-links">
-      <button type="button" class="width-btn" id="stripScaleToggle" title="Top player size: Narrow, Half, or Full (16:9)">SCALE: Full</button>
       <a href="/">Home</a>
       <a href="/discovery.html">Discovery</a>
       <a href="/syndication.html">Syndication</a>
@@ -54,6 +52,7 @@
       <a href="/about.html">About</a>
       </div>
       <div class="nav-controls">
+        <button type="button" class="width-btn" id="stripScaleToggle" title="Top player size: Narrow or Half (16:9)">SCALE: Half</button>
         <button type="button" class="width-btn" id="widthToggle" aria-pressed="false" title="Toggle page width: classic Nuke or full spread">WIDTH: Nuke</button>
         <div class="theme-picker">
           <label for="themeSelect">Theme</label>
