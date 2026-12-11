@@ -805,25 +805,61 @@
       if (stripAnCanvas.height !== ah) stripAnCanvas.height = ah;
     }
   }
-  /* ---- top player scale: Narrow / Half. The width always spans the
-     site (WIDTH setting); SCALE adjusts the VERTICAL only — height from
-     width via aspect-ratio (CTPCEA-style). Narrow = quarter of 16:9
-     height, Half = half of 16:9 height. The SCALE button sits left of WIDTH. ---- */
-  var stripScale = 'half'; /* 'narrow' | 'half' */
-  var stripScaleOrder = ['narrow', 'half'];
+  /* ---- top player scale: Narrow / Half / Full. The width always spans
+     the site (WIDTH setting); SCALE adjusts the VERTICAL only — height
+     from width via aspect-ratio (CTPCEA-style). Narrow = quarter of 16:9
+     height, Half = half of 16:9 height, Full = FULLSCREEN.
+     The SCALE button sits left of WIDTH. ---- */
+  var stripScale = 'half'; /* 'narrow' | 'half' | 'full' */
+  var stripScaleOrder = ['narrow', 'half', 'full'];
   function stripScaleLabel() {
-    return stripScale === 'narrow' ? 'Narrow' : 'Half';
+    return stripScale === 'narrow' ? 'Narrow' : stripScale === 'half' ? 'Half' : 'Full';
+  }
+  function stripEnterFullscreen() {
+    if (!stripEl) return false;
+    try {
+      var req = stripEl.requestFullscreen ? stripEl.requestFullscreen() : null;
+      if (req && req.catch) req.catch(function () { stripApplyScale('half'); });
+      return true;
+    } catch (e) { return false; }
+  }
+  function stripExitFullscreen() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        var ex = document.exitFullscreen();
+        if (ex && ex.catch) ex.catch(function () {});
+      }
+    } catch (e) {}
   }
   function stripApplyScale(value) {
     var v = value || 'half';
-    if (v !== 'narrow' && v !== 'half') v = 'half';
+    if (v !== 'narrow' && v !== 'half' && v !== 'full') v = 'half';
     stripScale = v;
     if (stripEl) stripEl.setAttribute('data-strip-scale', v);
     if (stripScaleBtn) stripScaleBtn.textContent = 'SCALE: ' + stripScaleLabel();
     try { localStorage.setItem('fin-dsp-strip-scale', v); } catch (e) {}
-    /* Let the canvas reflow to its new width, then resize the engine. */
+    /* Full = fullscreen; anything else leaves fullscreen. */
+    if (v === 'full') {
+      if (!document.fullscreenElement) {
+        if (!stripEnterFullscreen()) stripApplyScale('half');
+      }
+    } else {
+      if (document.fullscreenElement) stripExitFullscreen();
+    }
+    /* Let the canvas reflow to its new size, then resize the engine. */
     requestAnimationFrame(function () { stripResizeToScale(); });
   }
+  /* If the user leaves fullscreen (Esc), drop back to Half — Full only
+     lives while fullscreen. Also re-size the canvas to the new size. */
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && stripScale === 'full') {
+      stripScale = 'half';
+      if (stripEl) stripEl.setAttribute('data-strip-scale', 'half');
+      if (stripScaleBtn) stripScaleBtn.textContent = 'SCALE: Half';
+      try { localStorage.setItem('fin-dsp-strip-scale', 'half'); } catch (e) {}
+    }
+    stripResizeToScale();
+  });
   function stripResizeToScale() {
     if (stripMode === 'off') return;
     if (stripMode === 'viz') {
@@ -972,13 +1008,14 @@
     if (stripMode === 'viz') vizSetPreset(vizPresetIdx + 1);
     else nextTrack();
   });
-  /* SCALE button (left of WIDTH in the nav): cycles Narrow -> Half -> Narrow. */
+  /* SCALE button (left of WIDTH in the nav): cycles Narrow -> Half -> Full (fullscreen) -> Narrow. */
   if (stripScaleBtn) stripScaleBtn.addEventListener('click', function () {
     var i = stripScaleOrder.indexOf(stripScale);
     var next = stripScaleOrder[(i + 1) % stripScaleOrder.length];
     stripApplyScale(next);
   });
-  /* Restore the saved top player scale (default Half). */
+  /* Restore the saved top player scale (default Half). Full is never
+     restored on load — fullscreen needs a user gesture. */
   try {
     var savedScale = localStorage.getItem('fin-dsp-strip-scale');
     if (savedScale === 'narrow' || savedScale === 'half') stripApplyScale(savedScale);

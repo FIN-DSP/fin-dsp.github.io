@@ -16,10 +16,14 @@
         .mod-strip{background:#0a0b0e;border-bottom:1px solid #000;cursor:pointer;}
         /* Top player visual: width always spans the site (WIDTH setting);
            SCALE adjusts the VERTICAL only, height from width via
-           aspect-ratio (CTPCEA-style). Narrow / Half. */
+           aspect-ratio (CTPCEA-style). Narrow / Half in-page;
+           Full = FULLSCREEN. */
         .mod-strip canvas{display:none;width:100%;height:auto;background:#000;}
         #modStrip[data-strip-scale="narrow"] canvas{aspect-ratio:64/9;}
         #modStrip[data-strip-scale="half"] canvas{aspect-ratio:32/9;}
+        #modStrip:fullscreen{display:flex;flex-direction:column;background:#000;}
+        #modStrip:fullscreen canvas{flex:1 1 auto;min-height:0;width:100%;height:auto;aspect-ratio:auto;}
+        #modStrip:fullscreen .mod-strip-bar{flex:none;}
         .mod-strip[data-strip-live="1"][data-strip-mode="viz"] #modStripCanvas{display:block;}
         .mod-strip[data-strip-live="1"][data-strip-mode="analyzer"] #modStripAnCanvas{display:block;}
         .mod-strip-bar{display:flex;align-items:center;gap:10px;padding:5px 12px;color:#c6ccd6;font-size:12px;min-height:28px;}
