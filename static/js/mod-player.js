@@ -43,6 +43,12 @@
   var vizFullBtn = document.getElementById('modVizFull');
   var vizSearchEl = document.getElementById('modVizSearch');
   var vizSearchResultsEl = document.getElementById('modVizSearchResults');
+  var favBtn = document.getElementById('modFavBtn');
+  var downloadBtn = document.getElementById('modDownload');
+  var shareBtn = document.getElementById('modShare');
+  var favListEl = document.getElementById('modFavList');
+  var favCountEl = document.getElementById('modFavCount');
+  var detailsEl = document.getElementById('modDetails');
   if (!statusEl || !treeEl) return; /* not the player page */
 
   var vuTimer = null;
@@ -55,6 +61,10 @@
   var vizSkin = 'site';
   var vizSearchMatches = []; /* indices into E.viz.names() shown as results */
   var vizSearchActive = -1;  /* highlighted result, -1 = none */
+  var deepLinked = false;    /* ?track= deep link plays once, on library load */
+  var FAV_KEY = 'fin-dsp-favorites';
+  var favs = [];
+  try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
   var unsubs = [];
   var tornDown = false;
 
@@ -201,6 +211,8 @@
     var st = E.getState();
     queueEl.innerHTML = '';
     queue.forEach(function (t, i) {
+      var row = document.createElement('div');
+      row.className = 'mod-queue-row';
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'mod-queue-item';
@@ -219,7 +231,15 @@
       b.appendChild(nm);
       b.appendChild(fm);
       b.addEventListener('click', function () { E.playIndex(i); });
-      queueEl.appendChild(b);
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'mod-queue-star' + (favHas(t.path) ? ' is-fav' : '');
+      star.textContent = favHas(t.path) ? '★' : '☆';
+      star.title = favHas(t.path) ? 'Remove from favorites' : 'Add to favorites';
+      star.addEventListener('click', function (e) { e.stopPropagation(); favToggle(t.path); });
+      row.appendChild(b);
+      row.appendChild(star);
+      queueEl.appendChild(row);
     });
     highlightCurrent();
   }
@@ -229,6 +249,169 @@
     for (var i = 0; i < els.length; i++) {
       els[i].classList.toggle('is-active', els[i].getAttribute('data-path') === cur);
     }
+  }
+
+  /* ---- favorites (localStorage, keyed by track path) ---- */
+  function favHas(path) { return favs.indexOf(path) !== -1; }
+  function favSave() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {} }
+  function favToggle(path) {
+    var i = favs.indexOf(path);
+    if (i === -1) favs.push(path); else favs.splice(i, 1);
+    favSave();
+    renderFavList();
+    updateFavBtn();
+    renderQueue(); /* refresh the queue stars */
+  }
+  function updateFavBtn() {
+    if (!favBtn) return;
+    var cur = E.getState().currentPath;
+    var isFav = cur ? favHas(cur) : false;
+    favBtn.textContent = isFav ? '★ Favorite' : '☆ Favorite';
+    favBtn.classList.toggle('is-active', isFav);
+    favBtn.title = isFav ? 'Remove from favorites' : 'Add to favorites';
+  }
+  function renderFavList() {
+    if (!favListEl) return;
+    var queue = E.getQueue();
+    var items = [];
+    if (queue.length) {
+      /* Drop favorites whose track left the library. */
+      var kept = favs.filter(function (p) { return queue.some(function (t) { return t.path === p; }); });
+      if (kept.length !== favs.length) { favs = kept; favSave(); }
+    }
+    favs.forEach(function (p) {
+      for (var i = 0; i < queue.length; i++) {
+        if (queue[i].path === p) { items.push({ t: queue[i], i: i }); break; }
+      }
+    });
+    favListEl.innerHTML = '';
+    if (favCountEl) favCountEl.textContent = items.length ? items.length + ' track' + (items.length === 1 ? '' : 's') : 'No favorites yet';
+    if (!items.length) {
+      var hint = document.createElement('div');
+      hint.className = 'mp-fav-hint';
+      hint.textContent = 'Star tracks in the playlist (or the Favorite button above) to keep them here.';
+      favListEl.appendChild(hint);
+      return;
+    }
+    items.forEach(function (it) {
+      var row = document.createElement('div');
+      row.className = 'mod-queue-row';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mod-queue-item';
+      b.setAttribute('data-path', it.t.path);
+      var num = document.createElement('span');
+      num.className = 'qnum';
+      num.textContent = '★';
+      var nm = document.createElement('span');
+      nm.className = 'qname';
+      nm.textContent = trackLabel(it.t);
+      var fm = document.createElement('span');
+      fm.className = 'g';
+      fm.textContent = ' — .' + it.t.ext;
+      b.appendChild(num);
+      b.appendChild(nm);
+      b.appendChild(fm);
+      b.addEventListener('click', function () { E.playIndex(it.i); });
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'mod-queue-star is-fav';
+      star.textContent = '★';
+      star.title = 'Remove from favorites';
+      star.addEventListener('click', function (e) { e.stopPropagation(); favToggle(it.t.path); });
+      row.appendChild(b);
+      row.appendChild(star);
+      favListEl.appendChild(row);
+    });
+    highlightCurrent();
+  }
+
+  /* ---- download + share (deep link) for the track now playing ---- */
+  function downloadCurrent() {
+    var st = E.getState();
+    var t = st.track;
+    if (!t || !t.path) { if (statusEl) statusEl.textContent = 'Nothing to download — no track loaded.'; return; }
+    if (statusEl) statusEl.textContent = 'Downloading ' + t.name + '…';
+    fetch(E.trackUrl(t.path)).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.blob();
+    }).then(function (blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = t.name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      if (statusEl) statusEl.textContent = 'Downloaded ' + t.name + '.';
+    }).catch(function () {
+      if (statusEl) statusEl.textContent = 'Download failed — the file could not be fetched.';
+    });
+  }
+  function shareCurrent() {
+    var st = E.getState();
+    var t = st.track;
+    if (!t || !t.path) { if (statusEl) statusEl.textContent = 'Nothing to share — no track loaded.'; return; }
+    var url = location.origin + location.pathname + '?track=' + encodeURIComponent(t.path);
+    function done() { if (statusEl) statusEl.textContent = 'Link copied — it opens the player on ' + t.name + '.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url); done(); });
+    } else { fallbackCopy(url); done(); }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  /* ?track=<path> opens the player on that track — plays once, when
+     the library has loaded (the queue is async). */
+  function handleDeepLink() {
+    if (deepLinked) return;
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('track'); } catch (e) {}
+    if (!q) { deepLinked = true; return; }
+    var queue = E.getQueue();
+    for (var i = 0; i < queue.length; i++) {
+      if (queue[i].path === q) { deepLinked = true; E.playIndex(i); return; }
+    }
+  }
+
+  /* ---- module details pane ---- */
+  function renderDetails() {
+    if (!detailsEl) return;
+    var d = E.getModuleDetails ? E.getModuleDetails() : null;
+    detailsEl.innerHTML = '';
+    function row(k, v) {
+      if (v == null || v === '') return;
+      var dt = document.createElement('dt');
+      dt.textContent = k;
+      var dd = document.createElement('dd');
+      dd.textContent = String(v);
+      detailsEl.appendChild(dt);
+      detailsEl.appendChild(dd);
+    }
+    if (!d || !d.path) {
+      row('Track', 'No module loaded.');
+      return;
+    }
+    row('Track', d.title + (d.artist ? ' — ' + d.artist : ''));
+    row('File', d.name + ' (.' + (d.format || '').toUpperCase() + ')');
+    row('Engine', d.engine === 'classic' ? 'webaudio-mod-player (built-in)' : 'libopenmpt (WASM)');
+    if (d.type) row('Type', d.type);
+    if (d.channels) row('Channels', d.channels);
+    if (d.patterns) row('Patterns', d.patterns);
+    if (d.songlen) row('Length', d.songlen + ' positions');
+    if (d.duration) row('Duration', fmtTime(d.duration));
+    if (Array.isArray(d.instruments) && d.instruments.length) {
+      row(d.instrumentLabel || 'Instruments', d.instruments.length + ': ' + d.instruments.slice(0, 12).join(', ') + (d.instruments.length > 12 ? ', …' : ''));
+    } else if (d.instrumentCount != null) {
+      row('Instruments', d.instrumentCount);
+    }
+    if (d.sampleCount != null) row('Samples', d.sampleCount);
   }
 
   /* ---- transport wiring (thin wrappers over the engine) ---- */
@@ -257,6 +440,13 @@
       repEl.checked = !!E.getState().repeat;
       repEl.addEventListener('change', function (e) { E.setRepeat(e.target.checked); });
     }
+    /* Track actions: favorite / download / share the track now playing. */
+    if (favBtn) favBtn.addEventListener('click', function () {
+      var cur = E.getState().currentPath;
+      if (cur) favToggle(cur);
+    });
+    if (downloadBtn) downloadBtn.addEventListener('click', downloadCurrent);
+    if (shareBtn) shareBtn.addEventListener('click', shareCurrent);
     if (volEl) {
       volEl.value = Math.round(E.getState().volume * 100);
       volEl.addEventListener('input', function () { E.setVolume(volEl.value / 100); });
@@ -500,12 +690,16 @@
     unsubs.push(E.on('library', function (d) {
       renderTree(d.paths);
       renderQueue();
+      renderFavList();
+      handleDeepLink();
       if (treeNoteEl) treeNoteEl.textContent = d.note;
     }));
     unsubs.push(E.on('track', function (t) {
       if (titleEl) titleEl.textContent = t.title || '(untitled module)';
       if (infoEl) infoEl.textContent = t.info || '';
       highlightCurrent();
+      updateFavBtn();
+      renderDetails();
       vizAttachAudio();
     }));
     unsubs.push(E.on('track-change', function () { highlightCurrent(); }));
@@ -542,12 +736,17 @@
     if (E.getLibraryPaths().length) {
       renderTree(E.getLibraryPaths());
       renderQueue();
+      renderFavList();
+      handleDeepLink();
       if (treeNoteEl) treeNoteEl.textContent = E.getLibraryNote();
     } else {
       if (treeEl) treeEl.textContent = 'Loading library…';
+      renderFavList();
     }
     E.loadLibrary();
     highlightCurrent();
+    updateFavBtn();
+    renderDetails();
     startVu();
     updateLcdTime();
   }

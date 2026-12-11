@@ -98,6 +98,18 @@ url: "/mod-player.html"
               .mod-queue-item .qnum{color:#ffb000;flex:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;}
               .mod-queue-item .qname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
               .mod-queue-item .g{color:#777;flex:none;font-size:12px;}
+              /* Playlist rows wrap the play button + a favorite star. */
+              .mod-queue-row{display:flex;align-items:stretch;}
+              .mod-queue-row .mod-queue-item{flex:1;min-width:0;}
+              .mod-queue-star{background:none;border:none;border-bottom:1px solid #23262b;color:#5a6270;cursor:pointer;padding:0 8px;font-size:14px;flex:none;}
+              .mod-queue-star.is-fav{color:#ffd700;}
+              .mod-queue-star:hover{color:#8cff9e;}
+              .mp-fav-hint{padding:8px 10px;color:#9aa3b2;font-size:12px;}
+              /* Module details pane. */
+              .mp-details{margin:0 0 12px;padding:8px 10px;background:#101116;border:1px solid #000;border-radius:3px;font-size:13px;}
+              .mp-details dt{color:#9aa3b2;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px;}
+              .mp-details dt:first-child{margin-top:0;}
+              .mp-details dd{margin:2px 0 0;color:#c6ccd6;overflow-wrap:anywhere;}
               .mp-about{margin-top:4px;}
               .mp-about summary{cursor:pointer;color:var(--link);font-size:14px;}
             </style>
@@ -124,6 +136,9 @@ url: "/mod-player.html"
                 <label class="mp-vol">VOL <input type="range" id="modVol" min="0" max="100" value="80" aria-label="Volume"></label>
                 <label class="mp-toggle"><input type="checkbox" id="modShuffle"> Shuffle</label>
                 <label class="mp-toggle"><input type="checkbox" id="modRepeat"> Repeat</label>
+                <button type="button" class="mp-btn" id="modFavBtn" title="Favorite the track now playing">☆ Favorite</button>
+                <button type="button" class="mp-btn" id="modDownload" title="Download the track now playing">⭳ Download</button>
+                <button type="button" class="mp-btn" id="modShare" title="Copy a link that opens the player on this track">🔗 Share</button>
               </div>
               <div class="mp-skinbar"><span class="mp-skin-label">Winamp skin</span><select id="modSkinPick" aria-label="Pick a Winamp skin from the skins repo"><option value="">Default player skin</option></select><label class="mp-btn" for="modSkinFile" title="Load a .wsz / .zip skin from your computer">Load .wsz</label><input type="file" id="modSkinFile" accept=".wsz,.zip" style="display:none"><button type="button" class="mp-btn" id="modSkinReset" title="Back to the default player skin">Default</button><span id="modSkinName">Default player skin</span><img id="modSkinPreview" alt="" hidden></div>
             </div>
@@ -135,9 +150,13 @@ url: "/mod-player.html"
               <div class="mp-pl-titlebar"><span>MOD Radio — hosted library</span><span class="mp-pl-count" id="modTreeNote">Loading library…</span></div>
               <p class="art-note" style="padding:8px 10px 0;">The library lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo and plays like a radio station: pick a track and it auto-advances to the next one, shuffled if you like. The file list below is read live from the repo, so modules added to the repo show up here without a page rebuild. Starter set: 12 Public Domain modules from Mod Archive, composers credited. Click any track — it starts playing.</p>
               <div id="modTree"></div>
+              <div class="mp-pl-titlebar"><span>★ Favorites</span><span class="mp-pl-count" id="modFavCount">No favorites yet</span></div>
+              <div id="modFavList"></div>
               <div class="mp-pl-titlebar"><span>Playlist</span><span class="mp-pl-count">Click a track to play it</span></div>
               <div id="modQueue"></div>
             </div>
+            <h3 style="margin:16px 0 6px;">Module details</h3>
+            <dl class="mp-details" id="modDetails"><dt>Track</dt><dd>No module loaded.</dd></dl>
             <h3 style="margin:16px 0 6px;">Play a file from your computer</h3>
             <div id="dropZone" style="border:2px dashed var(--line); padding:22px 14px; text-align:center; margin:10px 0;">
               <p style="margin:0 0 8px;"><b>Drop a .mod, .s3m or .xm file here</b></p>

@@ -590,6 +590,50 @@
     }
     return volGain;
   }
+  /* ---- module details for the UI (favorites / details pane) ---- */
+  function getModuleDetails() {
+    var t = queue[qi] || null;
+    var d = {
+      path: t ? t.path : (currentPath || ''),
+      name: t ? t.name : '',
+      title: t ? (t.title || t.name) : '',
+      artist: t ? (t.artist || '') : '',
+      format: t ? t.ext : '',
+      engine: engine
+    };
+    if (lastTrack) {
+      d.engine = lastTrack.engine || d.engine;
+      d.format = lastTrack.format || d.format;
+    }
+    if (engine === 'classic' && mod) {
+      d.channels = mod.channels || null;
+      d.patterns = mod.patterns || null;
+      d.songlen = mod.songlen || null;
+      d.title = cleanText(mod.title) || d.title;
+      var names = [];
+      if (mod.samplenames) {
+        for (var i = 0; i < mod.samplenames.length; i++) {
+          var s = cleanText(mod.samplenames[i]);
+          if (s) names.push(s);
+        }
+      }
+      d.instruments = names;
+      d.instrumentLabel = (mod.format === 'xm' || mod.format === 'it') ? 'Instruments' : 'Samples';
+    } else if (engine === 'openmpt' && window.OpenMPT && OpenMPT.getMetadata) {
+      var m = OpenMPT.getMetadata();
+      if (m) {
+        d.channels = m.num_channels ? parseInt(m.num_channels, 10) : null;
+        d.patterns = m.num_patterns ? parseInt(m.num_patterns, 10) : null;
+        d.instrumentCount = m.num_instruments ? parseInt(m.num_instruments, 10) : null;
+        d.sampleCount = m.num_samples ? parseInt(m.num_samples, 10) : null;
+        d.type = m.type || null;
+        d.duration = m.duration || null;
+        d.title = cleanText(m.title) || d.title;
+      }
+    }
+    return d;
+  }
+  function trackUrl(path) { return MODS_BASE + path; }
   function getContext() { return mod ? mod.context : null; }
 
   /* ---- visualization helpers (shared by the pane viz + the strip viz) ---- */
@@ -926,6 +970,8 @@
     setVolume: setVolume,
     getState: getState,
     getVu: getVu,
+    getModuleDetails: getModuleDetails,
+    trackUrl: trackUrl,
     getQueue: function () { return queue.slice(); },
     getLibraryPaths: function () { return libraryPaths.slice(); },
     getLibraryNote: function () { return libraryNote; },

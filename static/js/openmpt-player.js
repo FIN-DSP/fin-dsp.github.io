@@ -17,6 +17,9 @@
   var paused = false;
   var playing = false;
   var repeat = false;
+  var gainNode = null;   /* real output gain — the volume slider drives this */
+  var volume = 0.8;
+  var sharedCtx = null;  /* the classic engine's AudioContext, when shared */
   var durationSec = 0;
   var onEndedCb = null;
   var onErrorCb = null;
@@ -72,7 +75,11 @@
 
   function getCtx() {
     if (!ctx) {
-      if (typeof AudioContext !== 'undefined') ctx = new AudioContext();
+      /* Both engines on one AudioContext when the classic engine has
+         already created one — that is what lets a single visualizer tap
+         either engine. Falls back to a fresh context if not shared yet. */
+      if (sharedCtx) ctx = sharedCtx;
+      else if (typeof AudioContext !== 'undefined') ctx = new AudioContext();
       else ctx = new webkitAudioContext();
     }
     if (ctx && ctx.state === 'suspended') ctx.resume();
@@ -148,7 +155,12 @@
         }
       };
       node = proc;
-      proc.connect(c.destination);
+      if (!gainNode) {
+        gainNode = c.createGain();
+        gainNode.gain.value = volume;
+        gainNode.connect(c.destination);
+      }
+      proc.connect(gainNode);
       playing = true;
       paused = false;
       return true;
@@ -177,12 +189,45 @@
 
     duration: function () { return durationSec; },
 
+    /* Metadata for the current module (details pane). Returns null
+       when no module is loaded. */
+    getMetadata: function () {
+      if (!modulePtr) return null;
+      return {
+        title: metaValue(modulePtr, 'title'),
+        type: metaValue(modulePtr, 'type'),
+        num_channels: metaValue(modulePtr, 'num_channels'),
+        num_patterns: metaValue(modulePtr, 'num_patterns'),
+        num_instruments: metaValue(modulePtr, 'num_instruments'),
+        num_samples: metaValue(modulePtr, 'num_samples'),
+        duration: durationSec
+      };
+    },
+
     setRepeat: function (rep) {
       repeat = !!rep;
       if (modulePtr) {
         try { libopenmpt._openmpt_module_set_repeat_count(modulePtr, repeat ? -1 : 0); } catch (e) {}
       }
     },
+
+    /* Use the classic engine's AudioContext instead of a fresh one.
+       Call before the first play (mod-player.js does this in wakeAudio),
+       so both engines — and the visualizer — share one audio graph. */
+    useAudioContext: function (c) {
+      sharedCtx = c || null;
+      if (sharedCtx && sharedCtx.state === 'suspended') sharedCtx.resume();
+    },
+
+    /* Real output volume 0..1. Stored if the gain node does not exist
+       yet; applied when play() first creates it. */
+    setVolume: function (v) {
+      volume = Math.max(0, Math.min(1, v));
+      if (gainNode) gainNode.gain.value = volume;
+    },
+
+    /* Output node for the visualizer tap (butterchurn connectAudio). */
+    getGainNode: function () { return gainNode; },
 
     isPlaying: function () { return playing && !paused; },
     isPaused: function () { return paused; },
