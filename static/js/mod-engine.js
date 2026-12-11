@@ -48,6 +48,7 @@
   var localMode = false;     /* a dropped local file is playing */
   var stopReason = '';       /* 'manual' suppresses radio auto-advance */
   var loadErrors = 0;
+  var loadGen = 0; /* only the latest Next/Prev press takes effect */
   var currentPath = null;
   var volGain = null;        /* GainNode on the classic engine's output */
   var volWired = false;
@@ -263,12 +264,17 @@
     if (ext === 'mod') player = new Protracker();
     else if (ext === 's3m') player = new Screamtracker();
     else player = new Fasttracker();
-    mod.format = ext;
-    mod.player = player;
+    /* Parse first, into the throwaway player: if the file is bad, the
+       track already playing is untouched and keeps going. */
     if (!player.parse(buffer)) {
       setStatus('Could not parse ' + displayName + ' — not a valid ' + ext.toUpperCase() + ' file.');
       return false;
     }
+    /* Parse succeeded — only now stop the old track and swap the player in. */
+    stopAll('manual');
+    engine = 'classic';
+    mod.format = ext;
+    mod.player = player;
     mod.title = player.title;
     mod.signature = player.signature;
     mod.songlen = player.songlen;
@@ -302,9 +308,7 @@
     wakeAudio();
     ensureClassic(function (ok) {
       if (!ok) { setStatus('Could not load the classic engine.'); return; }
-      stopAll('manual');
       localMode = true;
-      engine = 'classic';
       currentPath = null;
       setStatus('Loading ' + file.name + '…');
       var reader = new FileReader();
@@ -333,30 +337,38 @@
     if (i >= queue.length) i = 0;
     qi = i;
     var t = queue[qi];
+    var gen = ++loadGen; /* only the latest Next/Prev press takes effect */
     localMode = false;
-    stopAll('manual');
     currentPath = t.path;
     emit('track-change', { index: qi, path: t.path });
     setStatus('Loading ' + t.name + '…');
+    /* Fetch first, swap later: the current track keeps playing until the
+       next one is loaded and parsed, so Next never silences the player
+       while the next file is still on its way in. */
     fetch(MODS_BASE + t.path).then(function (resp) {
+      if (gen !== loadGen) return;
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       return resp.arrayBuffer();
     }).then(function (buf) {
+      if (gen !== loadGen) return;
       if (isClassic(t.ext)) {
         ensureClassic(function (ok) {
+          if (gen !== loadGen) return;
           if (!ok) { setStatus('Could not load the classic engine.'); loadFailed(); return; }
-          engine = 'classic';
           lastTrack = { title: trackLabel(t), info: 'Format: ' + t.ext.toUpperCase() + ' · Engine: webaudio-mod-player', format: t.ext, engine: 'classic' };
           emit('track', lastTrack);
           if (!parseClassic(new Uint8Array(buf), t.ext, t.name)) { loadFailed(); }
         });
       } else {
         ensureOpenMPT(function (ok) {
+          if (gen !== loadGen) return;
           if (!ok) { setStatus('Could not load the libopenmpt engine.'); loadFailed(); return; }
-          engine = 'openmpt';
           lastTrack = { title: trackLabel(t), info: 'Format: ' + t.ext.toUpperCase() + ' · Engine: libopenmpt (WASM)', format: t.ext, engine: 'openmpt' };
           emit('track', lastTrack);
           window.OpenMPT.loadBuffer(buf, function (info) {
+            if (gen !== loadGen) return;
+            stopAll('manual');
+            engine = 'openmpt';
             stopReason = '';
             lastTrack = {
               title: (cleanText(info.title) || cleanText(t.title) || cleanText(t.name)) + (t.artist ? ' — ' + cleanText(t.artist) : ''),
@@ -371,12 +383,14 @@
             stripAttachAudio();
             stripNowPlaying(true);
           }, function (msg) {
+            if (gen !== loadGen) return;
             setStatus(msg);
             loadFailed();
           });
         });
       }
     }).catch(function (err) {
+      if (gen !== loadGen) return;
       setStatus('Could not load ' + t.name + ' (' + err.message + ').');
       loadFailed();
     });
@@ -387,7 +401,7 @@
     if (loadErrors < 3 && queue.length > 1) {
       setTimeout(function () { nextTrack(); }, 800);
     } else {
-      setStatus('Stopped — too many load errors.');
+      setStatus(isPlaying() ? 'Could not load that track — still playing.' : 'Stopped — too many load errors.');
     }
   }
 
@@ -685,6 +699,7 @@
         var names = vizNames();
         if (names.length) {
           var idx = vizPresetIdx >= 0 ? vizPresetIdx : Math.floor(Math.random() * names.length);
+          vizPresetIdx = idx; /* remember what is actually showing, so Next advances from here */
           stripViz.loadPreset(window.BUTTERCHURN_PRESETS[names[idx]], 0);
         }
         var node = getAudioNode();
@@ -741,6 +756,7 @@
     try { localStorage.setItem('fin-dsp-strip-mode', mode); } catch (e) {}
     if (stripEl) stripEl.setAttribute('data-strip-mode', mode);
     if (stripModeEl) stripModeEl.textContent = 'Visuals: ' + stripModeLabel();
+    if (stripNextBtn) stripNextBtn.title = mode === 'viz' ? 'Next visualizer preset' : 'Next track';
     stripStopVisuals();
     if (mode === 'viz') stripStartViz();
     else if (mode === 'analyzer') stripStartAnalyzer();
@@ -761,6 +777,7 @@
   /* Strip wiring: click the strip cycles Off -> Visualizer -> Analyzer. */
   if (stripEl) stripEl.setAttribute('data-strip-mode', stripMode);
   if (stripModeEl) stripModeEl.textContent = 'Visuals: ' + stripModeLabel();
+  if (stripNextBtn) stripNextBtn.title = stripMode === 'viz' ? 'Next visualizer preset' : 'Next track';
   if (stripEl) stripEl.addEventListener('click', function (e) {
     if (e.target && e.target.closest && e.target.closest('button')) return;
     stripSetMode(stripMode === 'off' ? 'viz' : stripMode === 'viz' ? 'analyzer' : 'off');
@@ -771,7 +788,10 @@
   });
   if (stripNextBtn) stripNextBtn.addEventListener('click', function (e) {
     e.stopPropagation();
-    nextTrack();
+    /* In Visualizer mode the forward arrow moves the visualizer to the
+       next preset; otherwise it skips to the next track. */
+    if (stripMode === 'viz') vizSetPreset(vizPresetIdx + 1);
+    else nextTrack();
   });
   window.addEventListener('resize', function () {
     if (stripMode === 'off') return;

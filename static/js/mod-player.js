@@ -340,7 +340,10 @@
             vizCanvas.width = w;
             vizCanvas.height = h;
             viz = lib.createVisualizer(ctx, vizCanvas, { width: w, height: h, pixelRatio: 1 });
-            vizLoadPreset(Math.floor(Math.random() * Math.max(1, E.viz.names().length)), 0);
+            /* Reopen on the preset already showing (e.g. set from the
+               header strip), or a random one the first time. */
+            var startIdx = E.viz.getIdx() >= 0 ? E.viz.getIdx() : Math.floor(Math.random() * Math.max(1, E.viz.names().length));
+            vizLoadPreset(startIdx, 0);
           } catch (e) {
             if (vizPresetEl) vizPresetEl.textContent = 'WebGL visuals are not available in this browser.';
             if (vizBtn) vizBtn.classList.remove('is-active');
@@ -419,6 +422,17 @@
     unsubs.push(E.on('track-change', function () { highlightCurrent(); }));
     unsubs.push(E.on('status', function (d) { if (statusEl) statusEl.textContent = d.text; }));
     unsubs.push(E.on('duration', function () { renderQueue(); }));
+    /* Follow preset changes made elsewhere (e.g. the header strip's
+       forward arrow in Visualizer mode) so the pane and the strip
+       never show different presets. */
+    unsubs.push(E.on('preset', function (d) {
+      if (!vizOn || !viz || !d || !d.name) return;
+      if (vizPresetEl && vizPresetEl.textContent === d.name) return; /* already showing it */
+      try {
+        viz.loadPreset(window.BUTTERCHURN_PRESETS[d.name], 2);
+        if (vizPresetEl) vizPresetEl.textContent = d.name;
+      } catch (e) {}
+    }));
   }
 
   /* ---- init (runs on full load and on every pjax arrival) ---- */
