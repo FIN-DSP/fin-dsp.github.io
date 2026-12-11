@@ -15,7 +15,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <section class="module" aria-label="Hosted library">
   <div class="module-title">Hosted Library</div>
   <div class="module-body">
-    <p>The library lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo, in <code>mods/</code> organised by artist. It holds 76 modules from 23 artists — 12 public-domain starters plus a first batch of 64, all public domain and verified on Mod Archive. The player reads the repo live, so modules added to the repo show up here without a page rebuild.</p>
+    <p>The library lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo, in <code>mods/</code> organised by artist. It holds <span id="mod-lib-count">140 modules from 38 artists</span>, all public domain and verified on Mod Archive. The player reads the repo live, so modules added to the repo show up here without a page rebuild.</p>
     <p><a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">Browse the library repo</a></p>
   </div>
 </section>
@@ -41,3 +41,22 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
     <p>Visuals come from butterchurn, a JavaScript MilkDrop implementation. The Visual button opens them — it is also the on/off toggle. Prev and Next step through presets, Random jumps to one, Shuffle presets picks them at random the way Winamp did, and the Skin picker dresses the visualizer separately from the site theme.</p>
   </div>
 </section>
+
+<script>
+(function () {
+  var el = document.getElementById('mod-lib-count');
+  if (!el) return;
+  fetch('https://raw.githubusercontent.com/FIN-DSP/fin-dsp-mods/main/mods/index.json')
+    .then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
+    .then(function (d) {
+      var tracks = (d && d.tracks) || [];
+      if (!tracks.length) return;
+      var artists = {};
+      tracks.forEach(function (t) { if (t.artist) artists[t.artist] = true; });
+      var n = tracks.length.toLocaleString('en-US');
+      var a = Object.keys(artists).length.toLocaleString('en-US');
+      el.textContent = n + ' modules from ' + a + ' artists';
+    })
+    .catch(function () { /* keep the last-pushed count already in the page */ });
+})();
+</script>
