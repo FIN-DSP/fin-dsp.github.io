@@ -636,7 +636,9 @@
       title: t ? (t.title || t.name) : '',
       artist: t ? (t.artist || '') : '',
       format: t ? t.ext : '',
-      engine: engine
+      engine: engine,
+      license: t ? (t.license || '') : '',
+      modarchive_url: t ? (t.modarchive_url || '') : ''
     };
     if (lastTrack) {
       d.engine = lastTrack.engine || d.engine;

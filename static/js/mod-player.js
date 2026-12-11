@@ -438,6 +438,37 @@
     if (d.patterns) row('Patterns', d.patterns);
     if (d.songlen) row('Length', d.songlen + ' positions');
     if (d.duration) row('Duration', fmtTime(d.duration));
+    /* Credit: CC-BY tracks must name the composer and the licence, with a
+       link back to the source. The composer is already in the Track row;
+       show the licence and the Mod Archive page here. */
+    if (d.license) {
+      if (d.license === 'CC-BY') {
+        (function () {
+          var dt = document.createElement('dt'); dt.textContent = 'License';
+          var dd = document.createElement('dd');
+          var a = document.createElement('a');
+          a.href = 'https://creativecommons.org/licenses/by/4.0/';
+          a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = 'CC-BY 4.0';
+          dd.appendChild(a);
+          detailsEl.appendChild(dt); detailsEl.appendChild(dd);
+        })();
+      } else {
+        row('License', d.license);
+      }
+    }
+    if (d.modarchive_url) {
+      (function () {
+        var dt = document.createElement('dt'); dt.textContent = 'Source';
+        var dd = document.createElement('dd');
+        var a = document.createElement('a');
+        a.href = d.modarchive_url;
+        a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Mod Archive';
+        dd.appendChild(a);
+        detailsEl.appendChild(dt); detailsEl.appendChild(dd);
+      })();
+    }
     if (Array.isArray(d.instruments) && d.instruments.length) {
       row(d.instrumentLabel || 'Instruments', d.instruments.length + ': ' + d.instruments.slice(0, 12).join(', ') + (d.instruments.length > 12 ? ', …' : ''));
     } else if (d.instrumentCount != null) {
