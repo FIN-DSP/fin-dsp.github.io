@@ -15,6 +15,19 @@
      a `category`, so a category returns exactly its own projects. */
   var activeCategory = '';
   var activeOrigin = '';
+  var listViewBtn = document.getElementById('projListView');
+  var gridViewBtn = document.getElementById('projGridView');
+
+  /* List / Grid view — the same toggle as the homepage: grid shows the
+     project cards two across. Defaults to Grid, like the homepage. */
+  function setView(grid) {
+    if (listEl) listEl.classList.toggle('grid-view', grid);
+    if (listViewBtn) listViewBtn.classList.toggle('is-active', !grid);
+    if (gridViewBtn) gridViewBtn.classList.toggle('is-active', grid);
+  }
+  if (listViewBtn) listViewBtn.addEventListener('click', function () { setView(false); });
+  if (gridViewBtn) gridViewBtn.addEventListener('click', function () { setView(true); });
+  setView(true);
 
   function field(a, names) {
     for (var i = 0; i < names.length; i++) {

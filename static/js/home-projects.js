@@ -156,6 +156,23 @@
         dl.textContent = dateline;
         item.appendChild(dl);
       }
+      /* Showcase image — same as Discovery: the project's stored image
+         (social preview / README hero / logo), linked to the project.
+         Text-only when the project carries no image. */
+      var img = field(a, ['image']);
+      if (img && url) {
+        var ilink = document.createElement('a');
+        ilink.className = 'a-thumb';
+        ilink.href = url; ilink.target = '_blank'; ilink.rel = 'noopener';
+        var iimg = document.createElement('img');
+        iimg.src = img; iimg.alt = field(a, ['name', 'title']) || '';
+        iimg.loading = 'lazy';
+        var icred = field(a, ['image_credit']);
+        if (icred) iimg.title = 'Screenshot: ' + icred;
+        iimg.onerror = function(){ ilink.style.display = 'none'; };
+        ilink.appendChild(iimg);
+        item.appendChild(ilink);
+      }
       var h = document.createElement('h3');
       var name = field(a, ['name', 'title']) || url || 'Project';
       if (url) {

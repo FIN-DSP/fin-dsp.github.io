@@ -11,6 +11,11 @@ GitHub Discovery is the GitHub projects feed — the audio software projects FIN
     <div class="art-search">
       <input type="search" id="projSearch" placeholder="Search project names…" aria-label="Search project names" />
     </div>
+    <div class="view-toggle" role="group" aria-label="Project view">
+      <span>View:</span>
+      <button type="button" class="btn" id="projListView">List</button>
+      <button type="button" class="btn is-active" id="projGridView">Grid</button>
+    </div>
     <p class="art-note" id="projCatLine">Showing all categories</p>
     <p class="art-note" id="projOriginLine">Show: <a href="#latest" data-origin="" class="is-active" id="originAll">All projects</a> · <a href="#latest" data-origin="FIN-DSP" id="originOwn">FIN-DSP</a> · <a href="#latest" data-origin="Community" id="originCommunity">Community</a></p>
     <div id="projectList">

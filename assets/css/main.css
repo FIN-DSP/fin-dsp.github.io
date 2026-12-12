@@ -1577,6 +1577,25 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       @media (max-width: 700px) {
         #homeProjectList.grid-view { grid-template-columns: 1fr; }
       }
+      /* ---------- Homepage Latest Projects thumbnails — the same source
+         as Discovery (the project's stored image). List view: floated
+         left, same 140x105 as the Discovery cards. Grid view: full-width
+         banner across the top of the card. ---------- */
+      #homeProjectList .news-item { overflow: hidden; }
+      #homeProjectList .news-item .a-thumb { float: left; width: 140px; height: 105px; margin: 4px 12px 6px 0; border: 1px solid var(--border-soft); line-height: 0; }
+      #homeProjectList .news-item .a-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      #homeProjectList.grid-view .news-item .a-thumb { float: none; width: 100%; height: 120px; margin: 0 0 8px 0; }
+      /* ---------- Discovery List/Grid view — the same toggle as the
+         homepage. Grid shows the project cards two across, with the
+         image as a full-width banner across the top of each card. ---------- */
+      #projectList.grid-view { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      #projectList.grid-view .article-card { padding: 10px; border: 1px solid var(--border-faint); }
+      #projectList.grid-view .article-card:first-child { padding-top: 10px; }
+      #projectList.grid-view .article-card:last-child { border-bottom: 1px solid var(--border-faint); padding-bottom: 10px; }
+      #projectList.grid-view .article-card .a-thumb { float: none; width: 100%; height: 140px; margin: 0 0 8px 0; }
+      @media (max-width: 700px) {
+        #projectList.grid-view { grid-template-columns: 1fr; }
+      }
       .art-search input {
         width: 100%; padding: 8px 10px; font: inherit; font-size: 14px; min-height: 38px;
         background: var(--page); color: var(--text); border: 1px solid var(--border-soft);
