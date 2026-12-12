@@ -1,0 +1,19 @@
+[book]
+title = "FIN-DSP Site Manual"
+authors = ["Resofactor"]
+description = "Site manual for FIN-DSP, the audio research and music-technology division of CTP-EOS Linux: what each section of the site is and how to use it."
+language = "en"
+multilingual = false
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "coal"
+preferred-dark-theme = "coal"
+additional-css = ["themes.css", "ctpverse.css"]
+additional-js = ["ctpverse-theme.js"]
+git-repository-url = "https://github.com/FIN-DSP/fin-dsp.github.io"
+edit-url-template = "https://github.com/FIN-DSP/fin-dsp.github.io/edit/main/docs/{path}"
