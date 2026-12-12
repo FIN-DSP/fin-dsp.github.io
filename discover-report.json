@@ -1,86 +1,82 @@
 {
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-12",
   "window_days": 30,
-  "since": "2026-11-11",
+  "since": "2026-11-12",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 63
+      "total": 61
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 348
+      "total": 359
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 409
+      "total": 412
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 703
+      "total": 716
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 304
+      "total": 299
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 18,
-      "total": 18
+      "count": 17,
+      "total": 17
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 645
+      "total": 644
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 164
+      "total": 171
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 65
+      "total": 64
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 226
+      "total": 236
     }
   ],
-  "candidates": 198,
-  "added": 10,
+  "candidates": 197,
+  "added": 5,
   "added_names": [
-    "FIN-DSP/fin-dsp-mods",
-    "miskibin/awesome-free-vst",
-    "groovesheet/groovesheet-plugins",
-    "patrickiel/echodock",
-    "lichess12345/EasyAudio",
-    "Michi71/Kong_M100",
-    "Michi71/Donald_D500",
-    "Tayhirro/fl-native-bridge",
-    "claeslanng/flow-fmx-host",
-    "obhateion/brickpad"
+    "FIN-DSP/fin-dsp-skins",
+    "FIN-DSP/fin-dsp-presets",
+    "FIN-DSP/fin-dsp-presets-milk",
+    "Michi71/Donald_SH1010",
+    "dskmusic/infinitum-by-dsk"
   ],
   "skipped": {
-    "already known": 187,
+    "already known": 192,
     "no audio keyword in name/description": 1,
+    "archived/disabled/private": 1,
     "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,

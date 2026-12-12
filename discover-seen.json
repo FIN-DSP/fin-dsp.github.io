@@ -47,6 +47,10 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "ArritosRecords/nucleus-blast": {
+    "date": "2026-12-12",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "Asaiuta/Sumi": {
     "date": "2026-12-08",
     "decision": "rejected: no audio keyword in name/description"
@@ -161,6 +165,18 @@
   },
   "FIN-DSP/fin-dsp-mods": {
     "date": "2026-12-11",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-presets": {
+    "date": "2026-12-12",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-presets-milk": {
+    "date": "2026-12-12",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-skins": {
+    "date": "2026-12-12",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp.github.io": {
@@ -283,6 +299,10 @@
     "date": "2026-12-02",
     "decision": "added"
   },
+  "KidiXDev/rmc-toolkit": {
+    "date": "2026-12-12",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "KylianV13/marvel-rivals-ue5-external-bounding-box-vebelan": {
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -349,6 +369,10 @@
   },
   "Michi71/Donald_D500": {
     "date": "2026-12-11",
+    "decision": "added"
+  },
+  "Michi71/Donald_SH1010": {
+    "date": "2026-12-12",
     "decision": "added"
   },
   "Michi71/Kong_M100": {
@@ -851,6 +875,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "dskmusic/infinitum-by-dsk": {
+    "date": "2026-12-12",
+    "decision": "added"
+  },
   "dskmusic/music-by-dsk": {
     "date": "2026-11-30",
     "decision": "added"
@@ -970,6 +998,10 @@
   "groovesheet/groovesheet-plugins": {
     "date": "2026-12-11",
     "decision": "added"
+  },
+  "groovesheet/groovesheet-plugins-old": {
+    "date": "2026-12-12",
+    "decision": "rejected: archived/disabled/private"
   },
   "grottoguruhallway/limbus-company-mirror-dungeon-tracker": {
     "date": "2026-12-09",
