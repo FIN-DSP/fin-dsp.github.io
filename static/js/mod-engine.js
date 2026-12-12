@@ -1286,6 +1286,12 @@
     }
   })();
 
+  /* Load the library on every page, not just the player page — the strip
+     Play button lives on every page and did nothing there because the
+     queue was empty (loadLibrary was only called from mod-player.js).
+     The fetch is small and cached; without it the strip cannot play. */
+  loadLibrary();
+
   /* ---- public API ---- */
   window.MOD_ENGINE = {
     on: on,
