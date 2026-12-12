@@ -148,6 +148,11 @@
       </nav>
     </div>
     <div id="body-container">
+        <!-- The whole book body is the pjax-swappable layout: the sidebar
+             and the page swap together, so navigating to or from the manual
+             does not do a full load (which would stop the player). The
+             site chrome above stays put, like the main site header. -->
+        <div class="layout">
         <!-- Provide site root to javascript -->
         <script>
             var path_to_root = "";
@@ -203,7 +208,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Using the site</li><li class="chapter-item expanded "><a href="home.html"><strong aria-hidden="true">1.</strong> Home</a></li><li class="chapter-item expanded "><a href="discovery.html"><strong aria-hidden="true">2.</strong> Discovery</a></li><li class="chapter-item expanded "><a href="syndication.html"><strong aria-hidden="true">3.</strong> Syndication</a></li><li class="chapter-item expanded "><a href="music.html"><strong aria-hidden="true">4.</strong> Music</a></li><li class="chapter-item expanded "><a href="sounds.html"><strong aria-hidden="true">5.</strong> Sounds</a></li><li class="chapter-item expanded "><a href="projects.html"><strong aria-hidden="true">6.</strong> Projects</a></li><li class="chapter-item expanded "><a href="mod-player.html"><strong aria-hidden="true">7.</strong> Mod Player</a></li><li class="chapter-item expanded "><a href="about.html"><strong aria-hidden="true">8.</strong> About</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="themes.html"><strong aria-hidden="true">9.</strong> Themes and page width</a></li><li class="chapter-item expanded "><a href="top-player.html"><strong aria-hidden="true">10.</strong> The top player bar</a></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Using the site</li><li class="chapter-item expanded "><a href="home.html"><strong aria-hidden="true">1.</strong> Home</a></li><li class="chapter-item expanded "><a href="discovery.html"><strong aria-hidden="true">2.</strong> Discovery</a></li><li class="chapter-item expanded "><a href="syndication.html"><strong aria-hidden="true">3.</strong> Syndication</a></li><li class="chapter-item expanded "><a href="music.html"><strong aria-hidden="true">4.</strong> Music</a></li><li class="chapter-item expanded "><a href="sounds.html"><strong aria-hidden="true">5.</strong> Sounds</a></li><li class="chapter-item expanded "><a href="projects.html"><strong aria-hidden="true">6.</strong> Projects</a></li><li class="chapter-item expanded "><a href="mod-player.html"><strong aria-hidden="true">7.</strong> Mod Player</a></li><li class="chapter-item expanded "><a href="about.html"><strong aria-hidden="true">8.</strong> About</a></li><li class="chapter-item expanded affix "><li class="part-title">The player</li><li class="chapter-item expanded "><a href="top-player.html"><strong aria-hidden="true">9.</strong> The top player bar</a></li><li class="chapter-item expanded "><a href="visuals.html"><strong aria-hidden="true">10.</strong> The visuals</a></li><li class="chapter-item expanded "><a href="not-a-net-station.html"><strong aria-hidden="true">11.</strong> Why FIN-DSP is not a net station</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="themes.html"><strong aria-hidden="true">12.</strong> Themes and page width</a></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -331,6 +336,14 @@
         <script src="ctpverse-theme.js"></script>
 
 
+        <!-- FIN-DSP persistent player + pjax: the MOD engine and the pjax
+             layer, same scripts as the main site. They keep the music
+             playing when you move between the manual and the rest of the
+             site, and they make the manual itself a pjax page (no full
+             load when you arrive here or leave). -->
+        <script src="/js/mod-engine.js" defer></script>
+        <script src="/js/mod-pjax.js" defer></script>
+    </div>
     </div>
     </body>
 </html>

@@ -147,6 +147,11 @@
       </nav>
     </div>
     <div id="body-container">
+        <!-- The whole book body is the pjax-swappable layout: the sidebar
+             and the page swap together, so navigating to or from the manual
+             does not do a full load (which would stop the player). The
+             site chrome above stays put, like the main site header. -->
+        <div class="layout">
         <!-- Provide site root to javascript -->
         <script>
             var path_to_root = "";
@@ -202,7 +207,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Using the site</li><li class="chapter-item expanded "><a href="home.html"><strong aria-hidden="true">1.</strong> Home</a></li><li class="chapter-item expanded "><a href="discovery.html"><strong aria-hidden="true">2.</strong> Discovery</a></li><li class="chapter-item expanded "><a href="syndication.html"><strong aria-hidden="true">3.</strong> Syndication</a></li><li class="chapter-item expanded "><a href="music.html"><strong aria-hidden="true">4.</strong> Music</a></li><li class="chapter-item expanded "><a href="sounds.html"><strong aria-hidden="true">5.</strong> Sounds</a></li><li class="chapter-item expanded "><a href="projects.html"><strong aria-hidden="true">6.</strong> Projects</a></li><li class="chapter-item expanded "><a href="mod-player.html" class="active"><strong aria-hidden="true">7.</strong> Mod Player</a></li><li class="chapter-item expanded "><a href="about.html"><strong aria-hidden="true">8.</strong> About</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="themes.html"><strong aria-hidden="true">9.</strong> Themes and page width</a></li><li class="chapter-item expanded "><a href="top-player.html"><strong aria-hidden="true">10.</strong> The top player bar</a></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Using the site</li><li class="chapter-item expanded "><a href="home.html"><strong aria-hidden="true">1.</strong> Home</a></li><li class="chapter-item expanded "><a href="discovery.html"><strong aria-hidden="true">2.</strong> Discovery</a></li><li class="chapter-item expanded "><a href="syndication.html"><strong aria-hidden="true">3.</strong> Syndication</a></li><li class="chapter-item expanded "><a href="music.html"><strong aria-hidden="true">4.</strong> Music</a></li><li class="chapter-item expanded "><a href="sounds.html"><strong aria-hidden="true">5.</strong> Sounds</a></li><li class="chapter-item expanded "><a href="projects.html"><strong aria-hidden="true">6.</strong> Projects</a></li><li class="chapter-item expanded "><a href="mod-player.html" class="active"><strong aria-hidden="true">7.</strong> Mod Player</a></li><li class="chapter-item expanded "><a href="about.html"><strong aria-hidden="true">8.</strong> About</a></li><li class="chapter-item expanded affix "><li class="part-title">The player</li><li class="chapter-item expanded "><a href="top-player.html"><strong aria-hidden="true">9.</strong> The top player bar</a></li><li class="chapter-item expanded "><a href="visuals.html"><strong aria-hidden="true">10.</strong> The visuals</a></li><li class="chapter-item expanded "><a href="not-a-net-station.html"><strong aria-hidden="true">11.</strong> Why FIN-DSP is not a net station</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="themes.html"><strong aria-hidden="true">12.</strong> Themes and page width</a></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -293,17 +298,45 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="mod-player"><a class="header" href="#mod-player">Mod Player</a></h1>
-<p>The Mod Player is FIN-DSP MOD Non-Radio: play tracker modules in your browser. It plays the hosted library from the <a href="https://github.com/FIN-DSP/fin-dsp-mods">fin-dsp-mods</a> repo, or you can drop in your own module files — .MOD, .S3M, .XM, .IT, and more. Playback is pure Web Audio, no emulation.</p>
+<p>The Mod Player is FIN-DSP MOD Non-Radio: play tracker modules in your browser. It plays the hosted library from the <a href="https://github.com/FIN-DSP/fin-dsp-mods">fin-dsp-mods</a> repo — 2,007 tracks by 113 artists — or you can drop in your own module files. Playback is pure Web Audio, no emulation.</p>
 <h2 id="the-player-window"><a class="header" href="#the-player-window">The player window</a></h2>
 <p>The player is styled like a classic Winamp / QMMP window: a dark media-player frame, a green LCD display with a scrolling title, time, and volume, and a numbered playlist. The player window keeps its own dark panel colors in every site theme.</p>
 <ul>
-<li><strong>Transport</strong> — play / pause, previous / next track, and a volume slider.</li>
+<li><strong>Transport</strong> — play / pause, previous / next track, and a volume slider. Back / Forward seek within the playing track — one pattern position on the built-in engine, 10 seconds on libopenmpt. Click the time readout to toggle elapsed / remaining.</li>
+<li><strong>Repeat</strong> — loops the current track. Radio auto-advance pauses while Repeat is on.</li>
 <li><strong>Playlist</strong> — the library is browsable by artist, with a parent/child tree. Search the library by name, or shuffle it.</li>
 <li><strong>Favorites</strong> — star a track to keep it in your favorites, then play favorites only.</li>
 <li><strong>Visuals</strong> — the Visual button drives butterchurn presets behind the music, with Next / Previous / Random / Shuffle and a search box. A skins picker changes the player window's look.</li>
 </ul>
+<h2 id="how-a-track-plays"><a class="header" href="#how-a-track-plays">How a track plays</a></h2>
+<p>Pick a track below and it plays — nothing to load first, just like Winamp: click a name in the library, or hit Play and the first track starts.</p>
+<p>Under the hood, playing a track has four steps:</p>
+<ol>
+<li><strong>Fetch.</strong> The player fetches that one module file from the public <a href="https://github.com/FIN-DSP/fin-dsp-mods">fin-dsp-mods</a> repo, on demand, via <code>raw.githubusercontent.com</code>. Only the track you asked for is downloaded — nothing else is preloaded. See <a href="not-a-net-station.html">Why FIN-DSP is not a net station</a> for why it works this way.</li>
+<li><strong>Parse.</strong> The file is parsed in your browser. If it is not a valid module, the track already playing is untouched and keeps going — a bad file never silences the player.</li>
+<li><strong>Play.</strong> The parsed module is played by one of two engines, both running in Web Audio in your browser:
+<ul>
+<li><strong>Built-in engine</strong> (webaudio-mod-player) for <code>.MOD</code>, <code>.S3M</code>, and <code>.XM</code> files.</li>
+<li><strong>libopenmpt</strong> (WASM) for <code>.IT</code> and the rest — <code>.STM</code>, <code>.669</code>, <code>.ULT</code>, <code>.FAR</code>, <code>.MDL</code>, <code>.DMF</code>, <code>.DBM</code>, <code>.AMF</code>, <code>.MED</code>, <code>.MMD</code>, <code>.MTM</code>, <code>.OKT</code>, <code>.MPTM</code>.</li>
+</ul>
+</li>
+<li><strong>Next.</strong> When a track ends, the player advances to the next one on its own. If a track fails to load, it tries the next one (up to three failures, then it stops and says so).</li>
+</ol>
+<p>The library itself is live from GitHub: the player reads the repo's file tree, so new tracks added to the repo appear in the player. A small index file carries the track titles and artists; if GitHub's API cannot be reached, the player falls back to that index, and if even that fails, to a 12-track public-domain starter set.</p>
+<h2 id="playback-favorites-search"><a class="header" href="#playback-favorites-search">Playback, favorites, search</a></h2>
+<ul>
+<li><strong>Playback</strong> — the transport is Play / Pause, Previous / Next, volume, and seek (see above). The LCD shows the scrolling title, the time, and the volume. The VU meter shows the level. A track that is playing keeps playing when you leave the page — the top player bar carries it across the site (see <a href="top-player.html">The top player bar</a>).</li>
+<li><strong>Favorites</strong> — star a track (the star button on the player) to save it. Your favorites are kept in your browser. Play favorites only to hear just the tracks you starred, in order.</li>
+<li><strong>Search</strong> — search the library by name from the search box on the player page. The library is a tree by artist: open an artist to see their tracks. The search filters by track name.</li>
+<li><strong>Download and share</strong> — download the track file you are hearing, or share a link to it.</li>
+</ul>
+<h2 id="skins-and-presets"><a class="header" href="#skins-and-presets">Skins and presets</a></h2>
+<ul>
+<li><strong>Skins</strong> — the player window's look comes from a skins picker. Skins are Winamp / QMMP <code>.wsz</code> files, read live from the <a href="https://github.com/FIN-DSP/fin-dsp-skins">fin-dsp-skins</a> repo — pick one and the player wears its colors. Or load a <code>.wsz</code> from your own computer. The player keeps its own transport and engines and just wears the skin's colors; the skin is separate from the site theme, so changing the site theme does not change the player, and changing the skin does not change the site.</li>
+<li><strong>Visual presets</strong> — the Visual button opens MilkDrop-style visuals driven by the playing track, with Next / Previous / Random / Shuffle and a search box. The preset library is 15,033 butterchurn presets from the <a href="https://github.com/FIN-DSP/fin-dsp-presets">fin-dsp-presets</a> repo. The visualizer can run on butterchurn or projectM. See <a href="visuals.html">The visuals</a> for the full picture, including favorites for presets.</li>
+</ul>
 <h2 id="the-top-player-bar"><a class="header" href="#the-top-player-bar">The top player bar</a></h2>
-<p>A slim player bar sits at the top of every page on the site, under the masthead. It shows what is playing now and has play / pause and next-track buttons, so the music keeps playing as you move between pages — it never reloads across page navigations. See <a href="top-player.html">The top player bar</a>.</p>
+<p>A slim player bar sits at the top of every page on the site, under the masthead. It shows what is playing now and has play / pause and next-track buttons, so the music keeps playing as you move between pages — it never reloads across page navigations, including Home and the Site Manual. See <a href="top-player.html">The top player bar</a>.</p>
 <h2 id="drop-your-own-modules"><a class="header" href="#drop-your-own-modules">Drop your own modules</a></h2>
 <p>You can also play your own tracker files: drop a .MOD, .S3M, .XM, or .IT file onto the player and it plays in your browser. Nothing is uploaded — the file stays on your machine.</p>
 
@@ -357,6 +390,14 @@
         <script src="ctpverse-theme.js"></script>
 
 
+        <!-- FIN-DSP persistent player + pjax: the MOD engine and the pjax
+             layer, same scripts as the main site. They keep the music
+             playing when you move between the manual and the rest of the
+             site, and they make the manual itself a pjax page (no full
+             load when you arrive here or leave). -->
+        <script src="/js/mod-engine.js" defer></script>
+        <script src="/js/mod-pjax.js" defer></script>
+    </div>
     </div>
     </body>
 </html>
