@@ -6,7 +6,13 @@
    and discovery pages). Falls back to the baked-in card if the fetch
    fails. */
 (function () {
-  var box = document.getElementById('featured');
+  /* The sidebar "Featured FIN-DSP Project" block — its inner .featured
+     div is the only one on the page. Do NOT use getElementById('featured'):
+     the homepage also has a #featured carousel section that comes first
+     in the DOM, so getElementById returns the carousel (which has no
+     .f-text) and the sidebar card never updates. */
+  var feat = document.querySelector('.featured');
+  var box = feat ? feat.closest('section') : null;
   var countEl = document.getElementById('statusProjectCount');
   if (!box && !countEl) return;
   fetch('/projects.json')
@@ -43,6 +49,34 @@
         spec.innerHTML = parts.join('<br />');
       }
       btn.href = url;
+      /* Project image — same pull as the Discovery/homepage cards
+         (social preview / README hero / logo fallback, in p.image).
+         Full-width banner above the text, sized to the sidebar column
+         (see .f-thumb in main.css); hidden if it fails to load. */
+      var thumb = feat.querySelector('.f-thumb');
+      var img = p.image || '';
+      if (img) {
+        if (!thumb) {
+          thumb = document.createElement('a');
+          thumb.className = 'f-thumb';
+          thumb.target = '_blank';
+          thumb.rel = 'noopener';
+          var im = document.createElement('img');
+          im.loading = 'lazy';
+          im.alt = '';
+          thumb.appendChild(im);
+          feat.insertBefore(thumb, feat.querySelector('.f-text'));
+        }
+        thumb.href = url;
+        var imEl = thumb.querySelector('img');
+        imEl.onerror = function () { thumb.style.display = 'none'; };
+        thumb.style.display = '';
+        imEl.src = img;
+        imEl.alt = name;
+        if (p.image_credit) thumb.title = p.image_credit;
+      } else if (thumb) {
+        thumb.remove();
+      }
     })
     .catch(function () {});
 })();
