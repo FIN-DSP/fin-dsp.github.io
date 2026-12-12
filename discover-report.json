@@ -7,49 +7,49 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 61
+      "total": 62
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 359
+      "total": 364
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 412
+      "total": 426
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 716
+      "total": 732
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 299
+      "total": 303
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 17,
-      "total": 17
+      "count": 18,
+      "total": 18
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 644
+      "total": 657
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 171
+      "total": 175
     },
     {
       "topic": "lv2",
@@ -61,23 +61,52 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 236
+      "total": 240
     }
   ],
-  "candidates": 197,
-  "added": 5,
+  "candidates": 198,
+  "added": 32,
   "added_names": [
+    "EchoVaultHQ/echovault-engine",
+    "FIN-DSP/fin-dsp-mods",
     "FIN-DSP/fin-dsp-skins",
     "FIN-DSP/fin-dsp-presets",
     "FIN-DSP/fin-dsp-presets-milk",
     "Michi71/Donald_SH1010",
-    "dskmusic/infinitum-by-dsk"
+    "Wiraddapa/ableton-live-vejalor-music-studio",
+    "miskibin/awesome-free-vst",
+    "innermost47/grm-studio",
+    "djgene01/ChipTuneStudio",
+    "OpticLoopRecapture/cableguys-shaperbox-3-vst",
+    "giutr909/LOUDNA",
+    "LineSheriffCatalog/Kilohearts-Phase-Plant",
+    "deckcast/core",
+    "patrickiel/prism-spiral",
+    "lozedotjb/LozeBridge",
+    "singularitycmplx/zaagbaker",
+    "patrickiel/box4",
+    "lichess12345/EasyAudio",
+    "eternalyouthy/serum-finder",
+    "miraclesupernova/afterglow-juce",
+    "Michi71/Kong_M100",
+    "Michi71/Donald_D500",
+    "perc-17/eq",
+    "rkkeepstrack/innate",
+    "Tayhirro/fl-native-bridge",
+    "doctorsolberg/better-smc-mixer",
+    "dantaipan/sidwire",
+    "EVDA-Nitori/Touhou-MIDI-Collection-Reissued",
+    "dskmusic/infinitum-by-dsk",
+    "LukeHarrison1990/mend",
+    "claeslanng/flow-fmx-host"
   ],
   "skipped": {
-    "already known": 192,
-    "no audio keyword in name/description": 1,
+    "already known": 153,
+    "no audio keyword in name/description": 8,
+    "commercial software repack": 1,
     "archived/disabled/private": 1,
-    "tracker topic, not a music tracker": 1
+    "seen before: rejected: no audio keyword in name/description": 1,
+    "tracker topic, not a music tracker": 6
   },
   "rate_limited": false,
   "rate_limit_note": ""
