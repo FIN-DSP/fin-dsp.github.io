@@ -1,5 +1,37 @@
 [
   {
+    "name": "echovault-engine",
+    "title": "echovault-engine",
+    "full_name": "EchoVaultHQ/echovault-engine",
+    "description": "Native audio engine for EchoVault",
+    "excerpt": "Native audio engine for EchoVault",
+    "url": "https://github.com/EchoVaultHQ/echovault-engine",
+    "repo": "EchoVaultHQ/echovault-engine",
+    "source": "EchoVaultHQ/echovault-engine",
+    "date": "2026-12-12",
+    "category": "Audio Engines",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "EchoVaultHQ/echovault-engine"
+  },
+  {
+    "name": "fin-dsp-mods",
+    "title": "fin-dsp-mods",
+    "full_name": "FIN-DSP/fin-dsp-mods",
+    "description": "MOD tracker music library for FIN-DSP MOD Radio \u2014 .mod / .xm / .it / .s3m files, free to share. Served as static files; played in-browser by the FIN-DSP MOD Radio player.",
+    "excerpt": "MOD tracker music library for FIN-DSP MOD Radio \u2014 .mod / .xm / .it / .s3m files, free to share. Served as static files; played in-browser by the FIN-DSP MOD Radio player.",
+    "url": "https://github.com/FIN-DSP/fin-dsp-mods",
+    "repo": "FIN-DSP/fin-dsp-mods",
+    "source": "FIN-DSP",
+    "date": "2026-12-11",
+    "category": "Libraries",
+    "origin": "FIN-DSP",
+    "image": "https://opengraph.githubassets.com/b4e8a8b5e8671e00083df70c7cb7d6e173fde92397da028b7a6509050e5963dc/FIN-DSP/fin-dsp-mods",
+    "image_credit": "FIN-DSP/fin-dsp-mods \u00b7 Open Graph image",
+    "feed": "FIN-DSP"
+  },
+  {
     "name": "fin-dsp-skins",
     "title": "fin-dsp-skins",
     "full_name": "FIN-DSP/fin-dsp-skins",
@@ -11,8 +43,8 @@
     "date": "2026-12-11",
     "category": "DSP",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/e4e1848541d54871584db9c3aea53e5e9c6518005df1097413ea466a9116b7df/FIN-DSP/fin-dsp-skins",
+    "image_credit": "FIN-DSP/fin-dsp-skins \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -27,8 +59,8 @@
     "date": "2026-12-11",
     "category": "Libraries",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/abd889906ea5ebe3f6fa54ee07b8582c098abcedcaebc5e3e1f4da2acabd6644/FIN-DSP/fin-dsp-presets",
+    "image_credit": "FIN-DSP/fin-dsp-presets \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -43,24 +75,8 @@
     "date": "2026-12-11",
     "category": "DSP",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
-    "feed": "FIN-DSP"
-  },
-  {
-    "name": "fin-dsp-mods",
-    "title": "fin-dsp-mods",
-    "full_name": "FIN-DSP/fin-dsp-mods",
-    "description": "MOD tracker music library for FIN-DSP MOD Radio \u2014 .mod / .xm / .it / .s3m files, free to share. Served as static files; played in-browser by the FIN-DSP MOD Radio player.",
-    "excerpt": "MOD tracker music library for FIN-DSP MOD Radio \u2014 .mod / .xm / .it / .s3m files, free to share. Served as static files; played in-browser by the FIN-DSP MOD Radio player.",
-    "url": "https://github.com/FIN-DSP/fin-dsp-mods",
-    "repo": "FIN-DSP/fin-dsp-mods",
-    "source": "FIN-DSP",
-    "date": "2026-12-11",
-    "category": "Libraries",
-    "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/44e7430256f727d75f0ff986e587edeee91193ca4ac8ffde90e08044c7a543b6/FIN-DSP/fin-dsp-presets-milk",
+    "image_credit": "FIN-DSP/fin-dsp-presets-milk \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -75,25 +91,9 @@
     "date": "2026-12-10",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Michi71/Donald_SH1010/main/assets/icon/donald_sh1010_icon.png",
+    "image_credit": "Michi71/Donald_SH1010 \u00b7 README image",
     "feed": "Michi71/Donald_SH1010"
-  },
-  {
-    "name": "awesome-free-vst",
-    "title": "awesome-free-vst",
-    "full_name": "miskibin/awesome-free-vst",
-    "description": "Free VST3 plugins (open source first), each one tested in a real DAW host on Windows and Linux, with screenshots and pinned downloads.",
-    "excerpt": "Free VST3 plugins (open source first), each one tested in a real DAW host on Windows and Linux, with screenshots and pinned downloads.",
-    "url": "https://github.com/miskibin/awesome-free-vst",
-    "repo": "miskibin/awesome-free-vst",
-    "source": "miskibin/awesome-free-vst",
-    "date": "2026-12-09",
-    "category": "DAWs",
-    "origin": "Community",
-    "image": "https://raw.githubusercontent.com/miskibin/awesome-free-vst/main/screenshots/aeolus-linux-x64.png",
-    "image_credit": "miskibin/awesome-free-vst \u00b7 own screenshot",
-    "feed": "miskibin/awesome-free-vst"
   },
   {
     "name": "ableton-live-vejalor-music-studio",
@@ -107,9 +107,25 @@
     "date": "2026-12-09",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Wiraddapa/ableton-live-vejalor-music-studio/main/assets/zfkrnyygk.png",
+    "image_credit": "Wiraddapa/ableton-live-vejalor-music-studio \u00b7 README image",
     "feed": "Wiraddapa/ableton-live-vejalor-music-studio"
+  },
+  {
+    "name": "awesome-free-vst",
+    "title": "awesome-free-vst",
+    "full_name": "miskibin/awesome-free-vst",
+    "description": "Free VST3 plugins (open source first), each one tested in a real DAW host on Windows and Linux, with screenshots and pinned downloads.",
+    "excerpt": "Free VST3 plugins (open source first), each one tested in a real DAW host on Windows and Linux, with screenshots and pinned downloads.",
+    "url": "https://github.com/miskibin/awesome-free-vst",
+    "repo": "miskibin/awesome-free-vst",
+    "source": "miskibin/awesome-free-vst",
+    "date": "2026-12-09",
+    "category": "DAWs",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/miskibin/awesome-free-vst/main/site/synkopa-store.webp",
+    "image_credit": "miskibin/awesome-free-vst \u00b7 README image",
+    "feed": "miskibin/awesome-free-vst"
   },
   {
     "name": "grm-studio",
@@ -139,41 +155,9 @@
     "date": "2026-12-08",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "https://raw.githubusercontent.com/djgene01/ChipTuneStudio/main/docs/screenshot.png",
-    "image_credit": "djgene01/ChipTuneStudio \u00b7 own screenshot",
+    "image": "https://raw.githubusercontent.com/djgene01/ChipTuneStudio/main/art/icon-256.png",
+    "image_credit": "djgene01/ChipTuneStudio \u00b7 README image",
     "feed": "djgene01/ChipTuneStudio"
-  },
-  {
-    "name": "groovesheet-plugins",
-    "title": "groovesheet-plugins",
-    "full_name": "groovesheet/groovesheet-plugins",
-    "description": "GrooveSheet, the AI sheet music assistant, as a plugin for ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor and Cline, with 17 free local music tools (no account)",
-    "excerpt": "GrooveSheet, the AI sheet music assistant, as a plugin for ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor and Cline, with 17 free local music tools (no account)",
-    "url": "https://github.com/groovesheet/groovesheet-plugins",
-    "repo": "groovesheet/groovesheet-plugins",
-    "source": "groovesheet/groovesheet-plugins",
-    "date": "2026-12-07",
-    "category": "Plugins",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "groovesheet/groovesheet-plugins"
-  },
-  {
-    "name": "echodock",
-    "title": "echodock",
-    "full_name": "patrickiel/echodock",
-    "description": "VST3 / AU / standalone plugin that runs the original ToneCore Echo Park DSP program on an emulated DSP56364. Bring your own firmware.",
-    "excerpt": "VST3 / AU / standalone plugin that runs the original ToneCore Echo Park DSP program on an emulated DSP56364. Bring your own firmware.",
-    "url": "https://github.com/patrickiel/echodock",
-    "repo": "patrickiel/echodock",
-    "source": "patrickiel/echodock",
-    "date": "2026-12-07",
-    "category": "Plugins",
-    "origin": "Community",
-    "image": "https://raw.githubusercontent.com/patrickiel/echodock/main/docs/echodock.png",
-    "image_credit": "patrickiel/echodock \u00b7 own screenshot",
-    "feed": "patrickiel/echodock"
   },
   {
     "name": "cableguys-shaperbox-3-vst",
@@ -203,73 +187,9 @@
     "date": "2026-12-07",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/giutr909/LOUDNA/main/resources/icons/loudna-logo-512.png",
+    "image_credit": "giutr909/LOUDNA \u00b7 README image",
     "feed": "giutr909/LOUDNA"
-  },
-  {
-    "name": "prism-spiral",
-    "title": "prism-spiral",
-    "full_name": "patrickiel/prism-spiral",
-    "description": "Pitch-shifting harmonizer with a magic feedback loop. Free VST3, AU, LV2 and standalone for Windows, macOS and Linux.",
-    "excerpt": "Pitch-shifting harmonizer with a magic feedback loop. Free VST3, AU, LV2 and standalone for Windows, macOS and Linux.",
-    "url": "https://github.com/patrickiel/prism-spiral",
-    "repo": "patrickiel/prism-spiral",
-    "source": "patrickiel/prism-spiral",
-    "date": "2026-12-06",
-    "category": "Plugins",
-    "origin": "Community",
-    "image": "https://raw.githubusercontent.com/patrickiel/prism-spiral/main/docs/screenshot-advanced.png",
-    "image_credit": "patrickiel/prism-spiral \u00b7 own screenshot",
-    "feed": "patrickiel/prism-spiral"
-  },
-  {
-    "name": "redwing",
-    "title": "redwing",
-    "full_name": "igorbannicov/redwing",
-    "description": "Multitrack recording studio for Linux with its own effects and instruments (audio + MIDI, mixer, VST3 hosting)",
-    "excerpt": "Multitrack recording studio for Linux with its own effects and instruments (audio + MIDI, mixer, VST3 hosting)",
-    "url": "https://github.com/igorbannicov/redwing",
-    "repo": "igorbannicov/redwing",
-    "source": "igorbannicov/redwing",
-    "date": "2026-12-06",
-    "category": "Plugins",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "igorbannicov/redwing"
-  },
-  {
-    "name": "core",
-    "title": "core",
-    "full_name": "deckcast/core",
-    "description": "The shared engine behind every DeckCast app: audio, library and the DeckCast UI toolkit.",
-    "excerpt": "The shared engine behind every DeckCast app: audio, library and the DeckCast UI toolkit.",
-    "url": "https://github.com/deckcast/core",
-    "repo": "deckcast/core",
-    "source": "deckcast/core",
-    "date": "2026-12-06",
-    "category": "Audio Engines",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "deckcast/core"
-  },
-  {
-    "name": "RimWorldColony-ManagerLauncher-Tracker",
-    "title": "RimWorldColony-ManagerLauncher-Tracker",
-    "full_name": "WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker",
-    "description": "Utility to launch RimWorld, manage mods, and track colony statistics for smoother gameplay.",
-    "excerpt": "Utility to launch RimWorld, manage mods, and track colony statistics for smoother gameplay.",
-    "url": "https://github.com/WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker",
-    "repo": "WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker",
-    "source": "WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker",
-    "date": "2026-12-06",
-    "category": "Tools",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker"
   },
   {
     "name": "Kilohearts-Phase-Plant",
@@ -288,6 +208,38 @@
     "feed": "LineSheriffCatalog/Kilohearts-Phase-Plant"
   },
   {
+    "name": "core",
+    "title": "core",
+    "full_name": "deckcast/core",
+    "description": "The shared engine behind every DeckCast app: audio, library and the DeckCast UI toolkit.",
+    "excerpt": "The shared engine behind every DeckCast app: audio, library and the DeckCast UI toolkit.",
+    "url": "https://github.com/deckcast/core",
+    "repo": "deckcast/core",
+    "source": "deckcast/core",
+    "date": "2026-12-06",
+    "category": "Audio Engines",
+    "origin": "Community",
+    "image": "",
+    "image_credit": "",
+    "feed": "deckcast/core"
+  },
+  {
+    "name": "prism-spiral",
+    "title": "prism-spiral",
+    "full_name": "patrickiel/prism-spiral",
+    "description": "Pitch-shifting harmonizer with a magic feedback loop. Free VST3, AU, LV2 and standalone for Windows, macOS and Linux.",
+    "excerpt": "Pitch-shifting harmonizer with a magic feedback loop. Free VST3, AU, LV2 and standalone for Windows, macOS and Linux.",
+    "url": "https://github.com/patrickiel/prism-spiral",
+    "repo": "patrickiel/prism-spiral",
+    "source": "patrickiel/prism-spiral",
+    "date": "2026-12-06",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/patrickiel/prism-spiral/main/docs/screenshot.png",
+    "image_credit": "patrickiel/prism-spiral \u00b7 README image",
+    "feed": "patrickiel/prism-spiral"
+  },
+  {
     "name": "LozeBridge",
     "title": "LozeBridge",
     "full_name": "lozedotjb/LozeBridge",
@@ -299,8 +251,8 @@
     "date": "2026-12-05",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/lozedotjb/LozeBridge/main/assets/screenshot.png",
+    "image_credit": "lozedotjb/LozeBridge \u00b7 README image",
     "feed": "lozedotjb/LozeBridge"
   },
   {
@@ -315,8 +267,8 @@
     "date": "2026-12-05",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/singularitycmplx/zaagbaker/main/docs/website-logo.svg",
+    "image_credit": "singularitycmplx/zaagbaker \u00b7 README image",
     "feed": "singularitycmplx/zaagbaker"
   },
   {
@@ -332,7 +284,7 @@
     "category": "Plugins",
     "origin": "Community",
     "image": "https://raw.githubusercontent.com/patrickiel/box4/main/docs/dl4.png",
-    "image_credit": "patrickiel/box4 \u00b7 own screenshot",
+    "image_credit": "patrickiel/box4 \u00b7 README image",
     "feed": "patrickiel/box4"
   },
   {
@@ -363,8 +315,8 @@
     "date": "2026-12-05",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/d84a1f3a43ece8e8e4d3d3c2feac7403ae38817c57cb40ee6df711b055dfc292/Darcy-1024/svelte-music-panel",
+    "image_credit": "Darcy-1024/svelte-music-panel \u00b7 Open Graph image",
     "feed": "Darcy-1024/svelte-music-panel"
   },
   {
@@ -395,8 +347,8 @@
     "date": "2026-12-04",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/JanTurek/TurVJ/main/docs/img/turvj.jpg",
+    "image_credit": "JanTurek/TurVJ \u00b7 README image",
     "feed": "JanTurek/TurVJ"
   },
   {
@@ -411,8 +363,8 @@
     "date": "2026-12-03",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/incho-ai-music/chatdaw/main/docs/media/chatdaw-banner.png",
+    "image_credit": "incho-ai-music/chatdaw \u00b7 README image",
     "feed": "incho-ai-music/chatdaw"
   },
   {
@@ -427,8 +379,8 @@
     "date": "2026-12-03",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Patchtable/Patchtable/main/assets/branding/banner-dark.svg",
+    "image_credit": "Patchtable/Patchtable \u00b7 README image",
     "feed": "Patchtable/Patchtable"
   },
   {
@@ -443,8 +395,8 @@
     "date": "2026-12-03",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1482402321/76bb5b7c-4c8e-484c-a00a-74481044d8cd",
+    "image_credit": "GuillaumeGTHB/RG2W-The-Open-Source-Guitar \u00b7 social preview",
     "feed": "GuillaumeGTHB/RG2W-The-Open-Source-Guitar"
   },
   {
@@ -459,8 +411,8 @@
     "date": "2026-12-02",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/eternalyouthy/serum-finder/main/plugin/Resources/lockup-light.png",
+    "image_credit": "eternalyouthy/serum-finder \u00b7 README image",
     "feed": "eternalyouthy/serum-finder"
   },
   {
@@ -491,8 +443,8 @@
     "date": "2026-12-02",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/cd903c878cd2fafbe820bff273e304e24b20ddb2ef3cfa6479671902c3935fb9/askitcommv-bit/rustguitar",
+    "image_credit": "askitcommv-bit/rustguitar \u00b7 Open Graph image",
     "feed": "askitcommv-bit/rustguitar"
   },
   {
@@ -523,8 +475,8 @@
     "date": "2026-12-02",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/omar00050/sukrify/main/./public/brand/logo-en-dark%403x.png",
+    "image_credit": "omar00050/sukrify \u00b7 README image",
     "feed": "omar00050/sukrify"
   },
   {
@@ -555,8 +507,8 @@
     "date": "2026-12-02",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Spike848/BACKQUALIZER/main/assets/backqualizer.png",
+    "image_credit": "Spike848/BACKQUALIZER \u00b7 README image",
     "feed": "Spike848/BACKQUALIZER"
   },
   {
@@ -571,25 +523,9 @@
     "date": "2026-12-01",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Michi71/Kong_M100/main/assets/icon/kong_m100_icon.png",
+    "image_credit": "Michi71/Kong_M100 \u00b7 README image",
     "feed": "Michi71/Kong_M100"
-  },
-  {
-    "name": "amr-client-ios",
-    "title": "amr-client-ios",
-    "full_name": "1orgar/amr-client-ios",
-    "description": "Native SwiftUI & Liquid Glass iOS/iPadOS remote for AMR (Audio & Music Remote) \u2014 Pure OLED UI, Signal Path telemetry, StandBy TV mode, Inline Booklets & Live Activities.",
-    "excerpt": "Native SwiftUI & Liquid Glass iOS/iPadOS remote for AMR (Audio & Music Remote) \u2014 Pure OLED UI, Signal Path telemetry, StandBy TV mode, Inline Booklets & Live Activities.",
-    "url": "https://github.com/1orgar/amr-client-ios",
-    "repo": "1orgar/amr-client-ios",
-    "source": "1orgar/amr-client-ios",
-    "date": "2026-12-01",
-    "category": "DSP",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "1orgar/amr-client-ios"
   },
   {
     "name": "fm1-room",
@@ -619,8 +555,8 @@
     "date": "2026-12-01",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/4f2a4b80f050d902f0a42df8a0ea197495d5b0e6d7aeaa56f84360846bf3aa65/xdma/DigitaktBridge",
+    "image_credit": "xdma/DigitaktBridge \u00b7 Open Graph image",
     "feed": "xdma/DigitaktBridge"
   },
   {
@@ -635,8 +571,8 @@
     "date": "2026-11-30",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1478297090/0287a703-3ed1-48cb-971c-bf40580b6b97",
+    "image_credit": "vraheja463/kilohearts-slice-eq \u00b7 social preview",
     "feed": "vraheja463/kilohearts-slice-eq"
   },
   {
@@ -651,8 +587,8 @@
     "date": "2026-11-30",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Lucisferre666/Morvoth-N-Amp/main/amp.jpg",
+    "image_credit": "Lucisferre666/Morvoth-N-Amp \u00b7 README image",
     "feed": "Lucisferre666/Morvoth-N-Amp"
   },
   {
@@ -667,8 +603,8 @@
     "date": "2026-11-30",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/2b81c124529b7855b03c7e0f76eb7528acac746073f0fb0dd88e3eb2f22f22fb/romanticamaj/awesome-audio-dev-toolkit",
+    "image_credit": "romanticamaj/awesome-audio-dev-toolkit \u00b7 Open Graph image",
     "feed": "romanticamaj/awesome-audio-dev-toolkit"
   },
   {
@@ -875,8 +811,8 @@
     "date": "2026-11-29",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Michi71/Donald_D500/master/docs/images/donald_d500.png",
+    "image_credit": "Michi71/Donald_D500 \u00b7 README image",
     "feed": "Michi71/Donald_D500"
   },
   {
@@ -891,57 +827,9 @@
     "date": "2026-11-29",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/perc-17/eq/master/assets/eq-demo.gif",
+    "image_credit": "perc-17/eq \u00b7 README image",
     "feed": "perc-17/eq"
-  },
-  {
-    "name": "nam-evo-plugin",
-    "title": "nam-evo-plugin",
-    "full_name": "MihirShrivastav/nam-evo-plugin",
-    "description": "Efficient plugin for running Neural Amp Modeler A2 models, powered by namturbo AVX2 with 2x/4x oversampling support, modular stereo/split chain, IR loader, smart noise gate and Auto-LUFS.",
-    "excerpt": "Efficient plugin for running Neural Amp Modeler A2 models, powered by namturbo AVX2 with 2x/4x oversampling support, modular stereo/split chain, IR loader, smart noise gate and Auto-LUFS.",
-    "url": "https://github.com/MihirShrivastav/nam-evo-plugin",
-    "repo": "MihirShrivastav/nam-evo-plugin",
-    "source": "MihirShrivastav/nam-evo-plugin",
-    "date": "2026-11-29",
-    "category": "Plugins",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "MihirShrivastav/nam-evo-plugin"
-  },
-  {
-    "name": "EQPlugin",
-    "title": "EQPlugin",
-    "full_name": "aaronstrachardt/EQPlugin",
-    "description": "8-band parametric equalizer (CLAP plugin & standalone) built with C++20, DSPlib, and JUCE.",
-    "excerpt": "8-band parametric equalizer (CLAP plugin & standalone) built with C++20, DSPlib, and JUCE.",
-    "url": "https://github.com/aaronstrachardt/EQPlugin",
-    "repo": "aaronstrachardt/EQPlugin",
-    "source": "aaronstrachardt/EQPlugin",
-    "date": "2026-11-29",
-    "category": "Plugins",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "aaronstrachardt/EQPlugin"
-  },
-  {
-    "name": "winutil-windows-11-optimizer-pro",
-    "title": "winutil-windows-11-optimizer-pro",
-    "full_name": "nestor2260/winutil-windows-11-optimizer-pro",
-    "description": "WinUtil Windows 11 Optimizer (v2.4.2) \u2014 Portable Studio Workstation Suite, VST3 / CAD Plugin Pack, Runtime Patcher & Presets for Windows 10/11 x64.",
-    "excerpt": "WinUtil Windows 11 Optimizer (v2.4.2) \u2014 Portable Studio Workstation Suite, VST3 / CAD Plugin Pack, Runtime Patcher & Presets for Windows 10/11 x64.",
-    "url": "https://github.com/nestor2260/winutil-windows-11-optimizer-pro",
-    "repo": "nestor2260/winutil-windows-11-optimizer-pro",
-    "source": "nestor2260/winutil-windows-11-optimizer-pro",
-    "date": "2026-11-29",
-    "category": "Plugins",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "nestor2260/winutil-windows-11-optimizer-pro"
   },
   {
     "name": "vcv-fuzz-action",
@@ -955,8 +843,8 @@
     "date": "2026-11-29",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/88848fbd7e205756e3e1972fdd03e13f9a296df2f3e1602609a0b51d5948a472/NoiZeeToyZ/vcv-fuzz-action",
+    "image_credit": "NoiZeeToyZ/vcv-fuzz-action \u00b7 Open Graph image",
     "feed": "NoiZeeToyZ/vcv-fuzz-action"
   },
   {
@@ -971,8 +859,8 @@
     "date": "2026-11-29",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/hellquist413/SKIFT/main/docs/images/vst-compatible.png",
+    "image_credit": "hellquist413/SKIFT \u00b7 README image",
     "feed": "hellquist413/SKIFT"
   },
   {
@@ -987,8 +875,8 @@
     "date": "2026-11-29",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/invexis-live/drumstation-emulator-plugin/main/screenshots/plugin-panel.jpg",
+    "image_credit": "invexis-live/drumstation-emulator-plugin \u00b7 README image",
     "feed": "invexis-live/drumstation-emulator-plugin"
   },
   {
@@ -1003,8 +891,8 @@
     "date": "2026-11-29",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/MurilloYonamine/midi-studio/main/media/demo.gif",
+    "image_credit": "MurilloYonamine/midi-studio \u00b7 README image",
     "feed": "MurilloYonamine/midi-studio"
   },
   {
@@ -1019,8 +907,8 @@
     "date": "2026-11-29",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/dskmusic/music-by-dsk/main/docs/screenshots-es/result.png",
+    "image_credit": "dskmusic/music-by-dsk \u00b7 README image",
     "feed": "dskmusic/music-by-dsk"
   },
   {
@@ -1035,8 +923,8 @@
     "date": "2026-11-29",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/iamkhalid2/serum-to-vital/main/site/static/og.png",
+    "image_credit": "iamkhalid2/serum-to-vital \u00b7 README image",
     "feed": "iamkhalid2/serum-to-vital"
   },
   {
@@ -1051,8 +939,8 @@
     "date": "2026-11-29",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/ShahabSL/oktalith/main/docs/assets/oktalith-banner.svg",
+    "image_credit": "ShahabSL/oktalith \u00b7 README image",
     "feed": "ShahabSL/oktalith"
   },
   {
@@ -1067,8 +955,8 @@
     "date": "2026-11-28",
     "category": "Effects",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/ewceniza9009/soundgig/main/docs/screenshots/main-triton-sound-library.png",
+    "image_credit": "ewceniza9009/soundgig \u00b7 README image",
     "feed": "ewceniza9009/soundgig"
   },
   {
@@ -1115,8 +1003,8 @@
     "date": "2026-11-28",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/b8df5fab4d9a54c5007db6b04824084d1abc6d56cf995237ed29d07f195795ca/MNLLJJ/midi-to-flp-skill",
+    "image_credit": "MNLLJJ/midi-to-flp-skill \u00b7 Open Graph image",
     "feed": "MNLLJJ/midi-to-flp-skill"
   },
   {
@@ -1147,8 +1035,8 @@
     "date": "2026-11-27",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/rkkeepstrack/innate/main/site/img/innate.webp",
+    "image_credit": "rkkeepstrack/innate \u00b7 README image",
     "feed": "rkkeepstrack/innate"
   },
   {
@@ -1179,8 +1067,8 @@
     "date": "2026-11-27",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/kulbiq/agogica-composer/main/docs/images/composer.png",
+    "image_credit": "kulbiq/agogica-composer \u00b7 README image",
     "feed": "kulbiq/agogica-composer"
   },
   {
@@ -1195,8 +1083,8 @@
     "date": "2026-11-27",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/alejandrozarco/decorator/main/docs/img/decorator-small.png",
+    "image_credit": "alejandrozarco/decorator \u00b7 README image",
     "feed": "alejandrozarco/decorator"
   },
   {
@@ -1211,8 +1099,8 @@
     "date": "2026-11-27",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/H4noverF1ste/vstcatplus/main/vstcatplus/assets/logo.png",
+    "image_credit": "H4noverF1ste/vstcatplus \u00b7 README image",
     "feed": "H4noverF1ste/vstcatplus"
   },
   {
@@ -1227,8 +1115,8 @@
     "date": "2026-11-27",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/davidcristianpetrea/thebetterspot/main/assets/logos/repository_logo.png",
+    "image_credit": "davidcristianpetrea/thebetterspot \u00b7 README image",
     "feed": "davidcristianpetrea/thebetterspot"
   },
   {
@@ -1259,8 +1147,8 @@
     "date": "2026-11-27",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1474589688/430226b7-1307-4bfc-9344-f80b0014b0da",
+    "image_credit": "sAkirawTendo0/ableton-live-tanoron-music-studio \u00b7 social preview",
     "feed": "sAkirawTendo0/ableton-live-tanoron-music-studio"
   },
   {
@@ -1275,57 +1163,9 @@
     "date": "2026-11-27",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/41859ce309c50b41efe56f790a629a1c194ccb9bcbd5f9d3476f85c014a28587/drtranceypants/hypnomix-daw",
+    "image_credit": "drtranceypants/hypnomix-daw \u00b7 Open Graph image",
     "feed": "drtranceypants/hypnomix-daw"
-  },
-  {
-    "name": "Samoyed-Music",
-    "title": "Samoyed-Music",
-    "full_name": "Samoyed0107/Samoyed-Music",
-    "description": "\u5f00\u6e90 Android \u7b2c\u4e09\u65b9\u97f3\u4e50\u64ad\u653e\u5668\uff0c\u652f\u6301\u9177\u72d7\u97f3\u4e50 / \u9177\u72d7\u6982\u5ff5\u7248\u53cc\u540e\u7aef\u53ca Phone / Pad \u72ec\u7acb\u54cd\u5e94\u5f0f\u5e03\u5c40\u3002Open-source Android music player with dual KuGou & KuGou Lite backends and adaptive phone/tablet layouts, built with Kotlin & Jetpack Compose.",
-    "excerpt": "\u5f00\u6e90 Android \u7b2c\u4e09\u65b9\u97f3\u4e50\u64ad\u653e\u5668\uff0c\u652f\u6301\u9177\u72d7\u97f3\u4e50 / \u9177\u72d7\u6982\u5ff5\u7248\u53cc\u540e\u7aef\u53ca Phone / Pad \u72ec\u7acb\u54cd\u5e94\u5f0f\u5e03\u5c40\u3002Open-source Android music player with dual KuGou & KuGou Lite backends and adaptive phone/tablet layouts, built with Kotlin & Jetpack Compose.",
-    "url": "https://github.com/Samoyed0107/Samoyed-Music",
-    "repo": "Samoyed0107/Samoyed-Music",
-    "source": "Samoyed0107/Samoyed-Music",
-    "date": "2026-11-26",
-    "category": "DSP",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "Samoyed0107/Samoyed-Music"
-  },
-  {
-    "name": "pv-synth",
-    "title": "pv-synth",
-    "full_name": "SpacekidLabs/pv-synth",
-    "description": "Playable phase vocoder instrument: scrub, freeze and smear samples in real time (VST3/CLAP, Rust, nih-plug).",
-    "excerpt": "Playable phase vocoder instrument: scrub, freeze and smear samples in real time (VST3/CLAP, Rust, nih-plug).",
-    "url": "https://github.com/SpacekidLabs/pv-synth",
-    "repo": "SpacekidLabs/pv-synth",
-    "source": "SpacekidLabs/pv-synth",
-    "date": "2026-11-26",
-    "category": "Synthesizers",
-    "origin": "Community",
-    "image": "https://raw.githubusercontent.com/SpacekidLabs/pv-synth/main/docs/screenshot-drop.png",
-    "image_credit": "SpacekidLabs/pv-synth \u00b7 own screenshot",
-    "feed": "SpacekidLabs/pv-synth"
-  },
-  {
-    "name": "omip",
-    "title": "omip",
-    "full_name": "licawaca/omip",
-    "description": "\u97f3\u9891\u8f6c MIDI / \u94a2\u7434\u6252\u8c31\u4e0e\u97f3\u6e90\u5206\u79bb Windows \u684c\u9762\u5de5\u5177 | Audio to MIDI, Piano Transcription & Stem Separation (BS-RoFormer, Ensemble Pro, MuScriptor, Aria-AMT, Transkun 2.0)",
-    "excerpt": "\u97f3\u9891\u8f6c MIDI / \u94a2\u7434\u6252\u8c31\u4e0e\u97f3\u6e90\u5206\u79bb Windows \u684c\u9762\u5de5\u5177 | Audio to MIDI, Piano Transcription & Stem Separation (BS-RoFormer, Ensemble Pro, MuScriptor, Aria-AMT, Transkun 2.0)",
-    "url": "https://github.com/licawaca/omip",
-    "repo": "licawaca/omip",
-    "source": "licawaca/omip",
-    "date": "2026-11-26",
-    "category": "Tools",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "licawaca/omip"
   },
   {
     "name": "h7600-control",
@@ -1339,8 +1179,8 @@
     "date": "2026-11-26",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/jdesfossez/h7600-control/main/docs/screenshots/browse.png",
+    "image_credit": "jdesfossez/h7600-control \u00b7 README image",
     "feed": "jdesfossez/h7600-control"
   },
   {
@@ -1355,8 +1195,8 @@
     "date": "2026-11-26",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1473774723/28cc53d2-197b-40e0-9363-4f996f41ae08",
+    "image_credit": "fuad64246/reaper-daw \u00b7 social preview",
     "feed": "fuad64246/reaper-daw"
   },
   {
@@ -1371,8 +1211,8 @@
     "date": "2026-11-26",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1473643930/fcdfb35f-d045-4855-980f-e187d4e26be9",
+    "image_credit": "Alizalim/audio-stem-splitter \u00b7 social preview",
     "feed": "Alizalim/audio-stem-splitter"
   },
   {
@@ -1387,8 +1227,8 @@
     "date": "2026-11-26",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/AIIO2/AIIO2-Audio-Stabilizer/main/assets/interface-as2-v210.png",
+    "image_credit": "AIIO2/AIIO2-Audio-Stabilizer \u00b7 README image",
     "feed": "AIIO2/AIIO2-Audio-Stabilizer"
   },
   {
@@ -1403,8 +1243,8 @@
     "date": "2026-11-25",
     "category": "Effects",
     "origin": "Community",
-    "image": "https://raw.githubusercontent.com/Tayhirro/fl-native-bridge/main/docs/demo.gif",
-    "image_credit": "Tayhirro/fl-native-bridge \u00b7 own screenshot",
+    "image": "https://raw.githubusercontent.com/Tayhirro/fl-native-bridge/main/docs/icon-anim.gif",
+    "image_credit": "Tayhirro/fl-native-bridge \u00b7 README image",
     "feed": "Tayhirro/fl-native-bridge"
   },
   {
@@ -1419,8 +1259,8 @@
     "date": "2026-11-25",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/mtzvfilm/PRO8/main/docs/media/pro8.png",
+    "image_credit": "mtzvfilm/PRO8 \u00b7 README image",
     "feed": "mtzvfilm/PRO8"
   },
   {
@@ -1563,8 +1403,8 @@
     "date": "2026-11-25",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/kunitoki/retrace/main/assets/app-icon.png",
+    "image_credit": "kunitoki/retrace \u00b7 README image",
     "feed": "kunitoki/retrace"
   },
   {
@@ -1584,6 +1424,22 @@
     "feed": "doctorsolberg/better-smc-mixer"
   },
   {
+    "name": "sidwire",
+    "title": "sidwire",
+    "full_name": "dantaipan/sidwire",
+    "description": "SIDwire: play the real SID chips in a C64 Ultimate from MIDI, over the network (VST3/AU plugin + app, macOS)",
+    "excerpt": "SIDwire: play the real SID chips in a C64 Ultimate from MIDI, over the network (VST3/AU plugin + app, macOS)",
+    "url": "https://github.com/dantaipan/sidwire",
+    "repo": "dantaipan/sidwire",
+    "source": "dantaipan/sidwire",
+    "date": "2026-11-24",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/dantaipan/sidwire/main/docs/icon.png",
+    "image_credit": "dantaipan/sidwire \u00b7 README image",
+    "feed": "dantaipan/sidwire"
+  },
+  {
     "name": "remove-silence",
     "title": "remove-silence",
     "full_name": "apdesch/remove-silence",
@@ -1595,8 +1451,8 @@
     "date": "2026-11-24",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/apdesch/remove-silence/main/docs/images/hero.png",
+    "image_credit": "apdesch/remove-silence \u00b7 README image",
     "feed": "apdesch/remove-silence"
   },
   {
@@ -1627,8 +1483,8 @@
     "date": "2026-11-24",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1469903933/1b5c1d5c-9683-435f-b42f-3d26cb7845b5",
+    "image_credit": "ramigb/ramiwebdaw \u00b7 social preview",
     "feed": "ramigb/ramiwebdaw"
   },
   {
@@ -1659,8 +1515,8 @@
     "date": "2026-11-24",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1469919244/30af32b7-ed11-4090-84c3-adfe61367037",
+    "image_credit": "fdivitto/FabGL2 \u00b7 social preview",
     "feed": "fdivitto/FabGL2"
   },
   {
@@ -1723,8 +1579,8 @@
     "date": "2026-11-23",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1468564457/84d89fce-d5ca-4fa1-81a4-a8bc697a4bed",
+    "image_credit": "baggofficial/MUVMNT-LFO \u00b7 social preview",
     "feed": "baggofficial/MUVMNT-LFO"
   },
   {
@@ -1739,8 +1595,8 @@
     "date": "2026-11-23",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Ismael-kaiser/beethoven-craft/main/docs/img/menu.jpg",
+    "image_credit": "Ismael-kaiser/beethoven-craft \u00b7 README image",
     "feed": "Ismael-kaiser/beethoven-craft"
   },
   {
@@ -1771,8 +1627,8 @@
     "date": "2026-11-23",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/31c73185e80ec2c269a28708ef899ac61eecee494199ffd6d658d15946dbcc28/akbrucke/Moonsong",
+    "image_credit": "akbrucke/Moonsong \u00b7 Open Graph image",
     "feed": "akbrucke/Moonsong"
   },
   {
@@ -1803,8 +1659,8 @@
     "date": "2026-11-23",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/c5f7303de5b37381b0a573804dc8039bfa0b61741ee6d6457905e6f231d4cf16/akbrucke/Maple",
+    "image_credit": "akbrucke/Maple \u00b7 Open Graph image",
     "feed": "akbrucke/Maple"
   },
   {
@@ -1835,8 +1691,8 @@
     "date": "2026-11-23",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/tehguitarist/YREV57/main/docs/images/yrev57.png",
+    "image_credit": "tehguitarist/YREV57 \u00b7 README image",
     "feed": "tehguitarist/YREV57"
   },
   {
@@ -1851,25 +1707,9 @@
     "date": "2026-11-23",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/iLiranS/Aurelia/main/./src-tauri/icons/128x128.png",
+    "image_credit": "iLiranS/Aurelia \u00b7 README image",
     "feed": "iLiranS/Aurelia"
-  },
-  {
-    "name": "ghostnote",
-    "title": "ghostnote",
-    "full_name": "ghost-in-the-groove/ghostnote",
-    "description": "Free, open-source guitar tablature and score editor for Windows, macOS and Linux (C++23, Qt 6, JUCE)",
-    "excerpt": "Free, open-source guitar tablature and score editor for Windows, macOS and Linux (C++23, Qt 6, JUCE)",
-    "url": "https://github.com/ghost-in-the-groove/ghostnote",
-    "repo": "ghost-in-the-groove/ghostnote",
-    "source": "ghost-in-the-groove/ghostnote",
-    "date": "2026-11-22",
-    "category": "Frameworks",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "ghost-in-the-groove/ghostnote"
   },
   {
     "name": "rays",
@@ -1883,8 +1723,8 @@
     "date": "2026-11-22",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/gasparoff/rays/main/Assets/RAYS-wordmark-black.svg",
+    "image_credit": "gasparoff/rays \u00b7 README image",
     "feed": "gasparoff/rays"
   },
   {
@@ -1899,8 +1739,8 @@
     "date": "2026-11-22",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/xdma/third-planet/main/docs/images/sky.gif",
+    "image_credit": "xdma/third-planet \u00b7 README image",
     "feed": "xdma/third-planet"
   },
   {
@@ -1915,8 +1755,8 @@
     "date": "2026-11-22",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/tvdasala/electro-pro/main/Resources/AppIcon_Clean.png",
+    "image_credit": "tvdasala/electro-pro \u00b7 README image",
     "feed": "tvdasala/electro-pro"
   },
   {
@@ -1931,8 +1771,8 @@
     "date": "2026-11-22",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/TrKeyboarder/tr-ai-daw/main/./assets/readme/tr-ai-daw-hero.svg",
+    "image_credit": "TrKeyboarder/tr-ai-daw \u00b7 README image",
     "feed": "TrKeyboarder/tr-ai-daw"
   },
   {
@@ -1947,8 +1787,8 @@
     "date": "2026-11-21",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/oti4me/modulith/main/docs/assets/images/synth-page.png",
+    "image_credit": "oti4me/modulith \u00b7 README image",
     "feed": "oti4me/modulith"
   },
   {
@@ -1963,8 +1803,8 @@
     "date": "2026-11-21",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/99673b052cad96ed770de1ee4c1771eac30222f8fd023ef71414f902a100cfb5/Finandvanquish/Bitwig-Studio-Enterprise-Complete-Edition",
+    "image_credit": "Finandvanquish/Bitwig-Studio-Enterprise-Complete-Edition \u00b7 Open Graph image",
     "feed": "Finandvanquish/Bitwig-Studio-Enterprise-Complete-Edition"
   },
   {
@@ -1979,8 +1819,8 @@
     "date": "2026-11-21",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/maisondiyae-sudo/Heins-True-Diyae-Pro/main/assets/logo.png",
+    "image_credit": "maisondiyae-sudo/Heins-True-Diyae-Pro \u00b7 project logo",
     "feed": "maisondiyae-sudo/Heins-True-Diyae-Pro"
   },
   {
@@ -1995,8 +1835,8 @@
     "date": "2026-11-21",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/e00d84400e0b182be26de266d27c142a8d2c47a67a77286d83109fe6408fed12/inplugapp/free-plugins",
+    "image_credit": "inplugapp/free-plugins \u00b7 Open Graph image",
     "feed": "inplugapp/free-plugins"
   },
   {
@@ -2027,8 +1867,8 @@
     "date": "2026-11-21",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/ColdSimens78/l2t-copilot/main/docs/img/cockpit-xray.png",
+    "image_credit": "ColdSimens78/l2t-copilot \u00b7 README image",
     "feed": "ColdSimens78/l2t-copilot"
   },
   {
@@ -2059,8 +1899,8 @@
     "date": "2026-11-20",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1465660326/b14315d4-19cd-4187-b23b-2a2bdd9081cb",
+    "image_credit": "ToQuartzlord/BouncitRaw-rpocket \u00b7 social preview",
     "feed": "ToQuartzlord/BouncitRaw-rpocket"
   },
   {
@@ -2075,8 +1915,8 @@
     "date": "2026-11-20",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1465060664/b79fdce8-01b6-4220-b167-1e0477dc6a5c",
+    "image_credit": "BaxterWolf/Kollapse \u00b7 social preview",
     "feed": "BaxterWolf/Kollapse"
   },
   {
@@ -2107,8 +1947,8 @@
     "date": "2026-11-20",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/abektes/a22/main/docs/img/a22/fm4.png",
+    "image_credit": "abektes/a22 \u00b7 README image",
     "feed": "abektes/a22"
   },
   {
@@ -2123,8 +1963,8 @@
     "date": "2026-11-19",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/dskmusic/infinitum-by-dsk/main/docs/screenshots/landscape.png",
+    "image_credit": "dskmusic/infinitum-by-dsk \u00b7 README image",
     "feed": "dskmusic/infinitum-by-dsk"
   },
   {
@@ -2139,8 +1979,8 @@
     "date": "2026-11-19",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/KhensuLabs/khensu-mixing/main/resources/icons/khensu_icon_256.png",
+    "image_credit": "KhensuLabs/khensu-mixing \u00b7 README image",
     "feed": "KhensuLabs/khensu-mixing"
   },
   {
@@ -2186,8 +2026,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/FIN-DSP/tutka/main/images/tutka_screenshot.png",
+    "image_credit": "FIN-DSP/tutka \u00b7 own screenshot",
     "feed": "FIN-DSP"
   },
   {
@@ -2201,8 +2041,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/FIN-DSP/tutka2-tutankhamun/main/images/tutka_screenshot.png",
+    "image_credit": "FIN-DSP/tutka2-tutankhamun \u00b7 own screenshot",
     "feed": "FIN-DSP"
   },
   {
@@ -2216,8 +2056,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/findsp/findsp/main/images/spectral/spectral-3-cropped.png",
+    "image_credit": "FIN-DSP/findsp \u00b7 README image",
     "feed": "FIN-DSP"
   },
   {
@@ -2231,8 +2071,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/19bc3a8d141dd8c2ed7e079165fbf012c8ed2a407bc9abe7bbe3f9a9ba5d2530/FIN-DSP/algorave",
+    "image_credit": "FIN-DSP/algorave \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -2246,8 +2086,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/41fcefd1db57d98e54ccd583b1714303f0fa2cddbb7333d899ae222de8595f64/FIN-DSP/algorave-culture",
+    "image_credit": "FIN-DSP/algorave-culture \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -2261,8 +2101,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/e929352a7f3105babaf3523678ea6e0ff9ff810ef7f1c6aacf770cb495cce793/FIN-DSP/algorave-technology",
+    "image_credit": "FIN-DSP/algorave-technology \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -2276,8 +2116,8 @@
     "date": "2026-11-19",
     "category": "Libraries",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/f8c123893f26d1de19fd435d510d10c2707969cf23da543bc29fcb3720eb54bb/FIN-DSP/csound-extended-manual",
+    "image_credit": "FIN-DSP/csound-extended-manual \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -2291,8 +2131,8 @@
     "date": "2026-11-19",
     "category": "Effects",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/findsp/alesis-midiverb-1-free/refs/heads/main/images/alesis-midiverb-1.png",
+    "image_credit": "FIN-DSP/alesis-midiverb-1-free \u00b7 README image",
     "feed": "FIN-DSP"
   },
   {
@@ -2306,8 +2146,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/findsp/emu-audity-2000-upgrade/refs/heads/main/images/audity-2000-background.png",
+    "image_credit": "FIN-DSP/emu-audity-2000-upgrade \u00b7 README image",
     "feed": "FIN-DSP"
   },
   {
@@ -2321,8 +2161,8 @@
     "date": "2026-11-19",
     "category": "Plugins",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/0852c29806d17657163f8a7279b19ba7e0ae1137cba4042e0eeaafa87e139e9c/FIN-DSP/tjingboem-CabbageVSTs",
+    "image_credit": "FIN-DSP/tjingboem-CabbageVSTs \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -2336,8 +2176,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/d948a963dba172b7c553ff666b6fc9d2f8c3cef1dd1e313aa0490a85deee3249/FIN-DSP/windowgrapher",
+    "image_credit": "FIN-DSP/windowgrapher \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   },
   {
@@ -2411,8 +2251,8 @@
     "date": "2026-11-19",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/a75a9daebfe3246b0f3fd4fb1647ff9fbfa8dd2258fbe4b9689dc5d08112c230/csound/csound",
+    "image_credit": "csound/csound \u00b7 Open Graph image",
     "feed": "csound/csound"
   },
   {
@@ -2426,8 +2266,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/falkTX/Carla/main/resources/48x48/carla.png",
+    "image_credit": "falkTX/Carla \u00b7 README image",
     "feed": "falkTX/Carla"
   },
   {
@@ -2441,8 +2281,8 @@
     "date": "2026-11-19",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/305401703/c4538b00-125d-11eb-9f68-8d6d7dfc1957",
+    "image_credit": "TheWaveWarden/odin2 \u00b7 social preview",
     "feed": "TheWaveWarden/odin2"
   },
   {
@@ -2456,8 +2296,8 @@
     "date": "2026-11-19",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/c9f7176a67407557fa5eabe9d9b5d6c424363e866edc6a49574300a4dfdb47da/asb2m10/dexed",
+    "image_credit": "asb2m10/dexed \u00b7 Open Graph image",
     "feed": "asb2m10/dexed"
   },
   {
@@ -2471,8 +2311,8 @@
     "date": "2026-11-19",
     "category": "Frameworks",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/c921cb4ca20d758020fd29ed33f3abaf9510962d1ae9e0dbf117f2dae775672a/DISTRHO/DPF",
+    "image_credit": "DISTRHO/DPF \u00b7 Open Graph image",
     "feed": "DISTRHO/DPF"
   },
   {
@@ -2486,8 +2326,8 @@
     "date": "2026-11-19",
     "category": "Frameworks",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://assets.juce.com/juce/JUCE_banner_github.png",
+    "image_credit": "juce-framework/JUCE \u00b7 README image",
     "feed": "juce-framework/JUCE"
   },
   {
@@ -2531,8 +2371,8 @@
     "date": "2026-11-19",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/2ae8a4efa15431c991ea32320f21bbc3f2e0c2c477184c0b988f4cdcbe0b6c08/supercollider/supercollider",
+    "image_credit": "supercollider/supercollider \u00b7 Open Graph image",
     "feed": "supercollider/supercollider"
   },
   {
@@ -2546,8 +2386,8 @@
     "date": "2026-11-19",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/1475ec55ae676790af1324cdb4dca7a9d893b3c30e4b37d0ed4c3f2a9215ba38/grame-cncm/faust",
+    "image_credit": "grame-cncm/faust \u00b7 Open Graph image",
     "feed": "grame-cncm/faust"
   },
   {
@@ -2561,8 +2401,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/3967129/679f523d-9605-46ff-b795-ead36a41ad7c",
+    "image_credit": "hydrogen-music/hydrogen \u00b7 social preview",
     "feed": "hydrogen-music/hydrogen"
   },
   {
@@ -2576,8 +2416,8 @@
     "date": "2026-11-19",
     "category": "Effects",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/aea3f952f7cd0d9de42409028fa48fb003dd61980de2ce97810fc1bf471899d2/airwindows/airwindows",
+    "image_credit": "airwindows/airwindows \u00b7 Open Graph image",
     "feed": "airwindows/airwindows"
   },
   {
@@ -2591,8 +2431,8 @@
     "date": "2026-11-19",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/muse-sequencer/muse/master/muse.png",
+    "image_credit": "muse-sequencer/muse \u00b7 README image",
     "feed": "muse-sequencer/muse"
   },
   {
@@ -2606,8 +2446,8 @@
     "date": "2026-11-19",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/c8b0fd5d100acd96b240935c1875bd23fedacf705b032549c68e0b71ecf4f8f1/pure-data/pure-data",
+    "image_credit": "pure-data/pure-data \u00b7 Open Graph image",
     "feed": "pure-data/pure-data"
   },
   {
@@ -2621,8 +2461,8 @@
     "date": "2026-11-19",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/67376df124d0d5c0fc43440de7e9510da44fd70c8b58a3954e680a480e1fabd3/zynaddsubfx/zynaddsubfx",
+    "image_credit": "zynaddsubfx/zynaddsubfx \u00b7 Open Graph image",
     "feed": "zynaddsubfx/zynaddsubfx"
   },
   {
@@ -2636,8 +2476,8 @@
     "date": "2026-11-19",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/33b1c9b7ad40b1d86f55a16c472373a2a7d27ff87a419c33bfca2ead3f07a274/Yoshimi/yoshimi",
+    "image_credit": "Yoshimi/yoshimi \u00b7 Open Graph image",
     "feed": "Yoshimi/yoshimi"
   },
   {
@@ -2651,8 +2491,8 @@
     "date": "2026-11-19",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/dd254501ad940752c26b2f09f3b646c2a721876e021a6233f3a9d4e9e1888dd1/rncbc/qjackctl",
+    "image_credit": "rncbc/qjackctl \u00b7 Open Graph image",
     "feed": "rncbc/qjackctl"
   },
   {
@@ -2667,8 +2507,8 @@
     "date": "2026-11-18",
     "category": "Plugins",
     "origin": "Community",
-    "image": "https://raw.githubusercontent.com/LukeHarrison1990/mend/main/docs/audio-settings.png",
-    "image_credit": "LukeHarrison1990/mend \u00b7 own screenshot",
+    "image": "https://raw.githubusercontent.com/LukeHarrison1990/mend/main/assets/branding/mend-logo-dark.svg",
+    "image_credit": "LukeHarrison1990/mend \u00b7 README image",
     "feed": "LukeHarrison1990/mend"
   },
   {
@@ -2683,8 +2523,8 @@
     "date": "2026-11-18",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Jonahbkerr/jam-like-a-legend/main/docs/screenshots/play.png",
+    "image_credit": "Jonahbkerr/jam-like-a-legend \u00b7 README image",
     "feed": "Jonahbkerr/jam-like-a-legend"
   },
   {
@@ -2715,8 +2555,8 @@
     "date": "2026-11-18",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/8602efdc23d6161ddc2a071c2e131a563592156d30e51e5ed4445b86efe01ead/EnterOutside/uad-plugin-filter",
+    "image_credit": "EnterOutside/uad-plugin-filter \u00b7 Open Graph image",
     "feed": "EnterOutside/uad-plugin-filter"
   },
   {
@@ -2731,8 +2571,8 @@
     "date": "2026-11-18",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/hexamorphical/hypercut/master/docs/images/hypercut-logo.svg",
+    "image_credit": "hexamorphical/hypercut \u00b7 README image",
     "feed": "hexamorphical/hypercut"
   },
   {
@@ -2747,8 +2587,8 @@
     "date": "2026-11-18",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/dskmusic/genesix-by-dsk/main/docs/screenshots/generator.png",
+    "image_credit": "dskmusic/genesix-by-dsk \u00b7 README image",
     "feed": "dskmusic/genesix-by-dsk"
   },
   {
@@ -2763,8 +2603,8 @@
     "date": "2026-11-18",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/TENMALOG/procedural-machine-audio/main/docs/media/demo.gif",
+    "image_credit": "TENMALOG/procedural-machine-audio \u00b7 README image",
     "feed": "TENMALOG/procedural-machine-audio"
   },
   {
@@ -2779,8 +2619,8 @@
     "date": "2026-11-18",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1463031677/1be7aa2c-005a-4a1f-9d4e-9a80190e9e49",
+    "image_credit": "MacawMeditate17/neural-amp-modeler \u00b7 social preview",
     "feed": "MacawMeditate17/neural-amp-modeler"
   },
   {
@@ -2795,8 +2635,8 @@
     "date": "2026-11-18",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1462170326/be7cba29-b9c1-4188-a3fe-ba93ef0af040",
+    "image_credit": "jakehandy/h1 \u00b7 social preview",
     "feed": "jakehandy/h1"
   },
   {
@@ -2811,8 +2651,8 @@
     "date": "2026-11-17",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/claeslanng/flow-fmx-host/main/docs/images/examples/studio-sampler.png",
+    "image_credit": "claeslanng/flow-fmx-host \u00b7 README image",
     "feed": "claeslanng/flow-fmx-host"
   },
   {
@@ -2859,8 +2699,8 @@
     "date": "2026-11-17",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/tylorismusic-commits/amp-suite/master/docs/screenshots/amp-suite.png",
+    "image_credit": "tylorismusic-commits/amp-suite \u00b7 README image",
     "feed": "tylorismusic-commits/amp-suite"
   },
   {
@@ -2907,8 +2747,8 @@
     "date": "2026-11-16",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/c-kick/hnl-vsts/main/plugins/hnl-master/docs/preview.png",
+    "image_credit": "c-kick/hnl-vsts \u00b7 README image",
     "feed": "c-kick/hnl-vsts"
   },
   {
@@ -2923,8 +2763,8 @@
     "date": "2026-11-16",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/nokogoat/ponzik/main/docs/images/logo.svg",
+    "image_credit": "nokogoat/ponzik \u00b7 README image",
     "feed": "nokogoat/ponzik"
   },
   {
@@ -2939,8 +2779,8 @@
     "date": "2026-11-16",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Forge-Audio/mp-forge/main/app/icons/icon.png",
+    "image_credit": "Forge-Audio/mp-forge \u00b7 README image",
     "feed": "Forge-Audio/mp-forge"
   },
   {
@@ -2955,8 +2795,8 @@
     "date": "2026-11-16",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/tobokegao/ToboImager/main/docs/img/screenshot.png",
+    "image_credit": "tobokegao/ToboImager \u00b7 README image",
     "feed": "tobokegao/ToboImager"
   },
   {
@@ -2971,8 +2811,8 @@
     "date": "2026-11-16",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/kobimusic/dettato/main/docs/figures/bench_all_sets.png",
+    "image_credit": "kobimusic/dettato \u00b7 README image",
     "feed": "kobimusic/dettato"
   },
   {
@@ -3003,8 +2843,8 @@
     "date": "2026-11-15",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/yuuhipro/PiezoPlay/refs/heads/main/image.jpg",
+    "image_credit": "yuuhipro/PiezoPlay \u00b7 README image",
     "feed": "yuuhipro/PiezoPlay"
   },
   {
@@ -3035,8 +2875,8 @@
     "date": "2026-11-15",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1458581316/4b0718aa-815b-49cc-96f8-3547953b8a9f",
+    "image_credit": "audivane/dsp \u00b7 social preview",
     "feed": "audivane/dsp"
   },
   {
@@ -3051,8 +2891,8 @@
     "date": "2026-11-15",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1458802509/5a82c908-4af2-4886-928f-a936d94e8e25",
+    "image_credit": "janne-s/Suu \u00b7 social preview",
     "feed": "janne-s/Suu"
   },
   {
@@ -3067,8 +2907,8 @@
     "date": "2026-11-15",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/fenderberg/fm1-sy1/main/docs/img/screen-play.png",
+    "image_credit": "fenderberg/fm1-sy1 \u00b7 README image",
     "feed": "fenderberg/fm1-sy1"
   },
   {
@@ -3099,8 +2939,8 @@
     "date": "2026-11-15",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Siryu6/openrig-fx/main/docs/img/green-drive.png",
+    "image_credit": "Siryu6/openrig-fx \u00b7 README image",
     "feed": "Siryu6/openrig-fx"
   },
   {
@@ -3163,8 +3003,8 @@
     "date": "2026-11-14",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/elpendor/flipparina/main/docs/logo.svg",
+    "image_credit": "elpendor/flipparina \u00b7 README image",
     "feed": "elpendor/flipparina"
   },
   {
@@ -3195,8 +3035,8 @@
     "date": "2026-11-14",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/d0bef1c652f55ae63f1ae0eb49d8cb8092cf3c021ee5a71fd12173a8231a054f/dnlbtz/mbp143-audio",
+    "image_credit": "dnlbtz/mbp143-audio \u00b7 Open Graph image",
     "feed": "dnlbtz/mbp143-audio"
   },
   {
@@ -3227,8 +3067,8 @@
     "date": "2026-11-13",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/shan-sherif/fm-1-chimera-vocal/main/app/site/img/preview-words.gif",
+    "image_credit": "shan-sherif/fm-1-chimera-vocal \u00b7 README image",
     "feed": "shan-sherif/fm-1-chimera-vocal"
   },
   {
@@ -3248,38 +3088,6 @@
     "feed": "femifleming/sleepcousonique"
   },
   {
-    "name": "brickpad",
-    "title": "brickpad",
-    "full_name": "obhateion/brickpad",
-    "description": "Sampler, synth and clip sequencer for the TrimUI Brick",
-    "excerpt": "Sampler, synth and clip sequencer for the TrimUI Brick",
-    "url": "https://github.com/obhateion/brickpad",
-    "repo": "obhateion/brickpad",
-    "source": "obhateion/brickpad",
-    "date": "2026-11-12",
-    "category": "Synthesizers",
-    "origin": "Community",
-    "image": "",
-    "image_credit": "",
-    "feed": "obhateion/brickpad"
-  },
-  {
-    "name": "iso-recorder",
-    "title": "iso-recorder",
-    "full_name": "studiokrause/iso-recorder",
-    "description": "ISO Recorder - record up to 16 video channels with audio at once (Windows, Qt 6, GStreamer)",
-    "excerpt": "ISO Recorder - record up to 16 video channels with audio at once (Windows, Qt 6, GStreamer)",
-    "url": "https://github.com/studiokrause/iso-recorder",
-    "repo": "studiokrause/iso-recorder",
-    "source": "studiokrause/iso-recorder",
-    "date": "2026-11-12",
-    "category": "Tools",
-    "origin": "Community",
-    "image": "https://raw.githubusercontent.com/studiokrause/iso-recorder/main/docs/icon.png",
-    "image_credit": "studiokrause/iso-recorder \u00b7 own screenshot",
-    "feed": "studiokrause/iso-recorder"
-  },
-  {
     "name": "WinLinx",
     "title": "WinLinx",
     "full_name": "BROKE-N-BORED/WinLinx",
@@ -3291,8 +3099,8 @@
     "date": "2026-11-12",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/9e73af054ad2ce241c268402209a9919ab7e3e08c8b1c3c83e0025323fa8e32d/BROKE-N-BORED/WinLinx",
+    "image_credit": "BROKE-N-BORED/WinLinx \u00b7 Open Graph image",
     "feed": "BROKE-N-BORED/WinLinx"
   },
   {
@@ -3323,8 +3131,8 @@
     "date": "2026-11-12",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/PixelAxolotl/PluginRack/main/docs/images/mixer.png",
+    "image_credit": "PixelAxolotl/PluginRack \u00b7 README image",
     "feed": "PixelAxolotl/PluginRack"
   },
   {
@@ -3339,8 +3147,8 @@
     "date": "2026-11-12",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/9604919fbd12593e04e50d45118a2de4f724f6cee2735103ff2fcbee64d5fd28/Ichi-Studio/Weftone",
+    "image_credit": "Ichi-Studio/Weftone \u00b7 Open Graph image",
     "feed": "Ichi-Studio/Weftone"
   },
   {
@@ -3387,8 +3195,8 @@
     "date": "2026-11-11",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1453556413/70db9f77-fe55-44a8-bbc3-58de3880e878",
+    "image_credit": "devicedaw/device \u00b7 social preview",
     "feed": "devicedaw/device"
   },
   {
@@ -3403,8 +3211,8 @@
     "date": "2026-11-11",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/sjkim1127/Kymion/main/assets/logo.svg",
+    "image_credit": "sjkim1127/Kymion \u00b7 README image",
     "feed": "sjkim1127/Kymion"
   },
   {
@@ -3419,8 +3227,8 @@
     "date": "2026-11-11",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/7c647d4a244497c662f775a29fc20a1459ae11c3ebde82aacdbf665560f192e3/Aisjam/Contour-Visual-Tracker",
+    "image_credit": "Aisjam/Contour-Visual-Tracker \u00b7 Open Graph image",
     "feed": "Aisjam/Contour-Visual-Tracker"
   },
   {
@@ -3451,8 +3259,8 @@
     "date": "2026-11-10",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Hanamauer/HanaGuitar/main/demo/panel.png",
+    "image_credit": "Hanamauer/HanaGuitar \u00b7 README image",
     "feed": "Hanamauer/HanaGuitar"
   },
   {
@@ -3483,8 +3291,8 @@
     "date": "2026-11-10",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/jeffwebb-to/mpc-sample-tracker/main/.github/mpctracker_logo.svg",
+    "image_credit": "jeffwebb-to/mpc-sample-tracker \u00b7 README image",
     "feed": "jeffwebb-to/mpc-sample-tracker"
   },
   {
@@ -3499,8 +3307,8 @@
     "date": "2026-11-10",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Bongorian/yadokari/main/assets/boot/yadokari-swirl-onblack.png",
+    "image_credit": "Bongorian/yadokari \u00b7 README image",
     "feed": "Bongorian/yadokari"
   },
   {
@@ -3515,8 +3323,8 @@
     "date": "2026-11-09",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/femifleming/nabra/main/docs/images/hard-and-soft.jpg",
+    "image_credit": "femifleming/nabra \u00b7 README image",
     "feed": "femifleming/nabra"
   },
   {
@@ -3547,8 +3355,8 @@
     "date": "2026-11-09",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/jazzyrhythmer/jazzy/main/docs/github/hero.png",
+    "image_credit": "jazzyrhythmer/jazzy \u00b7 README image",
     "feed": "jazzyrhythmer/jazzy"
   },
   {
@@ -3563,8 +3371,8 @@
     "date": "2026-11-09",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/onedevinap/tempester/main/docs/images/tempester-icon.svg",
+    "image_credit": "onedevinap/tempester \u00b7 README image",
     "feed": "onedevinap/tempester"
   },
   {
@@ -3595,8 +3403,8 @@
     "date": "2026-11-08",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1450197381/03bb60f2-f7f6-42f7-b314-32e634d611da",
+    "image_credit": "dylan-sam/piano-practice-companion \u00b7 social preview",
     "feed": "dylan-sam/piano-practice-companion"
   },
   {
@@ -3627,8 +3435,8 @@
     "date": "2026-11-08",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/5f4c97d26aed2d28373747cc1dd2f49a04df863f54c15fa12da96270df70c261/dev-universe/fender-studio-pro-mcp",
+    "image_credit": "dev-universe/fender-studio-pro-mcp \u00b7 Open Graph image",
     "feed": "dev-universe/fender-studio-pro-mcp"
   },
   {
@@ -3643,8 +3451,8 @@
     "date": "2026-11-08",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/28spawn/Icarus/main/docs/images/01_home_grid.png",
+    "image_credit": "28spawn/Icarus \u00b7 README image",
     "feed": "28spawn/Icarus"
   },
   {
@@ -3675,8 +3483,8 @@
     "date": "2026-11-08",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1449958557/18d82577-efd9-4e2e-949d-ca72aa19ae40",
+    "image_credit": "Mapelisin/Harmonia \u00b7 social preview",
     "feed": "Mapelisin/Harmonia"
   },
   {
@@ -3755,8 +3563,8 @@
     "date": "2026-11-07",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Ztraqto/Ferritron/main/docs/images/ferritron-icon.png",
+    "image_credit": "Ztraqto/Ferritron \u00b7 README image",
     "feed": "Ztraqto/Ferritron"
   },
   {
@@ -3787,8 +3595,8 @@
     "date": "2026-11-07",
     "category": "Effects",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/skyplayser/VJ-LINK/main/docs/images/logo.png",
+    "image_credit": "skyplayser/VJ-LINK \u00b7 README image",
     "feed": "skyplayser/VJ-LINK"
   },
   {
@@ -3803,8 +3611,8 @@
     "date": "2026-11-07",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/fdabcc565075be51779815f32dff10a583f06f4632ba1abf25b182f1b97e63cc/bjoernbojahr/Maermel",
+    "image_credit": "bjoernbojahr/Maermel \u00b7 Open Graph image",
     "feed": "bjoernbojahr/Maermel"
   },
   {
@@ -3835,8 +3643,8 @@
     "date": "2026-11-06",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/odoare/StairwellToHeaven/main/doc/screenshot.png",
+    "image_credit": "odoare/StairwellToHeaven \u00b7 README image",
     "feed": "odoare/StairwellToHeaven"
   },
   {
@@ -3867,8 +3675,8 @@
     "date": "2026-11-06",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/pierrecinema/ai-music-studio/main/docs/screenshots/studio-pianoroll-v1.png",
+    "image_credit": "pierrecinema/ai-music-studio \u00b7 README image",
     "feed": "pierrecinema/ai-music-studio"
   },
   {
@@ -3883,8 +3691,8 @@
     "date": "2026-11-06",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/orange303-afk/sonicator/main/docs/manual/assets/workspace.png",
+    "image_credit": "orange303-afk/sonicator \u00b7 README image",
     "feed": "orange303-afk/sonicator"
   },
   {
@@ -3899,8 +3707,8 @@
     "date": "2026-11-06",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/c1d40662d02abfa7fe3dec71d3cf00645f5241e635d0f8d67d5c97c79ab8094c/sloppyjoo/freeplay",
+    "image_credit": "sloppyjoo/freeplay \u00b7 Open Graph image",
     "feed": "sloppyjoo/freeplay"
   },
   {
@@ -3931,8 +3739,8 @@
     "date": "2026-11-05",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/esko997/thortracker/main/docs/media/pattern-and-keyboard-dual-screen.png",
+    "image_credit": "esko997/thortracker \u00b7 README image",
     "feed": "esko997/thortracker"
   },
   {
@@ -3947,8 +3755,8 @@
     "date": "2026-11-05",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/1ba4d259d6c19c7d460d50048bebed6eeb02bee5d73fe1057b43f28dd6dd1e22/cyrillsemenov/headless-plugin-host",
+    "image_credit": "cyrillsemenov/headless-plugin-host \u00b7 Open Graph image",
     "feed": "cyrillsemenov/headless-plugin-host"
   },
   {
@@ -3963,8 +3771,8 @@
     "date": "2026-11-04",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/yasuyuki-baba/synth1x/main/docs/images/synth1x.png",
+    "image_credit": "yasuyuki-baba/synth1x \u00b7 README image",
     "feed": "yasuyuki-baba/synth1x"
   },
   {
@@ -3979,8 +3787,8 @@
     "date": "2026-11-04",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/d25b7b62cf6db1165872b5404054bd650a1a8dfcd450a3cc085d7ac69ca7e48c/Planetary-Records/air-synth",
+    "image_credit": "Planetary-Records/air-synth \u00b7 Open Graph image",
     "feed": "Planetary-Records/air-synth"
   },
   {
@@ -4011,8 +3819,8 @@
     "date": "2026-11-04",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/5afccad316e7d33a2263d6e206808d2c74a8ad39f6ed164e9ffd387adb6b0155/boykopovar/OpenFmod",
+    "image_credit": "boykopovar/OpenFmod \u00b7 Open Graph image",
     "feed": "boykopovar/OpenFmod"
   },
   {
@@ -4027,8 +3835,8 @@
     "date": "2026-11-04",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/9a657d395b7d7ae7e1b2f5e85f8b599bfd8e3ddc79c992c42cf8d70da93a1a57/negg0s/aether-dsp",
+    "image_credit": "negg0s/aether-dsp \u00b7 Open Graph image",
     "feed": "negg0s/aether-dsp"
   },
   {
@@ -4043,8 +3851,8 @@
     "date": "2026-11-04",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/pschopen/concert7/main/doc/concert7.png",
+    "image_credit": "pschopen/concert7 \u00b7 README image",
     "feed": "pschopen/concert7"
   },
   {
@@ -4075,8 +3883,8 @@
     "date": "2026-11-03",
     "category": "Effects",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Dragjon/eigentone/main/docs/logo-blue.svg",
+    "image_credit": "Dragjon/eigentone \u00b7 README image",
     "feed": "Dragjon/eigentone"
   },
   {
@@ -4091,8 +3899,8 @@
     "date": "2026-11-03",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1444276114/9b2c52f7-348b-4c30-b865-2a3dbf51ef11",
+    "image_credit": "jyxpi/open-libary \u00b7 social preview",
     "feed": "jyxpi/open-libary"
   },
   {
@@ -4107,8 +3915,8 @@
     "date": "2026-11-03",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/65f7eaf0e818c528e20426af2b0fc36e7a237801f2216e4635e2c3b341dc3227/d-studio-labs/d-studio",
+    "image_credit": "d-studio-labs/d-studio \u00b7 Open Graph image",
     "feed": "d-studio-labs/d-studio"
   },
   {
@@ -4139,8 +3947,8 @@
     "date": "2026-11-03",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Beatsex/throwdelay/main/resources/icon.png",
+    "image_credit": "Beatsex/throwdelay \u00b7 project logo",
     "feed": "Beatsex/throwdelay"
   },
   {
@@ -4155,8 +3963,8 @@
     "date": "2026-11-02",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/bit-wmike/fm1-companion/main/docs/screenshots/studio.png",
+    "image_credit": "bit-wmike/fm1-companion \u00b7 README image",
     "feed": "bit-wmike/fm1-companion"
   },
   {
@@ -4171,8 +3979,8 @@
     "date": "2026-11-02",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1442397179/dcdf977b-de25-4ca3-87bc-e1f92676ca7e",
+    "image_credit": "MaymiPR/Chan-Sampler \u00b7 social preview",
     "feed": "MaymiPR/Chan-Sampler"
   },
   {
@@ -4203,8 +4011,8 @@
     "date": "2026-11-02",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1443605308/c90a7a07-fed3-4f9b-8901-ef8ce21ff4be",
+    "image_credit": "trioalchey/ozone-mastering-suite \u00b7 social preview",
     "feed": "trioalchey/ozone-mastering-suite"
   },
   {
@@ -4235,8 +4043,8 @@
     "date": "2026-11-02",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/cookhenri-art/ofad-golem-groovebox/main/ui/public/golem/golem-512.png",
+    "image_credit": "cookhenri-art/ofad-golem-groovebox \u00b7 README image",
     "feed": "cookhenri-art/ofad-golem-groovebox"
   },
   {
@@ -4251,8 +4059,8 @@
     "date": "2026-11-01",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://img.youtube.com/vi/RBMhfjR1O0A/hqdefault.jpg",
+    "image_credit": "lonesoulsurfer/kicad-front-panel-generator \u00b7 README image",
     "feed": "lonesoulsurfer/kicad-front-panel-generator"
   },
   {
@@ -4267,8 +4075,8 @@
     "date": "2026-11-01",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/lazytitanz/Sonora/main/img/Sonora.png",
+    "image_credit": "lazytitanz/Sonora \u00b7 README image",
     "feed": "lazytitanz/Sonora"
   },
   {
@@ -4283,8 +4091,8 @@
     "date": "2026-11-01",
     "category": "Audio Engines",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/986ac79e84ebf23d849101bedf115f1a419c776742ab890614cbe08ad4d618fd/Erkko68/koto",
+    "image_credit": "Erkko68/koto \u00b7 Open Graph image",
     "feed": "Erkko68/koto"
   },
   {
@@ -4299,8 +4107,8 @@
     "date": "2026-10-31",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/mtm1978v-debug/GranularSynth/main/docs/screenshots/grain.png",
+    "image_credit": "mtm1978v-debug/GranularSynth \u00b7 README image",
     "feed": "mtm1978v-debug/GranularSynth"
   },
   {
@@ -4347,8 +4155,8 @@
     "date": "2026-10-31",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://img.youtube.com/vi/zkf1T5-Q7z4/maxresdefault.jpg",
+    "image_credit": "IAMSB-0/VBAudioDSPDropoutFix \u00b7 README image",
     "feed": "IAMSB-0/VBAudioDSPDropoutFix"
   },
   {
@@ -4363,8 +4171,8 @@
     "date": "2026-10-31",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/lgarraza/KeyStepProStudio/main/docs/images/main-window.png",
+    "image_credit": "lgarraza/KeyStepProStudio \u00b7 README image",
     "feed": "lgarraza/KeyStepProStudio"
   },
   {
@@ -4379,8 +4187,8 @@
     "date": "2026-10-30",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/li-Ko-Ko/Lingfeng/main/docs/screenshots/jianpu-roll-0.72.3.png",
+    "image_credit": "li-Ko-Ko/Lingfeng \u00b7 README image",
     "feed": "li-Ko-Ko/Lingfeng"
   },
   {
@@ -4395,8 +4203,8 @@
     "date": "2026-10-30",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Vuulgaris/syncrackd/main/site/video.jpg",
+    "image_credit": "Vuulgaris/syncrackd \u00b7 README image",
     "feed": "Vuulgaris/syncrackd"
   },
   {
@@ -4411,8 +4219,8 @@
     "date": "2026-10-29",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/g1lg1l/velo/main/assets/icons/png/velo-256.png",
+    "image_credit": "g1lg1l/velo \u00b7 README image",
     "feed": "g1lg1l/velo"
   },
   {
@@ -4443,8 +4251,8 @@
     "date": "2026-10-29",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1439033552/b2f8673f-e3fc-4086-a05c-4bb4fb583df4",
+    "image_credit": "InletGoldsmith/decent-sampler-instrument-library \u00b7 social preview",
     "feed": "InletGoldsmith/decent-sampler-instrument-library"
   },
   {
@@ -4459,8 +4267,8 @@
     "date": "2026-10-29",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/idlefoundry/highstead/main/docs/images/highstead-keyboard.png",
+    "image_credit": "idlefoundry/highstead \u00b7 README image",
     "feed": "idlefoundry/highstead"
   },
   {
@@ -4475,8 +4283,8 @@
     "date": "2026-10-29",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/2aaf865023b0a3e29a692cd2c6fc3e7879ab8c16225137ed56d3ce1d48ea1694/JackMechem/marbble",
+    "image_credit": "JackMechem/marbble \u00b7 Open Graph image",
     "feed": "JackMechem/marbble"
   },
   {
@@ -4491,8 +4299,8 @@
     "date": "2026-10-29",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/ac180e2fb0b8dea2ed1fb3ceaab5e1619f07cd227008c33de6f6879ad01e16fe/ildrm/audio-studio",
+    "image_credit": "ildrm/audio-studio \u00b7 Open Graph image",
     "feed": "ildrm/audio-studio"
   },
   {
@@ -4507,8 +4315,8 @@
     "date": "2026-10-29",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/sorrelfox/reverblabr/dev/docs/images/demo-session.png",
+    "image_credit": "sorrelfox/reverblabr \u00b7 README image",
     "feed": "sorrelfox/reverblabr"
   },
   {
@@ -4523,8 +4331,8 @@
     "date": "2026-10-28",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://ko-fi.com/img/githubbutton_sm.svg",
+    "image_credit": "FartyPants/fm1-nachtfahrt \u00b7 README image",
     "feed": "FartyPants/fm1-nachtfahrt"
   },
   {
@@ -4539,8 +4347,8 @@
     "date": "2026-10-28",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Tincho1286/SignalLab-PC/main/docs/assets/signallab-banner.svg",
+    "image_credit": "Tincho1286/SignalLab-PC \u00b7 README image",
     "feed": "Tincho1286/SignalLab-PC"
   },
   {
@@ -4555,8 +4363,8 @@
     "date": "2026-10-28",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/06fe4217b6141fd75ff0e32ae609154df2b5600410472604c1d9b8f296b28232/mylnzon58/t2-macbook-pro-16-1-dsp-ubuntu-24.04",
+    "image_credit": "mylnzon58/t2-macbook-pro-16-1-dsp-ubuntu-24.04 \u00b7 Open Graph image",
     "feed": "mylnzon58/t2-macbook-pro-16-1-dsp-ubuntu-24.04"
   },
   {
@@ -4619,8 +4427,8 @@
     "date": "2026-10-27",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/FROTH-Audio/AudioPluginSuite/main/docs/images/froth-audio-suite.png",
+    "image_credit": "FROTH-Audio/AudioPluginSuite \u00b7 README image",
     "feed": "FROTH-Audio/AudioPluginSuite"
   },
   {
@@ -4635,8 +4443,8 @@
     "date": "2026-10-27",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Metarch-Ancilla/Archetype-Cab-Disabler/main/assets/cab-disabled.svg",
+    "image_credit": "Metarch-Ancilla/Archetype-Cab-Disabler \u00b7 README image",
     "feed": "Metarch-Ancilla/Archetype-Cab-Disabler"
   },
   {
@@ -4651,8 +4459,8 @@
     "date": "2026-10-27",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/photogeen/machinista/beta/assets/branding/machinista-github.svg",
+    "image_credit": "photogeen/machinista \u00b7 README image",
     "feed": "photogeen/machinista"
   },
   {
@@ -4667,8 +4475,8 @@
     "date": "2026-10-27",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/GNUbase/GNUbase/main/art/splash/loadingbanner.png",
+    "image_credit": "GNUbase/GNUbase \u00b7 README image",
     "feed": "GNUbase/GNUbase"
   },
   {
@@ -4683,8 +4491,8 @@
     "date": "2026-10-26",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/smashburger-dev/synthexis/main/docs/img/hero.png",
+    "image_credit": "smashburger-dev/synthexis \u00b7 README image",
     "feed": "smashburger-dev/synthexis"
   },
   {
@@ -4699,8 +4507,8 @@
     "date": "2026-10-26",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/87aed480f124e140b14dcf4ecb58aaff465639f3aec99f41900e5b159c3aa55b/maelswarm/fizzler",
+    "image_credit": "maelswarm/fizzler \u00b7 Open Graph image",
     "feed": "maelswarm/fizzler"
   },
   {
@@ -4715,8 +4523,8 @@
     "date": "2026-10-26",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/marksweiss/tastywaves/main/docs/images/splash.gif",
+    "image_credit": "marksweiss/tastywaves \u00b7 README image",
     "feed": "marksweiss/tastywaves"
   },
   {
@@ -4731,8 +4539,8 @@
     "date": "2026-10-26",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1433751198/4355c02d-a382-44d0-8eba-dc291036991f",
+    "image_credit": "RenasDemirbas/SoundBit \u00b7 social preview",
     "feed": "RenasDemirbas/SoundBit"
   },
   {
@@ -4747,8 +4555,8 @@
     "date": "2026-10-26",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/hudakrrr/Toneical/main/docs/screenshots/pedalboard.png",
+    "image_credit": "hudakrrr/Toneical \u00b7 README image",
     "feed": "hudakrrr/Toneical"
   },
   {
@@ -4763,8 +4571,8 @@
     "date": "2026-10-26",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/5118df1c580b4e9e07c504e4a521a84ea4d2bb16b78f24bf2bcb00f13365585e/seandrethegiant/FlipKit64",
+    "image_credit": "seandrethegiant/FlipKit64 \u00b7 Open Graph image",
     "feed": "seandrethegiant/FlipKit64"
   },
   {
@@ -4779,8 +4587,8 @@
     "date": "2026-10-26",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/MDMAchine/hs-link/main/docs/assets/link_logo_light.png",
+    "image_credit": "MDMAchine/hs-link \u00b7 README image",
     "feed": "MDMAchine/hs-link"
   },
   {
@@ -4795,8 +4603,8 @@
     "date": "2026-10-25",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/d521917c362b94bded5f9d9899dd49f34474e197dc6420780174748a06c598c9/travisdk/SpaceForge",
+    "image_credit": "travisdk/SpaceForge \u00b7 Open Graph image",
     "feed": "travisdk/SpaceForge"
   },
   {
@@ -4843,8 +4651,8 @@
     "date": "2026-10-25",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/suitux/Backspn/main/crates/app/icon/backspn.svg",
+    "image_credit": "suitux/Backspn \u00b7 README image",
     "feed": "suitux/Backspn"
   },
   {
@@ -4859,8 +4667,8 @@
     "date": "2026-10-25",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Innei/plainscore/main/docs/images/hero.jpg",
+    "image_credit": "Innei/plainscore \u00b7 README image",
     "feed": "Innei/plainscore"
   },
   {
@@ -4875,8 +4683,8 @@
     "date": "2026-10-25",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/claw-works/muser/main/assets/logo/muser-logo-horizontal-light.png",
+    "image_credit": "claw-works/muser \u00b7 README image",
     "feed": "claw-works/muser"
   },
   {
@@ -4891,8 +4699,8 @@
     "date": "2026-10-25",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1433160187/1fcd9a73-6837-495c-9a9e-b9de208252dd",
+    "image_credit": "MarcGoudy/guru-600 \u00b7 social preview",
     "feed": "MarcGoudy/guru-600"
   },
   {
@@ -4907,8 +4715,8 @@
     "date": "2026-10-24",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/03bcaf5f33bb0e1e99260ecd3224654e8e98838d43ab7fb3a07e4706d665545c/MitPitt/birdspeech",
+    "image_credit": "MitPitt/birdspeech \u00b7 Open Graph image",
     "feed": "MitPitt/birdspeech"
   },
   {
@@ -4923,8 +4731,8 @@
     "date": "2026-10-24",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/jacob-sabella/mpc-vst-stompbox/master/docs/screenshots/pedals.png",
+    "image_credit": "jacob-sabella/mpc-vst-stompbox \u00b7 README image",
     "feed": "jacob-sabella/mpc-vst-stompbox"
   },
   {
@@ -4939,8 +4747,8 @@
     "date": "2026-10-24",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/VexxPlugins/retroexx/main/docs/images/retroexx-editor.png",
+    "image_credit": "VexxPlugins/retroexx \u00b7 README image",
     "feed": "VexxPlugins/retroexx"
   },
   {
@@ -4955,8 +4763,8 @@
     "date": "2026-10-24",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/willren5/FAD_Engine/main/assets/steinberg/vst-compatible.png",
+    "image_credit": "willren5/FAD_Engine \u00b7 README image",
     "feed": "willren5/FAD_Engine"
   },
   {
@@ -4971,8 +4779,8 @@
     "date": "2026-10-24",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/Joe-Heffer/faust-pedalkit/main/docs/assets/logo-wordmark.svg",
+    "image_credit": "Joe-Heffer/faust-pedalkit \u00b7 README image",
     "feed": "Joe-Heffer/faust-pedalkit"
   },
   {
@@ -4987,8 +4795,8 @@
     "date": "2026-10-24",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/chmess/fm1-keyboard-academy/main/docs/images/academy-overview.svg",
+    "image_credit": "chmess/fm1-keyboard-academy \u00b7 README image",
     "feed": "chmess/fm1-keyboard-academy"
   },
   {
@@ -5003,8 +4811,8 @@
     "date": "2026-10-23",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/ijnekenamay/PocketEuclidean/main/docs/images/ui_main.png",
+    "image_credit": "ijnekenamay/PocketEuclidean \u00b7 README image",
     "feed": "ijnekenamay/PocketEuclidean"
   },
   {
@@ -5019,8 +4827,8 @@
     "date": "2026-10-23",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/4e3e321eb88946d57dbc6f772b0464f7124adea08ebb71a73fe7d46b27b501fd/kostisdov/dsp-to-silicon",
+    "image_credit": "kostisdov/dsp-to-silicon \u00b7 Open Graph image",
     "feed": "kostisdov/dsp-to-silicon"
   },
   {
@@ -5035,8 +4843,8 @@
     "date": "2026-10-22",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/irregbex/crash-dump-analyzer/main/icon/CrashDumpAnalyzer-256.png",
+    "image_credit": "irregbex/crash-dump-analyzer \u00b7 README image",
     "feed": "irregbex/crash-dump-analyzer"
   },
   {
@@ -5067,8 +4875,8 @@
     "date": "2026-10-22",
     "category": "DSP",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/retrohog/Aureon/main/assets/banner.svg",
+    "image_credit": "retrohog/Aureon \u00b7 README image",
     "feed": "retrohog/Aureon"
   },
   {
@@ -5083,8 +4891,8 @@
     "date": "2026-10-22",
     "category": "Tools",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/ansh2222949/Neon-song/main/app/src/main/res/drawable/beru_icon_3d.png",
+    "image_credit": "ansh2222949/Neon-song \u00b7 README image",
     "feed": "ansh2222949/Neon-song"
   },
   {
@@ -5115,8 +4923,8 @@
     "date": "2026-10-22",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/lordillusions/sonora/main/site/assets/img/demo-daw.webp",
+    "image_credit": "lordillusions/sonora \u00b7 README image",
     "feed": "lordillusions/sonora"
   },
   {
@@ -5131,8 +4939,8 @@
     "date": "2026-10-21",
     "category": "Frameworks",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/mo0kid/ravet/main/media/screenshots/delay-editor.png",
+    "image_credit": "mo0kid/ravet \u00b7 README image",
     "feed": "mo0kid/ravet"
   },
   {
@@ -5147,8 +4955,8 @@
     "date": "2026-10-21",
     "category": "Plugins",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/fazilirak/Music/main/F-EQ-PRO/assets/f-eq-pro.png",
+    "image_credit": "fazilirak/Music \u00b7 README image",
     "feed": "fazilirak/Music"
   },
   {
@@ -5179,8 +4987,8 @@
     "date": "2026-10-21",
     "category": "Synthesizers",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/uilianks/chirp/main/docs/media/last_cup.png",
+    "image_credit": "uilianks/chirp \u00b7 README image",
     "feed": "uilianks/chirp"
   },
   {
@@ -5195,8 +5003,8 @@
     "date": "2026-10-21",
     "category": "Effects",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1428276176/554a7151-fa5c-483f-9cdd-cf213313c9fd",
+    "image_credit": "Tekkiech/jdsp4mac \u00b7 social preview",
     "feed": "Tekkiech/jdsp4mac"
   },
   {
@@ -5211,8 +5019,8 @@
     "date": "2026-10-21",
     "category": "DAWs",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1428935247/1611811b-0778-45e8-afc4-84d3d0d60731",
+    "image_credit": "transit-audio/transit \u00b7 social preview",
     "feed": "transit-audio/transit"
   },
   {
@@ -5227,8 +5035,8 @@
     "date": "2026-10-21",
     "category": "Libraries",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://repository-images.githubusercontent.com/1428839205/f4bf9bc1-35e5-4674-a3b2-adc3bc5c6d7b",
+    "image_credit": "Tubbritt/S56K-Expanded-Edition \u00b7 social preview",
     "feed": "Tubbritt/S56K-Expanded-Edition"
   },
   {
@@ -5243,8 +5051,8 @@
     "date": "2026-10-21",
     "category": "Libraries",
     "origin": "Community",
-    "image": "",
-    "image_credit": "",
+    "image": "https://raw.githubusercontent.com/aguirreSL/iceberg-cpp/main/docs/images/iceberg-app.png",
+    "image_credit": "aguirreSL/iceberg-cpp \u00b7 README image",
     "feed": "aguirreSL/iceberg-cpp"
   },
   {
@@ -5259,8 +5067,8 @@
     "date": "2026-08-17",
     "category": "DSP",
     "origin": "FIN-DSP",
-    "image": "",
-    "image_credit": "",
+    "image": "https://opengraph.githubassets.com/19c53ba9499c7352d6cfb0f0e9a5a9b1ce702878ae0c9f6baab8bad5355584a3/FIN-DSP/.github",
+    "image_credit": "FIN-DSP/.github \u00b7 Open Graph image",
     "feed": "FIN-DSP"
   }
 ]
