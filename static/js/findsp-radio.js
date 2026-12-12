@@ -55,13 +55,13 @@
     playIcon.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
     playBtn.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
   }
-  function renderStation() {
+  function renderStation(doScroll) {
     document.getElementById('mpChannel').textContent = station().name;
     document.getElementById('mpGenre').textContent = station().genre + ' · laut.fm';
     document.getElementById('mpSource').textContent = 'stream.laut.fm/' + station().id;
-    renderList();
+    renderList(doScroll);
   }
-  function renderList() {
+  function renderList(doScroll) {
     var list = document.getElementById('mpList');
     if (!list) return;
     if (!list.children.length) {
@@ -83,7 +83,10 @@
       list.children[k].classList.toggle('is-active', k === idx);
     }
     var active = list.children[idx];
-    if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
+    // Only scroll the active station into view when the user switches
+    // stations. On initial load doScroll is false, so the page stays
+    // at the top instead of being yanked down to the radio.
+    if (doScroll && active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
   }
   function fetchMeta() {
     fetch('https://api.laut.fm/station/' + station().id + '/current_song')
@@ -119,7 +122,7 @@
   }
   function switchTo(i) {
     idx = (i + STATIONS.length) % STATIONS.length;
-    renderStation();
+    renderStation(true);
     if (started && !audio.paused) {
       loadAndPlay();
       setStatus('Switching station…');
