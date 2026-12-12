@@ -16,8 +16,10 @@ How it works
    seen-log (discover-seen.json), so a re-run never re-adds a project.
 4. For each new project, pulls its own description from the repo and
    records: name, full_name, description, url, category, created date,
-   source (FIN-DSP own vs Community), and an image only if the repo itself
-   carries one (a screenshot/preview file in its own tree).
+   source (FIN-DSP own vs Community), and an image, in fallback order:
+   the repo's social preview (owner-uploaded Open Graph image), the
+   README hero image, a project logo file, the repo's own
+   screenshot/preview file, or GitHub's generated Open Graph image.
 5. Merges new items into projects.json (newest first) and writes
    discover-report.json with the run summary.
 
@@ -38,6 +40,7 @@ import sys
 import time
 import urllib.request
 import urllib.error
+import urllib.parse
 from datetime import date, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -103,10 +106,18 @@ REJECT_PHRASES = [
 ]
 # Image filenames a repo may carry for its own screenshot/preview.
 IMAGE_NAMES = ("screenshot", "preview", "demo", "banner", "hero")
-IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".gif", ".webp")
+IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")
 
 UA = {"User-Agent": "FIN-DSP-discover/1.0 (+https://fin-dsp.github.io/)",
       "Accept": "application/vnd.github+json"}
+
+
+def raw_url(full_name, branch, path):
+    """raw.githubusercontent.com URL for a repo file, with each path
+    segment URL-encoded (filenames may contain spaces)."""
+    parts = [urllib.parse.quote(seg) for seg in path.split("/")]
+    return "https://raw.githubusercontent.com/%s/%s/%s" % (
+        full_name, branch, "/".join(parts))
 
 
 def gh_get(url, token):
@@ -214,20 +225,226 @@ def category_for(repo):
     return "Tools"
 
 
-def find_repo_image(full_name, default_branch, token):
-    """Best-effort: look for the repo's own screenshot/preview file.
-    Returns (image_url, credit) or ('', ''). Never raises for API trouble."""
+def gh_graphql(query, token):
+    """POST a GraphQL query. Returns parsed JSON or None. Needs a token;
+    without one it returns None (social preview lookup is skipped)."""
+    if not token:
+        return None
+    headers = dict(UA)
+    headers["Authorization"] = "Bearer " + token
+    headers["Content-Type"] = "application/json"
+    body = json.dumps({"query": query}).encode("utf-8")
+    req = urllib.request.Request("https://api.github.com/graphql",
+                                 data=body, headers=headers, method="POST")
     try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.load(resp)
+    except urllib.error.HTTPError as e:
+        remaining = e.headers.get("X-RateLimit-Remaining")
+        if e.code in (403, 429) and remaining == "0":
+            raise RateLimited("GitHub API rate limit spent")
+        return None
+    except Exception:
+        return None
+
+
+def _is_image_url(url):
+    u = url.lower().split("?")[0].split("#")[0]
+    return u.endswith(IMAGE_EXTS)
+
+
+# Badge / status-image markers — a README's first image is often a badge
+# row, not a hero. Skip anything that looks like a badge.
+BADGE_MARKERS = (
+    "shields.io", "badge", "travis-ci", "codecov", "coveralls",
+    "github.com/actions", "appveyor", "circleci", "gitlab-ci",
+    "sonarcloud", "codeclimate", "inch-ci", "gitter.im",
+    "dev.azure.com", "_apis/build/status", "code_coverage", "badge.svg",
+)
+BADGE_ALTS = (
+    "build", "coverage", "license", "version", "ci", "status",
+    "downloads", "stars", "chat", "docs",
+)
+
+
+def _looks_like_badge(url, alt=""):
+    u = url.lower()
+    if any(m in u for m in BADGE_MARKERS):
+        return True
+    words = set(re.split(r"[^a-z0-9]+", (alt or "").strip().lower()))
+    if words & set(BADGE_ALTS):
+        return True
+    return False
+
+
+def fetch_raw_text(url, limit=300000):
+    """GET a raw file (raw.githubusercontent.com — no auth, no API quota).
+    Returns decoded text (capped) or '' on any failure."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA["User-Agent"]})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw = resp.read(limit + 1)
+        return raw[:limit].decode("utf-8", "replace")
+    except Exception:
+        return ""
+
+
+def social_preview_image(owner, repo, token):
+    """Repo's Open Graph image via GraphQL. Returns (custom, generated):
+    custom is the owner-uploaded social preview (repository-images URL) or
+    ''; generated is GitHub's auto-generated OG card or ''. Without a token
+    both are ''."""
+    if not token:
+        return "", ""
+    query = ('query { repository(owner:"%s", name:"%s") '
+             '{ openGraphImageUrl } }' % (owner, repo))
+    try:
+        data = gh_graphql(query, token)
+    except RateLimited:
+        raise
+    except Exception:
+        return "", ""
+    if not data:
+        return "", ""
+    url = ((data.get("data") or {}).get("repository") or {}).get("openGraphImageUrl") or ""
+    if url.startswith("https://repository-images.githubusercontent.com/"):
+        return url, ""
+    if url.startswith("https://opengraph.githubassets.com/"):
+        return "", url
+    return "", ""
+
+
+def readme_hero_image(full_name, default_branch, listing):
+    """First real image in the repo's root README (hero/screenshot, not a
+    badge). Relative paths resolve to raw.githubusercontent.com. Returns
+    (url, credit) or ('', '')."""
+    readme_name = ""
+    for entry in listing:
+        if entry.get("type") != "file":
+            continue
+        name = (entry.get("name") or "")
+        if name.lower().startswith("readme"):
+            readme_name = name
+            break
+    if not readme_name:
+        return "", ""
+    text = fetch_raw_text(raw_url(full_name, default_branch, readme_name))
+    if not text:
+        return "", ""
+    owner, repo = full_name.split("/", 1)
+    candidates = []
+    # HTML <img> tags, in document order.
+    for m in re.finditer(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', text, re.I):
+        alt = re.search(r'alt=["\']([^"\']*)["\']', m.group(0), re.I)
+        candidates.append((m.group(1).strip(), alt.group(1) if alt else ""))
+    # Markdown images ![alt](url), in document order.
+    for m in re.finditer(r'!\[([^\]]*)\]\(([^)\s]+)', text):
+        candidates.append((m.group(2).strip(), m.group(1).strip()))
+    for url, alt in candidates:
+        if not url or url.startswith("data:"):
+            continue
+        if _looks_like_badge(url, alt):
+            continue
+        if url.startswith("http://") or url.startswith("https://"):
+            if _is_image_url(url):
+                return url, "%s · README image" % full_name
+            continue
+        # Relative path (README sits at the repo root).
+        path = url.lstrip("/")
+        if _is_image_url(path):
+            return (raw_url(full_name, default_branch, path),
+                    "%s · README image" % full_name)
+    return "", ""
+
+
+# Logo filenames a repo may carry at its root (or in a common asset dir).
+LOGO_NAMES = ("logo", "icon", "app-icon", "appicon", "brand", "favicon")
+LOGO_DIRS = ("assets", "images", "img", "docs", "resources", "media", ".github", "brand", "share")
+
+
+def _is_logo_file(name):
+    """A filename that looks like a project logo/icon."""
+    n = name.lower()
+    if not n.endswith(IMAGE_EXTS):
+        return False
+    if any(n.startswith(p) for p in LOGO_NAMES):
+        return True
+    # "logo" as a word anywhere in the name: "Audacity 3 Logo.svg",
+    # "surge-logo.png", "app_logo.jpg".
+    words = set(re.split(r"[^a-z0-9]+", n))
+    return "logo" in words or "icon" in words
+
+
+def project_logo(full_name, default_branch, listing, token=""):
+    """A logo/icon file at the repo root, or in a common asset directory.
+    Returns (url, credit) or ('', '')."""
+    best = ""
+    for entry in listing:
+        if entry.get("type") != "file":
+            continue
+        name = (entry.get("name") or "")
+        if _is_logo_file(name):
+            if name.lower().startswith("logo"):
+                return (raw_url(full_name, default_branch, entry["name"]),
+                        "%s · project logo" % full_name)
+            if not best:
+                best = entry["name"]
+    if best:
+        return (raw_url(full_name, default_branch, best),
+                "%s · project logo" % full_name)
+    # Common asset directories (one extra listing call, only when the root
+    # has no logo).
+    dirs = [e["name"] for e in listing
+            if e.get("type") == "dir"
+            and e.get("name", "").lower() in LOGO_DIRS]
+    for d in dirs:
+        try:
+            status, _h, sub = gh_get(
+                "https://api.github.com/repos/%s/contents/%s" % (full_name, d),
+                token)
+        except RateLimited:
+            raise
+        except Exception:
+            continue
+        if status != 200 or not isinstance(sub, list):
+            continue
+        for f in sub:
+            fn = (f.get("name") or "")
+            if f.get("type") == "file" and _is_logo_file(fn):
+                return (raw_url(full_name, default_branch, d + "/" + f["name"]),
+                        "%s · project logo" % full_name)
+    return "", ""
+
+
+def find_project_image(full_name, default_branch, token):
+    """Image for a project, in fallback order:
+    1. repo social preview (owner-uploaded Open Graph image)
+    2. README hero image (first real image in the root README)
+    3. project logo (logo/icon file at the repo root)
+    4. own screenshot/preview/demo/banner/hero file (in-tree)
+    5. generated Open Graph image (GitHub's auto OG card)
+    Returns (image_url, credit) or ('', ''). Never raises for API trouble
+    (except RateLimited, which the caller handles)."""
+    owner, repo = full_name.split("/", 1)
+    try:
+        custom, generated = social_preview_image(owner, repo, token)
+        if custom:
+            return custom, "%s · social preview" % full_name
         status, _h, listing = gh_get(
             "https://api.github.com/repos/%s/contents/" % full_name, token)
         if status != 200 or not isinstance(listing, list):
-            return "", ""
+            return (generated, "%s · Open Graph image" % full_name) if generated else ("", "")
+        image, credit = readme_hero_image(full_name, default_branch, listing)
+        if image:
+            return image, credit
+        image, credit = project_logo(full_name, default_branch, listing, token)
+        if image:
+            return image, credit
         for entry in listing:
             name = (entry.get("name") or "").lower()
             if entry.get("type") == "file" and any(
                     name.startswith(p) for p in IMAGE_NAMES) and name.endswith(IMAGE_EXTS):
-                return ("https://raw.githubusercontent.com/%s/%s/%s"
-                        % (full_name, default_branch, entry["name"]),
+                return (raw_url(full_name, default_branch, entry["name"]),
                         "%s · own screenshot" % full_name)
         for entry in listing:
             if entry.get("type") == "dir" and entry.get("name", "").lower() in (
@@ -239,15 +456,22 @@ def find_repo_image(full_name, default_branch, token):
                     for f in sub:
                         fn = (f.get("name") or "").lower()
                         if f.get("type") == "file" and fn.endswith(IMAGE_EXTS):
-                            return ("https://raw.githubusercontent.com/%s/%s/%s/%s"
-                                    % (full_name, default_branch, entry["name"], f["name"]),
+                            return (raw_url(full_name, default_branch,
+                                        entry["name"] + "/" + f["name"]),
                                     "%s · own screenshot" % full_name)
                 break
+        if generated:
+            return generated, "%s · Open Graph image" % full_name
     except RateLimited:
         raise
     except Exception:
         pass
     return "", ""
+
+
+def find_repo_image(full_name, default_branch, token):
+    """Backwards-compatible alias: the old name for find_project_image."""
+    return find_project_image(full_name, default_branch, token)
 
 
 def load_json(path, default):
@@ -324,7 +548,7 @@ def main():
                     note_skip(reason)
                     continue
                 # Accept: pull its own description + image, record it.
-                image, image_credit = find_repo_image(
+                image, image_credit = find_project_image(
                     full, repo.get("default_branch") or "main", token)
                 created = (repo.get("created_at") or "")[:10] or date.today().isoformat()
                 item = {
@@ -368,6 +592,8 @@ def main():
                     if not desc or repo.get("fork"):
                         continue
                     created = (repo.get("created_at") or "")[:10] or date.today().isoformat()
+                    image, image_credit = find_project_image(
+                        full, repo.get("default_branch") or "main", token)
                     item = {
                         "name": repo.get("name", full),
                         "title": repo.get("name", full),
@@ -380,8 +606,8 @@ def main():
                         "date": created,
                         "category": category_for(repo),
                         "origin": "FIN-DSP",
-                        "image": "",
-                        "image_credit": "",
+                        "image": image,
+                        "image_credit": image_credit,
                         "feed": "FIN-DSP",
                     }
                     new_items.append(item)

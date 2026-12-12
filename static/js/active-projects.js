@@ -23,6 +23,22 @@
         meta.className = 'a-meta';
         meta.textContent = [a.category, a.repo].filter(Boolean).join(' · ');
         card.appendChild(meta);
+        /* Showcase image — only when the project carries one (social
+           preview, README hero, logo, or own screenshot, credited).
+           Text-only otherwise; a broken image hides itself. */
+        var img = a.image || '';
+        if (img && url) {
+          var ilink = document.createElement('a');
+          ilink.className = 'a-thumb';
+          ilink.href = url; ilink.target = '_blank'; ilink.rel = 'noopener';
+          var iimg = document.createElement('img');
+          iimg.src = img; iimg.alt = a.name || a.title || '';
+          iimg.loading = 'lazy';
+          if (a.image_credit) iimg.title = 'Image: ' + a.image_credit;
+          iimg.onerror = function(){ ilink.style.display = 'none'; };
+          ilink.appendChild(iimg);
+          card.appendChild(ilink);
+        }
         var h = document.createElement('h3');
         if (url) {
           var link = document.createElement('a');

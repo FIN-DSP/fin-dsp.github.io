@@ -1,8 +1,4 @@
 {
-  "1orgar/amr-client-ios": {
-    "date": "2026-12-10",
-    "decision": "added"
-  },
   "28spawn/Icarus": {
     "date": "2026-11-27",
     "decision": "added"
@@ -52,7 +48,7 @@
     "decision": "rejected: no audio keyword in name/description"
   },
   "Asaiuta/Sumi": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
   "Azylume/nocturne": {
@@ -124,7 +120,7 @@
     "decision": "added"
   },
   "Dhanapal-T/marvel-rivals-ue5-external-bounding-box-cebalen": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "rejected: tracker topic, not a music tracker"
   },
   "DimkaRapirka/GuitarCraft-Desktop": {
@@ -140,7 +136,11 @@
     "decision": "added"
   },
   "EVDA-Nitori/Touhou-MIDI-Collection-Reissued": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
+    "decision": "added"
+  },
+  "EchoVaultHQ/echovault-engine": {
+    "date": "2026-12-12",
     "decision": "added"
   },
   "EnterOutside/uad-plugin-filter": {
@@ -151,10 +151,6 @@
     "date": "2026-11-19",
     "decision": "added"
   },
-  "EssenceTempo/geometry-dash-stats-tracker": {
-    "date": "2026-12-09",
-    "decision": "rejected: tracker topic, not a music tracker"
-  },
   "EvanBoyar/doppstop": {
     "date": "2026-11-19",
     "decision": "added"
@@ -164,7 +160,7 @@
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-mods": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-presets": {
@@ -243,6 +239,10 @@
     "date": "2026-12-02",
     "decision": "added"
   },
+  "HimC29/apextracker": {
+    "date": "2026-12-12",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "IAMSB-0/VBAudioDSPDropoutFix": {
     "date": "2026-11-19",
     "decision": "added"
@@ -288,7 +288,7 @@
     "decision": "added"
   },
   "Kanaeasda-cloud/UTK-WiFi-MapHub": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "rejected: tracker topic, not a music tracker"
   },
   "Kareem-Shabaka/stutter-guard": {
@@ -298,10 +298,6 @@
   "KhensuLabs/khensu-mixing": {
     "date": "2026-12-02",
     "decision": "added"
-  },
-  "KidiXDev/rmc-toolkit": {
-    "date": "2026-12-12",
-    "decision": "rejected: tracker topic, not a music tracker"
   },
   "KylianV13/marvel-rivals-ue5-external-bounding-box-vebelan": {
     "date": "2026-11-25",
@@ -316,7 +312,7 @@
     "decision": "rejected: tracker topic, not a music tracker"
   },
   "LineSheriffCatalog/Kilohearts-Phase-Plant": {
-    "date": "2026-12-07",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "Lucisferre666/Morvoth-N-Amp": {
@@ -328,7 +324,7 @@
     "decision": "rejected: no audio keyword in name/description"
   },
   "LukeHarrison1990/mend": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "MDMAchine/hs-link": {
@@ -368,7 +364,7 @@
     "decision": "rejected: no audio keyword in name/description"
   },
   "Michi71/Donald_D500": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "Michi71/Donald_SH1010": {
@@ -376,11 +372,7 @@
     "decision": "added"
   },
   "Michi71/Kong_M100": {
-    "date": "2026-12-11",
-    "decision": "added"
-  },
-  "MihirShrivastav/nam-evo-plugin": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "MiraalwaveFearless/respocket-FabFilter-2026": {
@@ -399,10 +391,6 @@
     "date": "2026-11-30",
     "decision": "added"
   },
-  "Nanopicollar/tbh-taskbar-hero-tracker": {
-    "date": "2026-12-09",
-    "decision": "rejected: tracker topic, not a music tracker"
-  },
   "NatikChhabra/riffhouse": {
     "date": "2026-11-27",
     "decision": "added"
@@ -416,7 +404,7 @@
     "decision": "added"
   },
   "OpticLoopRecapture/cableguys-shaperbox-3-vst": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "Panic-Signals/Deckard": {
@@ -430,6 +418,10 @@
   "PeepChain/PeepChain": {
     "date": "2026-11-28",
     "decision": "added"
+  },
+  "PeltOctopusIntroduce/project-zomboid-skill-tracker": {
+    "date": "2026-12-12",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "PixelAxolotl/PluginRack": {
     "date": "2026-11-19",
@@ -460,7 +452,7 @@
     "decision": "rejected: tracker topic, not a music tracker"
   },
   "QuartzNautilusTruss/RobRun-Account-Dashboard": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "rejected: tracker topic, not a music tracker"
   },
   "QueryNet/n-track-studio-10": {
@@ -470,10 +462,6 @@
   "Ravomi/OpenDolby": {
     "date": "2026-11-19",
     "decision": "added"
-  },
-  "Rectanglevanmanor84/dead-by-daylight-build-tracker": {
-    "date": "2026-12-09",
-    "decision": "rejected: tracker topic, not a music tracker"
   },
   "RenasDemirbas/SoundBit": {
     "date": "2026-11-19",
@@ -495,10 +483,6 @@
     "date": "2026-12-04",
     "decision": "rejected: tracker topic, not a music tracker"
   },
-  "Samoyed0107/Samoyed-Music": {
-    "date": "2026-12-10",
-    "decision": "added"
-  },
   "Saya50775/ghostty-terminal-multiplexer": {
     "date": "2026-11-28",
     "decision": "rejected: no audio keyword in name/description"
@@ -515,10 +499,6 @@
     "date": "2026-11-29",
     "decision": "added"
   },
-  "SpacekidLabs/pv-synth": {
-    "date": "2026-12-09",
-    "decision": "added"
-  },
   "SpecialistCrush/epic-free-games-tracker": {
     "date": "2026-11-19",
     "decision": "rejected: game-deal tracker, not a music tracker"
@@ -526,10 +506,6 @@
   "Spike848/BACKQUALIZER": {
     "date": "2026-12-02",
     "decision": "added"
-  },
-  "SteelPurserPuzzle/tarkov-spt-quest-tracker": {
-    "date": "2026-12-09",
-    "decision": "rejected: tracker topic, not a music tracker"
   },
   "SysWidget/SysWidget": {
     "date": "2026-11-25",
@@ -544,7 +520,7 @@
     "decision": "added"
   },
   "Tayhirro/fl-native-bridge": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "Tekkiech/jdsp4mac": {
@@ -591,16 +567,12 @@
     "date": "2026-12-03",
     "decision": "added"
   },
-  "WindDuelistBlade/RimWorldColony-ManagerLauncher-Tracker": {
-    "date": "2026-12-08",
-    "decision": "added"
-  },
   "WindServiceIdentify/ableton-production-bench": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
   "Wiraddapa/ableton-live-vejalor-music-studio": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "Wirtexxx/plugin-sorter": {
@@ -625,10 +597,6 @@
   },
   "Zzzzzpt/Machinedrum-USR-byDrelva": {
     "date": "2026-12-05",
-    "decision": "added"
-  },
-  "aaronstrachardt/EQPlugin": {
-    "date": "2026-12-08",
     "decision": "added"
   },
   "abektes/a22": {
@@ -728,7 +696,7 @@
     "decision": "rejected: no audio keyword in name/description"
   },
   "bsalgueiro/legacy-remote": {
-    "date": "2026-12-09",
+    "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
   "c-kick/hnl-vsts": {
@@ -764,7 +732,7 @@
     "decision": "added"
   },
   "claeslanng/flow-fmx-host": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "claw-works/muser": {
@@ -799,12 +767,12 @@
     "date": "2026-11-19",
     "decision": "added"
   },
-  "dKruger93/spectrasonics-omnisphere-2-pro": {
-    "date": "2026-12-08",
-    "decision": "rejected: not a software project (crack)"
+  "dantaipan/sidwire": {
+    "date": "2026-12-12",
+    "decision": "added"
   },
   "dataforte-audio/cheeky-ape": {
-    "date": "2026-12-06",
+    "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
   "dataforte-audio/eclectic-mistress": {
@@ -816,7 +784,7 @@
     "decision": "added"
   },
   "dataforte-audio/paulsshoe": {
-    "date": "2026-12-06",
+    "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
   "dataforte-audio/unfazed": {
@@ -832,7 +800,7 @@
     "decision": "added"
   },
   "deckcast/core": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "dev-universe/fender-studio-pro-mcp": {
@@ -847,12 +815,8 @@
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
   },
-  "diskmothplank/football-manager-27-transfer-tracker": {
-    "date": "2026-12-09",
-    "decision": "rejected: tracker topic, not a music tracker"
-  },
   "djgene01/ChipTuneStudio": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "dnlbtz/mbp143-audio": {
@@ -860,11 +824,11 @@
     "decision": "added"
   },
   "doctorsolberg/better-smc-mixer": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "dongjee45-blip/battlefield-6-external-2d-minimap-radar-kajaven": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "rejected: tracker topic, not a music tracker"
   },
   "drtranceypants/hypnomix-daw": {
@@ -908,7 +872,7 @@
     "decision": "added"
   },
   "eternalyouthy/serum-finder": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "evadavevadave/davidian-bi-lumen": {
@@ -968,7 +932,7 @@
     "decision": "added"
   },
   "fuad1502/samble": {
-    "date": "2026-12-09",
+    "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
   "fuad64246/reaper-daw": {
@@ -983,29 +947,17 @@
     "date": "2026-11-28",
     "decision": "added"
   },
-  "ghost-in-the-groove/ghostnote": {
-    "date": "2026-12-06",
-    "decision": "added"
-  },
   "giutr909/LOUDNA": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "golangheap470/waves-clarity-vx-pro-vst": {
     "date": "2026-12-02",
     "decision": "rejected: commercial software repack"
   },
-  "groovesheet/groovesheet-plugins": {
-    "date": "2026-12-11",
-    "decision": "added"
-  },
   "groovesheet/groovesheet-plugins-old": {
     "date": "2026-12-12",
     "decision": "rejected: archived/disabled/private"
-  },
-  "grottoguruhallway/limbus-company-mirror-dungeon-tracker": {
-    "date": "2026-12-09",
-    "decision": "rejected: tracker topic, not a music tracker"
   },
   "hellquist413/SKIFT": {
     "date": "2026-12-04",
@@ -1039,10 +991,6 @@
     "date": "2026-11-19",
     "decision": "added"
   },
-  "igorbannicov/redwing": {
-    "date": "2026-12-08",
-    "decision": "added"
-  },
   "ijnekenamay/PocketEuclidean": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1068,7 +1016,7 @@
     "decision": "added"
   },
   "innermost47/grm-studio": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "inplugapp/free-plugins": {
@@ -1195,12 +1143,8 @@
     "date": "2026-11-27",
     "decision": "added"
   },
-  "licawaca/omip": {
-    "date": "2026-12-07",
-    "decision": "added"
-  },
   "lichess12345/EasyAudio": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "liviux/Start-up-tracker": {
@@ -1224,7 +1168,7 @@
     "decision": "rejected: no audio keyword in name/description"
   },
   "lozedotjb/LozeBridge": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "luigirossi-music/fm1-tonic": {
@@ -1264,11 +1208,11 @@
     "decision": "rejected: tracker topic, not a music tracker"
   },
   "miraclesupernova/afterglow-juce": {
-    "date": "2026-12-06",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "miskibin/awesome-free-vst": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "mitoisgrowing/rummage": {
@@ -1315,10 +1259,6 @@
     "date": "2026-11-19",
     "decision": "added"
   },
-  "nestor2260/winutil-windows-11-optimizer-pro": {
-    "date": "2026-12-06",
-    "decision": "added"
-  },
   "nickmerich/i-am-choir-first-choir-skill": {
     "date": "2026-11-19",
     "decision": "rejected: not a software project (agent skill)"
@@ -1351,10 +1291,6 @@
     "date": "2026-11-19",
     "decision": "rejected: game companion tracker, not a music tracker"
   },
-  "obhateion/brickpad": {
-    "date": "2026-12-11",
-    "decision": "added"
-  },
   "odoare/StairwellToHeaven": {
     "date": "2026-11-25",
     "decision": "added"
@@ -1372,7 +1308,7 @@
     "decision": "added"
   },
   "orlandinialle12/RoomCurve": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
   "oti4me/modulith": {
@@ -1384,15 +1320,11 @@
     "decision": "rejected: not a software project (agent skill)"
   },
   "patrickiel/box4": {
-    "date": "2026-12-06",
-    "decision": "added"
-  },
-  "patrickiel/echodock": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "patrickiel/prism-spiral": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "pcdlin/FMVibe": {
@@ -1400,7 +1332,7 @@
     "decision": "added"
   },
   "perc-17/eq": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "philipb7681/ableton-production-bench": {
@@ -1460,7 +1392,7 @@
     "decision": "added"
   },
   "rkkeepstrack/innate": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "robcawley/bruiser": {
@@ -1500,7 +1432,7 @@
     "decision": "rejected: commercial software repack (REAPER installer)"
   },
   "singularitycmplx/zaagbaker": {
-    "date": "2026-12-06",
+    "date": "2026-12-12",
     "decision": "added"
   },
   "sjkim1127/Kymion": {
@@ -1541,10 +1473,6 @@
   },
   "stdevMac/orb-audio": {
     "date": "2026-11-19",
-    "decision": "added"
-  },
-  "studiokrause/iso-recorder": {
-    "date": "2026-12-08",
     "decision": "added"
   },
   "suitux/Backspn": {
@@ -1656,7 +1584,7 @@
     "decision": "added"
   },
   "y-essine/fl-studio-linux": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "decision": "rejected: commercial software repack"
   },
   "yasmineln2002-byte/kilohearts-multipass": {
@@ -1672,7 +1600,7 @@
     "decision": "rejected: tracker topic, not a music tracker"
   },
   "yue784/Folia-kotlin-android": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
   "yue784/folia-kotlin": {
