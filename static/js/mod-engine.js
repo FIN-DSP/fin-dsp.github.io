@@ -521,6 +521,22 @@
       var m = metaByPath[p] || {};
       queue.push({ path: p, name: name, ext: ext, title: m.title || name, artist: m.artist || '' });
     });
+    restoreQueuePosition();
+  }
+  /* Restore the queue position from the last session. The strip saves the
+     now-playing track to sessionStorage; after a full load — a refresh,
+     or a page that could not pjax — the engine starts fresh, so pointing
+     qi at the track that was playing means one tap on Play resumes that
+     track instead of starting over at the top. Only when nothing is
+     queued yet (qi === -1). */
+  function restoreQueuePosition() {
+    if (qi !== -1 || !queue.length) return;
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('fin-dsp-now-playing') || 'null'); } catch (e) {}
+    if (!saved || !saved.path) return;
+    for (var i = 0; i < queue.length; i++) {
+      if (queue[i].path === saved.path) { qi = i; currentPath = saved.path; return; }
+    }
   }
   function loadIndexMeta() {
     return fetch(INDEX_URL).then(function (resp) {

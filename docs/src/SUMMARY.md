@@ -13,7 +13,12 @@
 - [Mod Player](mod-player.md)
 - [About](about.md)
 
+# The player
+
+- [The top player bar](top-player.md)
+- [The visuals](visuals.md)
+- [Why FIN-DSP is not a net station](not-a-net-station.md)
+
 # Reference
 
 - [Themes and page width](themes.md)
-- [The top player bar](top-player.md)

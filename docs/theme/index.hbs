@@ -167,6 +167,11 @@
       </nav>
     </div>
     <div id="body-container">
+        <!-- The whole book body is the pjax-swappable layout: the sidebar
+             and the page swap together, so navigating to or from the manual
+             does not do a full load (which would stop the player). The
+             site chrome above stays put, like the main site header. -->
+        <div class="layout">
         <!-- Provide site root to javascript -->
         <script>
             var path_to_root = "{{ path_to_root }}";
@@ -453,6 +458,14 @@
         {{/if}}
         {{/if}}
 
+        <!-- FIN-DSP persistent player + pjax: the MOD engine and the pjax
+             layer, same scripts as the main site. They keep the music
+             playing when you move between the manual and the rest of the
+             site, and they make the manual itself a pjax page (no full
+             load when you arrive here or leave). -->
+        <script src="/js/mod-engine.js" defer></script>
+        <script src="/js/mod-pjax.js" defer></script>
+    </div>
     </div>
     </body>
 </html>

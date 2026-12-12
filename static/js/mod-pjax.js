@@ -77,6 +77,26 @@
           try { history.pushState({ pjax: true }, '', abs.href); } catch (e) {}
         }
         window.scrollTo(0, 0);
+        /* mdBook docs: the sidebar toggle is a checkbox whose checked
+           state is set by an inline script on a fresh load — which does
+           not run on a pjax swap, so the imported checkbox defaults to
+           unchecked and the TOC would come in hidden. Restore it
+           (visible on wide screens, honouring the saved preference),
+           and drop the sidebar classes when the new page has no sidebar. */
+        var sbToggle = document.getElementById('sidebar-toggle-anchor');
+        if (sbToggle) {
+          var sbWant = true;
+          try {
+            var sbSaved = localStorage.getItem('mdbook-sidebar');
+            if (sbSaved) sbWant = sbSaved === 'visible';
+            else if (window.innerWidth < 1080) sbWant = false;
+          } catch (e) { if (window.innerWidth < 1080) sbWant = false; }
+          sbToggle.checked = sbWant;
+          document.body.classList.toggle('sidebar-visible', sbWant);
+          document.body.classList.toggle('sidebar-hidden', !sbWant);
+        } else {
+          document.body.classList.remove('sidebar-visible', 'sidebar-hidden');
+        }
         var srcs = [];
         Array.prototype.forEach.call(doc.querySelectorAll('script[src]'), function (el) {
           var src = el.getAttribute('src');

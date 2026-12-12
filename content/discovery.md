@@ -3,6 +3,8 @@ title: "GitHub Discovery"
 url: "/discovery.html"
 ---
 
+<img src="https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/fin-dsp-discovery-hero.jpg" srcset="https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/fin-dsp-discovery-hero-800.jpg 800w, https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/fin-dsp-discovery-hero.jpg 1920w" sizes="(max-width: 800px) 800px, 1920px" alt="FIN-DSP presents GitHub Discovery — audio software, discovered on GitHub" style="width:100%;height:auto;display:block;" loading="eager">
+
 GitHub Discovery is the GitHub projects feed — the audio software projects FIN-DSP discovers on GitHub, as they appear. Use the category filters to narrow to one kind of project, or the origin filter to see FIN-DSP's own projects versus community discoveries.
 
 <section class="module" id="latest" aria-label="Latest projects">
