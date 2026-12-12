@@ -1,0 +1,31 @@
+{{ define "main" }}
+<style>
+.portal-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 12px; }
+.portal-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; height: 48px; min-width: 48px; padding: 2px 6px; background: #0d1117; border: 1px solid var(--border-soft); border-radius: 4px; }
+.portal-logo img { display: block; height: 40px; width: auto; max-width: 150px; object-fit: contain; }
+.portal-name { font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 1px; color: var(--heading); }
+.portal-rank { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1px; background: var(--blue-wash); border: 1px solid var(--line); color: var(--heading); padding: 1px 7px; border-radius: 2px; white-space: nowrap; }
+.portal-tag { font-size: 13px; color: var(--muted); flex-basis: 100%; }
+.portal-body p { margin: 0 0 10px; color: var(--text-2); }
+.portal-body h2 { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: 4px; margin: 18px 0 10px; }
+.portal-body h2:first-of-type { margin-top: 0; }
+.portal-body ul { margin: 0 0 10px 18px; color: var(--text-2); }
+.portal-body li { margin-bottom: 4px; }
+.portal-body b { color: var(--heading); }
+.portal-links { font-size: 13px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.portal-links a { margin-right: 14px; }
+.portal-note { font-size: 13px; color: var(--muted); }
+</style>
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  <section class="module" aria-label="{{ .Title }}">
+    <div class="module-title">{{ .Title }}</div>
+    <div class="module-body portal-body">
+      {{ .Content }}
+    </div>
+  </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}
