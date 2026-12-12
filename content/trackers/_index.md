@@ -2,6 +2,8 @@
 title: "Trackers"
 ---
 
+<img src="https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/fin-dsp-tracker-hero.jpg" srcset="https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/fin-dsp-tracker-hero-800.jpg 800w, https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/fin-dsp-tracker-hero.jpg 1920w" sizes="(max-width: 800px) 800px, 1920px" alt="FIN-DSP presents Tracker Resources — .MOD .S3M .XM .IT, patterns and samples" style="width:100%;height:auto;display:block;" loading="eager">
+
 Trackers is everything on FIN-DSP about tracker music: the modules, the player, the library, the skins and the visuals. Tracker modules are songs stored as patterns and samples — .mod, .s3m, .xm, .it and the rest of the family — and they play in your browser with no upload and no streaming server.
 
 <section class="module" aria-label="Mod Player">
