@@ -1,0 +1,274 @@
+/* CTPVerse bridge — FIN-DSP docs book wearing the site's themes.
+   Loaded as mdBook additional-css, after themes.css, so it sits after the
+   stock theme CSS and wins.
+
+   How it works: themes.css holds the site's 72 [data-theme] blocks (CSS
+   custom properties only). ctpverse-theme.js sets data-theme on the book's
+   <html> from the site's saved theme (localStorage key findsp-theme, same
+   origin). This file maps mdBook's own variables onto the site's variables,
+   so the whole book follows whichever theme the site has saved -- all 72
+   flow through this one mapping, no per-theme work. */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&display=swap');
+
+/* --- mdBook variables mapped onto the site's theme variables ---
+   mdBook's theme class is pinned to coal by ctpverse-theme.js; the VALUES
+   come from the site's data-theme variables, so dark and light site themes
+   both work through this one block. */
+.coal {
+    --bg: var(--page);
+    --fg: var(--text);
+
+    --sidebar-bg: var(--blue-wash);
+    --sidebar-fg: var(--text-2);
+    --sidebar-non-existant: var(--muted);
+    --sidebar-active: var(--link);
+    --sidebar-spacer: var(--line);
+
+    --scrollbar: var(--link);
+
+    --icons: var(--link);
+    --icons-hover: var(--link-hover);
+
+    --links: var(--link);
+
+    --inline-code-color: var(--link);
+
+    --theme-popup-bg: var(--blue-wash);
+    --theme-popup-border: var(--border-soft);
+    --theme-hover: var(--blue-soft);
+
+    --quote-bg: var(--blue-wash);
+    --quote-border: var(--line);
+
+    --warning-border: var(--link);
+
+    --table-border-color: var(--border-soft);
+    --table-header-bg: var(--blue-soft);
+    --table-alternate-bg: var(--blue-wash);
+
+    --searchbar-border-color: var(--border-soft);
+    --searchbar-bg: var(--blue-wash);
+    --searchbar-fg: var(--text);
+    --searchbar-shadow-color: var(--line);
+    --searchresults-header-fg: var(--text-2);
+    --searchresults-border-color: var(--border-soft);
+    --searchresults-li-bg: var(--blue-wash);
+    --search-mark-bg: var(--mark-bg);
+}
+
+/* --- mdBook's own theme picker is off: the site drives the theme ---
+   The theme is picked on the main site; the book follows it. */
+#theme-toggle,
+.theme-popup {
+    display: none !important;
+}
+
+/* --- Type — the template's fonts --- */
+:root {
+    --mono-font: "Share Tech Mono", Consolas, "Ubuntu Mono", Menlo, monospace, monospace;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+.content h1, .content h2, .content h3, .content h4, .content h5, .content h6 {
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
+    color: var(--heading);
+    font-weight: 700;
+}
+
+.content h1 {
+    font-size: 2.4rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.3em;
+}
+
+.content h2 {
+    letter-spacing: 0.5px;
+}
+
+.content h3 {
+    font-weight: 600;
+}
+
+/* --- Top bar — the template's nav background with a theme rule ---
+   The nav bar is black in every site theme (light ones included), and the
+   site hardcodes its nav text near-white for that reason -- so the book's
+   menu bar does the same. Theme variables would go dark-on-black here. */
+#menu-bar {
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--line);
+}
+
+#menu-bar .menu-title {
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    color: #f5f7fa;
+}
+
+#menu-bar .icon-button {
+    color: #f5f7fa;
+}
+
+#menu-bar .icon-button:hover {
+    color: #ffffff;
+}
+
+/* --- Sidebar — Rajdhani, blue-wash, theme accent active --- */
+#sidebar {
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#sidebar .chapter-item a {
+    font-size: 1.05rem;
+}
+
+#sidebar .part-title {
+    color: var(--heading);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* --- Prev / next chapter arrows --- */
+.nav-chapters, .mobile-nav-chapters {
+    color: var(--link);
+}
+
+.nav-chapters:hover, .mobile-nav-chapters:hover {
+    color: var(--link-hover);
+}
+
+/* --- Inline code on the blue wash --- */
+.content code {
+    background: var(--blue-wash);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+.content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+/* --- FIN-DSP site chrome (masthead + top nav) above the book ---
+   Rules copied from the site stylesheet (assets/css/main.css) and
+   scoped under .ctp-site-chrome so they cannot touch mdBook's own
+   classes. Variables come from themes.css [data-theme] blocks, so
+   the chrome follows all 72 site themes. The chrome is a direct
+   child of <body>, before #body-container, so it spans the FULL
+   viewport width above BOTH the sidebar and the content -- the
+   sidebar starts below it, not beside it. The chrome scrolls with the
+   page (not sticky): the docs read as a normal page, and the header
+   scrolls away instead of pinning to the top. */
+.ctp-site-chrome { position: static; z-index: 200; width: 100%; box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.55; }
+/* The sidebar scrolls with the page — it is not fixed and not sticky.
+   It sits below the chrome at the top of the document and scrolls away
+   with everything else, so its lower links are reachable by scrolling
+   the page (no separate sidebar scroll, no frozen panel). The
+   scrollbox flows normally instead of scrolling on its own. */
+#sidebar { position: absolute !important; top: var(--ctp-chrome-height, 0px); bottom: auto !important; height: auto !important; }
+#sidebar .sidebar-scrollbox { position: static !important; overflow-y: visible !important; }
+.ctp-site-chrome .masthead { background: var(--outer); border-bottom: 2px solid var(--line); padding: 14px 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; width: 100%; box-sizing: border-box; }
+.ctp-site-chrome .masthead .logo-mark { width: 64px; height: 64px; flex: 0 0 64px; display: flex; align-items: center; justify-content: center; background: var(--mark-bg); color: var(--mark-text); border: 1px solid var(--border-soft); overflow: hidden; }
+.ctp-site-chrome .masthead .logo-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ctp-site-chrome .masthead .wordmark { flex: 1 1 260px; min-width: 220px; }
+.ctp-site-chrome .masthead .wordmark .name { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 3px; color: var(--heading); line-height: 1.05; text-transform: uppercase; }
+.ctp-site-chrome .masthead .wordmark .tag { color: var(--muted); font-size: 13px; margin-top: 3px; max-width: 560px; }
+.ctp-site-chrome .theme-picker { display: flex; align-items: center; gap: 8px; }
+.ctp-site-chrome .theme-picker label { font-family: "Share Tech Mono", monospace; font-size: 12px; color: #cfd6de; text-transform: uppercase; letter-spacing: 1px; }
+.ctp-site-chrome .theme-picker select { background: #17191f; color: #f5f7fa; border: 1px solid rgba(255,255,255,.38); font: inherit; font-size: 13px; padding: 4px 8px; max-width: 120px; min-height: 36px; }
+.ctp-site-chrome .theme-picker select option { background: #17191f; color: #f5f7fa; }
+.ctp-site-chrome .topnav { background: var(--nav-bg); border-bottom: 1px solid var(--border-soft); display: flex; flex-wrap: nowrap; align-items: center; padding: 0; gap: 2px 10px; width: 100%; box-sizing: border-box; }
+.ctp-site-chrome .nav-links { display: flex; flex-wrap: nowrap; align-items: center; }
+.ctp-site-chrome .topnav a { font-family: "Rajdhani", sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #f5f7fa; padding: 10px 10px; min-height: 40px; display: inline-flex; align-items: center; border-right: 1px solid rgba(255,255,255,.16); white-space: nowrap; }
+.ctp-site-chrome .topnav a:hover { color: #ffffff; background: rgba(255,255,255,.14); text-decoration: none; }
+.ctp-site-chrome .topnav a[aria-current="page"] { background: rgba(255,255,255,.14); color: #ffffff; }
+.ctp-site-chrome .nav-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; padding: 6px 10px 6px 0; flex-wrap: nowrap; flex: none; }
+.ctp-site-chrome .head-right { margin-left: auto; text-align: right; }
+.ctp-site-chrome .head-right .signin-btn, .ctp-site-chrome .head-right .join-btn { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); background: var(--btn-bg); border: 1px solid var(--border-soft); padding: 6px 12px; margin-left: 6px; display: inline-block; }
+.ctp-site-chrome .head-right .signin-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.ctp-site-chrome .head-right .signin-note a { color: var(--link); }
+@media (max-width: 1500px) { .ctp-site-chrome .topnav { flex-wrap: wrap; } .ctp-site-chrome .nav-links { flex-wrap: wrap; } }
+@media (max-width: 720px) {
+  .ctp-site-chrome .masthead .wordmark .name { font-size: 24px; }
+  .ctp-site-chrome .topnav { flex-wrap: wrap; }
+  .ctp-site-chrome .topnav a { font-size: 15px; padding: 10px 8px; }
+  .ctp-site-chrome .nav-links { flex-wrap: wrap; }
+  .ctp-site-chrome .nav-controls { flex-wrap: wrap; min-width: 0; flex: 1 1 auto; margin-left: 0; padding: 8px 10px; gap: 8px; }
+  .ctp-site-chrome .nav-controls .theme-picker { flex: 1 1 100%; min-width: 0; }
+  .ctp-site-chrome .nav-controls .theme-picker select { max-width: none; flex: 1 1 auto; min-width: 0; }
+}
+@media print { .ctp-site-chrome { display: none !important; } }
+
+/* Per-theme masthead wordmark overrides, from the site stylesheet.
+   (The base rules above use var(--heading)/var(--muted); these rules
+   exist because for some themes the variable alone gives the
+   wrong masthead color. Scoped under .ctp-site-chrome.) */
+[data-theme="ctp-phase-i"] .ctp-site-chrome .masthead .wordmark .name{color:#FFFFFF}
+[data-theme="ctp-phase-i"] .ctp-site-chrome .masthead .wordmark .tag{color:#B0B8FF}
+[data-theme="club-ctp-light"] .ctp-site-chrome .masthead .wordmark .name{color:#FFFFFF}
+[data-theme="club-ctp-light"] .ctp-site-chrome .masthead .wordmark .tag{color:#B0B8FF}
+[data-theme="club-ctp-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#E9EDFF}
+[data-theme="club-ctp-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#A9B8FF}
+[data-theme="light"] .ctp-site-chrome .masthead .wordmark .name{color:#ffffff}
+[data-theme="light"] .ctp-site-chrome .masthead .wordmark .tag{color:#b0bec5}
+[data-theme="medium"] .ctp-site-chrome .masthead .wordmark .name{color:#eef3f7}
+[data-theme="medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#c6d4e0}
+[data-theme="eos-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#eaf2f8}
+[data-theme="eos-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#c0c8d0}
+[data-theme="eos-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#7ed6ff}
+[data-theme="eos-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#5ed4ff}
+[data-theme="space-cadet-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#E8E8F2}
+[data-theme="space-cadet-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#B8B8CC}
+[data-theme="space-cadet-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#B8B8E8}
+[data-theme="space-cadet-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#A8A8E0}
+[data-theme="founder-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#e8f1f6}
+[data-theme="founder-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#a8c4d4}
+[data-theme="midnight-blue"] .ctp-site-chrome .masthead .wordmark .name{color:#8FB4FF}
+[data-theme="ctpeteams"] .ctp-site-chrome .masthead .wordmark .name{color:#5ED0F0}
+[data-theme="ctpeteams-ii"] .ctp-site-chrome .masthead .wordmark .name{color:#5ED0F0}
+[data-theme="ctpenn"] .ctp-site-chrome .masthead .wordmark .name{color:#F0A75E}
+[data-theme="ctpenn-ii"] .ctp-site-chrome .masthead .wordmark .name{color:#F0A75E}
+[data-theme="midnight"] .ctp-site-chrome .masthead .wordmark .name{color:#E0E0E0}
+[data-theme="tecknotronic-psy"] .ctp-site-chrome .masthead .wordmark .name{color:#5ed4ff}
+[data-theme="tecknotronic-matrix"] .ctp-site-chrome .masthead .wordmark .name{color:#5eff8a}
+[data-theme="ctpix"] .ctp-site-chrome .masthead .wordmark .name{color:#eaeaea}
+[data-theme="cdomain-light"] .ctp-site-chrome .masthead .wordmark .name{color:#2f6fd0}
+[data-theme="cdomain-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#f5f7ff}
+[data-theme="cdomain-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#f2f5ff}
+[data-theme="cdomain-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#f0f4ff}
+[data-theme="cdomain-singularity"] .ctp-site-chrome .masthead .wordmark .name{color:#3ED2E8}
+[data-theme="cdomain-singularity-light"] .ctp-site-chrome .masthead .wordmark .name{color:#E6F5FA}
+[data-theme="cdomain-singularity-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#E6F5FA}
+[data-theme="cdomain-singularity-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#3ED2E8}
+[data-theme="cdomain-singularity-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#3ED2E8}
+[data-theme="frey-light"] .ctp-site-chrome .masthead .wordmark .name{color:#294155}
+[data-theme="frey-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#12283b}
+[data-theme="frey-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#ffffff}
+[data-theme="frey-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#ffffff}
+[data-theme="solarized"] .ctp-site-chrome .masthead .wordmark .name{color:#fdf6e3}
+[data-theme="void-signal"] .ctp-site-chrome .masthead .wordmark .name{color:#B3A1FF}
+[data-theme="plasma-field"] .ctp-site-chrome .masthead .wordmark .name{color:#FF8FAB}
+[data-theme="cathode-green"] .ctp-site-chrome .masthead .wordmark .name{color:#6FF2B0}
+[data-theme="deep-current"] .ctp-site-chrome .masthead .wordmark .name{color:#7CC6FF}
+[data-theme="convergence-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#BFDDE9}
+[data-theme="convergence-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#91B9CD}
+[data-theme="l-files-ctp-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#F0F0F0}
+[data-theme="l-files-ctp-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#69A0C1}
+
+/* --- Menu-bar: scrolls with the page, not sticky ---
+   The menu-bar is not pinned: it scrolls away with the rest of the
+   page, like the site chrome above it. The bar then behaves as a
+   normal page header instead of sticking below the chrome for the
+   rest of the chapter. */
+#menu-bar-hover-placeholder { display: none !important; }
+#page-wrapper #menu-bar { position: static !important; top: auto !important; border-block-end-color: var(--table-border-color) !important; }
+.page { margin-block-start: 0 !important; }

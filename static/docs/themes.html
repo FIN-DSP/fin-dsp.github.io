@@ -1,0 +1,354 @@
+<!DOCTYPE HTML>
+<html lang="en" class="coal" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <!-- Set the site theme before first paint (same key as the main site) -->
+        <script>(function(){try{var VALID=['ctp-phase-i','club-ctp-light','club-ctp-medium','club-ctp-medium-dark','club-ctp-dark','calamares','eos','eos-light','eos-medium','eos-medium-dark','eos-dark','space-cadet-light','space-cadet-medium','space-cadet-medium-dark','space-cadet-dark','founder','founder-light','founder-medium','founder-medium-dark','founder-dark','midnight-blue','midnight','ctpeteams','ctpeteams-ii','ctpenn','ctpenn-ii','tecknotronic-psy','tecknotronic-matrix','ctpix','cdomain-light','cdomain-medium','cdomain-medium-dark','cdomain-dark','cdomain-singularity','cdomain-singularity-light','cdomain-singularity-medium','cdomain-singularity-medium-dark','cdomain-singularity-dark','frey-light','frey-medium','frey-medium-dark','frey-dark','light','medium','dark','nuke-dark','matrix','amber','catppuccin','cerulean','synthwave','dracula','nord','cyberpunk','tokyonight','solarized','void-signal','plasma-field','cathode-green','deep-current','convergence','convergence-light','convergence-medium','convergence-medium-dark','convergence-dark','corporate','l-files-dark','l-files-white','l-files-ctp-light','l-files-ctp-medium','l-files-ctp-medium-dark','l-files-ctp-dark'];var m=/[?&]theme=([A-Za-z0-9-]+)/.exec(location.search);var t=m?decodeURIComponent(m[1]):null;if(!t||VALID.indexOf(t)===-1){t=localStorage.getItem('findsp-theme');}if(t&&VALID.indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','midnight');}}catch(e){}})();</script>
+        <title>Themes and page width - FIN-DSP Site Manual</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="Site manual for FIN-DSP, the audio research and music-technology division of CTP-EOS Linux: what each section of the site is and how to use it.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="themes.css">
+        <link rel="stylesheet" href="ctpverse.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <!-- FIN-DSP site chrome: masthead + top nav, full width above the book. -->
+    <!-- Nav links are root-relative so the homepage anchors land on /. -->
+    <!-- The nav matches the main site; Site Manual sits between
+         Mod Player and About and is marked as the current page. -->
+    <div class="ctp-site-chrome">
+      <header class="masthead">
+        <div class="logo-mark" role="img" aria-label="FIN-DSP"><img src="/assets/branding/findsp-logo-200x200-400.jpg" alt="FIN-DSP" /></div>
+        <div class="wordmark">
+          <div class="name">FIN-DSP</div>
+          <div class="tag">Music industry news and audio software discovery.</div>
+        </div>
+        <div class="head-right signin-area">
+          <a class="signin-btn" href="#">Sign in</a>
+          <a class="join-btn" href="#">Join</a>
+          <div class="signin-note">One login across the CTPVerse &middot; <a href="https://club-ctp.github.io/" target="_blank" rel="noopener">Club CTP</a></div>
+        </div>
+      </header>
+      <nav class="topnav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/discovery.html">Discovery</a>
+          <a href="/syndication.html">Syndication</a>
+          <a href="/music-search.html">Music</a>
+          <a href="/freesound.html">Sounds</a>
+          <a href="/active-projects.html">Projects</a>
+          <a href="/mod-player.html">Mod Player</a>
+          <a href="/docs/" aria-current="page">Site Manual</a>
+          <a href="/about.html">About</a>
+        </div>
+        <div class="nav-controls">
+          <div class="theme-picker">
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect" aria-label="Site theme">
+              <option value="ctp-phase-i">CTP Phase I</option>
+              <option value="club-ctp-light">Club CTP Light</option>
+              <option value="club-ctp-medium">Club CTP Medium</option>
+              <option value="club-ctp-medium-dark">Club CTP Medium Dark</option>
+              <option value="club-ctp-dark">Club CTP Dark</option>
+              <option value="calamares">CTP-EOS Calamares</option>
+              <option value="eos">CTP-EOS Cynamic</option>
+              <option value="eos-light">CTP-EOS Light</option>
+              <option value="eos-medium">CTP-EOS Medium</option>
+              <option value="eos-medium-dark">CTP-EOS Medium Dark</option>
+              <option value="eos-dark">CTP-EOS Dark</option>
+              <option value="space-cadet-light">CTP Space Cadet Light</option>
+              <option value="space-cadet-medium">CTP Space Cadet Medium</option>
+              <option value="space-cadet-medium-dark">CTP Space Cadet Medium Dark</option>
+              <option value="space-cadet-dark">CTP Space Cadet Dark</option>
+              <option value="founder">CTP Founder</option>
+              <option value="founder-light">CTP Founder Light</option>
+              <option value="founder-medium">CTP Founder Medium</option>
+              <option value="founder-medium-dark">CTP Founder Medium Dark</option>
+              <option value="founder-dark">CTP Founder Dark</option>
+              <option value="midnight-blue">CTP Midnight Blue</option>
+              <option value="midnight" selected>CTP Midnight</option>
+              <option value="ctpeteams">CTPETEAMS</option>
+              <option value="ctpeteams-ii">CTPETEAMS II</option>
+              <option value="ctpenn">CTPENN</option>
+              <option value="ctpenn-ii">CTPENN II</option>
+              <option value="tecknotronic-psy">CTP Tecknotronic Psy</option>
+              <option value="tecknotronic-matrix">CTP Tecknotronic Matrix</option>
+              <option value="ctpix">CTPIX</option>
+              <option value="cdomain-light">C-domain Light</option>
+              <option value="cdomain-medium">C-domain Medium</option>
+              <option value="cdomain-medium-dark">C-domain Medium Dark</option>
+              <option value="cdomain-dark">C-domain Dark</option>
+              <option value="cdomain-singularity">CTP C-domain Singularity</option>
+              <option value="cdomain-singularity-light">CTP C-domain Singularity Light</option>
+              <option value="cdomain-singularity-medium">CTP C-domain Singularity Medium</option>
+              <option value="cdomain-singularity-medium-dark">CTP C-domain Singularity Medium Dark</option>
+              <option value="cdomain-singularity-dark">CTP C-domain Singularity Dark</option>
+              <option value="frey-light">Frey Light</option>
+              <option value="frey-medium">Frey Medium</option>
+              <option value="frey-medium-dark">Frey Medium Dark</option>
+              <option value="frey-dark">Frey Dark</option>
+              <option value="light">CTP Light</option>
+              <option value="medium">CTP Medium</option>
+              <option value="dark">CTP Dark</option>
+              <option value="nuke-dark">CTP Nuke Dark</option>
+              <option value="matrix">CTP Matrix</option>
+              <option value="amber">CTP Amber</option>
+              <option value="catppuccin">CTP Catppuccin</option>
+              <option value="cerulean">CTP Cerulean</option>
+              <option value="synthwave">CTP Synthwave</option>
+              <option value="dracula">CTP Dracula</option>
+              <option value="nord">CTP Nord</option>
+              <option value="cyberpunk">CTP Cyberpunk</option>
+              <option value="tokyonight">CTP Tokyo Night</option>
+              <option value="solarized">CTP Solarized</option>
+              <option value="void-signal">CTP Void Signal</option>
+              <option value="plasma-field">CTP Plasma Field</option>
+              <option value="cathode-green">CTP Cathode Green</option>
+              <option value="deep-current">CTP Deep Current</option>
+              <option value="convergence">CTP Convergence</option>
+              <option value="convergence-light">CTP Convergence Light</option>
+              <option value="convergence-medium">CTP Convergence Medium</option>
+              <option value="convergence-medium-dark">CTP Convergence Medium Dark</option>
+              <option value="convergence-dark">CTP Convergence Dark</option>
+              <option value="corporate">CTP Corporate</option>
+              <option value="l-files-dark">CTP L-Files News Dark</option>
+              <option value="l-files-white">CTP L-Files News Light</option>
+              <option value="l-files-ctp-light">CTP L-Files Light</option>
+              <option value="l-files-ctp-medium">CTP L-Files Medium</option>
+              <option value="l-files-ctp-medium-dark">CTP L-Files Medium Dark</option>
+              <option value="l-files-ctp-dark">CTP L-Files Dark</option>
+            </select>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "coal" : "coal";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('coal')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Using the site</li><li class="chapter-item expanded "><a href="home.html"><strong aria-hidden="true">1.</strong> Home</a></li><li class="chapter-item expanded "><a href="discovery.html"><strong aria-hidden="true">2.</strong> Discovery</a></li><li class="chapter-item expanded "><a href="syndication.html"><strong aria-hidden="true">3.</strong> Syndication</a></li><li class="chapter-item expanded "><a href="music.html"><strong aria-hidden="true">4.</strong> Music</a></li><li class="chapter-item expanded "><a href="sounds.html"><strong aria-hidden="true">5.</strong> Sounds</a></li><li class="chapter-item expanded "><a href="projects.html"><strong aria-hidden="true">6.</strong> Projects</a></li><li class="chapter-item expanded "><a href="mod-player.html"><strong aria-hidden="true">7.</strong> Mod Player</a></li><li class="chapter-item expanded "><a href="about.html"><strong aria-hidden="true">8.</strong> About</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="themes.html" class="active"><strong aria-hidden="true">9.</strong> Themes and page width</a></li><li class="chapter-item expanded "><a href="top-player.html"><strong aria-hidden="true">10.</strong> The top player bar</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">FIN-DSP Site Manual</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/FIN-DSP/fin-dsp.github.io" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/FIN-DSP/fin-dsp.github.io/edit/main/docs/src/themes.md" title="Suggest an edit" aria-label="Suggest an edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="themes-and-page-width"><a class="header" href="#themes-and-page-width">Themes and page width</a></h1>
+<h2 id="themes"><a class="header" href="#themes">Themes</a></h2>
+<p>The theme picker sits in the top navigation bar, on the right. FIN-DSP ships 72 themes, from CTP Midnight (the default) through the CTP-EOS, CTPETEAMS, CTPENN, C-domain, and L-Files sets to Matrix, Synthwave, Dracula, Nord, and the rest.</p>
+<p>Picking a theme applies it immediately and saves it in your browser, so the site opens in that theme next time. The Site Manual follows the same theme: pick a theme on the main site and these pages follow it, and picking one in the manual's header changes the main site too.</p>
+<h2 id="page-width"><a class="header" href="#page-width">Page width</a></h2>
+<p>The <strong>WIDTH</strong> button in the top navigation toggles the page between Nuke (classic centred column, 1180px) and Full (full spread). Like the theme, the width is saved in your browser.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="about.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="top-player.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="about.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="top-player.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ctpverse-theme.js"></script>
+
+
+    </div>
+    </body>
+</html>
