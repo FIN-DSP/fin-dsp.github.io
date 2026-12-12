@@ -12,6 +12,8 @@ draft: false
 
 <p class="synd-byline">From <a href="https://adsrsounds.com/">ADSR Sounds</a> &middot; December 7, 2025 &middot; via Individual Blogs</p>
 
-<p>Key Takeaways: Groove Comes From Accents: Velocity, emphasis, and dynamics create feel — not just note placement. Context Matters: The same rhythm feels different depending on bass, chords, and arrangement. Humanization Is Intentional: Natural grooves use consistent patterns of emphasis. Arrangement Shapes Groove: Adding or removing layers changes how the listener feels movement. If your […]</p>
+<p>Key Takeaways: Groove Comes From Accents: Velocity, emphasis, and dynamics create feel — not just note placement. Context Matters: The same rhythm feels different depending on bass, chords, and arrangement. Humanization Is Intentional: Natural grooves use consistent patterns of emphasis.</p>
+
+<p>Arrangement Shapes Groove: Adding or removing layers changes how the listener feels movement. If your […]</p>
 
 <p class="synd-source">Originally published by <a href="https://adsrsounds.com/">ADSR Sounds</a>. Read the full story at <a href="https://www.adsrsounds.com/drums/how-to-make-your-drums-groove-a-beginners-guide-to-natural-human-feeling-rhythm/">ADSR Sounds</a>.</p>

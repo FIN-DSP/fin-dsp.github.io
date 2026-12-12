@@ -76,7 +76,8 @@ def render_page(item, area_key, label):
         'class: "EXCERPT + LINK"',
         f'original_url: {yq(link)}',
         f'site: {yq(site)}',
-        f'teaser: {yq(excerpt)}',
+        # Teaser is the listing preview: single line, paragraphs joined.
+        f'teaser: {yq(" ".join(excerpt.split()))}',
         'draft: false',
     ]
     # Image fields, when the fetcher has attached one (none yet — the
@@ -88,11 +89,18 @@ def render_page(item, area_key, label):
         fm.append(f'image_source_url: {yq(item.get("image_source_url") or "")}')
         fm.append(f'image_source_label: {yq(item.get("image_source_label") or "")}')
     fm.append('---')
+    # Body: one <p> per paragraph of the excerpt (the fetcher preserves
+    # the XML's paragraph breaks as "\n\n"). A legacy single-string
+    # excerpt with no breaks renders as one <p>, as before.
+    paras = [p for p in excerpt.split('\n\n') if p.strip()]
+    if not paras and excerpt.strip():
+        paras = [excerpt.strip()]
+    body_paras = ''.join(f'<p>{html.escape(p)}</p>\n\n' for p in paras)
     body = (
         f'<p class="synd-byline">From <a href="{html.escape(site)}">'
         f'{html.escape(source)}</a> &middot; {byline_date(item.get("date") or "")}'
         f' &middot; via {html.escape(label)}</p>\n\n'
-        f'<p>{html.escape(excerpt)}</p>\n\n'
+        + body_paras +
         f'<p class="synd-source">Originally published by '
         f'<a href="{html.escape(site)}">{html.escape(source)}</a>. '
         f'Read the full story at <a href="{html.escape(link)}">'

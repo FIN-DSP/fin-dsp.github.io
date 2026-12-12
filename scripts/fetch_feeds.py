@@ -658,17 +658,76 @@ def find_image_for_item(title, link, topic, slug, feed_image_url="",
     return entry
 
 
+_BOILERPLATE_SENT = re.compile(
+    r"(?i)\b(the post|this post|this article)\b[^.!?]*"
+    r"\b(appeared first on|first appeared on)\b[^.!?]*[.!?]")
+
+
 def clean_text(s):
+    """Strip HTML but PRESERVE paragraph breaks and clean up the text:
+    block closers (</p>, </div>, </li>, headings, blockquote) and <br>
+    become paragraph separators before tags are removed; spacing before
+    punctuation, WordPress boilerplate trailers, broken URL tokens,
+    curly quotes and stray encoding artefacts are fixed. Returns
+    paragraphs joined by "\\n\\n", truncated to MAX_WORDS."""
     if not s:
         return ""
-    # strip HTML tags, unescape entities, collapse whitespace
+    s = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"</(p|div|li|h[1-6]|blockquote|tr|section|article)>",
+               "\n\n", s, flags=re.I)
+    s = re.sub(r"<br\s*/?>", "\n\n", s, flags=re.I)
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)
-    s = re.sub(r"\s+", " ", s).strip()
-    words = s.split()
-    if len(words) > MAX_WORDS:
-        s = " ".join(words[:MAX_WORDS]) + " …"
-    return s
+    paras = []
+    for para in s.split("\n\n"):
+        p = para.replace("\ufffd", "").replace("&amp;", "&")
+        p = re.sub(r"\s+", " ", p).strip()
+        if not p:
+            continue
+        # Drop broken URL tokens (must run before space-before-punct,
+        # which would glue the fragments back together).
+        toks = p.split(" ")
+        kept = []
+        skip_next = False
+        for i, t in enumerate(toks):
+            if skip_next:
+                skip_next = False
+                continue
+            if re.match(r"https?://\S*[:]$", t):
+                if i + 1 < len(toks) and toks[i + 1].startswith("."):
+                    skip_next = True
+                continue
+            kept.append(t)
+        p = " ".join(kept)
+        p = re.sub(r"\s+([.,;:!?])", r"\1", p)
+        p = _BOILERPLATE_SENT.sub("", p)
+        p = (p.replace("\u2018", "'").replace("\u2019", "'")
+               .replace("\u201c", '"').replace("\u201d", '"'))
+        p = re.sub(r"\.{4,}", "...", p)
+        p = re.sub(r"\s+", " ", p).strip()
+        if p:
+            paras.append(p)
+    # Truncate to MAX_WORDS across paragraphs, keeping the structure.
+    out_paras = []
+    words = 0
+    truncated = False
+    for p in paras:
+        pw = p.split()
+        room = MAX_WORDS - words
+        if room <= 0:
+            truncated = True
+            break
+        if len(pw) > room:
+            out_paras.append(" ".join(pw[:room]))
+            words += room
+            truncated = True
+            break
+        out_paras.append(p)
+        words += len(pw)
+    text = "\n\n".join(out_paras)
+    if truncated:
+        text = text.rstrip(" .,;:") + " …"
+    return text
 
 
 def parse_date(s):
