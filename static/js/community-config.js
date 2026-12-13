@@ -10,16 +10,18 @@
  */
 
 window.FIN_DSP_COMMUNITY_CONFIG = {
-  /* GitHub sign-in. Dec 13, 2026: the device flow below cannot run
-   * from a browser page — GitHub's login endpoints send no CORS
-   * headers and answer 404 to the preflight, so the request never
-   * reaches GitHub. Sign-in stays wired to startLogin (which now says
-   * so plainly) until the project owner decides on the small
-   * server-side token-exchange piece. The Client ID is a public
-   * identifier, not a secret: it appears in the login flow by design.
-   * There is NO client secret in this repo and none must ever be
-   * stored here. */
+  /* GitHub sign-in. Auth-code + PKCE through a small Cloudflare
+   * Worker that does the code-to-token exchange — the browser-only
+   * device flow cannot run from a page (GitHub's login endpoints
+   * send no CORS headers and 404 the preflight, verified Dec 13,
+   * 2026). The Client ID is a public identifier, not a secret: it
+   * appears in the login flow by design. The client secret lives in
+   * the Worker's environment only. There is NO client secret in this
+   * repo and none must ever be stored here. */
   clientId: "Ov23liJC5W0GEkGXOZtd",
+
+  /* The Worker endpoint that swaps the sign-in code for a token. */
+  authWorker: "https://findsp-auth.ctpenergy.workers.dev/exchange",
 
   /* Where the conversations live. One repo, one group per app: each group
    * is a category inside this repo's conversations. That is the design

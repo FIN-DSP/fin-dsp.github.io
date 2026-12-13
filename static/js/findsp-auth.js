@@ -1,26 +1,27 @@
 /* FIN-DSP shared sign-in — the one login, top right, every page.
  *
- * Static only. Sign-in is GitHub's device flow (code login): the page
- * asks GitHub for a code, the user types it at github.com/device, the
- * page polls GitHub for the token. No server of ours, no secret.
+ * Sign-in is GitHub's authorization-code flow with PKCE, through a
+ * small Cloudflare Worker that does the code-to-token exchange:
+ * the page redirects to GitHub, GitHub sends the browser back to
+ * /community/ with a code, the page hands the code + verifier to the
+ * Worker, the Worker swaps them for a token (the client secret lives
+ * in the Worker's environment only, never in this repo or the
+ * browser) and hands the token back. Worker:
+ * https://findsp-auth.ctpenergy.workers.dev/exchange
  *
- * Dec 13, 2026: the device flow does NOT work from a browser page.
- * GitHub's login endpoints (github.com/login/...) send no
+ * Dec 13, 2026: the earlier device flow did NOT work from a browser
+ * page. GitHub's login endpoints (github.com/login/...) send no
  * Access-Control-Allow-Origin header and answer 404 to the CORS
- * OPTIONS preflight, so the browser blocks the request before GitHub
- * answers — verified by curl and by GitHub's own docs ("CORS
+ * OPTIONS preflight, so the browser blocked the request before GitHub
+ * answered — verified by curl and by GitHub's own docs ("CORS
  * pre-flight requests (OPTIONS) are not supported at this time").
- * The authorization-code flow with PKCE does not fix it either: the
- * code-to-token exchange is the same kind of POST to the same host,
- * and GitHub's docs still require client_secret for the exchange.
- * Any working sign-in needs a tiny server-side token exchange (the
- * secret lives there, never in this repo). Until the project owner
- * decides on that piece, startLogin fails with a plain-language note
- * saying so. Everything else in this module is unchanged.
+ * PKCE alone does not fix it either: the code-to-token exchange is
+ * the same kind of POST to the same host, and GitHub's docs still
+ * require client_secret for the exchange. Hence the Worker.
  *
  * The token lives in sessionStorage only (same keys the Community page
  * has always used). It is never written to a file, never put in a URL,
- * and never sent anywhere except api.github.com and github.com/login.
+ * and never sent anywhere except api.github.com and the Worker above.
  * Closing the tab forgets it.
  *
  * Loaded on every page. It renders the header sign-in area
@@ -46,11 +47,13 @@
   var CFG = window.FIN_DSP_COMMUNITY_CONFIG || {};
   var TOKEN_KEY = "findsp-community-token";
   var USER_KEY = "findsp-community-user";
+  var VERIFIER_KEY = "findsp-pkce-verifier";
+  var STATE_KEY = "findsp-pkce-state";
   var GRAPHQL_URL = "https://api.github.com/graphql";
-  var DEVICE_CODE_URL = "https://github.com/login/device/code";
-  var ACCESS_TOKEN_URL = "https://github.com/login/oauth/access_token";
+  var AUTHORIZE_URL = "https://github.com/login/oauth/authorize";
   var USER_URL = "https://api.github.com/user";
-  var VERIFY_URL = "https://github.com/device";
+  var EXCHANGE_URL = CFG.authWorker || "https://findsp-auth.ctpenergy.workers.dev/exchange";
+  var REDIRECT_URI = "https://fin-dsp.github.io/community/";
   var LANDING = CFG.landing || "/wall/";
 
   var mount = document.getElementById("findspAuth");
@@ -58,7 +61,6 @@
 
   var token = null;
   var user = null; /* { login, avatarUrl } */
-  var login = null; /* { userCode, deviceCode, interval, expiresAt, timer } */
   var listeners = [];
 
   try {
@@ -152,103 +154,125 @@
     });
   }
 
-  /* ---------------- sign-in: device flow ---------------- */
-  function stopLoginPoll() {
-    if (login && login.timer) window.clearTimeout(login.timer);
-    login = null;
+  /* ---------------- sign-in: auth-code + PKCE via the Worker ---------------- */
+  function base64Url(bytes) {
+    var bin = "";
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return window.btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function randomString(length) {
+    var bytes = new Uint8Array(length);
+    window.crypto.getRandomValues(bytes);
+    return base64Url(bytes);
+  }
+  function sha256Base64Url(text) {
+    var data = new TextEncoder().encode(text);
+    return window.crypto.subtle.digest("SHA-256", data).then(function (hash) {
+      return base64Url(new Uint8Array(hash));
+    });
   }
 
   function startLogin() {
-    if (login) return; /* a code is already showing */
     if (!CFG.clientId) {
       showPanelNote("Sign-in isn't set up on this page yet. Try again later.");
+      renderHeader();
       return;
     }
-    fetch(DEVICE_CODE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ client_id: CFG.clientId, scope: "public_repo" })
-    }).then(function (resp) {
-      return resp.json().then(function (body) {
-        if (!resp.ok) throw new Error("GitHub did not start the sign-in. Try again.");
-        return body;
-      });
-    }).then(function (body) {
-      login = {
-        userCode: body.user_code,
-        deviceCode: body.device_code,
-        interval: (body.interval || 5) * 1000,
-        expiresAt: Date.now() + (body.expires_in || 900) * 1000,
-        timer: null
-      };
+    if (!window.crypto || !window.crypto.subtle || !window.crypto.getRandomValues) {
+      showPanelNote("This browser can't do the secure sign-in step. Try a newer browser.");
       renderHeader();
-      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
-      pollForToken();
-    }).catch(function (err) {
-      /* A failed fetch rejects with a TypeError and no response at all:
-         the browser blocked the request before GitHub could answer
-         (GitHub's login endpoints send no CORS headers and 404 the
-         OPTIONS preflight — verified Dec 13, 2026). Say so plainly
-         instead of a bare "try again". A non-TypeError means GitHub
-         answered and refused, which is a different failure. */
-      if (err instanceof TypeError) {
-        showPanelNote("GitHub did not answer the sign-in request from this page — the browser blocked it before it arrived. Sign-in needs a small server piece before it can work. Your GitHub account is untouched.");
-      } else {
-        showPanelNote("The sign-in did not start. Try again.");
-      }
+      return;
+    }
+    var verifier = randomString(64);
+    var state = randomString(32);
+    try {
+      window.sessionStorage.setItem(VERIFIER_KEY, verifier);
+      window.sessionStorage.setItem(STATE_KEY, state);
+    } catch (e) {
+      showPanelNote("This browser won't keep the sign-in step open. Try again.");
+      renderHeader();
+      return;
+    }
+    sha256Base64Url(verifier).then(function (challenge) {
+      var params = new URLSearchParams({
+        client_id: CFG.clientId,
+        redirect_uri: REDIRECT_URI,
+        scope: "public_repo",
+        code_challenge: challenge,
+        code_challenge_method: "S256",
+        state: state
+      });
+      window.location.href = AUTHORIZE_URL + "?" + params.toString();
+    }).catch(function () {
+      showPanelNote("The sign-in did not start. Try again.");
       renderHeader();
     });
   }
 
-  function pollForToken() {
-    if (!login) return;
-    if (Date.now() > login.expiresAt) {
-      stopLoginPoll();
-      showPanelNote("That code ran out — codes last 15 minutes. Sign in again for a fresh one.");
+  /* Runs on every page load. GitHub only ever sends the browser back
+   * to /community/, so this only fires there. */
+  function handleAuthReturn() {
+    var params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (e) { return; }
+    var code = params.get("code");
+    var state = params.get("state");
+    if (!code) {
+      if (params.get("error")) {
+        showPanelNote("Sign-in was cancelled on GitHub's side. Nothing was connected.");
+        cleanAuthParams();
+        renderHeader();
+      }
+      return;
+    }
+    var savedVerifier = null;
+    var savedState = null;
+    try {
+      savedVerifier = window.sessionStorage.getItem(VERIFIER_KEY);
+      savedState = window.sessionStorage.getItem(STATE_KEY);
+      window.sessionStorage.removeItem(VERIFIER_KEY);
+      window.sessionStorage.removeItem(STATE_KEY);
+    } catch (e) { /* ignore */ }
+    cleanAuthParams();
+    if (!savedVerifier || !state || state !== savedState) {
+      showPanelNote("That sign-in didn't come back right. Sign in again.");
       renderHeader();
       return;
     }
-    fetch(ACCESS_TOKEN_URL, {
+    fetch(EXCHANGE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        client_id: CFG.clientId,
-        device_code: login.deviceCode,
-        grant_type: "urn:ietf:params:oauth:grant-type:device_code"
+        code: code,
+        code_verifier: savedVerifier,
+        redirect_uri: REDIRECT_URI
       })
-    }).then(function (resp) { return resp.json(); }).then(function (body) {
-      if (!login) return; /* cancelled while waiting */
-      if (body.access_token) {
-        finishLogin(body.access_token);
-        return;
-      }
-      var err = body.error || "";
-      if (err === "authorization_pending") {
-        login.timer = window.setTimeout(pollForToken, login.interval);
-      } else if (err === "slow_down") {
-        login.interval += 5000;
-        login.timer = window.setTimeout(pollForToken, login.interval);
-      } else if (err === "expired_token") {
-        stopLoginPoll();
-        showPanelNote("That code ran out — codes last 15 minutes. Sign in again for a fresh one.");
-        renderHeader();
-      } else if (err === "access_denied") {
-        stopLoginPoll();
-        showPanelNote("Sign-in was cancelled on GitHub's side. Nothing was connected.");
-        renderHeader();
-      } else {
-        stopLoginPoll();
-        showPanelNote("The sign-in did not finish. Try again.");
-        renderHeader();
-      }
+    }).then(function (resp) {
+      return resp.json().then(function (body) {
+        if (!resp.ok || !body.access_token) throw new Error("exchange");
+        return body.access_token;
+      });
+    }).then(function (newToken) {
+      finishLogin(newToken);
     }).catch(function () {
-      if (!login) return;
-      login.timer = window.setTimeout(pollForToken, login.interval);
+      showPanelNote("GitHub approved the sign-in, but the token didn't come back. Try signing in again.");
+      renderHeader();
     });
   }
 
+  function cleanAuthParams() {
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.delete("code");
+      url.searchParams.delete("state");
+      url.searchParams.delete("error");
+      url.searchParams.delete("error_description");
+      window.history.replaceState(null, "", url.toString());
+    } catch (e) { /* ignore */ }
+  }
+
   function finishLogin(newToken) {
-    stopLoginPoll();
     token = newToken;
     fetch(USER_URL, { headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + newToken } })
       .then(function (resp) {
@@ -275,7 +299,6 @@
   }
 
   function signOut() {
-    stopLoginPoll();
     signOutInPlace();
   }
 
@@ -285,26 +308,6 @@
 
   function renderHeader() {
     mount.textContent = "";
-    if (login) {
-      var box = el("div", "auth-code");
-      box.appendChild(el("p", "auth-code-label", "Your sign-in code"));
-      box.appendChild(el("p", "auth-code-value", login.userCode));
-      var how = el("p", null, "Open ");
-      how.appendChild(link(VERIFY_URL, "github.com/device", true));
-      how.appendChild(document.createTextNode(" in a new tab and type this code. This page signs you in by itself once you do."));
-      box.appendChild(how);
-      box.appendChild(el("p", "auth-wait", "Waiting for your code…"));
-      var cancel = el("button", "auth-cancel", "Cancel sign-in");
-      cancel.type = "button";
-      cancel.addEventListener("click", function () {
-        stopLoginPoll();
-        showPanelNote("");
-        renderHeader();
-      });
-      box.appendChild(cancel);
-      mount.appendChild(box);
-      return;
-    }
     if (panelNote) {
       mount.appendChild(el("p", "auth-note", panelNote));
       showPanelNote("");
@@ -337,6 +340,7 @@
     mount.appendChild(btn);
   }
 
+  handleAuthReturn();
   renderHeader();
 
   window.FIN_DSP_AUTH = {
