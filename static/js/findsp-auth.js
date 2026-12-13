@@ -19,10 +19,17 @@
  * the same kind of POST to the same host, and GitHub's docs still
  * require client_secret for the exchange. Hence the Worker.
  *
- * The token lives in sessionStorage only (same keys the Community page
- * has always used). It is never written to a file, never put in a URL,
- * and never sent anywhere except api.github.com and the Worker above.
- * Closing the tab forgets it.
+ * The token lives in sessionStorage (same keys the Community page has
+ * always used); closing the tab forgets it. Dec 13, 2026: a browser
+ * whose sessionStorage writes throw (Brave site-data/Shields settings,
+ * or a session quota filled by page caches) killed sign-in outright
+ * with "This browser won't keep the sign-in step open." Storage is
+ * now a fallback chain — sessionStorage (with cache-clearing retry on
+ * quota), then localStorage in an expiry envelope (sign-in step
+ * 15 minutes, session 12 hours), then memory for this page only.
+ * The token is never written to a file, never put in a URL, and never
+ * sent anywhere except api.github.com and the Worker above. Sign-out
+ * clears every store.
  *
  * Loaded on every page. It renders the header sign-in area
  * (#findspAuth) and offers a tiny API other sections use:
@@ -66,12 +73,120 @@
   var user = null; /* { login, avatarUrl } */
   var listeners = [];
 
-  try {
-    token = window.sessionStorage.getItem(TOKEN_KEY) || null;
-    var savedUser = window.sessionStorage.getItem(USER_KEY);
-    user = savedUser ? JSON.parse(savedUser) : null;
-    if (token && !user) { token = null; }
-  } catch (e) { token = null; user = null; }
+  /* ---------------- storage fallback chain ----------------
+   * sessionStorage first (tab-scoped, forgotten on close). If writes
+   * throw — storage blocked by browser settings, or quota filled by
+   * page caches — clear our own caches and retry once, then fall back
+   * to localStorage in an expiry envelope, then to memory. Every
+   * write is verified by reading it back: a store that silently
+   * drops writes (some privacy modes) must not pass as working. */
+  var memoryStore = {};
+  var STEP_TTL = 15 * 60 * 1000;        /* verifier/state/return */
+  var SESSION_TTL = 12 * 60 * 60 * 1000; /* token/user fallback */
+
+  function rawStore(which) {
+    try { return which === "session" ? window.sessionStorage : window.localStorage; }
+    catch (e) { return null; }
+  }
+  function clearOwnCaches() {
+    var s = rawStore("session");
+    if (!s) return;
+    try {
+      var drop = [];
+      for (var i = 0; i < s.length; i++) {
+        var k = s.key(i);
+        if (k && k.indexOf("findsp-") === 0 &&
+            k !== TOKEN_KEY && k !== USER_KEY &&
+            k !== VERIFIER_KEY && k !== STATE_KEY && k !== RETURN_KEY) drop.push(k);
+      }
+      drop.forEach(function (k) { try { s.removeItem(k); } catch (e) {} });
+    } catch (e) { /* ignore */ }
+  }
+  /* Returns "session" | "local" | "memory". */
+  function storeSet(key, value, ttl) {
+    var s = rawStore("session");
+    if (s) {
+      for (var attempt = 0; attempt < 2; attempt++) {
+        try {
+          s.setItem(key, value);
+          if (s.getItem(key) === value) {
+            var l0 = rawStore("local");
+            if (l0) { try { l0.removeItem(key); } catch (e) {} }
+            delete memoryStore[key];
+            return "session";
+          }
+        } catch (e) { /* fall through to cache-clear retry */ }
+        if (attempt === 0) clearOwnCaches();
+      }
+    }
+    var l = rawStore("local");
+    if (l) {
+      try {
+        var packed = JSON.stringify({ v: value, exp: Date.now() + ttl });
+        l.setItem(key, packed);
+        if (l.getItem(key) === packed) { delete memoryStore[key]; return "local"; }
+      } catch (e) { /* fall through to memory */ }
+    }
+    memoryStore[key] = value;
+    return "memory";
+  }
+  function storeGet(key) {
+    var s = rawStore("session");
+    if (s) {
+      try {
+        var v = s.getItem(key);
+        if (v !== null && v !== undefined) return v;
+      } catch (e) { /* try next store */ }
+    }
+    var l = rawStore("local");
+    if (l) {
+      try {
+        var raw = l.getItem(key);
+        if (raw !== null && raw !== undefined) {
+          var env = null;
+          try { env = JSON.parse(raw); } catch (e) { env = null; }
+          if (env && typeof env.v === "string" && typeof env.exp === "number") {
+            if (env.exp > Date.now()) return env.v;
+            try { l.removeItem(key); } catch (e) {}
+            return null;
+          }
+          /* Not our envelope: stale/foreign value, never trust it. */
+          try { l.removeItem(key); } catch (e) {}
+          return null;
+        }
+      } catch (e) { /* try memory */ }
+    }
+    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+  }
+  function storeRemove(key) {
+    ["session", "local"].forEach(function (which) {
+      var st = rawStore(which);
+      if (st) { try { st.removeItem(key); } catch (e) {} }
+    });
+    delete memoryStore[key];
+  }
+  function clearAllAuthStores() {
+    [TOKEN_KEY, USER_KEY, VERIFIER_KEY, STATE_KEY, RETURN_KEY].forEach(storeRemove);
+  }
+
+  token = storeGet(TOKEN_KEY) || null;
+  var savedUser = storeGet(USER_KEY);
+  try { user = savedUser ? JSON.parse(savedUser) : null; } catch (e) { user = null; }
+  if (!token || !user || !user.login) {
+    if (token || savedUser) { storeRemove(TOKEN_KEY); storeRemove(USER_KEY); }
+    token = null; user = null;
+  }
+  /* A leftover sign-in step with no code coming back is stale: if it
+     is older than the step TTL, drop it so it can never be replayed
+     against a later return. Fresh ones are left for handleAuthReturn. */
+  (function cleanStaleStep() {
+    if (/[?&]code=/.test(window.location.search)) return;
+    var at = parseInt(storeGet(STATE_KEY + "-at") || "0", 10);
+    if (!at || Date.now() - at > STEP_TTL) {
+      storeRemove(VERIFIER_KEY); storeRemove(STATE_KEY);
+      storeRemove(STATE_KEY + "-at"); storeRemove(RETURN_KEY);
+    }
+  })();
 
   /* ---------------- small helpers ---------------- */
   function el(tag, cls, text) {
@@ -104,10 +219,7 @@
   function signOutInPlace() {
     token = null;
     user = null;
-    try {
-      window.sessionStorage.removeItem(TOKEN_KEY);
-      window.sessionStorage.removeItem(USER_KEY);
-    } catch (e) { /* ignore */ }
+    clearAllAuthStores();
     renderHeader();
     notify();
   }
@@ -195,20 +307,25 @@
     }
     var verifier = randomString(64);
     var state = randomString(32);
-    try {
-      window.sessionStorage.setItem(VERIFIER_KEY, verifier);
-      window.sessionStorage.setItem(STATE_KEY, state);
-      var dest = returnTo;
-      if (!dest && /^\/(wall|community)\//.test(window.location.pathname)) {
-        dest = window.location.pathname + window.location.search;
-      }
-      if (dest && dest.charAt(0) === "/" && dest.charAt(1) !== "/") {
-        window.sessionStorage.setItem(RETURN_KEY, dest);
-      } else {
-        window.sessionStorage.removeItem(RETURN_KEY);
-      }
-    } catch (e) {
-      showPanelNote("This browser won't keep the sign-in step open. Try again.");
+    /* The verifier/state must survive the round trip to GitHub, so
+       memory alone is not enough: session or local (expiry envelope)
+       must verifiably hold them before we leave the page. */
+    var whereVerifier = storeSet(VERIFIER_KEY, verifier, STEP_TTL);
+    var whereState = storeSet(STATE_KEY, state, STEP_TTL);
+    storeSet(STATE_KEY + "-at", String(Date.now()), STEP_TTL);
+    var dest = (typeof returnTo === "string") ? returnTo : null;
+    if (!dest && /^\/(wall|community)\//.test(window.location.pathname)) {
+      dest = window.location.pathname + window.location.search;
+    }
+    if (dest && dest.charAt(0) === "/" && dest.charAt(1) !== "/") {
+      storeSet(RETURN_KEY, dest, STEP_TTL);
+    } else {
+      storeRemove(RETURN_KEY);
+    }
+    if (whereVerifier === "memory" || whereState === "memory" ||
+        storeGet(VERIFIER_KEY) !== verifier || storeGet(STATE_KEY) !== state) {
+      clearAllAuthStores();
+      showPanelNote("This browser is blocking site storage, so sign-in can't start. Allow site data for fin-dsp.github.io (in Brave: Shields or site settings) and try again.");
       renderHeader();
       return;
     }
@@ -250,14 +367,11 @@
       }
       return;
     }
-    var savedVerifier = null;
-    var savedState = null;
-    try {
-      savedVerifier = window.sessionStorage.getItem(VERIFIER_KEY);
-      savedState = window.sessionStorage.getItem(STATE_KEY);
-      window.sessionStorage.removeItem(VERIFIER_KEY);
-      window.sessionStorage.removeItem(STATE_KEY);
-    } catch (e) { /* ignore */ }
+    var savedVerifier = storeGet(VERIFIER_KEY);
+    var savedState = storeGet(STATE_KEY);
+    storeRemove(VERIFIER_KEY);
+    storeRemove(STATE_KEY);
+    storeRemove(STATE_KEY + "-at");
     cleanAuthParams();
     if (!savedVerifier || !state || state !== savedState) {
       showPanelNote("That sign-in didn't come back right. Sign in again.");
@@ -305,19 +419,21 @@
       })
       .then(function (me) {
         user = { login: me.login, avatarUrl: me.avatar_url };
-        try {
-          window.sessionStorage.setItem(TOKEN_KEY, newToken);
-          window.sessionStorage.setItem(USER_KEY, JSON.stringify(user));
-        } catch (e) { /* storage unavailable: stay signed in for this page only */ }
+        var whereToken = storeSet(TOKEN_KEY, newToken, SESSION_TTL);
+        var whereUser = storeSet(USER_KEY, JSON.stringify(user), SESSION_TTL);
         renderHeader();
         notify();
+        if (whereToken === "memory" || whereUser === "memory") {
+          /* Navigating would lose the session: stay here, signed in
+             for this page, and say so plainly. */
+          showPanelNote("You're signed in for this page only — this browser is blocking site storage, so it can't be kept. Allow site data for fin-dsp.github.io to stay signed in.");
+          renderHeader();
+          return;
+        }
         /* Land back on the page that asked for sign-in (the gate and
            the composer prompts store it), else on your own wall. */
-        var dest = null;
-        try {
-          dest = window.sessionStorage.getItem(RETURN_KEY);
-          window.sessionStorage.removeItem(RETURN_KEY);
-        } catch (e) { /* ignore */ }
+        var dest = storeGet(RETURN_KEY);
+        storeRemove(RETURN_KEY);
         window.location.href =
           (dest && dest.charAt(0) === "/" && dest.charAt(1) !== "/") ? dest : LANDING;
       })
@@ -367,9 +483,28 @@
     }
     var btn = el("button", "signin-btn", "Sign in with GitHub");
     btn.type = "button";
-    btn.addEventListener("click", startLogin);
+    /* Not addEventListener("click", startLogin): that passes the
+       click event as returnTo, which threw on dest.charAt and was
+       misreported as a storage failure (Dec 13, 2026). */
+    btn.addEventListener("click", function () { startLogin(); });
     mount.appendChild(btn);
   }
+
+  /* Multi-tab: when the session lives in the localStorage fallback,
+     sign-in/out in another tab reflects here. SessionStorage is
+     tab-scoped by design and needs no sync. */
+  window.addEventListener("storage", function (ev) {
+    if (ev.key !== TOKEN_KEY && ev.key !== USER_KEY) return;
+    var t = storeGet(TOKEN_KEY) || null;
+    var u = null;
+    try { u = JSON.parse(storeGet(USER_KEY) || "null"); } catch (e) { u = null; }
+    if (!t || !u || !u.login) { t = null; u = null; }
+    if (t !== token || (u && u.login) !== (user && user.login)) {
+      token = t; user = u;
+      renderHeader();
+      notify();
+    }
+  });
 
   handleAuthReturn();
   renderHeader();
