@@ -27,8 +27,16 @@
  * the feed) and Share (quote it onto your own wall). @mentions
  * notify natively and surface in the bell. Image attachments render
  * in the card; track attachments play inline. Profiles carry
- * Follow/Unfollow and clickable Following/Followers lists. There
- * are no direct messages — GitHub has no messaging to build on, and
+ * Follow/Unfollow and clickable Following/Followers lists. The
+ * Following/Followers lists toggle Straight | Degrees — Degrees
+ * is the CTPENN-styled nodal view: the wall owner at centre,
+ * 1st-degree people on the inner ring, sampled 2nd-degree people
+ * on the outer ring, nodes opening that person's wall. The
+ * Projects stat opens the Project Fork wall: the wall owner's
+ * public projects and forks (forks badged with the project they
+ * came from), filterable, with a Fork button on other people's
+ * projects — GitHub's API with the signed-in token, no server.
+ * There are no direct messages — GitHub has no messaging to build on, and
  * the wall does not fake it.
  *
  * The feed (Dec 13, 2026 expansion): filter chips — All / Tracks /
@@ -52,8 +60,10 @@
  * "now playing" block. Empty blocks say so plainly.
  *
  * Plain language on purpose: GitHub words (repo, category, discussion,
- * PR, fork, commit) never appear in anything the user reads. The one
- * GitHub touchpoint is "Sign in with GitHub" in the header.
+ * PR, commit) never appear in anything the user reads. The one
+ * exception is "fork" in the Project Fork wall, which the owner
+ * named himself. The other GitHub touchpoint is "Sign in with
+ * GitHub" in the header.
  */
 (function () {
   "use strict";
@@ -80,6 +90,7 @@
     filter: "all",    /* all | tracks | releases | discussions | discover */
     tag: null,        /* hashtag filter for the Discussions view */
     peopleList: null, /* { kind, login, people, failed } — Following/Followers list view */
+    projectForks: null, /* { login, repos, total, failed, error, filter, confirm, forking, forked, forkError } */
     following: null,  /* viewer's following logins (own wall) */
     followingSet: {},
     releases: null,   /* [{ repoFull, owner, name, tag, at, url }] */
@@ -871,18 +882,24 @@
     card.appendChild(top);
     /* Profile stats: following / followers / projects from GitHub,
        tracks counted from their track posts. Following and
-       Followers open the people list. */
+       Followers open the people list; Projects opens the
+       Project Fork wall. */
     var tracks = ownTrackCount();
     var stats = el("div", "wl-stats wl-stats-4");
     [["Following", p.following, "following"], ["Followers", p.followers, "followers"],
-     ["Tracks", tracks, null], ["Projects", p.public_repos, null]].forEach(function (pair) {
+     ["Tracks", tracks, null], ["Projects", p.public_repos, "projects"]].forEach(function (pair) {
       var cell;
       if (pair[2]) {
         cell = el("button", "wl-stat-btn");
         cell.type = "button";
-        cell.title = "See who " + (pair[2] === "following" ? "they follow" : "follows them");
+        cell.title = pair[2] === "projects"
+          ? "Open the Project Fork wall"
+          : "See who " + (pair[2] === "following" ? "they follow" : "follows them");
         (function (kind) {
-          cell.addEventListener("click", function () { openPeople(kind); });
+          cell.addEventListener("click", function () {
+            if (kind === "projects") openProjects();
+            else openPeople(kind);
+          });
         })(pair[2]);
       } else {
         cell = el("div", null);
@@ -2181,6 +2198,11 @@
       return;
     }
 
+    if (state.projectForks) {
+      container.appendChild(renderProjectForks());
+      return;
+    }
+
     if (filter === "discover") {
       container.appendChild(renderDiscover());
       container.appendChild(renderTrending());
@@ -2380,7 +2402,10 @@
      shown in place of the feed with a way back. Public lists — they
      load signed out too; Follow buttons need a sign-in. */
   function openPeople(kind) {
-    state.peopleList = { kind: kind, login: state.username, people: null, failed: false };
+    state.projectForks = null;
+    state.peopleList = { kind: kind, login: state.username, people: null,
+      failed: false, view: "straight", second: null, secondFailed: false,
+      zoom: 1 };
     renderFeed();
     if (feedContainer) {
       feedContainer.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2399,6 +2424,236 @@
       });
   }
 
+  /* Degrees view (CTPENN-styled): 2nd degree is sampled — the
+     first few 1st-degree people's own lists, capped — so one
+     toggle never spends a pile of GitHub calls. The label on
+     the view says exactly what was sampled. */
+  var DEGREES_FIRST_CAP = 24;
+  var DEGREES_SAMPLE_FROM = 8;
+  var DEGREES_SECOND_CAP = 36;
+
+  function loadSecondDegree() {
+    var pl = state.peopleList;
+    if (!pl || pl.second !== null || !pl.people) return;
+    pl.second = "loading";
+    var sample = pl.people.slice(0, DEGREES_SAMPLE_FROM);
+    var known = {};
+    known[pl.login.toLowerCase()] = true;
+    pl.people.forEach(function (person) {
+      known[person.login.toLowerCase()] = true;
+    });
+    Promise.all(sample.map(function (person) {
+      return rest("/users/" + encodeURIComponent(person.login) + "/" +
+                  pl.kind + "?per_page=20")
+        .then(function (list) { return { via: person.login, list: list }; })
+        .catch(function () { return { via: person.login, list: null }; });
+    })).then(function (results) {
+      var cur = state.peopleList;
+      if (!cur || cur.kind !== pl.kind || cur.login !== pl.login) return;
+      var nodes = [];
+      var seen = {};
+      var anyOk = false;
+      results.forEach(function (r) {
+        if (!Array.isArray(r.list)) return;
+        anyOk = true;
+        r.list.forEach(function (person) {
+          var key = person.login.toLowerCase();
+          if (known[key]) return;
+          if (seen[key]) {
+            seen[key].via.push(r.via);
+            return;
+          }
+          var node = { login: person.login,
+                       avatar_url: person.avatar_url, via: [r.via] };
+          seen[key] = node;
+          nodes.push(node);
+        });
+      });
+      cur.secondFailed = !anyOk && sample.length > 0;
+      cur.second = nodes;
+      renderFeed();
+    });
+  }
+
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) {
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+    }
+    return n;
+  }
+
+  /* One node: avatar disc (degree-coloured ring), label under it,
+     whole node a link to that person's wall. A heavier outer
+     ring marks people the viewer already follows. */
+  function degreeNode(person, x, y, r, cls, label) {
+    var g = svgEl("g", { "class": "wl-deg-node " + cls });
+    var a = svgEl("a", { href: "/wall/?u=" + encodeURIComponent(person.login) });
+    var title = svgEl("title");
+    title.textContent = "@" + person.login + label;
+    a.appendChild(title);
+    if (isFollowing(person.login)) {
+      a.appendChild(svgEl("circle", { cx: x, cy: y, r: r + 3.5,
+        "class": "wl-deg-following-ring" }));
+    }
+    a.appendChild(svgEl("circle", { cx: x, cy: y, r: r,
+      "class": "wl-deg-disc" }));
+    if (person.avatar_url) {
+      var clipId = "wl-deg-clip-" + person.login.replace(/[^A-Za-z0-9-]/g, "");
+      var clip = svgEl("clipPath", { id: clipId });
+      clip.appendChild(svgEl("circle", { cx: x, cy: y, r: r - 1.5 }));
+      a.appendChild(clip);
+      a.appendChild(svgEl("image", {
+        href: person.avatar_url, x: x - r + 1.5, y: y - r + 1.5,
+        width: (r - 1.5) * 2, height: (r - 1.5) * 2,
+        "clip-path": "url(#" + clipId + ")", "class": "wl-deg-av"
+      }));
+    }
+    var text = svgEl("text", { x: x, y: y + r + 13,
+      "class": "wl-deg-label", "text-anchor": "middle" });
+    text.textContent = person.login.length > 16
+      ? person.login.slice(0, 15) + "…" : person.login;
+    a.appendChild(text);
+    g.appendChild(a);
+    return g;
+  }
+
+  function renderDegrees(pl) {
+    var wrap = el("div", "wl-deg-wrap");
+    var first = pl.people.slice(0, DEGREES_FIRST_CAP);
+    var secondAll = Array.isArray(pl.second) ? pl.second : [];
+    var second = secondAll.slice(0, DEGREES_SECOND_CAP);
+    var W = 640, H = 540, cx = W / 2, cy = H / 2;
+    var r1 = 118, r2 = 212;
+    function pos(ring, i, n, radius) {
+      var a = (Math.PI * 2 * i) / Math.max(n, 1) - Math.PI / 2 + ring * 0.22;
+      return { x: cx + radius * Math.cos(a),
+               y: cy + radius * 0.92 * Math.sin(a) };
+    }
+    var firstPos = first.map(function (person, i) {
+      return pos(1, i, first.length, r1);
+    });
+    var firstIndex = {};
+    first.forEach(function (person, i) {
+      firstIndex[person.login.toLowerCase()] = i;
+    });
+    var secondPos = second.map(function (person, i) {
+      return pos(2, i, second.length, r2);
+    });
+
+    var scroll = el("div", "wl-deg-scroll");
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H,
+      "class": "wl-deg-svg", role: "img",
+      "aria-label": "Network map: " + pl.login + " at the centre, " +
+        first.length + " first-degree and " + second.length +
+        " second-degree people around them" });
+    svg.style.width = (pl.zoom * 100) + "%";
+    /* ring guides + degree labels */
+    [[r1, "1st degree"], [r2, "2nd degree"]].forEach(function (ring) {
+      svg.appendChild(svgEl("ellipse", { cx: cx, cy: cy,
+        rx: ring[0], ry: ring[0] * 0.92, "class": "wl-deg-guide" }));
+      var t = svgEl("text", { x: cx - ring[0] * 0.72,
+        y: cy - ring[0] * 0.92 * 0.72 - 6,
+        "class": "wl-deg-ring-label", "text-anchor": "middle" });
+      t.textContent = ring[1];
+      svg.appendChild(t);
+    });
+    /* links: centre -> 1st, 1st -> 2nd (through whoever connects) */
+    firstPos.forEach(function (p) {
+      svg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: p.x, y2: p.y,
+        "class": "wl-deg-edge" }));
+    });
+    second.forEach(function (person, i) {
+      person.via.forEach(function (via) {
+        var fi = firstIndex[via.toLowerCase()];
+        if (fi === undefined) return;
+        svg.appendChild(svgEl("line", {
+          x1: firstPos[fi].x, y1: firstPos[fi].y,
+          x2: secondPos[i].x, y2: secondPos[i].y,
+          "class": "wl-deg-edge wl-deg-edge-2" }));
+      });
+    });
+    /* nodes, outer first so inner labels stay readable */
+    second.forEach(function (person, i) {
+      svg.appendChild(degreeNode(person, secondPos[i].x, secondPos[i].y, 13,
+        "wl-deg-d2",
+        " — 2nd degree, through " +
+          person.via.map(function (v) { return "@" + v; }).join(", ") +
+          (isFollowing(person.login) ? " · you follow them" : "")));
+    });
+    first.forEach(function (person, i) {
+      svg.appendChild(degreeNode(person, firstPos[i].x, firstPos[i].y, 17,
+        "wl-deg-d1",
+        " — 1st degree" +
+          (isFollowing(person.login) ? " · you follow them" : "")));
+    });
+    var centre = { login: pl.login,
+      avatar_url: state.profile && state.profile.avatar_url };
+    svg.appendChild(degreeNode(centre, cx, cy, 26, "wl-deg-you",
+      state.own ? " — you" : " — centre"));
+    scroll.appendChild(svg);
+    wrap.appendChild(scroll);
+
+    var legend = el("p", "wl-deg-legend");
+    [["wl-deg-key-you", state.own ? "You" : "@" + pl.login],
+     ["wl-deg-key-d1", "1st degree"],
+     ["wl-deg-key-d2", "2nd degree"]].forEach(function (pair) {
+      var key = el("span", "wl-deg-key");
+      key.appendChild(el("span", "wl-deg-dot " + pair[0]));
+      key.appendChild(document.createTextNode(pair[1]));
+      legend.appendChild(key);
+    });
+    legend.appendChild(el("span", "wl-deg-key",
+      "Heavy ring = you follow them · tap a node for their wall"));
+    wrap.appendChild(legend);
+
+    var notes = [];
+    if (pl.people.length > first.length) {
+      notes.push("Showing the first " + first.length + " of " +
+        pl.people.length + " first-degree people.");
+    }
+    if (pl.second === "loading") {
+      notes.push("Loading 2nd degree…");
+    } else if (pl.secondFailed) {
+      notes.push("2nd degree did not load — GitHub may be busy. " +
+        "The inner ring is complete.");
+    } else if (Array.isArray(pl.second)) {
+      notes.push("2nd degree sampled from the first " +
+        Math.min(DEGREES_SAMPLE_FROM, pl.people.length) +
+        " people on this list" +
+        (secondAll.length > second.length
+          ? ", showing the first " + second.length + " of " +
+            secondAll.length + " found" : "") + ".");
+    }
+    notes.forEach(function (note) {
+      wrap.appendChild(el("p", "wl-note wl-deg-note", note));
+    });
+
+    var zoomRow = el("div", "wl-deg-zoom");
+    [["−", 1 / 1.5, "Zoom out"], ["+", 1.5, "Zoom in"]].forEach(function (pair) {
+      var b = el("button", "btn wl-deg-zoom-btn", pair[0]);
+      b.type = "button";
+      b.title = pair[2];
+      b.setAttribute("aria-label", pair[2]);
+      b.addEventListener("click", function () {
+        pl.zoom = Math.min(3.4, Math.max(1, pl.zoom * pair[1]));
+        renderFeed();
+      });
+      zoomRow.appendChild(b);
+    });
+    if (pl.zoom > 1) {
+      var fit = el("button", "btn wl-deg-zoom-btn", "Fit");
+      fit.type = "button";
+      fit.addEventListener("click", function () {
+        pl.zoom = 1;
+        renderFeed();
+      });
+      zoomRow.appendChild(fit);
+    }
+    wrap.appendChild(zoomRow);
+    return wrap;
+  }
+
   function renderPeopleList() {
     var pl = state.peopleList;
     var title = pl.kind === "following"
@@ -2414,6 +2669,23 @@
     });
     backRow.appendChild(back);
     sec.appendChild(backRow);
+    /* Straight | Degrees toggle — the straight list, or the
+       CTPENN-styled nodal separation view. */
+    var toggle = el("div", "wl-tabs wl-people-toggle");
+    [["straight", "Straight"], ["degrees", "Degrees"]].forEach(function (pair) {
+      var t = el("button",
+        "wl-tab" + (pl.view === pair[0] ? " active" : ""), pair[1]);
+      t.type = "button";
+      t.setAttribute("data-people-view", pair[0]);
+      t.setAttribute("aria-pressed", pl.view === pair[0] ? "true" : "false");
+      t.addEventListener("click", function () {
+        pl.view = pair[0];
+        if (pair[0] === "degrees") loadSecondDegree();
+        renderFeed();
+      });
+      toggle.appendChild(t);
+    });
+    sec.appendChild(toggle);
     if (pl.people === null) {
       sec.appendChild(el("p", "wl-empty", "Loading…"));
       return sec;
@@ -2426,6 +2698,10 @@
       sec.appendChild(el("p", "wl-empty", pl.kind === "following"
         ? "Not following anyone yet."
         : "No followers yet."));
+      return sec;
+    }
+    if (pl.view === "degrees") {
+      sec.appendChild(renderDegrees(pl));
       return sec;
     }
     var me = AUTH.getUser();
@@ -2461,6 +2737,237 @@
       sec.appendChild(el("p", "wl-note wl-feed-note", "Showing the first 100."));
     }
     if (state.followHint) sec.appendChild(followHintBlock());
+    return sec;
+  }
+
+  /* Project Fork wall: opened from the Projects stat, shown in
+     place of the feed with a way back — the people-list pattern.
+     One GraphQL query gets the wall owner's public projects with
+     fork parents (the REST list does not carry the parent).
+     Forking someone else's project is a REST POST with the
+     signed-in token; the existing sign-in permission covers it. */
+  var PROJECTS_QUERY = [
+    "query($login: String!) {",
+    "  user(login: $login) {",
+    "    repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER,",
+    "      orderBy: { field: PUSHED_AT, direction: DESC }) {",
+    "      totalCount",
+    "      nodes {",
+    "        name nameWithOwner description url isFork isArchived",
+    "        parent { nameWithOwner url }",
+    "        stargazerCount forkCount",
+    "        primaryLanguage { name }",
+    "        pushedAt updatedAt",
+    "        owner { login }",
+    "      }",
+    "    }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  function openProjects() {
+    state.peopleList = null;
+    state.projectForks = {
+      login: state.username, repos: null, total: null,
+      failed: false, error: null, filter: "all",
+      confirm: null, forking: {}, forked: {}, forkError: {}
+    };
+    renderFeed();
+    if (feedContainer) {
+      feedContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    AUTH.gql(PROJECTS_QUERY, { login: state.username })
+      .then(function (data) {
+        var pf = state.projectForks;
+        if (!pf || pf.login !== state.username) return;
+        var repos = data && data.user && data.user.repositories;
+        pf.repos = repos && Array.isArray(repos.nodes) ? repos.nodes : [];
+        pf.total = repos && typeof repos.totalCount === "number"
+          ? repos.totalCount : pf.repos.length;
+        renderFeed();
+      })
+      .catch(function (err) {
+        var pf = state.projectForks;
+        if (!pf || pf.login !== state.username) return;
+        pf.failed = true;
+        pf.error = err && err.message ? err.message : null;
+        pf.repos = [];
+        renderFeed();
+      });
+  }
+
+  function forkProject(repo) {
+    var pf = state.projectForks;
+    if (!pf || pf.forking[repo.nameWithOwner]) return;
+    pf.forking[repo.nameWithOwner] = true;
+    delete pf.forkError[repo.nameWithOwner];
+    renderFeed();
+    AUTH.authFetch(API + "/repos/" + repo.nameWithOwner + "/forks",
+      { method: "POST" })
+      .then(function (resp) {
+        if (resp.status === 202 || resp.status === 201 || resp.ok) {
+          return resp.json().catch(function () { return {}; });
+        }
+        var err = new Error(resp.status === 403
+          ? "GitHub is busy right now — wait a minute and try again."
+          : "That fork did not go through. Try again.");
+        throw err;
+      })
+      .then(function (body) {
+        var pf2 = state.projectForks;
+        if (!pf2) return;
+        delete pf2.forking[repo.nameWithOwner];
+        pf2.confirm = null;
+        pf2.forked[repo.nameWithOwner] = (body && body.html_url) ||
+          ("https://github.com/" + (AUTH.getUser() || {}).login + "/" + repo.name);
+        renderFeed();
+      })
+      .catch(function (err) {
+        var pf2 = state.projectForks;
+        if (!pf2) return;
+        delete pf2.forking[repo.nameWithOwner];
+        pf2.forkError[repo.nameWithOwner] = err && err.expired
+          ? "Your sign-in expired. Sign in again and it will work."
+          : (err && err.message ? err.message : "That fork did not go through. Try again.");
+        renderFeed();
+      });
+  }
+
+  function renderProjectForks() {
+    var pf = state.projectForks;
+    var title = state.own ? "Project Forks" : "@" + pf.login + "'s projects";
+    var sec = section(title, "projects");
+    var backRow = el("p", "wl-people-back");
+    var back = el("button", "wl-tag-clear", "← Back to the feed");
+    back.type = "button";
+    back.addEventListener("click", function () {
+      state.projectForks = null;
+      renderFeed();
+    });
+    backRow.appendChild(back);
+    sec.appendChild(backRow);
+    if (pf.repos === null) {
+      sec.appendChild(el("p", "wl-empty", "Loading projects…"));
+      return sec;
+    }
+    if (pf.failed) {
+      sec.appendChild(el("p", "wl-empty",
+        pf.error || "Projects did not load. Try again later."));
+      return sec;
+    }
+    var forks = pf.repos.filter(function (r) { return r.isFork; });
+    var originals = pf.repos.filter(function (r) { return !r.isFork; });
+    var total = pf.total === null ? pf.repos.length : pf.total;
+    var summary = total + (total === 1 ? " project" : " projects") +
+      " · " + originals.length + (originals.length === 1 ? " original" : " originals") +
+      " · " + forks.length + (forks.length === 1 ? " fork" : " forks");
+    if (pf.repos.length < total) {
+      summary += " — showing the " + pf.repos.length + " most recently updated";
+    }
+    sec.appendChild(el("p", "wl-proj-summary", summary));
+    if (!pf.repos.length) {
+      sec.appendChild(el("p", "wl-empty", state.own
+        ? "No public projects yet. Fork a project you like and it lands here."
+        : "No public projects to show yet."));
+      return sec;
+    }
+    var chips = el("div", "wl-tabs wl-proj-filters");
+    [["all", "All", pf.repos.length],
+     ["originals", "Originals", originals.length],
+     ["forks", "Forks", forks.length]].forEach(function (pair) {
+      var t = el("button", "wl-tab" + (pf.filter === pair[0] ? " active" : ""),
+        pair[1] + " " + pair[2]);
+      t.type = "button";
+      t.setAttribute("data-proj-filter", pair[0]);
+      t.setAttribute("aria-pressed", pf.filter === pair[0] ? "true" : "false");
+      t.addEventListener("click", function () {
+        pf.filter = pair[0];
+        renderFeed();
+      });
+      chips.appendChild(t);
+    });
+    sec.appendChild(chips);
+    var shown = pf.filter === "forks" ? forks
+      : pf.filter === "originals" ? originals : pf.repos;
+    if (!shown.length) {
+      sec.appendChild(el("p", "wl-empty", pf.filter === "forks"
+        ? "No forks here yet."
+        : "No original projects here yet."));
+      return sec;
+    }
+    var me = AUTH.getUser();
+    shown.forEach(function (r) {
+      var item = el("div", "wl-repo wl-proj");
+      var head = el("div", "wl-proj-head");
+      var badge = el("span", "wl-proj-badge" + (r.isFork ? " is-fork" : ""),
+        r.isFork ? "Fork" : "Original");
+      head.appendChild(badge);
+      var nameLink = link(r.url, r.nameWithOwner, true);
+      nameLink.className = "wl-repo-name";
+      head.appendChild(nameLink);
+      item.appendChild(head);
+      if (r.isFork && r.parent) {
+        var from = el("p", "wl-meta wl-proj-from");
+        from.appendChild(document.createTextNode("Forked from "));
+        from.appendChild(link(r.parent.url, r.parent.nameWithOwner, true));
+        item.appendChild(from);
+      }
+      if (r.description) {
+        item.appendChild(el("p", "wl-repo-desc", esc(r.description)));
+      }
+      var meta = [];
+      if (r.primaryLanguage && r.primaryLanguage.name) meta.push(r.primaryLanguage.name);
+      meta.push("★ " + (r.stargazerCount || 0));
+      meta.push((r.forkCount || 0) + ((r.forkCount || 0) === 1 ? " fork" : " forks"));
+      if (r.isArchived) meta.push("Archived");
+      meta.push("Updated " + relTime(r.updatedAt || r.pushedAt));
+      item.appendChild(el("p", "wl-meta", meta.join(" · ")));
+      /* Fork action: only on projects that are not the viewer's. */
+      var mine = me && r.owner && r.owner.login &&
+        r.owner.login.toLowerCase() === me.login.toLowerCase();
+      if (AUTH.signedIn() && !mine) {
+        var actions = el("div", "wl-proj-actions");
+        if (pf.forked[r.nameWithOwner]) {
+          var done = el("span", "wl-proj-forked", "Forked to your account — ");
+          done.appendChild(link(pf.forked[r.nameWithOwner], "open your fork", true));
+          actions.appendChild(done);
+        } else if (pf.forking[r.nameWithOwner]) {
+          var busy = el("button", "btn wl-proj-fork", "Forking…");
+          busy.type = "button";
+          busy.disabled = true;
+          actions.appendChild(busy);
+        } else if (pf.confirm === r.nameWithOwner) {
+          actions.appendChild(el("span", "wl-proj-confirm-q",
+            "Fork " + r.name + " to your account?"));
+          var yes = el("button", "btn btn-primary wl-proj-fork", "Confirm fork");
+          yes.type = "button";
+          yes.addEventListener("click", function () { forkProject(r); });
+          actions.appendChild(yes);
+          var no = el("button", "btn", "Cancel");
+          no.type = "button";
+          no.addEventListener("click", function () {
+            pf.confirm = null;
+            renderFeed();
+          });
+          actions.appendChild(no);
+        } else {
+          var forkBtn = el("button", "btn wl-proj-fork", "Fork");
+          forkBtn.type = "button";
+          forkBtn.title = "Fork " + r.nameWithOwner + " to your account";
+          forkBtn.addEventListener("click", function () {
+            pf.confirm = r.nameWithOwner;
+            renderFeed();
+          });
+          actions.appendChild(forkBtn);
+        }
+        item.appendChild(actions);
+        if (pf.forkError[r.nameWithOwner]) {
+          item.appendChild(el("p", "wl-meta wl-proj-error",
+            pf.forkError[r.nameWithOwner]));
+        }
+      }
+      sec.appendChild(item);
+    });
     return sec;
   }
 
@@ -2747,6 +3254,7 @@
       t.setAttribute("aria-pressed", state.filter === pair[0] ? "true" : "false");
       t.addEventListener("click", function () {
         state.peopleList = null;
+        state.projectForks = null;
         if (state.filter === pair[0]) { renderFeed(); return; }
         state.filter = pair[0];
         if (pair[0] !== "discussions") state.tag = null;
@@ -2804,6 +3312,7 @@
     state.conversations = null;
     state.wallPosts = null;
     state.peopleList = null;
+    state.projectForks = null;
     state.rooms = {};
     state.following = null;
     state.followingSet = {};

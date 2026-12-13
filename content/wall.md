@@ -144,6 +144,46 @@ noindex: true
 .wl-stat-btn { background: transparent; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 10px 2px; text-align: center; }
 .wl-stat-btn:hover b, .wl-stat-btn:hover span { color: var(--link); }
 .wl-people-back { margin: 0; padding: 4px 16px 10px; }
+/* Project Fork wall: summary, filters, square Fork/Original chips */
+.wl-proj-summary { margin: 0; padding: 0 16px 12px; font-size: 13.5px; color: var(--text-2); }
+.wl-proj-filters { padding-bottom: 6px; }
+.wl-proj-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wl-proj-badge { flex: none; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--border-soft); border-radius: 0; padding: 2px 8px; }
+.wl-proj-badge.is-fork { color: var(--link); border-color: var(--link); background: var(--blue-wash); }
+.wl-proj-from { margin-top: 4px; overflow-wrap: anywhere; }
+.wl-proj-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.wl-proj-confirm-q { font-size: 13.5px; color: var(--text-2); }
+.wl-proj-forked { font-size: 13.5px; color: var(--text-2); }
+.wl-proj-error { color: var(--link); }
+/* People lists: Straight | Degrees toggle + CTPENN-styled nodal view.
+   Degree colours are the CTPENN ring colours, theme variables where
+   the theme defines them, CTPENN defaults otherwise. */
+.wl-people-toggle { padding-bottom: 10px; }
+.wl-deg-wrap { padding: 0 16px 14px; }
+.wl-deg-scroll { overflow: auto; border: 1px solid var(--border-soft); background: var(--surface); }
+.wl-deg-svg { display: block; height: auto; min-width: 100%; }
+.wl-deg-guide { fill: none; stroke: var(--border-soft); stroke-width: 1; stroke-dasharray: 3 5; }
+.wl-deg-ring-label { font-family: "Share Tech Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; fill: var(--muted); }
+.wl-deg-edge { stroke: var(--line); stroke-width: 1.2; opacity: .55; }
+.wl-deg-edge-2 { opacity: .35; }
+.wl-deg-node a { cursor: pointer; }
+.wl-deg-disc { stroke-width: 2.5; }
+.wl-deg-you .wl-deg-disc { fill: var(--blue-wash); stroke: var(--link); }
+.wl-deg-d1 .wl-deg-disc { fill: var(--degree-1-bg, #1b3a17); stroke: var(--degree-1, #4ADE80); }
+.wl-deg-d2 .wl-deg-disc { fill: var(--degree-2-bg, #3a2605); stroke: var(--degree-2, #F5B544); }
+.wl-deg-following-ring { fill: none; stroke: var(--heading); stroke-width: 2; opacity: .85; }
+.wl-deg-label { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 12.5px; fill: var(--text); }
+.wl-deg-you .wl-deg-label { font-size: 14px; fill: var(--heading); }
+.wl-deg-d2 .wl-deg-label { font-size: 11.5px; fill: var(--text-2); }
+.wl-deg-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.wl-deg-key { display: inline-flex; align-items: center; gap: 6px; }
+.wl-deg-dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid; box-sizing: border-box; flex: none; }
+.wl-deg-key-you { background: var(--blue-wash); border-color: var(--link); }
+.wl-deg-key-d1 { background: var(--degree-1-bg, #1b3a17); border-color: var(--degree-1, #4ADE80); }
+.wl-deg-key-d2 { background: var(--degree-2-bg, #3a2605); border-color: var(--degree-2, #F5B544); }
+.wl-deg-note { margin-top: 8px; }
+.wl-deg-zoom { display: flex; gap: 6px; margin-top: 10px; }
+.wl-deg-zoom-btn { min-width: 38px; }
 .wl-composer .wl-input { display: block; width: 100%; box-sizing: border-box; background: var(--input-bg); color: var(--text); border: 1px solid var(--border-soft); padding: 8px 10px; font: inherit; font-size: 14px; margin: 0 0 10px; }
 .wl-composer .wl-input:focus { outline: 2px solid var(--line); outline-offset: 0; }
 /* group picker: custom dropdown — a native <select> cannot show images.
