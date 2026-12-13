@@ -422,12 +422,38 @@
     var groups = CFG.groups || [];
     var sel = el("select", "wl-input");
     sel.setAttribute("aria-label", "Which group to post in");
+    var pickOpt = el("option", null, "Pick a group…");
+    pickOpt.value = "";
+    sel.appendChild(pickOpt);
     groups.forEach(function (g) {
       var o = el("option", null, g.name);
       o.value = g.id;
       sel.appendChild(o);
     });
     pad.appendChild(sel);
+    /* The section picker shows ONLY the sections of the group picked
+       above — Renoise sections appear only when Renoise is the chosen
+       group, and nothing shows before a group is picked. Never a
+       combined list across groups. */
+    var secSel = el("select", "wl-input");
+    secSel.setAttribute("aria-label", "Which section to post in");
+    secSel.style.display = "none";
+    function fillSections() {
+      var g = groups.filter(function (gg) { return gg.id === sel.value; })[0] || null;
+      secSel.textContent = "";
+      if (g && g.sections && g.sections.length) {
+        g.sections.forEach(function (s) {
+          var o = el("option", null, s.label || s.name);
+          o.value = s.name;
+          secSel.appendChild(o);
+        });
+        secSel.style.display = "";
+      } else {
+        secSel.style.display = "none";
+      }
+    }
+    sel.addEventListener("change", fillSections);
+    pad.appendChild(secSel);
     var title = el("input", "wl-input");
     title.type = "text";
     title.placeholder = "Title — what is this about?";
@@ -446,13 +472,24 @@
       post.disabled = true;
       notice("");
       bootstrap().then(function () {
-        var group = groups.filter(function (g) { return g.id === sel.value; })[0] || groups[0];
-        var cat = state.categories ? state.categories[(group.category || group.name).toLowerCase()] : null;
+        var group = groups.filter(function (g) { return g.id === sel.value; })[0] || null;
+        if (!group) throw new Error("Pick a group first — the conversation needs a home.");
+        /* The section picker decides the category: the section chosen
+           from THIS group's sections only. No picker means the group's
+           single category, as before. */
+        var cat = null;
+        if (group.sections && group.sections.length && secSel.value) {
+          cat = state.categories ? state.categories[secSel.value.toLowerCase()] : null;
+        } else {
+          cat = state.categories ? state.categories[(group.category || group.name).toLowerCase()] : null;
+        }
         if (!cat || !state.repoId) throw new Error("This space isn't open yet. Check back soon.");
         return AUTH.gql(NEW_MUTATION, { repoId: state.repoId, categoryId: cat.id, title: t, body: b });
       }).then(function () {
         title.value = "";
         body.value = "";
+        sel.value = "";
+        fillSections();
         post.disabled = false;
         notice("Posted. Open Community to see it.");
         state.conversations = null;

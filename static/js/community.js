@@ -36,14 +36,19 @@
   var state = {
     repoId: null,
     categories: null,      /* Map: lower-case category name -> { id, name } */
-    view: "groups",        /* groups | list | thread | new */
+    view: "groups",        /* groups | sections | list | thread | new */
     group: null,           /* active group object from config */
+    section: null,         /* active section object from group.sections */
+    forumTab: "categories",/* categories | latest | top (forum view) */
     discussionNumber: 0,
     thread: null,
+    threadBack: "list",    /* where a thread's back link returns to */
     listItems: [],
     listCursor: null,
-    listHasMore: false
+    listHasMore: false,
+    listCat: null          /* { id, name, label } — category the list shows */
   };
+  var deepLinked = false;  /* ?group= deep link handled once per load */
 
   /* Sign-in state lives in the shared auth module. */
   function signedIn() { return AUTH && AUTH.signedIn(); }
@@ -106,6 +111,59 @@
   function categoryFor(group) {
     if (!state.categories) return null;
     return state.categories[(group.category || group.name).toLowerCase()] || null;
+  }
+
+  /* Look a category up by its exact name in the repo. Sections are
+     looked up this way — the config name must match the repo's
+     category name exactly, or the section reads as not open. */
+  function categoryByName(name) {
+    if (!state.categories || !name) return null;
+    return state.categories[name.toLowerCase()] || null;
+  }
+
+  /* A group is open when its original category exists or any of its
+     sections does. The original "Renoise" category is never deleted;
+     it just isn't shown any more once sections exist. */
+  function groupIsOpen(group) {
+    if (!state.categories) return false;
+    if (categoryFor(group)) return true;
+    return (group.sections || []).some(function (s) { return categoryByName(s.name); });
+  }
+
+  /* Short display name for a category name from the repo — the label
+     from config when it is one of the group's sections, else the name
+     itself. */
+  function sectionLabelFor(group, categoryName) {
+    var secs = (group && group.sections) || [];
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].name.toLowerCase() === (categoryName || "").toLowerCase()) return secs[i].label || secs[i].name;
+    }
+    return categoryName;
+  }
+
+  /* One GraphQL query with an alias per section: counts for the
+     Categories view, or merged lists for Latest / Top. One call
+     instead of sixteen. */
+  function aliasedQuery(sections, orderField, first) {
+    var fields = [];
+    sections.forEach(function (s, i) {
+      var cat = categoryByName(s.name);
+      if (!cat) return;
+      var args = "categoryId: " + JSON.stringify(cat.id) + ", first: " + first;
+      if (orderField) args += ", orderBy: { field: " + orderField + ", direction: DESC }";
+      var body = first === 1
+        ? "totalCount"
+        : "nodes { number title createdAt updatedAt author { login avatarUrl } comments { totalCount } category { name } }";
+      fields.push("  s" + i + ": discussions(" + args + ") { " + body + " }");
+    });
+    if (!fields.length) return null;
+    return [
+      "query($owner: String!, $name: String!) {",
+      "  repository(owner: $owner, name: $name) {",
+      fields.join("\n"),
+      "  }",
+      "}"
+    ].join("\n");
   }
 
   var LIST_QUERY = [
@@ -206,7 +264,7 @@
        "not open yet" before knowing. */
     if (!signedIn()) return { open: false, line: "Sign in to read what's happening here and join in." };
     if (!state.categories) return { open: false, line: "Couldn't check this space right now — try signing out and back in." };
-    if (!cat) return { open: false, line: "Not open yet — this space is ready here, but the conversation room behind it hasn't been set up yet. Check back soon." };
+    if (!groupIsOpen(group)) return { open: false, line: "Not open yet — this space is ready here, but the conversation room behind it hasn't been set up yet. Check back soon." };
     return { open: true, line: "" };
   }
 
@@ -229,7 +287,7 @@
       if (st.open) {
         var open = el("button", "btn", "Open the " + group.name + " group");
         open.type = "button";
-        open.addEventListener("click", function () { showList(group); });
+        open.addEventListener("click", function () { showGroup(group); });
         card.appendChild(open);
       }
       viewBox.appendChild(card);
@@ -239,8 +297,187 @@
     }
   }
 
+  /* ---------------- forum: sections + Categories / Latest / Top ---------------- */
+  /* A group with sections opens the forum — its sections, not one flat
+     list. A group without sections keeps the old flat list. */
+  function showGroup(group) {
+    state.group = group;
+    state.section = null;
+    state.listCat = null;
+    if (group.sections && group.sections.length) {
+      renderSections(state.forumTab || "categories");
+    } else {
+      showList(group);
+    }
+  }
+
+  function forumTabs() {
+    var row = el("div", "comm-tabs");
+    [["categories", "Categories"], ["latest", "Latest"], ["top", "Top"]].forEach(function (pair) {
+      var t = el("button", "comm-tab" + (state.forumTab === pair[0] ? " active" : ""), pair[1]);
+      t.type = "button";
+      t.addEventListener("click", function () { renderSections(pair[0]); });
+      row.appendChild(t);
+    });
+    return row;
+  }
+
+  function renderSections(tab) {
+    clear();
+    var group = state.group;
+    state.view = "sections";
+    state.forumTab = tab || "categories";
+    state.section = null;
+    var back = el("p", null);
+    var backLink = link("#", "← All groups");
+    backLink.addEventListener("click", function (ev) { ev.preventDefault(); renderGroups(); });
+    back.appendChild(backLink);
+    viewBox.appendChild(back);
+    viewBox.appendChild(el("h2", "comm-h", group.name + " forum"));
+    if (group.tagline) viewBox.appendChild(el("p", "comm-lede", group.tagline));
+    viewBox.appendChild(forumTabs());
+    if (state.forumTab === "categories") {
+      renderSectionRows(group);
+    } else {
+      renderMerged(group, state.forumTab);
+    }
+  }
+
+  function renderSectionRows(group) {
+    var sections = group.sections || [];
+    if (!sections.length) {
+      viewBox.appendChild(el("p", null, "No sections yet — check back soon."));
+      return;
+    }
+    sections.forEach(function (s, i) {
+      var cat = categoryByName(s.name);
+      var card = el("section", "comm-section");
+      card.appendChild(el("h3", "comm-section-name", s.label || s.name));
+      if (s.desc) card.appendChild(el("p", "comm-section-desc", s.desc));
+      var meta = el("p", "comm-section-meta");
+      if (!cat) {
+        meta.appendChild(el("span", null, "Not open yet."));
+      } else {
+        var count = el("span", null, "…");
+        count.id = "comm-sec-count-" + i;
+        meta.appendChild(count);
+      }
+      card.appendChild(meta);
+      if (cat) {
+        var open = el("button", "btn", "Open");
+        open.type = "button";
+        open.addEventListener("click", function () { showSection(group, s); });
+        card.appendChild(open);
+      }
+      viewBox.appendChild(card);
+    });
+    loadSectionCounts(sections);
+  }
+
+  /* One aliased query fills in every section's conversation count. A
+     failed count leaves the row without a number — the section still
+     opens. */
+  function loadSectionCounts(sections) {
+    var q = aliasedQuery(sections, null, 1);
+    if (!q) return;
+    gql(q, { owner: CFG.org, name: CFG.repo }).then(function (data) {
+      var repo = data && data.repository;
+      if (!repo) return;
+      sections.forEach(function (s, i) {
+        var span = document.getElementById("comm-sec-count-" + i);
+        var node = repo["s" + i];
+        if (span && node && typeof node.totalCount === "number") {
+          span.textContent = node.totalCount + (node.totalCount === 1 ? " conversation" : " conversations");
+        } else if (span) {
+          span.textContent = "";
+        }
+      });
+    }).catch(function () { /* counts stay blank; sections still work */ });
+  }
+
+  /* Latest and Top: one aliased query pulls the newest / most-replied
+     conversations from every section, then merges and sorts them in
+     the browser — the same shape as forum.renoise.com's views. */
+  function renderMerged(group, tab) {
+    var sections = group.sections || [];
+    var field = tab === "top" ? "COMMENTS" : "UPDATED_AT";
+    viewBox.appendChild(el("p", null, "Loading…"));
+    var q = aliasedQuery(sections, field, 5);
+    if (!q) {
+      viewBox.appendChild(el("p", null, "Nothing here yet."));
+      return;
+    }
+    gql(q, { owner: CFG.org, name: CFG.repo }).then(function (data) {
+      var repo = data && data.repository;
+      var items = [];
+      if (repo) {
+        sections.forEach(function (s, i) {
+          var node = repo["s" + i];
+          (node && node.nodes || []).forEach(function (d) { items.push(d); });
+        });
+      }
+      if (tab === "top") {
+        items.sort(function (a, b) {
+          var ca = (a.comments && a.comments.totalCount) || 0;
+          var cb = (b.comments && b.comments.totalCount) || 0;
+          if (cb !== ca) return cb - ca;
+          return new Date(b.updatedAt) - new Date(a.updatedAt);
+        });
+      } else {
+        items.sort(function (a, b) { return new Date(b.updatedAt) - new Date(a.updatedAt); });
+      }
+      items = items.slice(0, 20);
+      clear();
+      var back = el("p", null);
+      var backLink = link("#", "← All groups");
+      backLink.addEventListener("click", function (ev) { ev.preventDefault(); renderGroups(); });
+      back.appendChild(backLink);
+      viewBox.appendChild(back);
+      viewBox.appendChild(el("h2", "comm-h", group.name + " forum"));
+      if (group.tagline) viewBox.appendChild(el("p", "comm-lede", group.tagline));
+      viewBox.appendChild(forumTabs());
+      if (!items.length) {
+        viewBox.appendChild(el("p", null, "No conversations yet — start the first one."));
+        return;
+      }
+      var list = el("ul", "comm-list");
+      items.forEach(function (item) {
+        var li = el("li", "comm-item");
+        var a = link("#", item.title);
+        a.addEventListener("click", function (ev) { ev.preventDefault(); showThread(group, item.number, "sections"); });
+        li.appendChild(a);
+        var meta = el("p", "comm-meta",
+          sectionLabelFor(group, item.category && item.category.name) + " · " +
+          (item.author ? item.author.login : "Someone") + " · " + fmtDate(item.createdAt) +
+          " · " + (item.comments ? item.comments.totalCount : 0) + " " +
+          ((item.comments && item.comments.totalCount === 1) ? "reply" : "replies"));
+        li.appendChild(meta);
+        list.appendChild(li);
+      });
+      viewBox.appendChild(list);
+    }).catch(function (err) {
+      if (err && err.expired) { handleAuthLoss(); return; }
+      notice(err.message || "The conversations did not load. Try again.");
+    });
+  }
+
+  function showSection(group, section) {
+    state.group = group;
+    state.section = section;
+    var cat = categoryByName(section.name);
+    state.listCat = cat ? { id: cat.id, name: cat.name, label: section.label || section.name } : null;
+    state.view = "list";
+    state.listItems = [];
+    state.listCursor = null;
+    state.listHasMore = false;
+    renderList(true);
+  }
+
   function showList(group) {
     state.group = group;
+    state.section = null;
+    var cat = categoryFor(group);
+    state.listCat = cat ? { id: cat.id, name: cat.name, label: group.name } : null;
     state.view = "list";
     state.listItems = [];
     state.listCursor = null;
@@ -252,13 +489,18 @@
     clear();
     var group = state.group;
     var back = el("p", null);
-    var backLink = link("#", "← All groups");
-    backLink.addEventListener("click", function (ev) { ev.preventDefault(); renderGroups(); });
+    var backLink = link("#", state.section ? "← " + group.name + " forum" : "← All groups");
+    backLink.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (state.section) renderSections(state.forumTab);
+      else renderGroups();
+    });
     back.appendChild(backLink);
     viewBox.appendChild(back);
-    viewBox.appendChild(el("h2", "comm-h", "Conversations in " + group.name));
+    viewBox.appendChild(el("h2", "comm-h",
+      state.section ? state.section.label || state.section.name : "Conversations in " + group.name));
     if (loading) viewBox.appendChild(el("p", null, "Loading…"));
-    var cat = categoryFor(group);
+    var cat = state.listCat;
     if (!cat) {
       viewBox.appendChild(el("p", null, "This space isn't open yet. Check back soon."));
       return;
@@ -283,14 +525,19 @@
     clear();
     var group = state.group;
     var back = el("p", null);
-    var backLink = link("#", "← All groups");
-    backLink.addEventListener("click", function (ev) { ev.preventDefault(); renderGroups(); });
+    var backLink = link("#", state.section ? "← " + group.name + " forum" : "← All groups");
+    backLink.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (state.section) renderSections(state.forumTab);
+      else renderGroups();
+    });
     back.appendChild(backLink);
     viewBox.appendChild(back);
-    viewBox.appendChild(el("h2", "comm-h", "Conversations in " + group.name));
+    viewBox.appendChild(el("h2", "comm-h",
+      state.section ? state.section.label || state.section.name : "Conversations in " + group.name));
     var start = el("button", "btn btn-primary", "Start a conversation");
     start.type = "button";
-    start.addEventListener("click", function () { showNew(group); });
+    start.addEventListener("click", function () { showNew(group, state.section); });
     viewBox.appendChild(start);
     if (!state.listItems.length) {
       viewBox.appendChild(el("p", null, "No conversations yet — start the first one."));
@@ -300,7 +547,7 @@
     state.listItems.forEach(function (item) {
       var li = el("li", "comm-item");
       var a = link("#", item.title);
-      a.addEventListener("click", function (ev) { ev.preventDefault(); showThread(group, item.number); });
+      a.addEventListener("click", function (ev) { ev.preventDefault(); showThread(group, item.number, "list"); });
       li.appendChild(a);
       var meta = el("p", "comm-meta",
         (item.author ? item.author.login : "Someone") + " · " + fmtDate(item.createdAt) +
@@ -318,10 +565,11 @@
     }
   }
 
-  function showThread(group, number) {
+  function showThread(group, number, back) {
     state.group = group;
     state.discussionNumber = number;
     state.view = "thread";
+    state.threadBack = back || "list";
     state.thread = null;
     clear();
     viewBox.appendChild(el("p", null, "Loading…"));
@@ -344,8 +592,15 @@
     var group = state.group;
     var t = state.thread;
     var back = el("p", null);
-    var backLink = link("#", "← All conversations in " + group.name);
-    backLink.addEventListener("click", function (ev) { ev.preventDefault(); state.view = "list"; renderList(false); });
+    var backLink = link("#", state.threadBack === "sections"
+      ? "← " + group.name + " forum"
+      : "← All conversations in " + (state.section ? state.section.label || state.section.name : group.name));
+    backLink.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (state.threadBack === "sections") { renderSections(state.forumTab); return; }
+      state.view = "list";
+      renderList(false);
+    });
     back.appendChild(backLink);
     viewBox.appendChild(back);
     viewBox.appendChild(el("h2", "comm-h", t.title));
@@ -396,17 +651,47 @@
     viewBox.appendChild(form);
   }
 
-  function showNew(group) {
+  function showNew(group, section) {
     state.group = group;
     state.view = "new";
+    /* The composer posts into a section, not the group's old single
+       category. Default to the section the user came from, else the
+       group's first section. Groups without sections post to their
+       single category, as before. */
+    var sections = group.sections || [];
+    var picked = section || state.section || sections[0] || null;
+    if (picked) {
+      state.section = picked;
+      var pc = categoryByName(picked.name);
+      state.listCat = pc ? { id: pc.id, name: pc.name, label: picked.label || picked.name } : null;
+    }
     clear();
     var back = el("p", null);
-    var backLink = link("#", "← All conversations in " + group.name);
-    backLink.addEventListener("click", function (ev) { ev.preventDefault(); state.view = "list"; renderList(false); });
+    var backLink = link("#", "← All conversations in " + (picked ? picked.label || picked.name : group.name));
+    backLink.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (state.listCat) { state.view = "list"; renderList(false); }
+      else { showGroup(group); }
+    });
     back.appendChild(backLink);
     viewBox.appendChild(back);
     viewBox.appendChild(el("h2", "comm-h", "Start a conversation in " + group.name));
     var form = el("div", "comm-new");
+    var sectionSel = null;
+    if (sections.length) {
+      var sLabel = el("label", null, "Which section?");
+      sLabel.setAttribute("for", "commNewSection");
+      form.appendChild(sLabel);
+      sectionSel = el("select", "comm-input");
+      sectionSel.id = "commNewSection";
+      sections.forEach(function (s) {
+        var o = el("option", null, s.label || s.name);
+        o.value = s.name;
+        if (picked && s.name === picked.name) o.selected = true;
+        sectionSel.appendChild(o);
+      });
+      form.appendChild(sectionSel);
+    }
     var tLabel = el("label", null, "Title");
     tLabel.setAttribute("for", "commNewTitle");
     form.appendChild(tLabel);
@@ -430,7 +715,15 @@
       var b = body.value.trim();
       if (!t) { notice("Give your conversation a title first."); return; }
       if (!b) { notice("Write a few words about it first."); return; }
-      var cat = categoryFor(group);
+      /* The section picker decides the category. No picker means the
+         group's single category, as before. */
+      var cat = null;
+      if (sectionSel) {
+        cat = categoryByName(sectionSel.value);
+        if (cat) state.listCat = { id: cat.id, name: cat.name, label: sectionLabelFor(group, cat.name) };
+      } else {
+        cat = categoryFor(group);
+      }
       if (!cat || !state.repoId) { notice("This space isn't open yet. Check back soon."); return; }
       post.disabled = true;
       notice("");
@@ -456,14 +749,31 @@
       return;
     }
     bootstrap().then(function () {
-      if (state.view === "list" && state.group) renderList(true);
-      else if (state.view === "thread" && state.group) showThread(state.group, state.discussionNumber);
-      else if (state.view === "new" && state.group) showNew(state.group);
+      if (state.view === "sections" && state.group) renderSections(state.forumTab);
+      else if (state.view === "list" && state.group) renderList(true);
+      else if (state.view === "thread" && state.group) showThread(state.group, state.discussionNumber, state.threadBack);
+      else if (state.view === "new" && state.group) showNew(state.group, state.section);
+      else if (!deepLinked) {
+        deepLinked = true;
+        var g = deepLinkGroup();
+        var grp = g ? (CFG.groups || []).filter(function (x) { return x.id === g; })[0] : null;
+        if (grp && groupIsOpen(grp)) showGroup(grp);
+        else renderGroups();
+      }
       else renderGroups();
     }).catch(function (err) {
       notice(err.message || "The groups did not load. Try again.");
       renderGroups();
     });
+  }
+
+  /* /community/?group=renoise — the tracker pages link straight into
+     the group's forum. */
+  function deepLinkGroup() {
+    try {
+      var m = window.location.search.match(/[?&]group=([^&]+)/);
+      return m ? decodeURIComponent(m[1]) : null;
+    } catch (e) { return null; }
   }
 
   if (AUTH) AUTH.onAuthChange(function () {

@@ -37,6 +37,13 @@ url: "/community/"
 .comm-textarea, .comm-input { display: block; width: 100%; box-sizing: border-box; background: var(--input-bg); color: var(--text); border: 1px solid var(--border-soft); padding: 8px 10px; font: inherit; font-size: 14px; margin: 0 0 10px; }
 .comm-textarea:focus, .comm-input:focus { outline: 2px solid var(--line); outline-offset: 0; }
 .comm-note { font-size: 13px; color: var(--muted); }
+.comm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.comm-tab { background: var(--surface); color: var(--text-2); border: 1px solid var(--border-soft); padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.comm-tab.active { background: var(--blue-wash); color: var(--heading); border-color: var(--line); font-weight: 700; }
+.comm-section { border: 1px solid var(--border-soft); background: var(--surface); margin: 0 0 10px; padding: 12px; }
+.comm-section-name { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; color: var(--heading); margin: 0 0 4px; }
+.comm-section-desc { font-size: 13px; color: var(--text-2); margin: 0 0 8px; }
+.comm-section-meta { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 #commNotice p { background: var(--blue-wash); border: 1px solid var(--line); padding: 8px 12px; color: var(--text); margin: 0 0 12px; }
 @media (max-width: 640px) { .comm-code-value { font-size: 20px; letter-spacing: 2px; } }
 </style>
