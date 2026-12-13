@@ -1715,11 +1715,9 @@
     left.appendChild(renderWorkCard());
     grid.appendChild(left);
 
-    /* Centre: featured project, the wall head with filter chips,
-       the composer, then the feed. */
+    /* Centre: the wall head with filter chips, the composer,
+       then the feed. */
     var center = el("main", "wl-col wl-center");
-    var featuredCard = renderFeaturedCard();
-    if (featuredCard) center.appendChild(featuredCard);
     var head = el("section", "wl-card");
     var headPad = el("div", "wl-card-pad");
     headPad.appendChild(el("h1", "wl-wall-h", state.own ? "My Wall" : "@" + state.username + "'s wall"));
@@ -1757,8 +1755,11 @@
     renderFeedInto(feedContainer);
     grid.appendChild(center);
 
-    /* Right: the year in blocks + how it works. */
+    /* Right: Featured FIN-DSP Project on top, then the year in
+       blocks + how it works. */
     var right = el("div", "wl-col wl-right");
+    var featuredCard = renderFeaturedCard();
+    if (featuredCard) right.appendChild(featuredCard);
     right.appendChild(renderCalendarCard());
     right.appendChild(renderHowCard());
     grid.appendChild(right);
