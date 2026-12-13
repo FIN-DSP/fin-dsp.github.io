@@ -323,7 +323,7 @@
       }
       var name = el("span", "auth-name", user.login);
       me.appendChild(name);
-      var wall = link(LANDING, "Your wall");
+      var wall = link(LANDING, "My Wall");
       wall.className = "auth-wall";
       me.appendChild(wall);
       var out = el("button", "auth-signout", "Sign out");

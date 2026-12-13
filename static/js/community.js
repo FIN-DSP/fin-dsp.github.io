@@ -326,7 +326,7 @@
       }
       me.appendChild(el("span", null, "Signed in as " + (u ? u.login : "")));
       me.appendChild(document.createTextNode(" — "));
-      me.appendChild(link("/wall/", "Your wall"));
+      me.appendChild(link("/wall/", "My Wall"));
       me.appendChild(document.createTextNode(" is one click away, top right."));
       authBox.appendChild(me);
       return;

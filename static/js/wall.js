@@ -713,7 +713,7 @@
     if (!state.username) {
       var prompt = el("section", "wl-card wl-prompt");
       var pad = el("div", "wl-card-pad");
-      pad.appendChild(el("h2", "wl-wall-h", "Your wall"));
+      pad.appendChild(el("h2", "wl-wall-h", "My Wall"));
       pad.appendChild(el("p", "wl-lede", "Sign in and you land here — your activity, your work, your conversations, drawn like a social feed instead of a repository list."));
       var btn = el("button", "btn btn-primary", "Sign in with GitHub");
       btn.type = "button";
@@ -737,7 +737,7 @@
     var center = el("main", "wl-col wl-center");
     var head = el("section", "wl-card");
     var headPad = el("div", "wl-card-pad");
-    headPad.appendChild(el("h1", "wl-wall-h", state.own ? "Your Wall" : "@" + state.username + "'s wall"));
+    headPad.appendChild(el("h1", "wl-wall-h", state.own ? "My Wall" : "@" + state.username + "'s wall"));
     headPad.appendChild(el("p", "wl-lede",
       state.own
         ? "Everything from the developers you follow and the groups you're in — activity, releases and conversations, drawn like a social feed instead of a repository list."

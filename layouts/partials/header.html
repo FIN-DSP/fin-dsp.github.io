@@ -11,17 +11,21 @@
       </div>
       <style>
         /* Header sign-in (phases 0–1). Lives in the masthead, top right,
-           on every page. Uses the site theme variables so it follows the
-           theme picker like everything else. */
+           on every page. The masthead is dark in most themes, so the auth
+           controls use fixed near-white text here (same principle as the
+           nav bar's hardcoded #f5f7fa) — NOT the theme text variables,
+           which go dark in light themes and vanish on the black masthead.
+           The 11 light-masthead themes get their dark text back via
+           overrides in assets/css/main.css (see "Masthead auth"). */
         #findspAuth { position: relative; display: inline-block; margin-right: 8px; }
         #findspAuth .signin-btn { margin-right: 0; cursor: pointer; font: inherit; }
         .auth-me { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .auth-avatar { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-soft); display: block; }
-        .auth-name { font-weight: bold; font-size: 12.5px; color: var(--text); text-shadow: none; }
-        .auth-wall { font-size: 12.5px; font-weight: bold; color: var(--link); text-decoration: none; }
+        .auth-avatar { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.38); display: block; }
+        .auth-name { font-weight: bold; font-size: 12.5px; color: #f5f7fa; text-shadow: none; }
+        .auth-wall { font-size: 12.5px; font-weight: bold; color: #f5f7fa; text-decoration: none; }
         .auth-wall:hover { text-decoration: underline; }
-        .auth-signout { background: none; border: 1px solid var(--border-soft); color: var(--text-2); border-radius: 4px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
-        .auth-note { font-size: 12px; color: var(--text-2); margin: 0 0 6px; text-shadow: none; }
+        .auth-signout { background: none; border: 1px solid rgba(255,255,255,.38); color: #f5f7fa; border-radius: 4px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+        .auth-note { font-size: 12px; color: #f5f7fa; margin: 0 0 6px; text-shadow: none; }
         .auth-code { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 320px; max-width: 86vw; text-align: left; background: var(--surface); border: 1px solid var(--border-soft); padding: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
         .auth-code-label { font-family: "Share Tech Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px; }
         .auth-code-value { font-family: "Share Tech Mono", monospace; font-size: 26px; font-weight: 700; letter-spacing: 3px; color: var(--heading); margin: 0 0 10px; }
