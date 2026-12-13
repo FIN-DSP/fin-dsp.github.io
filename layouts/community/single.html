@@ -86,11 +86,15 @@
 .pt-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
   background: repeating-linear-gradient(90deg, transparent 0 46px, var(--border-faint) 46px 47px),
               repeating-linear-gradient(0deg, transparent 0 46px, var(--border-faint) 46px 47px); }
-.pt-hero-in { position: relative; padding: 22px; }
+.pt-hero-art { position: absolute; top: 0; right: 0; height: 100%;
+  width: min(64%, 780px); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
+.pt-hero-in { position: relative; z-index: 1; padding: 22px; }
 .pt-kick { font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: .22em;
   text-transform: uppercase; color: var(--heading); }
 .pt-hero h1 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  margin: 6px 0 4px; font-family: "Rajdhani", sans-serif; font-size: 32px; line-height: 1.1;
+  margin: 6px 0 4px; font-family: "Orbitron", sans-serif; font-size: 28px; line-height: 1.15; letter-spacing: 1px;
   font-weight: 700; color: var(--text); }
 .pt-hero-logo { display: inline-flex; align-items: center; justify-content: center; flex: none;
   height: 46px; min-width: 46px; padding: 4px; box-sizing: border-box;
@@ -409,11 +413,15 @@
 .pt-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
   background: repeating-linear-gradient(90deg, transparent 0 46px, var(--border-faint) 46px 47px),
               repeating-linear-gradient(0deg, transparent 0 46px, var(--border-faint) 46px 47px); }
-.pt-hero-in { position: relative; padding: 22px; }
+.pt-hero-art { position: absolute; top: 0; right: 0; height: 100%;
+  width: min(64%, 780px); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
+.pt-hero-in { position: relative; z-index: 1; padding: 22px; }
 .pt-kick { font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: .22em;
   text-transform: uppercase; color: var(--heading); }
 .pt-hero h1 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  margin: 6px 0 4px; font-family: "Rajdhani", sans-serif; font-size: 32px; line-height: 1.1;
+  margin: 6px 0 4px; font-family: "Orbitron", sans-serif; font-size: 28px; line-height: 1.15; letter-spacing: 1px;
   font-weight: 700; color: var(--text); }
 .pt-hero-logo { display: inline-flex; align-items: center; justify-content: center; flex: none;
   height: 46px; min-width: 46px; padding: 4px; box-sizing: border-box;

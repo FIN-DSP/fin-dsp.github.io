@@ -560,9 +560,47 @@
     return mod;
   }
 
+  /* Pattern-editor grid artwork, theme-driven: inline SVG cells
+     colored from the theme variables, so the hero recolors the
+     instant the theme switches — all 72 themes, zero image weight.
+     Seeded per app so each portal's pattern is its own. */
+  function heroArt(group) {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "pt-hero-art");
+    svg.setAttribute("viewBox", "0 0 754 188");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    svg.setAttribute("aria-hidden", "true");
+    var seed = 7;
+    String(group.id || "").split("").forEach(function (ch) {
+      seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
+    });
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var palette = ["var(--blue)", "var(--heading)", "var(--line)", "var(--blue-mid)"];
+    var cols = 26, rows = 12, cw = 24, chh = 12, gx = 5, gy = 4;
+    for (var c = 0; c < cols; c++) {
+      for (var r = 0; r < rows; r++) {
+        var wave = 0.5 + 0.5 * Math.sin(c * 0.52 + r * 0.34 + seed % 6);
+        var v = wave * 0.72 + rnd() * 0.38;
+        if (v < 0.16) continue;
+        var rect = document.createElementNS(NS, "rect");
+        rect.setAttribute("x", String(c * (cw + gx)));
+        rect.setAttribute("y", String(r * (chh + gy)));
+        rect.setAttribute("width", String(cw));
+        rect.setAttribute("height", String(chh));
+        rect.setAttribute("rx", "2");
+        rect.setAttribute("fill", palette[(c + r * 2) % palette.length]);
+        rect.setAttribute("fill-opacity", String(Math.min(0.95, 0.1 + v * 0.85).toFixed(2)));
+        svg.appendChild(rect);
+      }
+    }
+    return svg;
+  }
+
   function renderPortalHero(group) {
     portalHero.textContent = "";
     var hero = el("section", "pt-hero");
+    hero.appendChild(heroArt(group));
     var inner = el("div", "pt-hero-in");
     inner.appendChild(el("div", "pt-kick", "FIN-DSP Tracker Portals"));
     var h1 = el("h1");
