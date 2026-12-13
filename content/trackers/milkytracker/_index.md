@@ -10,7 +10,7 @@ layout: "portal"
 </div>
 <p>Open-source, multi-platform tracker compatible with FastTracker II modules — .xm and .mod with a built-in sample editor and synthesizer. The closest modern way to write XM files, and the most widely used classic-format tracker today.</p>
 <h2>Talk MilkyTracker</h2>
-<p>The FIN-DSP MilkyTracker forum is open in Community — 9 sections from News and Support to Community, Tracks &amp; Songs, Bug Reports and Feature Requests. <a href="/community/?group=milkytracker">Open the MilkyTracker forum</a> to read and join in; signing in with GitHub is all it takes.</p>
+<p>The FIN-DSP MilkyTracker forum is open in Community — 9 sections from News and Support to Community, Tracks &amp; Songs, Bug Reports and Feature Requests. <a href="/community/milkytracker/">Open the MilkyTracker forum</a> to read and join in; signing in with GitHub is all it takes.</p>
 <h2>History</h2>
 <p>MilkyTracker's core, MilkyPlay, has been in development since the mid-1990s, originally as a Digitrakker .MDL player. A decade later, Peter "pailes" Barth turned it into a full tracker, first for the Pocket PC — the goal was to bring tracking to handhelds — and then for every desktop and portable platform going. It was built from the start as a faithful FastTracker II clone: the interface, the keyboard commands and the XM format are essentially FT2's, with extras for chiptune waveforms and better sample handling, and special playback modes for improved Amiga ProTracker 2/3 compatibility.</p>
 <p>It calls itself a second-generation tracker and means it: there are no plans to add modern features that would break compatibility with FastTracker. That discipline is why it is still the standard tool for writing XM files in the demoscene and the chiptune scene, and why it runs on everything from Windows and macOS to AmigaOS, Haiku and a Pocket PC.</p>
@@ -46,7 +46,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>MilkyTracker's releases are published on GitHub: <a href="https://github.com/milkytracker/MilkyTracker/releases.atom" target="_blank" rel="noopener">MilkyTracker releases (Atom feed)</a> (verified live; latest v1.06). The official site is <a href="https://milkytracker.org/" target="_blank" rel="noopener">milkytracker.org</a>, with the manual at <a href="https://milkytracker.org/docs/manual/MilkyTracker.html" target="_blank" rel="noopener">milkytracker.org/docs/manual</a>. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
-<a href="/community/?group=milkytracker">FIN-DSP MilkyTracker forum</a>
+<a href="/community/milkytracker/">FIN-DSP MilkyTracker forum</a>
 <a href="https://milkytracker.org/" target="_blank" rel="noopener">Official site — milkytracker.org</a>
 <a href="https://github.com/milkytracker/MilkyTracker" target="_blank" rel="noopener">Source and releases on GitHub</a>
 <a href="/trackers/">← Back to Trackers</a>

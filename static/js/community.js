@@ -34,8 +34,7 @@
 
   /* ---------------- state ---------------- */
   var state = {
-    repoId: null,
-    categories: null,      /* Map: lower-case category name -> { id, name } */
+    rooms: {},             /* groupId -> { repoId, categories, failed } — each group has its own discussions repo */
     view: "groups",        /* groups | sections | list | thread | new */
     group: null,           /* active group object from config */
     section: null,         /* active section object from group.sections */
@@ -105,39 +104,73 @@
     "}"
   ].join("\n");
 
-  function bootstrap() {
-    if (state.categories) return Promise.resolve();
-    return gql(BOOTSTRAP_QUERY, { owner: CFG.org, name: CFG.repo }).then(function (data) {
+  /* Each group has its own discussions repo — GitHub caps a repo at
+     25 discussion categories, so one shared repo cannot hold every
+     app's sections. A group's categories are looked up in its own
+     repo and cached per group; every query below names the active
+     group's repo. */
+  function roomFor(group) {
+    return (group && state.rooms[group.id]) || null;
+  }
+
+  function bootstrapGroup(group) {
+    var room = roomFor(group);
+    if (room && (room.categories || room.failed)) return Promise.resolve(room);
+    if (room && room.loading) return room.loading;
+    room = state.rooms[group.id] = { repoId: null, categories: null, failed: false, loading: null };
+    room.loading = gql(BOOTSTRAP_QUERY, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
       var repo = data && data.repository;
       if (!repo) throw new Error("The conversation home could not be found. Try again later.");
-      state.repoId = repo.id;
-      state.categories = {};
+      room.repoId = repo.id;
+      room.categories = {};
       (repo.discussionCategories.nodes || []).forEach(function (c) {
-        state.categories[c.name.toLowerCase()] = c;
+        room.categories[c.name.toLowerCase()] = c;
       });
+      room.loading = null;
+      return room;
+    }).catch(function (err) {
+      room.loading = null;
+      room.failed = true;
+      throw err;
     });
+    return room.loading;
   }
 
+  /* The hub needs every group's open/not-open state, so look each
+     group's room up. One group failing must not blank the hub — its
+     card says it couldn't be checked. An expired sign-in still
+     surfaces, so the user is told to sign in again. */
+  function bootstrapAll() {
+    return Promise.all((CFG.groups || []).map(function (g) {
+      return bootstrapGroup(g).catch(function (err) {
+        if (err && err.expired) throw err;
+        return roomFor(g);
+      });
+    }));
+  }
+
+  /* Look a category up by its exact name in the group's own repo.
+     Sections are looked up this way — the config name must match the
+     repo's category name exactly, or the section reads as not open. */
+  function categoryByName(group, name) {
+    var room = roomFor(group);
+    if (!room || !room.categories || !name) return null;
+    return room.categories[name.toLowerCase()] || null;
+  }
+
+  /* A group without sections posts to the category named after it in
+     its own repo. Groups with sections are defined by them. */
   function categoryFor(group) {
-    if (!state.categories) return null;
-    return state.categories[(group.category || group.name).toLowerCase()] || null;
+    return categoryByName(group, group.name);
   }
 
-  /* Look a category up by its exact name in the repo. Sections are
-     looked up this way — the config name must match the repo's
-     category name exactly, or the section reads as not open. */
-  function categoryByName(name) {
-    if (!state.categories || !name) return null;
-    return state.categories[name.toLowerCase()] || null;
-  }
-
-  /* A group is open when its original category exists or any of its
-     sections does. The original "Renoise" category is never deleted;
-     it just isn't shown any more once sections exist. */
+  /* A group is open when any of its sections exists in its repo (or,
+     for a section-less group, its own category does). */
   function groupIsOpen(group) {
-    if (!state.categories) return false;
+    var room = roomFor(group);
+    if (!room || !room.categories) return false;
     if (categoryFor(group)) return true;
-    return (group.sections || []).some(function (s) { return categoryByName(s.name); });
+    return (group.sections || []).some(function (s) { return categoryByName(group, s.name); });
   }
 
   /* Short display name for a category name from the repo — the label
@@ -154,10 +187,10 @@
   /* One GraphQL query with an alias per section: counts for the
      Categories view, or merged lists for Latest / Top. One call
      instead of sixteen. */
-  function aliasedQuery(sections, orderField, first) {
+  function aliasedQuery(group, sections, orderField, first) {
     var fields = [];
     sections.forEach(function (s, i) {
-      var cat = categoryByName(s.name);
+      var cat = categoryByName(group, s.name);
       if (!cat) return;
       var args = "categoryId: " + JSON.stringify(cat.id) + ", first: " + first;
       if (orderField) args += ", orderBy: { field: " + orderField + ", direction: DESC }";
@@ -311,8 +344,7 @@
      findsp-auth.js. This page only reacts when the sign-in state
      changes (for example, the token expiring mid-session). */
   function handleAuthLoss() {
-    state.categories = null;
-    state.repoId = null;
+    state.rooms = {};
     state.view = "groups";
     state.group = null;
     notice("Your sign-in expired. Sign in again and it will work.");
@@ -351,12 +383,13 @@
     authBox.appendChild(intro);
   }
 
-  function groupStatus(group, cat) {
+  function groupStatus(group) {
     /* Order matters: signed-out visitors have not looked the categories
        up yet (that lookup needs a sign-in), so never call a group
        "not open yet" before knowing. */
     if (!signedIn()) return { open: false, line: "Sign in to read what's happening here and join in." };
-    if (!state.categories) return { open: false, line: "Couldn't check this space right now — try signing out and back in." };
+    var room = roomFor(group);
+    if (!room || !room.categories) return { open: false, line: "Couldn't check this space right now — try signing out and back in." };
     if (!groupIsOpen(group)) return { open: false, line: "Not open yet — this space is ready here, but the conversation room behind it hasn't been set up yet. Check back soon." };
     return { open: true, line: "" };
   }
@@ -369,8 +402,11 @@
     (CFG.groups || []).forEach(function (group) {
       var card = el("section", "comm-group");
       /* Logo on the left, group name right beside it, same row — the
-         cards are this page's group picker. */
-      var gHead = el("div", "comm-group-head");
+         cards are this page's group picker, and the card head is a
+         real link to the group's own page: /community/<id>/ */
+      var gHead = link("/community/" + group.id + "/", null);
+      gHead.className = "comm-group-head";
+      gHead.style.textDecoration = "none";
       var cardChip = groupLogoChip(group.id, group.name);
       if (cardChip) gHead.appendChild(cardChip);
       gHead.appendChild(el("h3", "comm-group-name", group.name));
@@ -379,14 +415,13 @@
       var links = el("p", "comm-group-links");
       if (group.portal) links.appendChild(link(group.portal, "Open the " + group.name + " portal"));
       card.appendChild(links);
-      var cat = categoryFor(group);
-      var st = groupStatus(group, cat);
+      var st = groupStatus(group);
       var statusLine = el("p", "comm-status", st.line);
       card.appendChild(statusLine);
       if (st.open) {
-        var open = el("button", "btn", "Open the " + group.name + " group");
-        open.type = "button";
-        open.addEventListener("click", function () { showGroup(group); });
+        /* A real site link to the group's own page: /community/<id>/ */
+        var open = link("/community/" + group.id + "/", "Open the " + group.name + " group");
+        open.className = "btn";
         card.appendChild(open);
       }
       viewBox.appendChild(card);
@@ -428,8 +463,7 @@
     state.forumTab = tab || "categories";
     state.section = null;
     var back = el("p", null);
-    var backLink = link("#", "← All groups");
-    backLink.addEventListener("click", function (ev) { ev.preventDefault(); renderGroups(); });
+    var backLink = link("/community/", "← All groups");
     back.appendChild(backLink);
     viewBox.appendChild(back);
     viewBox.appendChild(el("h2", "comm-h", group.name + " forum"));
@@ -449,7 +483,7 @@
       return;
     }
     sections.forEach(function (s, i) {
-      var cat = categoryByName(s.name);
+      var cat = categoryByName(group, s.name);
       var card = el("section", "comm-section");
       card.appendChild(el("h3", "comm-section-name", s.label || s.name));
       if (s.desc) card.appendChild(el("p", "comm-section-desc", s.desc));
@@ -470,16 +504,16 @@
       }
       viewBox.appendChild(card);
     });
-    loadSectionCounts(sections);
+    loadSectionCounts(group, sections);
   }
 
   /* One aliased query fills in every section's conversation count. A
      failed count leaves the row without a number — the section still
      opens. */
-  function loadSectionCounts(sections) {
-    var q = aliasedQuery(sections, null, 1);
+  function loadSectionCounts(group, sections) {
+    var q = aliasedQuery(group, sections, null, 1);
     if (!q) return;
-    gql(q, { owner: CFG.org, name: CFG.repo }).then(function (data) {
+    gql(q, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
       var repo = data && data.repository;
       if (!repo) return;
       sections.forEach(function (s, i) {
@@ -501,12 +535,12 @@
     var sections = group.sections || [];
     var field = tab === "top" ? "COMMENTS" : "UPDATED_AT";
     viewBox.appendChild(el("p", null, "Loading…"));
-    var q = aliasedQuery(sections, field, 5);
+    var q = aliasedQuery(group, sections, field, 5);
     if (!q) {
       viewBox.appendChild(el("p", null, "Nothing here yet."));
       return;
     }
-    gql(q, { owner: CFG.org, name: CFG.repo }).then(function (data) {
+    gql(q, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
       var repo = data && data.repository;
       var items = [];
       if (repo) {
@@ -528,8 +562,7 @@
       items = items.slice(0, 20);
       clear();
       var back = el("p", null);
-      var backLink = link("#", "← All groups");
-      backLink.addEventListener("click", function (ev) { ev.preventDefault(); renderGroups(); });
+      var backLink = link("/community/", "← All groups");
       back.appendChild(backLink);
       viewBox.appendChild(back);
       viewBox.appendChild(el("h2", "comm-h", group.name + " forum"));
@@ -563,7 +596,7 @@
   function showSection(group, section) {
     state.group = group;
     state.section = section;
-    var cat = categoryByName(section.name);
+    var cat = categoryByName(group, section.name);
     state.listCat = cat ? { id: cat.id, name: cat.name, label: section.label || section.name } : null;
     state.view = "list";
     state.listItems = [];
@@ -605,7 +638,7 @@
       return;
     }
     gql(LIST_QUERY, {
-      owner: CFG.org, name: CFG.repo, categoryId: cat.id,
+      owner: CFG.org, name: group.discussionsRepo, categoryId: cat.id,
       first: 20, after: state.listCursor
     }).then(function (data) {
       var d = data.repository.discussions;
@@ -672,7 +705,7 @@
     state.thread = null;
     clear();
     viewBox.appendChild(el("p", null, "Loading…"));
-    gql(THREAD_QUERY, { owner: CFG.org, name: CFG.repo, number: number })
+    gql(THREAD_QUERY, { owner: CFG.org, name: group.discussionsRepo, number: number })
       .then(function (data) {
         state.thread = data.repository.discussion;
         if (!state.thread) throw new Error("That conversation could not be found. It may have been removed.");
@@ -717,8 +750,8 @@
       var banner = el("div", "comm-group");
       banner.appendChild(el("p", null,
         "Your conversation is live in " + secLabel + " — here it is."));
-      var viewLink = link("/community/?group=" + encodeURIComponent(group.id) +
-        "&discussion=" + t.number, "View your post");
+      var viewLink = link("/community/" + group.id + "/?discussion=" + t.number,
+        "View your post");
       banner.appendChild(viewLink);
       banner.appendChild(document.createTextNode(" · "));
       var secLink = link("#", "See all conversations in " + secLabel);
@@ -805,7 +838,7 @@
     var picked = section || state.section || sections[0] || null;
     if (picked) {
       state.section = picked;
-      var pc = categoryByName(picked.name);
+      var pc = categoryByName(group, picked.name);
       state.listCat = pc ? { id: pc.id, name: pc.name, label: picked.label || picked.name } : null;
     }
     clear();
@@ -914,12 +947,13 @@
          group's single category, as before. */
       var cat = null;
       if (sectionSel) {
-        cat = categoryByName(sectionSel.value);
+        cat = categoryByName(group, sectionSel.value);
         if (cat) state.listCat = { id: cat.id, name: cat.name, label: sectionLabelFor(group, cat.name) };
       } else {
         cat = categoryFor(group);
       }
-      if (!cat || !state.repoId) { notice("This space isn't open yet. Check back soon."); return; }
+      var room = roomFor(group);
+      if (!cat || !room || !room.repoId) { notice("This space isn't open yet. Check back soon."); return; }
       post.disabled = true;
       postWithout.style.display = "none";
       notice("");
@@ -937,7 +971,7 @@
         });
       }
       bodyPromise.then(function (fullBody) {
-        return gql(NEW_MUTATION, { repoId: state.repoId, categoryId: cat.id, title: t, body: fullBody });
+        return gql(NEW_MUTATION, { repoId: room.repoId, categoryId: cat.id, title: t, body: fullBody });
       }).then(function (data) {
         var num = data.createDiscussion.discussion.number;
         /* Land on the post, with the confirmation banner — it must
@@ -964,7 +998,7 @@
       renderGroups();
       return;
     }
-    bootstrap().then(function () {
+    bootstrapAll().then(function () {
       if (state.view === "sections" && state.group) renderSections(state.forumTab);
       else if (state.view === "list" && state.group) renderList(true);
       else if (state.view === "thread" && state.group) showThread(state.group, state.discussionNumber, state.threadBack);
@@ -974,10 +1008,10 @@
         var g = deepLinkGroup();
         var grp = g ? (CFG.groups || []).filter(function (x) { return x.id === g; })[0] : null;
         if (grp && groupIsOpen(grp)) {
-          /* /community/?group=renoise&discussion=42 — a direct link to
-             one conversation, e.g. where the wall composer lands after
-             a post. &posted=1 adds the "your conversation is live"
-             banner on it. */
+          /* A direct link to one conversation — the clean
+             /community/renoise/?discussion=42 or the older
+             /community/?group=renoise&discussion=42. &posted=1 adds
+             the "your conversation is live" banner on it. */
           var num = deepLinkDiscussion();
           if (num) {
             if (deepLinkPosted()) state.justPosted = true;
@@ -995,17 +1029,21 @@
     });
   }
 
-  /* /community/?group=renoise — the tracker pages link straight into
-     the group's forum. */
+  /* The group's clean site link is /community/renoise/ — one-word
+     lowercase id in the path. The older /community/?group=renoise
+     deep link keeps working too. */
   function deepLinkGroup() {
     try {
       var m = window.location.search.match(/[?&]group=([^&]+)/);
-      return m ? decodeURIComponent(m[1]) : null;
+      if (m) return decodeURIComponent(m[1]);
+      var p = window.location.pathname.match(/^\/community\/([^\/]+)\/?$/);
+      return p ? decodeURIComponent(p[1]) : null;
     } catch (e) { return null; }
   }
 
-  /* /community/?group=renoise&discussion=42 — a direct link to one
-     conversation, and &posted=1 marks it as just posted (the banner). */
+  /* ?discussion=42 — a direct link to one conversation (on the clean
+     group link or the older ?group= form), and &posted=1 marks it as
+     just posted (the banner). */
   function deepLinkDiscussion() {
     try {
       var m = window.location.search.match(/[?&]discussion=(\d+)/);
@@ -1018,8 +1056,7 @@
   }
 
   if (AUTH) AUTH.onAuthChange(function () {
-    state.categories = null;
-    state.repoId = null;
+    state.rooms = {};
     renderAll();
   });
   renderAll();

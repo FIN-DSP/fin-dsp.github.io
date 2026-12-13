@@ -38,8 +38,7 @@
     repos: null,
     calendar: null,   /* { total, weeks } */
     conversations: null,
-    repoId: null,
-    categories: null,
+    rooms: {},        /* groupId -> { repoId, categories, failed } — each group has its own discussions repo */
     filter: "all"     /* all | activity | conversations | work */
   };
 
@@ -361,8 +360,15 @@
     card.appendChild(pad);
     var list = el("div", "wl-groups");
     (CFG.groups || []).forEach(function (group) {
-      var row = link("/community/", group.name);
+      /* Square logo first, app name beside it — and the row is a real
+         site link to the group's own page: /community/<id>/ */
+      var row = link("/community/" + group.id + "/", null);
       row.className = "wl-group-row";
+      var head = el("span", "wl-group-head");
+      var chip = groupLogoChip(group.id, group.name);
+      if (chip) head.appendChild(chip);
+      head.appendChild(el("span", null, group.name));
+      row.appendChild(head);
       var small = el("small", null, group.tagline || "Open the group to talk here");
       row.appendChild(small);
       list.appendChild(row);
@@ -450,7 +456,7 @@
     }
     mine.forEach(function (d) {
       var row = el("div", "wl-conv");
-      var a = link("/community/", d.title);
+      var a = link(d.group ? "/community/" + d.group.id + "/?discussion=" + d.number : "/community/", d.title);
       a.className = "wl-conv-title";
       row.appendChild(a);
       row.appendChild(el("p", "wl-meta",
@@ -728,6 +734,8 @@
     postWithout.type = "button";
     postWithout.style.display = "none";
     function doPost(withFile) {
+      var group = groups.filter(function (g) { return g.id === sel.value; })[0] || null;
+      if (!group) { notice("Pick a group first — the conversation needs a home."); return; }
       var t = title.value.trim();
       var b = body.value.trim();
       if (!t) { notice("Give your conversation a title first."); return; }
@@ -735,24 +743,23 @@
       post.disabled = true;
       postWithout.style.display = "none";
       notice("");
-      bootstrap().then(function () {
-        var group = groups.filter(function (g) { return g.id === sel.value; })[0] || null;
-        if (!group) throw new Error("Pick a group first — the conversation needs a home.");
+      /* The post goes to the PICKED group's own discussions repo. */
+      bootstrapGroup(group).then(function (room) {
         /* The section picker decides the category: the section chosen
-           from THIS group's sections only. No picker means the group's
-           single category, as before. */
+           from THIS group's sections only. No picker means the
+           category named after the group in its own repo. */
         var cat = null;
         if (group.sections && group.sections.length && secSel.value) {
-          cat = state.categories ? state.categories[secSel.value.toLowerCase()] : null;
+          cat = room.categories ? room.categories[secSel.value.toLowerCase()] : null;
         } else {
-          cat = state.categories ? state.categories[(group.category || group.name).toLowerCase()] : null;
+          cat = room.categories ? room.categories[group.name.toLowerCase()] : null;
         }
-        if (!cat || !state.repoId) throw new Error("This space isn't open yet. Check back soon.");
+        if (!cat || !room.repoId) throw new Error("This space isn't open yet. Check back soon.");
         if (withFile && fileState.file) {
           setAttachNote("Uploading " + fileState.file.name + "…");
           return uploadAttachment(group, fileState.file).then(function (att) {
             setAttachNote("");
-            return { cat: cat, body: b + "\n\n[" + mdLinkText(att.name) + "](" + att.url + ")" };
+            return { repoId: room.repoId, cat: cat, body: b + "\n\n[" + mdLinkText(att.name) + "](" + att.url + ")" };
           }).catch(function (err) {
             if (err && err.expired) throw err;
             setAttachNote("");
@@ -760,9 +767,9 @@
             throw new Error("Your file did not upload. " + (err.message || "Try again, or post without it."));
           });
         }
-        return { cat: cat, body: b };
+        return { repoId: room.repoId, cat: cat, body: b };
       }).then(function (res) {
-        return AUTH.gql(NEW_MUTATION, { repoId: state.repoId, categoryId: res.cat.id, title: t, body: res.body });
+        return AUTH.gql(NEW_MUTATION, { repoId: res.repoId, categoryId: res.cat.id, title: t, body: res.body });
       }).then(function (data) {
         /* Take the user to the post: the forum shows it on the site,
            with a confirmation banner. The group picker still holds
@@ -774,8 +781,7 @@
           data.createDiscussion.discussion.number;
         var gid = sel.value;
         if (num && gid) {
-          window.location.href = "/community/?group=" + encodeURIComponent(gid) +
-            "&discussion=" + num + "&posted=1";
+          window.location.href = "/community/" + gid + "/?discussion=" + num + "&posted=1";
           return;
         }
         title.value = "";
@@ -802,17 +808,31 @@
     return wrap;
   }
 
-  function bootstrap() {
-    if (state.categories) return Promise.resolve();
-    return AUTH.gql(BOOTSTRAP_QUERY, { owner: CFG.org, name: CFG.repo }).then(function (data) {
+  /* Each group has its own discussions repo — GitHub caps a repo at
+     25 discussion categories, so one shared repo cannot hold every
+     app's sections. A group's categories are looked up in its own
+     repo and cached per group. */
+  function bootstrapGroup(group) {
+    var room = state.rooms[group.id] || null;
+    if (room && (room.categories || room.failed)) return Promise.resolve(room);
+    if (room && room.loading) return room.loading;
+    room = state.rooms[group.id] = { repoId: null, categories: null, failed: false, loading: null };
+    room.loading = AUTH.gql(BOOTSTRAP_QUERY, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
       var repo = data && data.repository;
       if (!repo) throw new Error("The conversation home could not be found. Try again later.");
-      state.repoId = repo.id;
-      state.categories = {};
+      room.repoId = repo.id;
+      room.categories = {};
       (repo.discussionCategories.nodes || []).forEach(function (c) {
-        state.categories[c.name.toLowerCase()] = c;
+        room.categories[c.name.toLowerCase()] = c;
       });
+      room.loading = null;
+      return room;
+    }).catch(function (err) {
+      room.loading = null;
+      room.failed = true;
+      throw err;
     });
+    return room.loading;
   }
 
   function applyFilter() {
@@ -846,12 +866,26 @@
     ]);
   }
 
+  /* Conversations live in each group's own discussions repo, so the
+     wall asks every group and merges what comes back, newest first.
+     One group failing must not blank the rest. */
   function loadConversations() {
     if (!AUTH.signedIn()) return Promise.resolve();
-    return AUTH.gql(CONVERSATIONS_QUERY, { owner: CFG.org, name: CFG.repo }).then(function (data) {
-      var repo = data && data.repository;
-      state.conversations = repo ? (repo.discussions.nodes || []) : [];
-    }).catch(function () { state.conversations = []; });
+    return Promise.all((CFG.groups || []).map(function (group) {
+      return AUTH.gql(CONVERSATIONS_QUERY, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
+        var repo = data && data.repository;
+        return (repo ? (repo.discussions.nodes || []) : []).map(function (d) {
+          d.group = group;
+          d.created_at = d.createdAt;
+          return d;
+        });
+      }).catch(function () { return []; });
+    })).then(function (lists) {
+      var merged = [];
+      lists.forEach(function (l) { merged = merged.concat(l); });
+      merged.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+      state.conversations = merged.slice(0, 10);
+    });
   }
 
   /* ---------------- render ---------------- */
@@ -935,8 +969,7 @@
     state.repos = null;
     state.calendar = null;
     state.conversations = null;
-    state.categories = null;
-    state.repoId = null;
+    state.rooms = {};
     boot();
   });
   boot();

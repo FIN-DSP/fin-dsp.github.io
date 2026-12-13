@@ -23,21 +23,16 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
   /* The Worker endpoint that swaps the sign-in code for a token. */
   authWorker: "https://findsp-auth.ctpenergy.workers.dev/exchange",
 
-  /* Where the conversations live. One repo, one group per app. A group
-   * is a set of sections, and each section is a category inside this
-   * repo's conversations. That is the design decision — categories, not
-   * one repo per app — so there is one place to look after, one
-   * sign-in, and one list of groups.
-   *
-   * FIN-DSP/.github is the only FIN-DSP org repo with conversations
-   * switched on today, so the build targets it and needs no repo change.
-   * Long-term, a dedicated FIN-DSP/fin-dsp-community repo would be a
-   * cleaner home; switching is a one-line change here (org + repo). */
+  /* Where the conversations live. One discussions repo per app, each
+   * outside the main pages: GitHub caps a repo at 25 discussion
+   * categories, so one shared repo cannot hold every app's sections.
+   * A group is a set of sections, and each section is a category
+   * inside that group's own discussions repo (discussionsRepo below).
+   * One sign-in still covers every group. */
   org: "FIN-DSP",
-  repo: ".github",
 
   /* Where attached files live. OFFSITE ONLY — never in the site repo
-   * (fin-dsp.github.io) and never in the discussions repo (.github):
+   * (fin-dsp.github.io) and never in a discussions repo:
    * "themes and attachments = space", so files go to a separate repo
    * per tracker, and the post carries only the link. A group uploads
    * to its own attachmentsRepo; anything FIN-DSP-level goes to
@@ -50,12 +45,13 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
   /* The wall (phase 1). */
   wall: { enabled: true },
 
-  /* Groups. One entry per app space. `category` is the group's
-   * original single category — kept for reference, never deleted.
-   * `sections` is what the group shows now: one entry per section,
-   * each naming the exact discussion category in the repo. `name`
-   * must match the category name exactly (the app looks it up by
-   * name); `label` is the short name shown in the forum. */
+  /* Groups. One entry per app space. `discussionsRepo` is the
+   * group's own discussions repo (one per tracker — see above).
+   * `sections` is what the group shows: one entry per section, each
+   * naming the exact discussion category in that repo. `name` must
+   * match the category name exactly (the app looks it up by name);
+   * `label` is the short name shown in the forum. The group's clean
+   * site link is /community/<id>/ — one-word lowercase ids. */
   groups: [
     {
       id: "renoise",
@@ -64,8 +60,8 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
       portal: "/trackers/renoise/",
       /* Attached files for this group go ONLY to this offsite repo. */
       attachmentsRepo: "fin-dsp-attachments-renoise",
-      /* Original single category, kept untouched (Dec 13, 2026). */
-      category: "Renoise",
+      /* This group's conversations live in its own discussions repo. */
+      discussionsRepo: "fin-dsp-discussions-renoise",
       sections: [
         { name: "Renoise — General Discussion", label: "General Discussion", desc: "Announcements, updates and general talk that doesn't fit anywhere else." },
         { name: "Renoise — Help, Support & Bugs", label: "Help, Support & Bugs", desc: "Problems, questions and bug reports for Renoise. Check the manual and tutorials first." },
@@ -92,6 +88,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
       portal: "/trackers/openmpt/",
       /* Attached files for this group go ONLY to this offsite repo. */
       attachmentsRepo: "fin-dsp-attachments-openmpt",
+      discussionsRepo: "fin-dsp-discussions-openmpt",
       sections: [
         { name: "OpenMPT — Help and Questions", label: "Help and Questions", desc: "Ask here if you need help with OpenMPT, plugins, etc." },
         { name: "OpenMPT — Technical Documents", label: "Technical Documents", desc: "Questions and tutorials worth keeping. Reply-only — post in the help forum and a moderator moves the good ones here." },
@@ -115,6 +112,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
       portal: "/trackers/milkytracker/",
       /* Attached files for this group go ONLY to this offsite repo. */
       attachmentsRepo: "fin-dsp-attachments-milkytracker",
+      discussionsRepo: "fin-dsp-discussions-milkytracker",
       sections: [
         { name: "MilkyTracker — News", label: "News", desc: "News about MilkyTracker." },
         { name: "MilkyTracker — Support", label: "Support", desc: "Support forum for MilkyTracker." },
@@ -128,6 +126,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
       ]
     }
     /* Next group — copy one of the blocks above and change id / name /
-       tagline / portal / attachmentsRepo / sections. */
+       tagline / portal / attachmentsRepo / discussionsRepo / sections,
+       and add its clean link page (content/community-<id>.md). */
   ]
 };

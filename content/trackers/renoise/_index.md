@@ -10,7 +10,7 @@ layout: "portal"
 </div>
 <p>Renoise is a digital audio workstation built on tracker heritage — patterns, samples and effects, with a full DAW around it. The top tracker in the industry today, and the one every other modern tracker is measured against.</p>
 <h2>Talk Renoise</h2>
-<p>The FIN-DSP Renoise forum is open in Community — 16 sections from General Discussion and Help, Support &amp; Bugs to Songs, Tools, Tool Development and a Themes section for uploading themes. <a href="/community/?group=renoise">Open the Renoise forum</a> to read and join in; signing in with GitHub is all it takes.</p>
+<p>The FIN-DSP Renoise forum is open in Community — 16 sections from General Discussion and Help, Support &amp; Bugs to Songs, Tools, Tool Development and a Themes section for uploading themes. <a href="/community/renoise/">Open the Renoise forum</a> to read and join in; signing in with GitHub is all it takes.</p>
 <h2>History</h2>
 <p>Renoise grew out of NoiseTrekker, a tracker by Juan Antonio Arguelles Rius (Arguru). When Arguru released the NoiseTrekker source and stopped development, Eduard Müller (taktik) and Zvonko Tesic (Phazze) picked it up in December 2000 with one goal: take tracking to professional audio quality without giving up the pattern interface that had worked since Soundtracker in 1987. Version 1.0 arrived in June 2002, and Renoise has been in continuous independent development ever since — over twenty years, sustained by a small team and a loyal user base rather than a large publisher.</p>
 <p>Along the way it stopped being "just a tracker" and became a DAW in its own right: VST and AU plugin hosting, MIDI and OSC hardware control, ReWire integration, a multitrack mixer with automation, and a phrase editor for building reusable musical phrases. Version 3.5, released in 2025, was the biggest update since 3.0, adding a phrase scripting engine and full support for alternative tunings.</p>
@@ -54,7 +54,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>Renoise publishes no feed of its own — renoise.com carries no RSS. The live feed is the official forum: <a href="https://forum.renoise.com/latest.rss" target="_blank" rel="noopener">Renoise Forums — latest topics (RSS)</a> (verified live), where releases, betas and discussion all surface. Release news also appears on the front page at <a href="https://www.renoise.com/" target="_blank" rel="noopener">renoise.com</a> — 3.5 is the current version. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
-<a href="/community/?group=renoise">FIN-DSP Renoise forum</a>
+<a href="/community/renoise/">FIN-DSP Renoise forum</a>
 <a href="https://www.renoise.com/" target="_blank" rel="noopener">Official site — renoise.com</a>
 <a href="https://forum.renoise.com/" target="_blank" rel="noopener">Official forum</a>
 <a href="/trackers/">← Back to Trackers</a>

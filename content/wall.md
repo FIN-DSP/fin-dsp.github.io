@@ -39,6 +39,7 @@ type: "wall"
 .wl-group-row:first-child { border-top: 0; }
 .wl-group-row:hover { background: var(--blue-wash); text-decoration: none; }
 .wl-group-row small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.wl-group-head { display: flex; align-items: center; gap: 8px; }
 /* tabs */
 .wl-tabs { display: flex; gap: 6px; padding: 0 16px 14px; flex-wrap: wrap; }
 .wl-tab { border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }

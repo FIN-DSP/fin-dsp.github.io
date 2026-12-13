@@ -23,7 +23,12 @@
     'hero.js', 'sites-rotator.js', 'featured.js', 'ctp-music.js',
     'projects.js', 'home-projects.js', 'findsp-radio.js',
     'active-projects.js', 'freesound.js', 'music-search.js',
-    'mod-player.js', 'jszip.min.js', 'winamp-skin.js'
+    'mod-player.js', 'jszip.min.js', 'winamp-skin.js',
+    /* The community app boots from the swapped-in markup and reads
+       the group from the path (/community/<id>/), so it must re-run
+       after a swap or the forum comes in empty. Sign-in and config
+       persist — only the app and its logo helper re-run. */
+    'group-logos.js', 'community.js'
   ];
   function baseName(src) {
     return (src || '').split('/').pop().split('?')[0];
