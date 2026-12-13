@@ -27,8 +27,11 @@
     /* The community app boots from the swapped-in markup and reads
        the group from the path (/community/<id>/), so it must re-run
        after a swap or the forum comes in empty. Sign-in and config
-       persist — only the app and its logo/icon helpers re-run. */
-    'group-logos.js', 'section-icons.js', 'community.js'
+       persist — only the app and its logo/icon helpers re-run.
+       The wall is the same shape (boots from #wallApp in the swapped
+       markup), so wall.js re-runs too — without it, clicking My Wall
+       from another page swapped in a wall that never booted. */
+    'group-logos.js', 'section-icons.js', 'community.js', 'wall.js'
   ];
   function baseName(src) {
     return (src || '').split('/').pop().split('?')[0];

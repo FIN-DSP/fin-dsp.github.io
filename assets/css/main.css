@@ -1527,6 +1527,20 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* Join button: --surface text on --link bg passes in every theme except
      club-ctp-medium-dark (3.47:1) — dark text there instead. */
   [data-theme="club-ctp-medium-dark"] .signin-area .join-btn { color: #0A0A2E; }
+  /* Notifications bell (Dec 13, 2026): near-white on the dark masthead
+     by default (header.html); the same 11 light-masthead themes get
+     dark text + border back. The red badge is fixed in every theme. */
+  [data-theme="eos-light"] .bell-btn,
+  [data-theme="space-cadet-light"] .bell-btn,
+  [data-theme="founder-light"] .bell-btn,
+  [data-theme="cdomain-light"] .bell-btn,
+  [data-theme="cdomain-singularity-light"] .bell-btn,
+  [data-theme="frey-light"] .bell-btn,
+  [data-theme="frey-medium"] .bell-btn,
+  [data-theme="convergence-light"] .bell-btn,
+  [data-theme="corporate"] .bell-btn,
+  [data-theme="l-files-white"] .bell-btn,
+  [data-theme="l-files-ctp-light"] .bell-btn { color: var(--text-2); border-color: var(--border-soft); }
   [data-theme="l-files-white"] .club-banner{color:#000000; text-shadow:none}
 /* CTP L-Files Edition — palette of the CTP energy units spheres:
    deep navy-black #000010 / #102030 / #203040, glowing white #FFFFFF / #F0F0F0

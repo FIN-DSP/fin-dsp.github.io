@@ -197,7 +197,12 @@
       var params = new URLSearchParams({
         client_id: CFG.clientId,
         redirect_uri: REDIRECT_URI,
-        scope: "public_repo",
+        /* public_repo: post conversations, upload attachments.
+           notifications: the masthead bell. user:follow: Follow
+           buttons on the wall. Sessions signed in before these were
+           added keep working — the bell and Follow buttons show a
+           quiet "sign in again" hint until the next sign-in. */
+        scope: "public_repo notifications user:follow",
         code_challenge: challenge,
         code_challenge_method: "S256",
         state: state

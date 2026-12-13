@@ -5,6 +5,7 @@
         <div class="tag">Music industry news and audio software discovery.</div>
       </div>
       <div class="head-right signin-area">
+        <span id="findspBell"></span>
         <div id="findspAuth"><a class="signin-btn" href="/wall/">Sign in with GitHub</a></div>
         <a class="join-btn" href="https://github.com/signup" target="_blank" rel="noopener">Join</a>
         <div class="signin-note">Sign in with GitHub — no new account, no new password.</div>
@@ -32,6 +33,35 @@
         .auth-code p { color: var(--text-2); margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
         .auth-wait { font-size: 13px; color: var(--muted); }
         .auth-cancel { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border-soft); border-radius: 4px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+        /* Notifications bell (Dec 13, 2026). Same masthead rule as the
+           auth controls: fixed near-white by default; the 11
+           light-masthead themes restore dark text in main.css
+           ("Masthead auth"). The dropdown panel itself uses theme
+           surface variables, like .auth-code. The badge is red with
+           white text in every theme — it reads on dark and light
+           mastheads alike. */
+        #findspBell { position: relative; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        #findspBell:empty { margin-right: 0; }
+        .bell-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: none; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; color: #f5f7fa; cursor: pointer; }
+        .bell-btn:hover { border-color: rgba(255,255,255,.75); }
+        .bell-badge { position: absolute; top: -5px; right: -6px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #d92d20; color: #ffffff; font-size: 10.5px; font-weight: 700; line-height: 16px; text-align: center; }
+        .bell-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 70; width: 360px; max-width: 92vw; text-align: left; background: var(--surface); border: 1px solid var(--border-soft); box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+        .bell-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border-soft); }
+        .bell-title { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); }
+        .bell-markall { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--link); cursor: pointer; }
+        .bell-markall:hover { text-decoration: underline; }
+        .bell-list { max-height: 60vh; overflow-y: auto; }
+        .bell-item { display: block; padding: 10px 14px; border-top: 1px solid var(--border-faint); color: var(--text); text-decoration: none; }
+        .bell-item:first-child { border-top: 0; }
+        .bell-item:hover { background: var(--blue-wash); text-decoration: none; }
+        .bell-item-main { display: block; min-width: 0; }
+        .bell-reason { display: block; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+        .bell-subject { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+        .bell-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+        .bell-empty { font-size: 13.5px; color: var(--muted); margin: 0; padding: 14px; }
+        .bell-hint { padding: 14px; }
+        .bell-hint p { font-size: 13.5px; color: var(--text-2); line-height: 1.55; margin: 0 0 10px; }
+        .bell-again { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border-soft); border-radius: 4px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; }
         @media (max-width: 720px) { .auth-code-value { font-size: 20px; letter-spacing: 2px; } }
       </style>
     </header>

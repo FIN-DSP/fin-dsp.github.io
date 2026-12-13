@@ -1,15 +1,34 @@
 /* FIN-DSP Wall — your own wall, drawn from public GitHub data.
  *
  * Static only. The browser asks GitHub's API for the data and draws
- * the wall: profile, recent activity, work, conversations, and the
- * year in blocks. GitHub holds the data — FIN-DSP makes it feel like
- * a social network. No server of ours, nothing stored here.
+ * the wall: profile, groups, the feed, conversations, and the year
+ * in blocks. GitHub holds the data — FIN-DSP makes it feel like a
+ * social network. No server of ours, nothing stored here (the one
+ * exception: "last seen" stamps per group in localStorage, for the
+ * My Groups unread badges).
  *
  * Own wall: /wall/ (signed in) — with a "Write something" box.
- * Someone else's wall: /wall/?u=<username> — public blocks only.
- * Signed-out visitors see the public blocks and a sign-in prompt
- * where a sign-in is needed (conversations and the year in blocks
- * both need a token to read).
+ * Someone else's wall: /wall/?u=<username> — their posts, tracks
+ * and releases. Signed-out visitors see the public blocks and a
+ * sign-in prompt where a sign-in is needed (conversations, releases
+ * and the year in blocks all need a token to read).
+ *
+ * The feed (Dec 13, 2026 expansion): filter chips — All / Tracks /
+ * Releases / Discussions / Discover. All merges group conversations,
+ * releases from developers you follow, and activity. A conversation
+ * carrying a module file from a group's attachments repo is a track
+ * post and plays inline through the site's own player engine.
+ * Discover holds Developers to Discover (Follow buttons) and
+ * Trending Topics (hashtags counted across the groups). The
+ * Featured FIN-DSP Project card at the top of the centre column is
+ * the same daily pick as the sidebar module (featured.js): one
+ * project from /projects.json, chosen by the date, so the wall and
+ * the sidebar always agree. No radio/stream player lives here.
+ *
+ * Content mapping from the old tabs (nothing vanished): Activity
+ * items live in All; Conversations became the Discussions chip (on
+ * someone else's wall, scoped to their conversations, as before);
+ * Work moved into the left rail under My Groups.
  *
  * No listening data exists on GitHub, so the wall never invents a
  * "now playing" block. Empty blocks say so plainly.
@@ -37,9 +56,17 @@
     events: null,
     repos: null,
     calendar: null,   /* { total, weeks } */
-    conversations: null,
+    conversations: null, /* merged group conversations, newest first */
     rooms: {},        /* groupId -> { repoId, categories, failed } — each group has its own discussions repo */
-    filter: "all"     /* all | activity | conversations | work */
+    filter: "all",    /* all | tracks | releases | discussions | discover */
+    tag: null,        /* hashtag filter for the Discussions view */
+    following: null,  /* viewer's following logins (own wall) */
+    followingSet: {},
+    releases: null,   /* [{ repoFull, owner, name, tag, at, url }] */
+    releasesFailed: false,
+    featured: null,   /* today's Featured FIN-DSP Project */
+    featuredFailed: false,
+    followHint: false /* a Follow click hit the missing-permission wall */
   };
 
   function params() {
@@ -101,6 +128,7 @@
     return fmtDate(iso);
   }
   function notice(msg) {
+    if (!noticeBox) return;
     noticeBox.textContent = "";
     if (!msg) return;
     noticeBox.appendChild(el("p", null, msg));
@@ -108,20 +136,45 @@
   function esc(s) { return (s === null || s === undefined) ? "" : String(s); }
 
   /* Group logos (window.FIN_DSP_GROUP_LOGOS, static/js/group-logos.js).
-     A group with no logo renders text-only. */
+     A group with no logo renders text-only. Square logo first, app
+     name beside it — wherever a group appears. */
   function groupLogoChip(id, name) {
     var L = window.FIN_DSP_GROUP_LOGOS;
     return L ? L.chip(id, name) : null;
+  }
+  function groupHead(group) {
+    var head = el("span", "wl-group-head");
+    var chip = groupLogoChip(group.id, group.name);
+    if (chip) head.appendChild(chip);
+    head.appendChild(el("span", null, group.name));
+    return head;
+  }
+  /* "Renoise — Songs" -> "Songs"; a category with no group prefix
+     keeps its full name. */
+  function sectionLabel(d) {
+    var name = d.category ? d.category.name : "";
+    if (d.group && name.indexOf(d.group.name + " — ") === 0) {
+      return name.slice(d.group.name.length + 3);
+    }
+    return name || "Community";
   }
 
   /* One shared outside-click closer for the custom group picker: the
      composer re-renders, so this listener lives here, not per render.
      The open picker registers itself; a click anywhere outside it
-     closes it. */
+     closes it. Registered once — wall.js re-runs after pjax swaps. */
   var openGroupPicker = null;
-  document.addEventListener("click", function (ev) {
-    if (openGroupPicker && !openGroupPicker.wrap.contains(ev.target)) openGroupPicker.close(false);
-  });
+  if (!window.__findspWallDocClick) {
+    window.__findspWallDocClick = true;
+    document.addEventListener("click", function (ev) {
+      var p = window.__findspWallPicker;
+      if (p && !p.wrap.contains(ev.target)) p.close(false);
+    });
+  }
+  function registerPicker(p) {
+    openGroupPicker = p;
+    window.__findspWallPicker = p;
+  }
 
   /* ---------------- GitHub calls ---------------- */
   function rest(path) {
@@ -147,11 +200,12 @@
     "}"
   ].join("\n");
 
+  /* Body included: track posts and hashtags are read from it. */
   var CONVERSATIONS_QUERY = [
     "query($owner: String!, $name: String!) {",
     "  repository(owner: $owner, name: $name) {",
-    "    discussions(first: 10, orderBy: { field: CREATED_AT, direction: DESC }) {",
-    "      nodes { number title createdAt author { login avatarUrl }",
+    "    discussions(first: 20, orderBy: { field: CREATED_AT, direction: DESC }) {",
+    "      nodes { number title body createdAt author { login avatarUrl }",
     "        comments { totalCount } category { name } }",
     "    }",
     "  }",
@@ -181,9 +235,18 @@
    * they go to the picked group's offsite attachments repo (Renoise ->
    * fin-dsp-attachments-renoise, anything general ->
    * fin-dsp-attachments-general), and the post carries only the link.
-   * The upload uses the same signed-in token as the composer. */
+   * The upload uses the same signed-in token as the composer. Track
+   * posts use this exact flow — "Add track" is the same upload with a
+   * module-file picker, and the feed plays the linked file inline. */
   var ATTACH_MAX_BYTES = 25 * 1024 * 1024; /* 25 MB — keeps uploads quick on slow connections */
   var ATTACH_API = "https://api.github.com";
+
+  /* Module formats the site player supports — mirrors mod-engine.js:
+     classic (webaudio-mod-player) + libopenmpt formats. */
+  var CLASSIC_EXTS = ["mod", "s3m", "xm"];
+  var OPENMPT_EXTS = ["it", "stm", "669", "ult", "far", "mdl", "dmf", "dbm", "amf", "med", "mmd", "mtm", "okt", "mptm"];
+  var MODULE_EXTS = CLASSIC_EXTS.concat(OPENMPT_EXTS);
+  var TRACK_ACCEPT = MODULE_EXTS.map(function (e) { return "." + e; }).join(",");
 
   function fmtSize(bytes) {
     if (bytes < 1024) return bytes + " B";
@@ -310,12 +373,254 @@
     }
   }
 
+  /* ---------------- track posts ---------------- */
+  /* A conversation is a track post when its body links a module file
+     in one of our attachments repos. The upload flow writes a
+     markdown link [original-name](raw-url); bare URLs count too, and
+     a github.com blob link to an attachments repo is read as its raw
+     form. Anything else is just a conversation. */
+  function extOf(name) {
+    var m = String(name || "").toLowerCase().match(/\.([a-z0-9]+)(?:[?#].*)?$/);
+    return m ? m[1] : "";
+  }
+  function trackOf(d) {
+    var body = d.body || "";
+    if (!body) return null;
+    var re = /\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)\]"'<>]+)/g;
+    var m;
+    while ((m = re.exec(body)) !== null) {
+      var label = m[1] || "";
+      var url = m[2] || m[3] || "";
+      var raw = null;
+      var rawMatch = url.match(/^https:\/\/raw\.githubusercontent\.com\/FIN-DSP\/(fin-dsp-attachments-[a-z0-9-]+)\/(.+)$/i);
+      if (rawMatch) {
+        raw = url;
+      } else {
+        var blobMatch = url.match(/^https:\/\/github\.com\/FIN-DSP\/(fin-dsp-attachments-[a-z0-9-]+)\/blob\/(.+)$/i);
+        if (blobMatch) raw = "https://raw.githubusercontent.com/FIN-DSP/" + blobMatch[1] + "/" + blobMatch[2];
+      }
+      if (!raw) continue;
+      var ext = extOf(raw);
+      if (MODULE_EXTS.indexOf(ext) === -1) continue;
+      var name = label && extOf(label) === ext ? label : decodeURIComponent(raw.split("/").pop() || "track." + ext);
+      return { url: raw, name: name, ext: ext };
+    }
+    return null;
+  }
+
+  /* Inline playback through the site's existing player engine — the
+     same split the Mod Player uses: .mod/.s3m/.xm go to the classic
+     engine (MOD_ENGINE.loadLocal with the fetched file), the rest go
+     to libopenmpt (window.OpenMPT.loadBuffer with the fetched
+     ArrayBuffer; raw.githubusercontent.com serves CORS *, so the
+     fetch works from the page). One track at a time: starting a card
+     stops the previous one, and leaving the view (chip switch,
+     pjax navigation, page hide) stops playback. */
+  var player = { btn: null, url: null, kind: null, playing: false, loading: false };
+
+  function setPlayBtn(btn, mode) {
+    if (!btn) return;
+    if (mode === "playing") { btn.textContent = "❚❚"; btn.title = "Pause"; btn.setAttribute("aria-label", "Pause track"); }
+    else if (mode === "loading") { btn.textContent = "…"; btn.title = "Loading"; btn.setAttribute("aria-label", "Loading track"); }
+    else { btn.textContent = "▶"; btn.title = "Play"; btn.setAttribute("aria-label", "Play track"); }
+    btn.classList.toggle("playing", mode === "playing");
+  }
+
+  function stopPlayback() {
+    if (player.kind === "classic" && window.MOD_ENGINE) {
+      try { window.MOD_ENGINE.stop(); } catch (e) { /* ignore */ }
+    } else if (player.kind === "openmpt" && window.OpenMPT) {
+      try { window.OpenMPT.stop(); } catch (e) { /* ignore */ }
+    }
+    if (player.btn) setPlayBtn(player.btn, "stopped");
+    player = { btn: null, url: null, kind: null, playing: false, loading: false };
+  }
+  /* Leaving the wall stops the track: pjax teardown + page hide.
+     Registered per run (teardowns are consumed on swap); the pagehide
+     listener is registered once and calls the current stop. */
+  if (window.__findspTeardowns) window.__findspTeardowns.push(stopPlayback);
+  window.__findspWallStop = stopPlayback;
+  if (!window.__findspWallPageHide) {
+    window.__findspWallPageHide = true;
+    window.addEventListener("pagehide", function () {
+      if (window.__findspWallStop) window.__findspWallStop();
+    });
+  }
+
+  function ensureOpenMPT(cb) {
+    if (window.OpenMPT) { cb(true); return; }
+    var s = document.createElement("script");
+    s.src = "/js/openmpt-player.js";
+    s.onload = function () { cb(!!window.OpenMPT); };
+    s.onerror = function () { cb(false); };
+    document.head.appendChild(s);
+  }
+
+  function toggleTrack(btn, track) {
+    /* Same card: pause / resume. */
+    if (player.btn === btn && player.url === track.url && !player.loading) {
+      if (player.kind === "classic" && window.MOD_ENGINE) {
+        window.MOD_ENGINE.pause(); /* toggles */
+        player.playing = !player.playing;
+      } else if (player.kind === "openmpt" && window.OpenMPT) {
+        window.OpenMPT.pause(); /* toggles */
+        player.playing = !window.OpenMPT.isPaused();
+      }
+      setPlayBtn(btn, player.playing ? "playing" : "stopped");
+      return;
+    }
+    /* A different card (or a fresh start): stop whatever is playing,
+       then load this one. */
+    stopPlayback();
+    player = { btn: btn, url: track.url, kind: null, playing: false, loading: true };
+    setPlayBtn(btn, "loading");
+    var mine = player;
+    var classic = CLASSIC_EXTS.indexOf(track.ext) !== -1;
+    fetch(track.url).then(function (resp) {
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return classic ? resp.blob() : resp.arrayBuffer();
+    }).then(function (data) {
+      if (player !== mine) return; /* superseded while loading */
+      if (classic) {
+        if (!window.MOD_ENGINE) throw new Error("engine");
+        player.kind = "classic";
+        var file;
+        try { file = new File([data], track.name); }
+        catch (e) { file = data; file.name = track.name; }
+        window.MOD_ENGINE.loadLocal(file);
+        player.loading = false;
+        player.playing = true;
+        setPlayBtn(btn, "playing");
+      } else {
+        ensureOpenMPT(function (ok) {
+          if (player !== mine) return;
+          if (!ok || !window.OpenMPT) {
+            setPlayBtn(btn, "stopped");
+            player = { btn: null, url: null, kind: null, playing: false, loading: false };
+            notice("The player for ." + track.ext + " files could not load. Try again.");
+            return;
+          }
+          /* Stop the site player first so two engines never overlap. */
+          if (window.MOD_ENGINE) { try { window.MOD_ENGINE.stop(); } catch (e) { /* ignore */ } }
+          player.kind = "openmpt";
+          window.OpenMPT.loadBuffer(data, function () {
+            if (player !== mine) return;
+            var started = window.OpenMPT.play();
+            player.loading = false;
+            player.playing = !!started;
+            setPlayBtn(btn, started ? "playing" : "stopped");
+            if (!started) notice("That track could not start. Tap play to try again.");
+          }, function () {
+            if (player !== mine) return;
+            player.loading = false;
+            setPlayBtn(btn, "stopped");
+            notice("That file could not be played — it may not be a valid ." + track.ext + " module.");
+          });
+        });
+      }
+    }).catch(function () {
+      if (player !== mine) return;
+      player = { btn: null, url: null, kind: null, playing: false, loading: false };
+      setPlayBtn(btn, "stopped");
+      notice("That track could not load. Check your connection and try again.");
+    });
+  }
+
+  /* ---------------- hashtags / trending ---------------- */
+  function hashtagsOf(text) {
+    var tags = [];
+    /* #1bit and #renoise-tools are real tracker tags: digit-first and
+       hyphenated tags count; a bare number (#123) does not. */
+    var re = /(^|[\s(])#([A-Za-z0-9_][A-Za-z0-9_-]{0,28}[A-Za-z0-9_])/g;
+    var m;
+    while ((m = re.exec(String(text || ""))) !== null) {
+      if (/[A-Za-z]/.test(m[2])) tags.push(m[2].toLowerCase());
+    }
+    return tags;
+  }
+  function trendingTags() {
+    var counts = {};
+    (state.conversations || []).forEach(function (d) {
+      var seen = {};
+      hashtagsOf(d.title).concat(hashtagsOf(d.body)).forEach(function (t) {
+        if (seen[t]) return; /* one conversation, one vote per tag */
+        seen[t] = true;
+        counts[t] = (counts[t] || 0) + 1;
+      });
+    });
+    return Object.keys(counts).map(function (t) {
+      return { tag: t, count: counts[t] };
+    }).sort(function (a, b) {
+      return b.count - a.count || (a.tag < b.tag ? -1 : 1);
+    }).slice(0, 5);
+  }
+  function hasTag(d, tag) {
+    return hashtagsOf(d.title).concat(hashtagsOf(d.body)).indexOf(tag) !== -1;
+  }
+
+  /* ---------------- My Groups unread badges ---------------- */
+  /* New conversations in a group since the user last visited that
+     group (last-seen stamp in localStorage, written by the bell
+     script on group-page visits and by the group row click here).
+     Separate from the bell count — the two numbers never merge.
+     First sight of a group stamps "now", so badges count from the
+     first wall visit, not from all of history. Own posts don't
+     badge. */
+  function groupSeenAt(groupId) {
+    try {
+      var v = window.localStorage.getItem("findsp-group-seen-" + groupId);
+      if (v) return parseInt(v, 10) || 0;
+      var now = Date.now();
+      window.localStorage.setItem("findsp-group-seen-" + groupId, String(now));
+      return now;
+    } catch (e) { return 0; }
+  }
+  function stampGroupSeen(groupId) {
+    try { window.localStorage.setItem("findsp-group-seen-" + groupId, String(Date.now())); }
+    catch (e) { /* ignore */ }
+  }
+  function groupBadgeCount(group) {
+    if (!state.conversations) return 0;
+    var seen = groupSeenAt(group.id);
+    var me = AUTH.getUser();
+    var n = 0;
+    state.conversations.forEach(function (d) {
+      if (!d.group || d.group.id !== group.id) return;
+      if (me && d.author && d.author.login &&
+          d.author.login.toLowerCase() === me.login.toLowerCase()) return;
+      if (new Date(d.createdAt).getTime() > seen) n++;
+    });
+    return n;
+  }
+
   /* ---------------- rendering ---------------- */
   function section(title, type) {
     var s = el("section", "wl-card wl-feed-sec");
-    s.setAttribute("data-sec", type);
-    s.appendChild(el("h3", "wl-sec-h", title));
+    if (type) s.setAttribute("data-sec", type);
+    if (title) s.appendChild(el("h3", "wl-sec-h", title));
     return s;
+  }
+
+  function signInPrompt(sec, text) {
+    sec.appendChild(el("p", "wl-empty", text));
+    var btn = el("button", "btn btn-primary", "Sign in with GitHub");
+    btn.type = "button";
+    btn.addEventListener("click", function () { AUTH.startLogin(); });
+    sec.appendChild(btn);
+    return sec;
+  }
+
+  /* Tracks stat: the wall owner's own conversations carrying a
+     module file, from the conversations already loaded. */
+  function ownTrackCount() {
+    if (!state.conversations || !state.username) return null;
+    var n = 0;
+    state.conversations.forEach(function (d) {
+      if (d.author && d.author.login &&
+          d.author.login.toLowerCase() === state.username.toLowerCase() &&
+          trackOf(d)) n++;
+    });
+    return n;
   }
 
   function renderProfileCard() {
@@ -342,10 +647,14 @@
     gh.className = "wl-gh-link";
     top.appendChild(gh);
     card.appendChild(top);
-    var stats = el("div", "wl-stats");
-    [["Following", p.following], ["Followers", p.followers], ["Projects", p.public_repos]].forEach(function (pair) {
+    /* Profile stats: following / followers / projects from GitHub,
+       tracks counted from their track posts in the groups. */
+    var tracks = ownTrackCount();
+    var stats = el("div", "wl-stats wl-stats-4");
+    [["Following", p.following], ["Followers", p.followers],
+     ["Tracks", tracks], ["Projects", p.public_repos]].forEach(function (pair) {
       var d = el("div", null);
-      d.appendChild(el("b", null, String(pair[1] === null || pair[1] === undefined ? 0 : pair[1])));
+      d.appendChild(el("b", null, pair[1] === null || pair[1] === undefined ? "…" : String(pair[1])));
       d.appendChild(el("span", null, pair[0]));
       stats.appendChild(d);
     });
@@ -364,13 +673,17 @@
          site link to the group's own page: /community/<id>/ */
       var row = link("/community/" + group.id + "/", null);
       row.className = "wl-group-row";
-      var head = el("span", "wl-group-head");
-      var chip = groupLogoChip(group.id, group.name);
-      if (chip) head.appendChild(chip);
-      head.appendChild(el("span", null, group.name));
+      var head = groupHead(group);
+      var badgeCount = groupBadgeCount(group);
+      if (badgeCount > 0) {
+        var badge = el("span", "wl-group-badge", badgeCount > 99 ? "99+" : String(badgeCount));
+        badge.title = badgeCount + (badgeCount === 1 ? " new conversation" : " new conversations") + " since your last visit";
+        head.appendChild(badge);
+      }
       row.appendChild(head);
       var small = el("small", null, group.tagline || "Open the group to talk here");
       row.appendChild(small);
+      row.addEventListener("click", function () { stampGroupSeen(group.id); });
       list.appendChild(row);
     });
     if (!(CFG.groups || []).length) {
@@ -383,92 +696,91 @@
     return card;
   }
 
-  function renderActivity() {
-    var sec = section("What they're doing", "activity");
-    if (state.events === null) {
-      sec.appendChild(el("p", "wl-empty", "Loading…"));
-      return sec;
-    }
-    var items = [];
-    state.events.forEach(function (ev) {
-      var line = eventLine(ev);
-      if (line) items.push({ line: line, at: ev.created_at });
-    });
-    if (!items.length) {
-      sec.appendChild(el("p", "wl-empty", "Nothing here yet — no public activity to show."));
-      return sec;
-    }
-    items.slice(0, 20).forEach(function (it) {
-      var row = el("div", "wl-act");
-      var a = it.line.href ? link(it.line.href, it.line.text, true) : el("span", null, it.line.text);
-      row.appendChild(a);
-      row.appendChild(el("span", "wl-time", relTime(it.at)));
-      sec.appendChild(row);
-    });
-    return sec;
-  }
-
-  function renderWork() {
-    var sec = section("Their work", "work");
+  /* Their work — the old Work tab, now a left-rail card so it is
+     always in reach and nothing from the old wall vanished. */
+  function renderWorkCard() {
+    var card = el("section", "wl-card");
+    var pad = el("div", "wl-card-pad");
+    pad.appendChild(el("h4", null, state.own ? "My work" : "Their work"));
+    card.appendChild(pad);
     if (state.repos === null) {
-      sec.appendChild(el("p", "wl-empty", "Loading…"));
-      return sec;
+      card.appendChild(el("p", "wl-empty", "Loading…"));
+      return card;
     }
     if (!state.repos.length) {
-      sec.appendChild(el("p", "wl-empty", "No public projects to show yet."));
-      return sec;
+      card.appendChild(el("p", "wl-empty", "No public projects to show yet."));
+      return card;
     }
-    state.repos.forEach(function (r) {
-      var card = el("div", "wl-repo");
+    state.repos.slice(0, 6).forEach(function (r) {
+      var item = el("div", "wl-repo");
       var head = el("div", "wl-repo-head");
       var a = link(r.html_url, r.full_name, true);
       a.className = "wl-repo-name";
       head.appendChild(a);
-      card.appendChild(head);
-      if (r.description) card.appendChild(el("p", "wl-repo-desc", esc(r.description)));
+      item.appendChild(head);
+      if (r.description) item.appendChild(el("p", "wl-repo-desc", esc(r.description)));
       var meta = el("p", "wl-meta", (r.language ? r.language + " · " : "") + "Last pushed " + relTime(r.pushed_at));
-      card.appendChild(meta);
-      sec.appendChild(card);
+      item.appendChild(meta);
+      card.appendChild(item);
     });
-    return sec;
+    return card;
   }
 
-  function renderConversations() {
-    var sec = section("Their conversations", "conversations");
-    if (!AUTH.signedIn()) {
-      sec.appendChild(el("p", "wl-empty", "Sign in to see what they've been talking about — reading conversations needs a sign-in, even the public ones."));
-      var btn = el("button", "btn btn-primary", "Sign in with GitHub");
-      btn.type = "button";
-      btn.addEventListener("click", function () { AUTH.startLogin(); });
-      sec.appendChild(btn);
-      return sec;
+  /* Featured FIN-DSP Project — top of the centre column. Same source
+     and same daily pick as the sidebar module (featured.js): one
+     project from /projects.json chosen by the date, so the wall and
+     the sidebar always show the same project. A user's GitHub
+     project, highlighted — never a radio/stream player. */
+  function renderFeaturedCard() {
+    if (state.featuredFailed) return null;
+    var card = el("section", "wl-card wl-featured");
+    var pad = el("div", "wl-card-pad");
+    pad.appendChild(el("h4", null, "Featured FIN-DSP Project"));
+    var p = state.featured;
+    if (!p) {
+      pad.appendChild(el("p", "wl-note", "Loading today's featured project…"));
+      card.appendChild(pad);
+      return card;
     }
-    if (state.conversations === null) {
-      sec.appendChild(el("p", "wl-empty", "Loading…"));
-      return sec;
+    var name = p.title || p.name || "";
+    var url = p.url || "";
+    if (p.image) {
+      var thumb = link(url, null, true);
+      thumb.className = "wl-featured-thumb";
+      var img = el("img");
+      img.src = p.image;
+      img.alt = name;
+      img.loading = "lazy";
+      img.addEventListener("error", function () { thumb.remove(); });
+      thumb.appendChild(img);
+      if (p.image_credit) thumb.title = p.image_credit;
+      card.appendChild(thumb);
     }
-    var mine = state.conversations.filter(function (d) {
-      return d.author && d.author.login && d.author.login.toLowerCase() === state.username.toLowerCase();
-    });
-    if (!mine.length) {
-      sec.appendChild(el("p", "wl-empty", "No conversations in the FIN-DSP groups yet."));
-      return sec;
+    var title = el("h3", "wl-featured-name");
+    var titleLink = link(url, name, true);
+    title.appendChild(titleLink);
+    pad.appendChild(title);
+    var metaBits = [];
+    if (p.full_name || p.repo) metaBits.push(p.full_name || p.repo);
+    if (p.category) metaBits.push(p.category);
+    if (p.language) metaBits.push(p.language);
+    if (p.stargazers_count !== undefined && p.stargazers_count !== null) {
+      metaBits.push("★ " + p.stargazers_count);
     }
-    mine.forEach(function (d) {
-      var row = el("div", "wl-conv");
-      var a = link(d.group ? "/community/" + d.group.id + "/?discussion=" + d.number : "/community/", d.title);
-      a.className = "wl-conv-title";
-      row.appendChild(a);
-      row.appendChild(el("p", "wl-meta",
-        (d.category ? d.category.name : "Community") + " · " + relTime(d.created_at) +
-        " · " + (d.comments ? d.comments.totalCount : 0) + " " +
-        ((d.comments && d.comments.totalCount === 1) ? "reply" : "replies")));
-      sec.appendChild(row);
-    });
-    var open = el("p", "wl-note");
-    open.appendChild(link("/community/", "Open Community to read and reply"));
-    sec.appendChild(open);
-    return sec;
+    if (metaBits.length) pad.appendChild(el("p", "wl-meta", metaBits.join(" · ")));
+    var text = p.description || p.excerpt || "";
+    if (text.length > 240) text = text.slice(0, 237).replace(/\s+\S*$/, "") + "…";
+    if (text) pad.appendChild(el("p", "wl-featured-desc", text));
+    var actions = el("div", "wl-featured-actions");
+    var view = link(url, "View project", true);
+    view.className = "btn btn-primary";
+    actions.appendChild(view);
+    var more = link("/discovery.html", "More in Discovery");
+    more.className = "btn";
+    actions.appendChild(more);
+    pad.appendChild(actions);
+    card.appendChild(pad);
+    return card;
   }
 
   function renderCalendarCard() {
@@ -573,13 +885,13 @@
     function close(focusBtn) {
       list.hidden = true;
       btn.setAttribute("aria-expanded", "false");
-      if (openGroupPicker && openGroupPicker.wrap === wrap) openGroupPicker = null;
+      if (openGroupPicker && openGroupPicker.wrap === wrap) registerPicker(null);
       if (focusBtn) btn.focus();
     }
     function open() {
       list.hidden = false;
       btn.setAttribute("aria-expanded", "true");
-      openGroupPicker = { wrap: wrap, close: close };
+      registerPicker({ wrap: wrap, close: close });
       var cur = opts.filter(function (o) { return o.getAttribute("data-gid") === sel.value; })[0] || opts[0];
       if (cur) cur.focus();
     }
@@ -631,7 +943,7 @@
     var wrap = el("section", "wl-card wl-composer");
     var pad = el("div", "wl-card-pad");
     pad.appendChild(el("h4", null, "Write something"));
-    pad.appendChild(el("p", "wl-note", "Starts a conversation in the group of your choice. It posts to GitHub under your name — it just doesn't look like GitHub here."));
+    pad.appendChild(el("p", "wl-note", "Starts a conversation in the group of your choice. It posts to GitHub under your name — it just doesn't look like GitHub here. Add a track and it plays right in the feed."));
     var groups = CFG.groups || [];
     /* The group picker is a custom dropdown — a native <select> cannot
        show images. Each row is the group's logo on the left with its
@@ -686,30 +998,41 @@
     body.rows = 4;
     body.placeholder = "Say it in your own words…";
     pad.appendChild(body);
-    /* Attach a file — optional, one file per conversation. The file
-       uploads first to the picked group's offsite attachments repo;
-       the post then carries only the link. */
-    var fileState = { file: null };
+    /* Attach a file / Add a track — optional, one file per
+       conversation. Both go through the same upload: the file goes
+       first to the picked group's offsite attachments repo; the post
+       then carries only the link. "Add track" is the module-file
+       picker; a track post plays inline in the feed. */
+    var fileState = { file: null, isTrack: false };
     var attachNote = el("p", "wl-note", "");
     var attachBtn = el("button", "btn", "Attach a file");
     attachBtn.type = "button";
+    var trackBtn = el("button", "btn", "Add track");
+    trackBtn.type = "button";
+    trackBtn.title = "Attach a module file (.MOD .XM .IT .S3M …) — it plays right in the feed";
     var fileInput = document.createElement("input");
     fileInput.type = "file";
     fileInput.style.display = "none";
     fileInput.setAttribute("aria-label", "Choose a file to attach");
+    var trackInput = document.createElement("input");
+    trackInput.type = "file";
+    trackInput.accept = TRACK_ACCEPT;
+    trackInput.style.display = "none";
+    trackInput.setAttribute("aria-label", "Choose a track to add");
     var fileRemove = el("button", "btn", "Remove");
     fileRemove.type = "button";
     fileRemove.style.display = "none";
     function clearFile() {
       fileState.file = null;
+      fileState.isTrack = false;
       fileInput.value = "";
+      trackInput.value = "";
       attachNote.textContent = "";
       fileRemove.style.display = "none";
     }
     function setAttachNote(msg) { attachNote.textContent = msg || ""; }
-    attachBtn.addEventListener("click", function () { fileInput.click(); });
-    fileInput.addEventListener("change", function () {
-      var f = fileInput.files && fileInput.files[0];
+    function pickFile(input, isTrack) {
+      var f = input.files && input.files[0];
       if (!f) { clearFile(); return; }
       if (f.size > ATTACH_MAX_BYTES) {
         clearFile();
@@ -717,14 +1040,25 @@
         return;
       }
       fileState.file = f;
-      setAttachNote("Attached: " + f.name + " (" + fmtSize(f.size) + ")");
+      fileState.isTrack = isTrack && MODULE_EXTS.indexOf(extOf(f.name)) !== -1;
+      setAttachNote(fileState.isTrack
+        ? "Track attached: " + f.name + " (" + fmtSize(f.size) + ") — it will play right in the feed."
+        : "Attached: " + f.name + " (" + fmtSize(f.size) + ")");
       fileRemove.style.display = "";
-    });
+    }
+    attachBtn.addEventListener("click", function () { fileInput.click(); });
+    trackBtn.addEventListener("click", function () { trackInput.click(); });
+    fileInput.addEventListener("change", function () { pickFile(fileInput, false); });
+    trackInput.addEventListener("change", function () { pickFile(trackInput, true); });
     fileRemove.addEventListener("click", function () { clearFile(); postWithout.style.display = "none"; });
-    pad.appendChild(attachBtn);
-    pad.appendChild(fileRemove);
+    var attachRow = el("div", "wl-attach-row");
+    attachRow.appendChild(trackBtn);
+    attachRow.appendChild(attachBtn);
+    attachRow.appendChild(fileRemove);
+    pad.appendChild(attachRow);
     pad.appendChild(attachNote);
     pad.appendChild(fileInput);
+    pad.appendChild(trackInput);
     var post = el("button", "btn btn-primary", "Post it");
     post.type = "button";
     /* Shown only after an upload fails: post the same conversation
@@ -835,14 +1169,359 @@
     return room.loading;
   }
 
-  function applyFilter() {
-    app.querySelectorAll(".wl-feed-sec").forEach(function (sec) {
-      var type = sec.getAttribute("data-sec");
-      sec.style.display = (state.filter === "all" || state.filter === type) ? "" : "none";
+  /* ---------------- the feed ---------------- */
+  /* Conversations in scope for this wall: everyone's on your own
+     wall (your feed), only theirs on someone else's wall. */
+  function scopedConversations() {
+    var all = state.conversations || [];
+    if (state.own) return all;
+    return all.filter(function (d) {
+      return d.author && d.author.login &&
+        d.author.login.toLowerCase() === state.username.toLowerCase();
     });
-    app.querySelectorAll(".wl-tab").forEach(function (t) {
-      t.classList.toggle("active", t.getAttribute("data-filter") === state.filter);
+  }
+
+  function conversationHref(d) {
+    return d.group ? "/community/" + d.group.id + "/?discussion=" + d.number : "/community/";
+  }
+
+  function authorHead(d) {
+    var head = el("div", "wl-post-head");
+    if (d.author && d.author.avatarUrl) {
+      var img = el("img", "wl-av");
+      img.src = d.author.avatarUrl;
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", function () { img.remove(); });
+      head.appendChild(img);
+    }
+    var who = el("span", "wl-post-who");
+    if (d.author && d.author.login) {
+      var a = link("/wall/?u=" + encodeURIComponent(d.author.login), "@" + d.author.login);
+      a.className = "wl-post-author";
+      who.appendChild(a);
+    }
+    who.appendChild(el("span", "wl-time", relTime(d.createdAt)));
+    head.appendChild(who);
+    if (d.group) {
+      var g = link("/community/" + d.group.id + "/", null);
+      g.className = "wl-post-group";
+      g.appendChild(groupHead(d.group));
+      head.appendChild(g);
+    }
+    return head;
+  }
+
+  function trackCard(d, track) {
+    var card = el("div", "wl-track");
+    var btn = el("button", "wl-track-play", "▶");
+    btn.type = "button";
+    btn.title = "Play";
+    btn.setAttribute("aria-label", "Play track");
+    btn.addEventListener("click", function () { toggleTrack(btn, track); });
+    card.appendChild(btn);
+    var main = el("div", "wl-track-main");
+    var name = link(track.url, track.name, true);
+    name.className = "wl-track-name";
+    name.title = "Download the module file";
+    main.appendChild(name);
+    main.appendChild(el("span", "wl-track-meta",
+      track.ext.toUpperCase() + " module · plays right here"));
+    card.appendChild(main);
+    return card;
+  }
+
+  function conversationItem(d) {
+    var item = el("article", "wl-post");
+    item.appendChild(authorHead(d));
+    var title = el("h4", "wl-post-title");
+    title.appendChild(link(conversationHref(d), d.title));
+    item.appendChild(title);
+    var track = trackOf(d);
+    if (track) item.appendChild(trackCard(d, track));
+    var replies = d.comments ? d.comments.totalCount : 0;
+    item.appendChild(el("p", "wl-meta",
+      sectionLabel(d) + " · " + replies + " " + (replies === 1 ? "reply" : "replies")));
+    return item;
+  }
+
+  function releaseItem(r) {
+    var item = el("article", "wl-post wl-release");
+    var head = el("div", "wl-post-head");
+    head.appendChild(el("span", "wl-kind", "Release"));
+    var who = el("span", "wl-post-who");
+    var a = link("/wall/?u=" + encodeURIComponent(r.owner), "@" + r.owner);
+    a.className = "wl-post-author";
+    who.appendChild(a);
+    who.appendChild(el("span", "wl-time", relTime(r.at)));
+    head.appendChild(who);
+    item.appendChild(head);
+    var title = el("h4", "wl-post-title");
+    title.appendChild(link(r.url, (r.name || r.tag || "New release"), true));
+    item.appendChild(title);
+    item.appendChild(el("p", "wl-meta",
+      r.repoFull + (r.tag && r.name && r.tag !== r.name ? " · " + r.tag : "")));
+    return item;
+  }
+
+  function activityItem(it) {
+    var row = el("div", "wl-act");
+    var a = it.line.href ? link(it.line.href, it.line.text, true) : el("span", null, it.line.text);
+    row.appendChild(a);
+    row.appendChild(el("span", "wl-time", relTime(it.at)));
+    return row;
+  }
+
+  /* Merged feed items for a chip, newest first. */
+  function feedItems(filter) {
+    var items = [];
+    if (filter === "all" || filter === "tracks" || filter === "discussions") {
+      scopedConversations().forEach(function (d) {
+        var track = trackOf(d);
+        if (filter === "tracks" && !track) return;
+        if (filter === "discussions" && state.tag && !hasTag(d, state.tag)) return;
+        items.push({ kind: "conversation", at: d.createdAt, d: d });
+      });
+    }
+    if (filter === "all" || filter === "releases") {
+      (state.releases || []).forEach(function (r) {
+        items.push({ kind: "release", at: r.at, r: r });
+      });
+    }
+    if (filter === "all") {
+      (state.events || []).forEach(function (ev) {
+        var line = eventLine(ev);
+        if (line) items.push({ kind: "activity", at: ev.created_at, line: line });
+      });
+    }
+    items.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+    return items;
+  }
+
+  function renderFeedInto(container) {
+    container.textContent = "";
+    var filter = state.filter;
+
+    if (filter === "discover") {
+      container.appendChild(renderDiscover());
+      container.appendChild(renderTrending());
+      return;
+    }
+
+    var titles = {
+      all: "The feed",
+      tracks: "Tracks",
+      releases: "Releases",
+      discussions: state.own ? "Discussions" : "Their conversations"
+    };
+    var sec = section(titles[filter] || "The feed", filter);
+
+    if (!AUTH.signedIn() && filter !== "all") {
+      var prompts = {
+        tracks: "Sign in to hear tracks posted in the groups — reading conversations needs a sign-in, even the public ones.",
+        releases: "Sign in to see releases from the developers you follow.",
+        discussions: "Sign in to see what they've been talking about — reading conversations needs a sign-in, even the public ones."
+      };
+      container.appendChild(signInPrompt(sec, prompts[filter]));
+      return;
+    }
+
+    if (filter === "discussions" && state.tag) {
+      var banner = el("p", "wl-tag-banner");
+      banner.appendChild(el("span", null, "Showing #" + state.tag + " "));
+      var clear = el("button", "wl-tag-clear", "Show all");
+      clear.type = "button";
+      clear.addEventListener("click", function () {
+        state.tag = null;
+        renderFeed();
+      });
+      banner.appendChild(clear);
+      sec.appendChild(banner);
+    }
+
+    var loading = (filter !== "releases" && AUTH.signedIn() && state.conversations === null) ||
+                  ((filter === "all" || filter === "releases") && AUTH.signedIn() && state.releases === null && !state.releasesFailed);
+    var items = feedItems(filter);
+
+    if (!items.length) {
+      if (loading) {
+        sec.appendChild(el("p", "wl-empty", "Loading…"));
+      } else if (filter === "tracks") {
+        sec.appendChild(el("p", "wl-empty", state.own
+          ? "No track posts yet. Add a track from the box above and it plays right here in the feed."
+          : "No track posts from them yet."));
+      } else if (filter === "releases") {
+        sec.appendChild(el("p", "wl-empty", state.releasesFailed
+          ? "Releases did not load. Try again later."
+          : (state.own
+            ? "No recent releases from the developers you follow."
+            : "No recent releases from their projects.")));
+      } else if (filter === "discussions" && state.tag) {
+        sec.appendChild(el("p", "wl-empty", "Nothing tagged #" + state.tag + " yet."));
+      } else if (filter === "discussions") {
+        sec.appendChild(el("p", "wl-empty", "No conversations in the FIN-DSP groups yet."));
+      } else {
+        sec.appendChild(el("p", "wl-empty", "Nothing here yet — no public activity to show."));
+      }
+      container.appendChild(sec);
+      if (filter === "all" && !AUTH.signedIn()) {
+        container.appendChild(signInPrompt(section("Join in", "join"),
+          "Sign in to see group conversations, track posts and releases — reading them needs a sign-in, even the public ones."));
+      }
+      return;
+    }
+
+    items.slice(0, 30).forEach(function (it) {
+      if (it.kind === "conversation") sec.appendChild(conversationItem(it.d));
+      else if (it.kind === "release") sec.appendChild(releaseItem(it.r));
+      else sec.appendChild(activityItem(it));
     });
+
+    if (filter === "discussions") {
+      var open = el("p", "wl-note wl-feed-note");
+      open.appendChild(link("/community/", "Open Community to read and reply"));
+      sec.appendChild(open);
+    }
+    container.appendChild(sec);
+    if (filter === "all" && !AUTH.signedIn()) {
+      container.appendChild(signInPrompt(section("Join in", "join"),
+        "Sign in to see group conversations, track posts and releases — reading them needs a sign-in, even the public ones."));
+    }
+  }
+
+  /* Developers to Discover: recent posters across the groups,
+     excluding you and people you already follow. */
+  function discoverPeople() {
+    var me = AUTH.getUser();
+    var seen = {};
+    var people = [];
+    (state.conversations || []).forEach(function (d) {
+      var login = d.author && d.author.login;
+      if (!login) return;
+      var key = login.toLowerCase();
+      if (seen[key]) return;
+      seen[key] = true;
+      if (me && key === me.login.toLowerCase()) return;
+      if (state.followingSet[key]) return;
+      people.push({
+        login: login,
+        avatarUrl: d.author.avatarUrl,
+        group: d.group,
+        section: sectionLabel(d)
+      });
+    });
+    return people.slice(0, 8);
+  }
+
+  function renderDiscover() {
+    var sec = section("Developers to discover", "discover");
+    if (!AUTH.signedIn()) {
+      return signInPrompt(sec, "Sign in to meet the developers posting in the groups and follow them.");
+    }
+    if (state.conversations === null) {
+      sec.appendChild(el("p", "wl-empty", "Loading…"));
+      return sec;
+    }
+    var people = discoverPeople();
+    if (!people.length) {
+      sec.appendChild(el("p", "wl-empty", "No new developers to suggest right now — everyone posting lately is already on your list."));
+      return sec;
+    }
+    people.forEach(function (person) {
+      var row = el("div", "wl-person");
+      if (person.avatarUrl) {
+        var img = el("img", "wl-av");
+        img.src = person.avatarUrl;
+        img.alt = "";
+        img.loading = "lazy";
+        img.addEventListener("error", function () { img.remove(); });
+        row.appendChild(img);
+      }
+      var main = el("div", "wl-person-main");
+      var nameRow = el("div", "wl-person-name");
+      nameRow.appendChild(link("/wall/?u=" + encodeURIComponent(person.login), "@" + person.login));
+      main.appendChild(nameRow);
+      var meta = el("p", "wl-meta", "Posted in " + (person.group ? person.group.name : "Community") +
+        (person.section ? " · " + person.section : ""));
+      main.appendChild(meta);
+      row.appendChild(main);
+      var follow = el("button", "btn wl-follow", "Follow");
+      follow.type = "button";
+      follow.addEventListener("click", function () { followPerson(person, follow); });
+      row.appendChild(follow);
+      sec.appendChild(row);
+    });
+    if (state.followHint) {
+      var hint = el("div", "wl-follow-hint");
+      hint.appendChild(el("p", "wl-note", "Following needs one more permission from GitHub. Sign in again to turn it on — everything else keeps working either way."));
+      var again = el("button", "btn", "Sign in again");
+      again.type = "button";
+      again.addEventListener("click", function () { AUTH.startLogin(); });
+      hint.appendChild(again);
+      sec.appendChild(hint);
+    }
+    return sec;
+  }
+
+  function followPerson(person, btn) {
+    btn.disabled = true;
+    btn.textContent = "Following…";
+    AUTH.authFetch(API + "/user/following/" + encodeURIComponent(person.login), { method: "PUT" })
+      .then(function (resp) {
+        if (resp.status === 204 || resp.ok) {
+          state.followingSet[person.login.toLowerCase()] = true;
+          btn.textContent = "Following";
+          btn.classList.add("following");
+          /* They leave the suggestion list on next load; the button
+             confirms it now. */
+          return;
+        }
+        /* Old token without the follow permission (or another
+           refusal): quiet hint, button back to Follow. */
+        btn.disabled = false;
+        btn.textContent = "Follow";
+        state.followHint = true;
+        renderFeed();
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = "Follow";
+        if (err && err.expired) { notice("Your sign-in expired. Sign in again and it will work."); return; }
+        state.followHint = true;
+        renderFeed();
+      });
+  }
+
+  function renderTrending() {
+    var sec = section("Trending topics", "trending");
+    if (!AUTH.signedIn()) {
+      sec.appendChild(el("p", "wl-empty", "Sign in to see what the groups are tagging."));
+      return sec;
+    }
+    if (state.conversations === null) {
+      sec.appendChild(el("p", "wl-empty", "Loading…"));
+      return sec;
+    }
+    var tags = trendingTags();
+    if (!tags.length) {
+      sec.appendChild(el("p", "wl-empty", "No hashtags in the groups yet. Tag a post like #1bit or #modarchive and it can show up here."));
+      return sec;
+    }
+    tags.forEach(function (t) {
+      var row = el("button", "wl-trend");
+      row.type = "button";
+      row.appendChild(el("span", "wl-trend-tag", "#" + t.tag));
+      row.appendChild(el("span", "wl-trend-count",
+        t.count + (t.count === 1 ? " conversation" : " conversations")));
+      row.addEventListener("click", function () {
+        state.tag = t.tag;
+        state.filter = "discussions";
+        stopPlayback();
+        render();
+      });
+      sec.appendChild(row);
+    });
+    return sec;
   }
 
   /* ---------------- loading ---------------- */
@@ -862,7 +1541,8 @@
         var cal = data && data.user && data.user.contributionsCollection && data.user.contributionsCollection.contributionCalendar;
         state.calendar = cal ? { total: cal.totalContributions, weeks: cal.weeks || [] } : { total: 0, weeks: [] };
       }).catch(function () { state.calendar = { total: 0, weeks: [] }; }),
-      loadConversations()
+      loadConversations(),
+      loadFollowing().then(loadReleases)
     ]);
   }
 
@@ -884,17 +1564,134 @@
       var merged = [];
       lists.forEach(function (l) { merged = merged.concat(l); });
       merged.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
-      state.conversations = merged.slice(0, 10);
+      state.conversations = merged;
+    });
+  }
+
+  /* Who the viewer follows — for Discover exclusions and the
+     Releases fan-out. Reading the public following list needs no
+     extra permission; if it fails, Discover just suggests more. */
+  function loadFollowing() {
+    if (!AUTH.signedIn()) return Promise.resolve();
+    return rest("/user/following?per_page=100").then(function (list) {
+      state.following = (Array.isArray(list) ? list : []).map(function (u) { return u.login; });
+      state.followingSet = {};
+      state.following.forEach(function (login) {
+        state.followingSet[login.toLowerCase()] = true;
+      });
+    }).catch(function () {
+      state.following = [];
+      state.followingSet = {};
+    });
+  }
+
+  /* Releases: recent releases from developers the viewer follows
+     (own wall) or from the wall owner's own projects (their wall).
+     One aliased GraphQL query for a capped sample of people, cached
+     in sessionStorage for 10 minutes — the following list can be
+     long and the wall must stay light. */
+  var RELEASES_SAMPLE = 12;
+  var RELEASES_CACHE_MS = 10 * 60 * 1000;
+
+  function releasesQuery(logins) {
+    var parts = logins.map(function (login, i) {
+      return "u" + i + ": user(login: \"" + login + "\") { login " +
+        "repositories(first: 4, orderBy: { field: PUSHED_AT, direction: DESC }, ownerAffiliations: OWNER) { " +
+        "nodes { nameWithOwner releases(first: 2, orderBy: { field: CREATED_AT, direction: DESC }) { " +
+        "nodes { name tagName publishedAt url isDraft } } } } }";
+    });
+    return "query { " + parts.join("\n") + " }";
+  }
+
+  function loadReleases() {
+    if (!AUTH.signedIn()) return Promise.resolve();
+    var logins;
+    if (state.own) {
+      logins = (state.following || []).slice(0, RELEASES_SAMPLE);
+    } else {
+      logins = state.username ? [state.username] : [];
+    }
+    /* GitHub logins are letters, digits and hyphens — anything else
+       never goes into the query. */
+    logins = logins.filter(function (l) { return /^[A-Za-z0-9-]+$/.test(l); });
+    if (!logins.length) {
+      state.releases = [];
+      return Promise.resolve();
+    }
+    var cacheKey = "findsp-wall-releases-" + (state.own ? "me" : state.username);
+    try {
+      var cached = JSON.parse(window.sessionStorage.getItem(cacheKey) || "null");
+      if (cached && cached.at && Date.now() - cached.at < RELEASES_CACHE_MS &&
+          Array.isArray(cached.items)) {
+        state.releases = cached.items;
+        return Promise.resolve();
+      }
+    } catch (e) { /* cache unavailable: fetch fresh */ }
+    return AUTH.gql(releasesQuery(logins)).then(function (data) {
+      var items = [];
+      logins.forEach(function (login, i) {
+        var user = data && data["u" + i];
+        if (!user || !user.repositories) return;
+        (user.repositories.nodes || []).forEach(function (repo) {
+          if (!repo || !repo.releases) return;
+          (repo.releases.nodes || []).forEach(function (rel) {
+            if (!rel || rel.isDraft || !rel.publishedAt) return;
+            items.push({
+              repoFull: repo.nameWithOwner,
+              owner: user.login || login,
+              name: rel.name || "",
+              tag: rel.tagName || "",
+              at: rel.publishedAt,
+              url: rel.url
+            });
+          });
+        });
+      });
+      items.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+      state.releases = items.slice(0, 20);
+      try {
+        window.sessionStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), items: state.releases }));
+      } catch (e) { /* ignore */ }
+    }).catch(function () {
+      state.releases = [];
+      state.releasesFailed = true;
+    });
+  }
+
+  /* Featured FIN-DSP Project: /projects.json, day-based pick —
+     exactly featured.js's rule, so wall and sidebar agree. */
+  function loadFeatured() {
+    return fetch("/projects.json").then(function (resp) {
+      if (!resp.ok) throw new Error("projects");
+      return resp.json();
+    }).then(function (data) {
+      var arr = Array.isArray(data) ? data : (data.projects || data.items || []);
+      if (!arr.length) throw new Error("empty");
+      var days = Math.floor(Date.now() / 86400000);
+      var p = arr[days % arr.length];
+      if (!p || !(p.title || p.name) || !p.url) throw new Error("shape");
+      state.featured = p;
+    }).catch(function () {
+      state.featuredFailed = true;
     });
   }
 
   /* ---------------- render ---------------- */
+  var feedContainer = null;
+  function renderFeed() {
+    if (feedContainer) renderFeedInto(feedContainer);
+  }
+
   function render() {
     resolveUsername();
+    stopPlayback();
     app.textContent = "";
+    feedContainer = null;
 
     /* Signed out, no one to show. */
     if (!state.username) {
+      var featured = renderFeaturedCard();
+      if (featured) app.appendChild(featured);
       var prompt = el("section", "wl-card wl-prompt");
       var pad = el("div", "wl-card-pad");
       pad.appendChild(el("h2", "wl-wall-h", "My Wall"));
@@ -911,14 +1708,18 @@
 
     var grid = el("div", "wl-grid");
 
-    /* Left: who this is + their groups. */
+    /* Left: who this is, their groups, their work. */
     var left = el("div", "wl-col wl-left");
     left.appendChild(renderProfileCard());
     left.appendChild(renderGroupsCard());
+    left.appendChild(renderWorkCard());
     grid.appendChild(left);
 
-    /* Centre: the wall. */
+    /* Centre: featured project, the wall head with filter chips,
+       the composer, then the feed. */
     var center = el("main", "wl-col wl-center");
+    var featuredCard = renderFeaturedCard();
+    if (featuredCard) center.appendChild(featuredCard);
     var head = el("section", "wl-card");
     var headPad = el("div", "wl-card-pad");
     headPad.appendChild(el("h1", "wl-wall-h", state.own ? "My Wall" : "@" + state.username + "'s wall"));
@@ -927,20 +1728,33 @@
         ? "Everything from the developers you follow and the groups you're in — activity, releases and conversations, drawn like a social feed instead of a repository list."
         : "Their public activity, work and conversations on FIN-DSP — drawn from GitHub, like a social feed instead of a repository list."));
     head.appendChild(headPad);
-    var tabs = el("div", "wl-tabs");
-    [["all", "All"], ["activity", "Activity"], ["conversations", "Conversations"], ["work", "Work"]].forEach(function (pair) {
+    var chips = el("div", "wl-tabs wl-chips");
+    [["all", "All"], ["tracks", "Tracks"], ["releases", "Releases"],
+     ["discussions", "Discussions"], ["discover", "Discover"]].forEach(function (pair) {
       var t = el("button", "wl-tab" + (state.filter === pair[0] ? " active" : ""), pair[1]);
       t.type = "button";
       t.setAttribute("data-filter", pair[0]);
-      t.addEventListener("click", function () { state.filter = pair[0]; applyFilter(); });
-      tabs.appendChild(t);
+      t.setAttribute("aria-pressed", state.filter === pair[0] ? "true" : "false");
+      t.addEventListener("click", function () {
+        if (state.filter === pair[0]) return;
+        state.filter = pair[0];
+        if (pair[0] !== "discussions") state.tag = null;
+        stopPlayback(); /* leaving the view stops the track */
+        chips.querySelectorAll(".wl-tab").forEach(function (c) {
+          var on = c.getAttribute("data-filter") === state.filter;
+          c.classList.toggle("active", on);
+          c.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderFeed();
+      });
+      chips.appendChild(t);
     });
-    head.appendChild(tabs);
+    head.appendChild(chips);
     center.appendChild(head);
     if (state.own) center.appendChild(renderComposer());
-    center.appendChild(renderActivity());
-    center.appendChild(renderWork());
-    center.appendChild(renderConversations());
+    feedContainer = el("div", "wl-feed");
+    center.appendChild(feedContainer);
+    renderFeedInto(feedContainer);
     grid.appendChild(center);
 
     /* Right: the year in blocks + how it works. */
@@ -950,12 +1764,12 @@
     grid.appendChild(right);
 
     app.appendChild(grid);
-    applyFilter();
   }
 
   function boot() {
     resolveUsername();
     render();
+    loadFeatured().then(function () { render(); });
     if (!state.username) return;
     loadPublic().then(function () { render(); return loadSignedIn(); }).then(function () { render(); }).catch(function (err) {
       if (err && err.expired) { notice("Your sign-in expired. Sign in again and it will work."); }
@@ -963,14 +1777,28 @@
     });
   }
 
-  if (AUTH) AUTH.onAuthChange(function () {
+  /* wall.js re-runs after pjax swaps; the auth listener registers
+     once and always calls the current run's boot, so it never
+     renders into swapped-out DOM. */
+  window.__findspWallBoot = function () {
     state.profile = null;
     state.events = null;
     state.repos = null;
     state.calendar = null;
     state.conversations = null;
     state.rooms = {};
+    state.following = null;
+    state.followingSet = {};
+    state.releases = null;
+    state.releasesFailed = false;
+    state.followHint = false;
     boot();
-  });
+  };
+  if (AUTH && !window.__findspWallAuthHook) {
+    window.__findspWallAuthHook = true;
+    AUTH.onAuthChange(function () {
+      if (window.__findspWallBoot) window.__findspWallBoot();
+    });
+  }
   boot();
 })();

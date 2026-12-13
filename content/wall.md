@@ -30,6 +30,7 @@ type: "wall"
 .wl-bio { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 8px 0 0; }
 .wl-gh-link { display: inline-block; margin-top: 10px; font-family: "Share Tech Mono", monospace; font-size: 11px; border: 1px solid var(--border-soft); padding: 6px 10px; border-radius: 999px; color: var(--muted); text-decoration: none; }
 .wl-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-soft); text-align: center; }
+.wl-stats-4 { grid-template-columns: repeat(4, 1fr); }
 .wl-stats div { padding: 10px 2px; }
 .wl-stats b { display: block; font-size: 15px; color: var(--heading); }
 .wl-stats span { font-size: 10.5px; color: var(--muted); font-family: "Share Tech Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
@@ -40,6 +41,51 @@ type: "wall"
 .wl-group-row:hover { background: var(--blue-wash); text-decoration: none; }
 .wl-group-row small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 1px; }
 .wl-group-head { display: flex; align-items: center; gap: 8px; }
+.wl-group-badge { margin-left: auto; flex: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #d92d20; color: #ffffff; font-size: 11.5px; font-weight: 700; line-height: 20px; text-align: center; }
+/* featured project (top of the centre column) */
+.wl-featured-thumb { display: block; }
+.wl-featured-thumb img { display: block; width: 100%; height: auto; max-height: 220px; object-fit: cover; }
+.wl-featured-name { font-size: 19px; margin: 2px 0 2px; overflow-wrap: anywhere; }
+.wl-featured-desc { font-size: 14px; color: var(--text-2); line-height: 1.55; margin: 8px 0 0; }
+.wl-featured-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+/* feed posts */
+.wl-feed { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.wl-post { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
+.wl-post:first-of-type { border-top: 0; }
+.wl-post-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.wl-av { width: 28px; height: 28px; border-radius: 50%; display: block; flex: none; }
+.wl-post-who { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+.wl-post-author { font-weight: 700; font-size: 13.5px; }
+.wl-post-group { margin-left: auto; text-decoration: none; color: var(--text); font-weight: 700; font-size: 13px; }
+.wl-post-group:hover { text-decoration: none; }
+.wl-post-title { font-size: 15.5px; margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.wl-kind { font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--border-soft); border-radius: 999px; padding: 2px 8px; }
+/* track card: play button, filename, format — plays inline */
+.wl-track { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 12px; background: var(--blue-wash); border: 1px solid var(--border-soft); }
+.wl-track-play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface); color: var(--heading); font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.wl-track-play:hover { border-color: var(--line); }
+.wl-track-play.playing { background: var(--heading); color: var(--surface); border-color: var(--heading); }
+.wl-track-main { min-width: 0; }
+.wl-track-name { display: block; font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+.wl-track-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+/* discover + trending */
+.wl-person { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border-faint); }
+.wl-person:first-of-type { border-top: 0; }
+.wl-person-main { flex: 1; min-width: 0; }
+.wl-person-name { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+.wl-follow { flex: none; }
+.wl-follow.following { opacity: .65; }
+.wl-follow-hint { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
+.wl-trend { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box; background: transparent; border: 0; border-top: 1px solid var(--border-faint); padding: 10px 16px; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
+.wl-trend:first-of-type { border-top: 0; }
+.wl-trend:hover { background: var(--blue-wash); }
+.wl-trend-tag { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
+.wl-trend-count { font-size: 12px; color: var(--muted); white-space: nowrap; flex: none; }
+.wl-tag-banner { margin: 0; padding: 10px 16px; background: var(--blue-wash); border-top: 1px solid var(--border-faint); font-size: 13.5px; color: var(--text); }
+.wl-tag-clear { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--link); cursor: pointer; }
+.wl-tag-clear:hover { text-decoration: underline; }
+.wl-feed-note { padding: 10px 16px 14px; margin: 0; }
+.wl-attach-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 /* tabs */
 .wl-tabs { display: flex; gap: 6px; padding: 0 16px 14px; flex-wrap: wrap; }
 .wl-tab { border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
