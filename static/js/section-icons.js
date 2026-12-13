@@ -159,7 +159,12 @@
     "mpt-fr": "globe",
     "forum général (fr)": "globe",
     "openmpt (fr)": "globe",
-    "milkyplay": "play"
+    "milkyplay": "play",
+    "milky tracker dev": "code",
+    "general": "chat",
+    "modules": "grid",
+    "techniques and tricks": "spark",
+    "bugs": "bug"
   };
 
   /* Keyword fallbacks for a future section that is not in the table

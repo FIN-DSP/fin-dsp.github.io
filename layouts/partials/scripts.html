@@ -1,42 +1,47 @@
-<script src="/js/main.js" defer></script>
-<script src="/js/mod-engine.js" defer></script>
-<script src="/js/mod-pjax.js" defer></script>
-<script src="/js/hero.js" defer></script>
-<script src="/js/ctp-music.js" defer></script>
-<script src="/js/sites-rotator.js" defer></script>
-<script src="/js/featured.js" defer></script>
-<script src="/js/community-config.js" defer></script>
-<script src="/js/findsp-auth.js" defer></script>
-<script src="/js/findsp-bell.js" defer></script>
+{{/* Local scripts are versioned by content hash: GitHub Pages serves
+     them with a 10-minute cache and no fingerprint, so without ?v=
+     a returning browser pairs a fresh community-config.js with a
+     stale group-logos.js and new portals lose their square logo
+     (Furnace, Dec 13, 2026). Hash changes only when the file does. */}}
+<script src="/js/main.js?v={{ md5 (readFile "static/js/main.js") }}" defer></script>
+<script src="/js/mod-engine.js?v={{ md5 (readFile "static/js/mod-engine.js") }}" defer></script>
+<script src="/js/mod-pjax.js?v={{ md5 (readFile "static/js/mod-pjax.js") }}" defer></script>
+<script src="/js/hero.js?v={{ md5 (readFile "static/js/hero.js") }}" defer></script>
+<script src="/js/ctp-music.js?v={{ md5 (readFile "static/js/ctp-music.js") }}" defer></script>
+<script src="/js/sites-rotator.js?v={{ md5 (readFile "static/js/sites-rotator.js") }}" defer></script>
+<script src="/js/featured.js?v={{ md5 (readFile "static/js/featured.js") }}" defer></script>
+<script src="/js/community-config.js?v={{ md5 (readFile "static/js/community-config.js") }}" defer></script>
+<script src="/js/findsp-auth.js?v={{ md5 (readFile "static/js/findsp-auth.js") }}" defer></script>
+<script src="/js/findsp-bell.js?v={{ md5 (readFile "static/js/findsp-bell.js") }}" defer></script>
 {{ if or .IsHome (eq .RelPermalink "/discovery.html") }}
-<script src="/js/projects.js" defer></script>
+<script src="/js/projects.js?v={{ md5 (readFile "static/js/projects.js") }}" defer></script>
 {{ end }}
 {{ if .IsHome }}
-<script src="/js/home-projects.js" defer></script>
+<script src="/js/home-projects.js?v={{ md5 (readFile "static/js/home-projects.js") }}" defer></script>
 {{ end }}
 {{ if and (not .IsHome) (ne .RelPermalink "/legal.html") }}
-<script src="/js/findsp-radio.js" defer></script>
+<script src="/js/findsp-radio.js?v={{ md5 (readFile "static/js/findsp-radio.js") }}" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/active-projects.html" }}
-<script src="/js/active-projects.js" defer></script>
+<script src="/js/active-projects.js?v={{ md5 (readFile "static/js/active-projects.js") }}" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/freesound.html" }}
-<script src="/js/freesound.js" defer></script>
+<script src="/js/freesound.js?v={{ md5 (readFile "static/js/freesound.js") }}" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/mod-player.html" }}
-<script src="/js/mod-player.js" defer></script>
-<script src="/assets/js/jszip/jszip.min.js" defer></script>
-<script src="/js/winamp-skin.js" defer></script>
+<script src="/js/mod-player.js?v={{ md5 (readFile "static/js/mod-player.js") }}" defer></script>
+<script src="/assets/js/jszip/jszip.min.js?v={{ md5 (readFile "static/assets/js/jszip/jszip.min.js") }}" defer></script>
+<script src="/js/winamp-skin.js?v={{ md5 (readFile "static/js/winamp-skin.js") }}" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/music-search.html" }}
-<script src="/js/music-search.js" defer></script>
+<script src="/js/music-search.js?v={{ md5 (readFile "static/js/music-search.js") }}" defer></script>
 {{ end }}
 {{ if hasPrefix .RelPermalink "/community/" }}
-<script src="/js/group-logos.js" defer></script>
-<script src="/js/section-icons.js" defer></script>
-<script src="/js/community.js" defer></script>
+<script src="/js/group-logos.js?v={{ md5 (readFile "static/js/group-logos.js") }}" defer></script>
+<script src="/js/section-icons.js?v={{ md5 (readFile "static/js/section-icons.js") }}" defer></script>
+<script src="/js/community.js?v={{ md5 (readFile "static/js/community.js") }}" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/wall/" }}
-<script src="/js/group-logos.js" defer></script>
-<script src="/js/wall.js" defer></script>
+<script src="/js/group-logos.js?v={{ md5 (readFile "static/js/group-logos.js") }}" defer></script>
+<script src="/js/wall.js?v={{ md5 (readFile "static/js/wall.js") }}" defer></script>
 {{ end }}
