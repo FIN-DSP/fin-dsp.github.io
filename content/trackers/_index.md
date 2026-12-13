@@ -45,7 +45,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p class="trk-ver"><b>Versions:</b> 1.0 (2002) · 1.5 (2005) · 1.8 (2007) · 1.9 (2007) · 2.0 (2009) · 2.5 (2010) · 2.6 (2010, Lua scripting) · 2.7 (2011) · 2.8 (2012) · 3.0 (2013) · 3.1 (2016) · 3.2 (2019) · 3.3 (2021) · 3.4 (2022) · 3.5 (2025, current)</p>
 <p class="trk-ver"><b>Formats:</b> .xrns native; loads .mod .xm .it .s3m .mid; renders WAV/AIFF.</p>
 <p class="trk-ver"><b>DAW:</b> VST3 and AU hosting, ReWire, full MIDI in/out, Lua scripting. Redux — its sampler as a VST/AU plugin (1.0 in 2015, 1.4 in 2025) — brings Renoise phrases into any host.</p>
-<p class="trk-links"><a href="https://www.renoise.com/" target="_blank" rel="noopener">Official site</a><a href="/trackers/renoise/">Renoise portal →</a></p>
+<p class="trk-links"><a href="https://www.renoise.com/" target="_blank" rel="noopener">Official site</a><a href="/trackers/renoise/">Renoise summary</a><a href="/community/renoise/">Renoise portal →</a></p>
 </div>
 </details>
 <div class="trk-group">Tier 2 — the working classics</div>
@@ -56,7 +56,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p class="trk-ver"><b>Versions:</b> ModPlug Tracker 1.16 (2001) · OpenMPT 1.17 (2005) · 1.18 (2010) · 1.20 (2012) · 1.23 (2014, 64-bit) · 1.25 (2015) · 1.28 (2018) · 1.30 (2021) · 1.32 (2025, current)</p>
 <p class="trk-ver"><b>Formats:</b> .mod .xm .it .s3m .mptm; loads .669 .stm .ult .far .mdl .dmf .dbm .amf .med .mtm .okt and more.</p>
 <p class="trk-ver"><b>DAW:</b> VST plugin hosting, ASIO output, plugin bridge, MIDI.</p>
-<p class="trk-links"><a href="https://openmpt.org/" target="_blank" rel="noopener">Official site</a><a href="/trackers/openmpt/">OpenMPT portal →</a></p>
+<p class="trk-links"><a href="https://openmpt.org/" target="_blank" rel="noopener">Official site</a><a href="/trackers/openmpt/">OpenMPT summary</a><a href="/community/openmpt/">OpenMPT portal →</a></p>
 </div>
 </details>
 <details class="trk">
@@ -65,7 +65,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p>Open-source, multi-platform tracker compatible with FastTracker II modules — .xm and .mod with a built-in sample editor and synthesizer. The closest modern way to write XM files, and the most widely used classic-format tracker today.</p>
 <p class="trk-ver"><b>Versions:</b> 0.90.x (2005–2013) · 1.0.0 (2017) · 1.01 (2017) · 1.02 (2018) · 1.03 (2020) · 1.04 (2023) · 1.05 (2024) · 1.06 (2025, current)</p>
 <p class="trk-ver"><b>Formats:</b> .xm, .mod (reads and writes), .xi instruments.</p>
-<p class="trk-links"><a href="https://milkytracker.org/" target="_blank" rel="noopener">Official site</a><a href="/trackers/milkytracker/">MilkyTracker portal →</a></p>
+<p class="trk-links"><a href="https://milkytracker.org/" target="_blank" rel="noopener">Official site</a><a href="/trackers/milkytracker/">MilkyTracker summary</a><a href="/community/milkytracker/">MilkyTracker portal →</a></p>
 </div>
 </details>
 <details class="trk">

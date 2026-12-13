@@ -46,7 +46,10 @@
     listItems: [],
     listCursor: null,
     listHasMore: false,
-    listCat: null          /* { id, name, label } — category the list shows */
+    listCat: null,         /* { id, name, label } — category the list shows */
+    portalCounts: {},      /* groupId -> { bySection, total } */
+    portalPools: {},       /* groupId -> { latest: [...], top: [...] } */
+    portalLoading: {}      /* groupId -> in-flight count/pool fetches */
   };
   var deepLinked = false;  /* ?group= deep link handled once per load */
 
@@ -217,7 +220,7 @@
       if (orderField) args += ", orderBy: { field: " + orderField + ", direction: DESC }";
       var body = first === 1
         ? "totalCount"
-        : "nodes { number title createdAt updatedAt author { login avatarUrl } comments { totalCount } category { name } }";
+        : "nodes { number title bodyText createdAt updatedAt author { login avatarUrl } comments { totalCount } category { name } }";
       fields.push("  s" + i + ": discussions(" + args + ") { " + body + " }");
     });
     if (!fields.length) return null;
@@ -235,7 +238,7 @@
     "  repository(owner: $owner, name: $name) {",
     "    discussions(first: $first, after: $after, categoryId: $categoryId,",
     "      orderBy: { field: UPDATED_AT, direction: DESC }) {",
-    "      nodes { number title createdAt updatedAt",
+    "      nodes { number title bodyText createdAt updatedAt",
     "        author { login avatarUrl }",
     "        comments { totalCount } }",
     "      pageInfo { hasNextPage endCursor }",
@@ -366,10 +369,514 @@
      changes (for example, the token expiring mid-session). */
   function handleAuthLoss() {
     state.rooms = {};
+    state.portalCounts = {};
+    state.portalPools = {};
+    state.portalLoading = {};
     state.view = "groups";
     state.group = null;
     notice("Your sign-in expired. Sign in again and it will work.");
     renderAll();
+  }
+
+  /* ---------------- group portal ---------------- */
+  /* A clean group link (/community/<id>/) gets the portal UI below
+     the FIN-DSP masthead — hero, left navigation, right blocks —
+     rendered into the containers the template provides. The hub
+     (/community/, including ?group= deep links) keeps the light hub
+     chrome; the forum centre (welcome, pills, section cards, thread
+     rows, post cards, composer) is shared between the two. */
+  var portalHero = document.getElementById("portalHero");
+  var portalLeft = document.getElementById("portalLeft");
+  var portalRight = document.getElementById("portalRight");
+  function portalGroupFromPath() {
+    try {
+      var m = window.location.pathname.match(/^\/community\/([^\/]+)\/?$/);
+      if (!m) return null;
+      var id = decodeURIComponent(m[1]);
+      return (CFG.groups || []).filter(function (g) { return g.id === id; })[0] || null;
+    } catch (e) { return null; }
+  }
+  var portalGroup = portalHero ? portalGroupFromPath() : null;
+
+  function relTime(iso) {
+    var t = new Date(iso).getTime();
+    if (!t) return "";
+    var mins = Math.floor((Date.now() - t) / 60000);
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins + " min ago";
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + (hrs === 1 ? " hr ago" : " hrs ago");
+    var days = Math.floor(hrs / 24);
+    if (days < 30) return days + (days === 1 ? " day ago" : " days ago");
+    return fmtDate(iso);
+  }
+
+  function avatarEl(author) {
+    if (author && author.avatarUrl) {
+      var img = el("img", "pt-avatar");
+      img.src = author.avatarUrl;
+      img.alt = "";
+      img.loading = "lazy";
+      return img;
+    }
+    var login = (author && author.login) || "?";
+    return el("span", "pt-avatar", login.slice(0, 2).toUpperCase());
+  }
+
+  /* Section counts and Latest/Top pools, cached per group so the
+     left nav, the welcome chips, the right rail and the centre tabs
+     share one fetch each instead of asking GitHub four times. */
+  function fetchCounts(group) {
+    if (state.portalCounts[group.id]) return Promise.resolve(state.portalCounts[group.id]);
+    var loading = state.portalLoading[group.id] || (state.portalLoading[group.id] = {});
+    if (loading.counts) return loading.counts;
+    var sections = group.sections || [];
+    var q = aliasedQuery(group, sections, null, 1);
+    if (!q) return Promise.resolve(null); /* categories not known yet — do not cache zeros */
+    loading.counts = gql(q, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
+      var repo = data && data.repository;
+      var bySection = {}, total = 0;
+      sections.forEach(function (s, i) {
+        var node = repo && repo["s" + i];
+        if (node && typeof node.totalCount === "number") {
+          bySection[s.name] = node.totalCount;
+          total += node.totalCount;
+        }
+      });
+      state.portalCounts[group.id] = { bySection: bySection, total: total };
+      loading.counts = null;
+      return state.portalCounts[group.id];
+    }).catch(function () { loading.counts = null; return null; });
+    return loading.counts;
+  }
+
+  function fetchPool(group, tab) {
+    var pools = state.portalPools[group.id] || (state.portalPools[group.id] = {});
+    if (pools[tab]) return Promise.resolve(pools[tab]);
+    var loading = state.portalLoading[group.id] || (state.portalLoading[group.id] = {});
+    if (loading[tab]) return loading[tab];
+    var sections = group.sections || [];
+    var field = tab === "top" ? "COMMENTS" : "UPDATED_AT";
+    var q = aliasedQuery(group, sections, field, 5);
+    if (!q) return Promise.resolve([]);
+    loading[tab] = gql(q, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
+      var repo = data && data.repository;
+      var items = [];
+      if (repo) {
+        sections.forEach(function (s, i) {
+          var node = repo["s" + i];
+          (node && node.nodes || []).forEach(function (d) { items.push(d); });
+        });
+      }
+      if (tab === "top") {
+        items.sort(function (a, b) {
+          var ca = (a.comments && a.comments.totalCount) || 0;
+          var cb = (b.comments && b.comments.totalCount) || 0;
+          if (cb !== ca) return cb - ca;
+          return new Date(b.updatedAt) - new Date(a.updatedAt);
+        });
+      } else {
+        items.sort(function (a, b) { return new Date(b.updatedAt) - new Date(a.updatedAt); });
+      }
+      pools[tab] = items;
+      loading[tab] = null;
+      return items;
+    }).catch(function (err) { loading[tab] = null; throw err; });
+    return loading[tab];
+  }
+
+  /* Fill every count on the page from the one cached fetch: left nav,
+     section cards, welcome chip, About numbers. A failed count
+     leaves the spots blank — the sections still open. */
+  function fillCounts(group) {
+    return fetchCounts(group).then(function (c) {
+      if (!c) return;
+      (group.sections || []).forEach(function (s, i) {
+        var n = c.bySection[s.name];
+        if (typeof n !== "number") return;
+        var nav = document.getElementById("pt-sec-count-" + i);
+        if (nav) nav.textContent = n.toLocaleString("en-US");
+        var card = document.getElementById("comm-sec-count-" + i);
+        if (card) card.textContent = n.toLocaleString("en-US") + (n === 1 ? " conversation" : " conversations");
+      });
+      var tot = document.getElementById("pt-sec-count-total");
+      if (tot) tot.textContent = c.total.toLocaleString("en-US");
+      var chip = document.getElementById("pt-chip-convs");
+      if (chip) chip.textContent = c.total.toLocaleString("en-US");
+      var stat = document.getElementById("pt-stat-convs");
+      if (stat) stat.textContent = c.total.toLocaleString("en-US");
+    });
+  }
+
+  function fillTrendList(id, group, items, kind) {
+    var body = document.getElementById(id);
+    if (!body) return;
+    body.textContent = "";
+    if (!items.length) {
+      body.className = "pt-mod-b";
+      body.appendChild(el("p", "pt-signin-note",
+        kind === "top"
+          ? "Nothing trending yet — replies put conversations here."
+          : "No conversations yet — start the first one."));
+      return;
+    }
+    body.className = "pt-mod-b flush";
+    items.forEach(function (d) {
+      var row = el("button", "pt-trend");
+      row.type = "button";
+      row.appendChild(el("div", "pt-tt", d.title));
+      var meta = kind === "top"
+        ? (d.comments.totalCount + (d.comments.totalCount === 1 ? " reply" : " replies") +
+           " · " + sectionLabelFor(group, d.category && d.category.name))
+        : (sectionLabelFor(group, d.category && d.category.name) + " · " +
+           (d.author ? d.author.login : "Someone") + " · " + relTime(d.updatedAt));
+      row.appendChild(el("div", "pt-tm", meta));
+      row.addEventListener("click", function () { showThread(group, d.number, "sections"); });
+      body.appendChild(row);
+    });
+  }
+
+  function fillPortalData(group) {
+    fillCounts(group);
+    fetchPool(group, "latest").then(function (items) {
+      fillTrendList("ptLatestBody", group, items.slice(0, 5), "latest");
+    }).catch(function () { /* right rail stays quiet; centre reports errors */ });
+    fetchPool(group, "top").then(function (items) {
+      var withReplies = items.filter(function (d) {
+        return d.comments && d.comments.totalCount > 0;
+      });
+      fillTrendList("ptTrendBody", group, withReplies.slice(0, 5), "top");
+    }).catch(function () { /* as above */ });
+  }
+
+  function portalModule(title, count, altCls) {
+    var mod = el("section", "pt-mod");
+    var h = el("div", "pt-mod-h" + (altCls ? " " + altCls : ""));
+    h.appendChild(document.createTextNode(title));
+    if (count !== null && count !== undefined) {
+      h.appendChild(el("span", "pt-count", String(count)));
+    }
+    mod.appendChild(h);
+    return mod;
+  }
+
+  function renderPortalHero(group) {
+    portalHero.textContent = "";
+    var hero = el("section", "pt-hero");
+    var inner = el("div", "pt-hero-in");
+    inner.appendChild(el("div", "pt-kick", "FIN-DSP Tracker Portals"));
+    var h1 = el("h1");
+    var L = window.FIN_DSP_GROUP_LOGOS;
+    var url = L && L.url(group.id);
+    if (url) {
+      var tile = el("span", "pt-hero-logo");
+      var img = el("img");
+      img.src = url;
+      img.alt = group.name + " logo";
+      img.addEventListener("error", function () { tile.remove(); });
+      tile.appendChild(img);
+      h1.appendChild(tile);
+    }
+    h1.appendChild(document.createTextNode("The " + group.name + " Portal"));
+    inner.appendChild(h1);
+    if (group.tagline) inner.appendChild(el("p", null, group.tagline));
+    hero.appendChild(inner);
+    portalHero.appendChild(hero);
+    var crumbs = el("nav", "pt-crumbs");
+    crumbs.setAttribute("aria-label", "Breadcrumb");
+    crumbs.appendChild(link("/", "FIN-DSP"));
+    crumbs.appendChild(el("span", "pt-sep", "›"));
+    crumbs.appendChild(link("/community/", "Community"));
+    crumbs.appendChild(el("span", "pt-sep", "›"));
+    crumbs.appendChild(el("b", null, group.name));
+    portalHero.appendChild(crumbs);
+  }
+
+  function renderPortalLeft(group) {
+    portalLeft.textContent = "";
+    /* Tracker Portals: every app, square logo then name, this app
+       highlighted. Real links to each group's own page. */
+    var portals = portalModule("Tracker Portals", (CFG.groups || []).length, "pt-alt2");
+    var pBody = el("div", "pt-mod-b flush");
+    (CFG.groups || []).forEach(function (g) {
+      var row = link("/community/" + g.id + "/", null);
+      row.className = "pt-portal-row" + (g.id === group.id ? " active" : "");
+      var chip = groupLogoChip(g.id, g.name);
+      if (chip) row.appendChild(chip);
+      var txt = el("span");
+      txt.appendChild(el("span", "pt-pname", g.name));
+      var sub = (g.tagline || "").split("·")[0].trim();
+      if (sub) {
+        txt.appendChild(el("br"));
+        txt.appendChild(el("span", "pt-psub", sub));
+      }
+      row.appendChild(txt);
+      if (signedIn() && groupIsOpen(g)) {
+        row.appendChild(el("span", "pt-tag live", "Live"));
+      }
+      pBody.appendChild(row);
+    });
+    portals.appendChild(pBody);
+    portalLeft.appendChild(portals);
+
+    /* This app's sections, concept icon then name, counts on the
+       right. Clicking opens the section in the centre. */
+    var secs = group.sections || [];
+    if (secs.length) {
+      var mod = portalModule(group.name + " Sections", secs.length);
+      var body = el("div", "pt-mod-b flush");
+      var ul = el("ul", "pt-navlist");
+      var allLi = el("li");
+      allLi.setAttribute("data-pt-nav", "all");
+      var allBtn = el("button", null);
+      allBtn.type = "button";
+      allBtn.appendChild(el("span", "pt-dot"));
+      allBtn.appendChild(document.createTextNode("All conversations"));
+      var allN = el("span", "pt-n", "");
+      allN.id = "pt-sec-count-total";
+      allBtn.appendChild(allN);
+      allBtn.addEventListener("click", function () {
+        if (signedIn()) renderSections("categories");
+      });
+      allLi.appendChild(allBtn);
+      ul.appendChild(allLi);
+      secs.forEach(function (s, i) {
+        var li = el("li");
+        li.setAttribute("data-pt-nav", s.name);
+        var b = el("button", null);
+        b.type = "button";
+        var icons = window.FIN_DSP_SECTION_ICONS;
+        if (icons) b.appendChild(icons.chip(s));
+        else b.appendChild(el("span", "pt-dot"));
+        b.appendChild(document.createTextNode(s.label || s.name));
+        var n = el("span", "pt-n", "");
+        n.id = "pt-sec-count-" + i;
+        b.appendChild(n);
+        b.addEventListener("click", function () {
+          if (signedIn()) showSection(group, s);
+        });
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      body.appendChild(ul);
+      mod.appendChild(body);
+      portalLeft.appendChild(mod);
+    }
+
+    var how = portalModule("How This Portal Works", null, "pt-alt");
+    var howBody = el("div", "pt-mod-b");
+    var steps = el("ol", "pt-steps");
+    [
+      "Every post lives in GitHub Discussions — GitHub is the engine and the database.",
+      "This page is just a friendlier face on it. Nothing to install, no second account.",
+      "Sign in with GitHub — no new account, no new password, and your posts carry your name.",
+      "The same face fits every tracker — each app has its own portal, kept separate."
+    ].forEach(function (t) {
+      var li = el("li");
+      li.appendChild(el("span", null, t));
+      steps.appendChild(li);
+    });
+    howBody.appendChild(steps);
+    how.appendChild(howBody);
+    portalLeft.appendChild(how);
+  }
+
+  function renderPortalRight(group) {
+    /* About module is server-rendered with the page text; name it for
+       this app and add the real numbers + portal link once. */
+    var head = document.getElementById("portalAboutHead");
+    if (head) head.textContent = "About " + group.name;
+    var aboutBody = document.getElementById("portalAboutBody");
+    if (aboutBody && !aboutBody.getAttribute("data-pt-done")) {
+      aboutBody.setAttribute("data-pt-done", "1");
+      var stats = el("div", "pt-statgrid pt-about-stats");
+      var s1 = el("div", "pt-stat");
+      var convs = el("b", null, "–");
+      convs.id = "pt-stat-convs";
+      s1.appendChild(convs);
+      s1.appendChild(el("span", null, "Conversations"));
+      stats.appendChild(s1);
+      var s2 = el("div", "pt-stat");
+      s2.appendChild(el("b", null, String((group.sections || []).length)));
+      s2.appendChild(el("span", null, "Sections"));
+      stats.appendChild(s2);
+      aboutBody.appendChild(stats);
+      if (group.portal) {
+        var p = el("p", "pt-about-link");
+        var a = link(group.portal, "Open the " + group.name + " portal");
+        a.className = "btn";
+        p.appendChild(a);
+        aboutBody.appendChild(p);
+      }
+    }
+
+    portalRight.textContent = "";
+    var latest = portalModule("Latest Activity", null, "pt-alt");
+    var latestBody = el("div", "pt-mod-b");
+    latestBody.id = "ptLatestBody";
+    latestBody.appendChild(el("p", "pt-signin-note",
+      signedIn() ? "Loading…" : "Sign in to see what's happening here."));
+    latest.appendChild(latestBody);
+    portalRight.appendChild(latest);
+
+    var trend = portalModule("Trending in " + group.name, null, "pt-alt2");
+    var trendBody = el("div", "pt-mod-b");
+    trendBody.id = "ptTrendBody";
+    trendBody.appendChild(el("p", "pt-signin-note",
+      signedIn() ? "Loading…" : "Sign in to see what's trending."));
+    trend.appendChild(trendBody);
+    portalRight.appendChild(trend);
+
+    var more = portalModule("More on FIN-DSP", null);
+    var moreBody = el("div", "pt-mod-b flush");
+    var ul = el("ul", "pt-navlist");
+    [
+      ["/community/", "Community hub"],
+      ["/wall/", "My Wall"],
+      ["/trackers/", "Trackers"],
+      ["/mod-player.html", "Mod Player"],
+      ["/discovery.html", "GitHub Discovery"]
+    ].forEach(function (pair) {
+      var li = el("li");
+      var a = link(pair[0], null);
+      a.appendChild(el("span", "pt-dot"));
+      a.appendChild(document.createTextNode(pair[1]));
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    moreBody.appendChild(ul);
+    more.appendChild(moreBody);
+    portalRight.appendChild(more);
+  }
+
+  function updatePortalNav() {
+    if (!portalGroup || !portalLeft) return;
+    var active = null;
+    if (state.view === "sections") active = "all";
+    else if (state.section) active = state.section.name;
+    else if (state.view === "thread" && state.thread && state.thread.category) {
+      var secs = portalGroup.sections || [];
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].name === state.thread.category.name) { active = secs[i].name; break; }
+      }
+    }
+    var lis = portalLeft.querySelectorAll("[data-pt-nav]");
+    Array.prototype.forEach.call(lis, function (li) {
+      li.classList.toggle("on", li.getAttribute("data-pt-nav") === active);
+    });
+  }
+
+  /* The portal frame: hero, left navigation, right blocks. Rendered
+     from config alone so it is up before GitHub answers; counts and
+     activity fill in after the bootstrap (withData). */
+  function renderPortalFrame(group, withData) {
+    if (!portalGroup) return;
+    renderPortalHero(group);
+    renderPortalLeft(group);
+    renderPortalRight(group);
+    updatePortalNav();
+    if (withData && signedIn()) fillPortalData(group);
+  }
+
+  /* Signed out on a group page: the portal frame with a welcome and
+     a sign-in prompt in the centre — the group and the way in, no
+     conversations (reading needs a sign-in). */
+  function renderPortalSignedOut(group) {
+    clear();
+    state.view = "sections";
+    state.forumTab = "categories";
+    state.group = group;
+    state.section = null;
+    viewBox.appendChild(welcomeCard(group));
+    var card = el("section", "pt-welcome");
+    var txt = el("div");
+    txt.appendChild(el("h2", null, "Sign in to join in"));
+    txt.appendChild(el("p", null,
+      "Sign in to read what's happening in " + group.name + " and join in. " +
+      "Signing in connects your GitHub account — FIN-DSP never sees your password, GitHub handles the sign-in."));
+    card.appendChild(txt);
+    var actions = el("div", "pt-actions");
+    var btn = el("button", "btn btn-primary", "Sign in with GitHub");
+    btn.type = "button";
+    btn.setAttribute("data-action", "login");
+    btn.addEventListener("click", function () { AUTH.startLogin(); });
+    actions.appendChild(btn);
+    card.appendChild(actions);
+    viewBox.appendChild(card);
+    updatePortalNav();
+  }
+
+  /* Centre welcome card, from the preview: headline, one line, the
+     new-conversation button, and honest chips (real counts only). */
+  function welcomeCard(group) {
+    var card = el("section", "pt-welcome");
+    var txt = el("div");
+    txt.appendChild(el("h2", null, "Talk " + group.name + " like it's a forum, not a repo."));
+    txt.appendChild(el("p", null,
+      "Pick a section, or jump straight into a conversation. You read and post right here on FIN-DSP."));
+    card.appendChild(txt);
+    var actions = el("div", "pt-actions");
+    var btn = el("button", "btn btn-primary", "+ New conversation");
+    btn.type = "button";
+    btn.addEventListener("click", function () {
+      if (signedIn()) showNew(group, state.section);
+      else AUTH.startLogin();
+    });
+    actions.appendChild(btn);
+    card.appendChild(actions);
+    var chips = el("div", "pt-chips");
+    var c1 = el("span", "pt-chip");
+    var b1 = el("b", null, "–");
+    b1.id = "pt-chip-convs";
+    c1.appendChild(b1);
+    c1.appendChild(document.createTextNode(" conversations"));
+    chips.appendChild(c1);
+    var c2 = el("span", "pt-chip");
+    c2.appendChild(el("b", null, String((group.sections || []).length)));
+    c2.appendChild(document.createTextNode(" sections"));
+    chips.appendChild(c2);
+    var c3 = el("span", "pt-chip");
+    c3.appendChild(document.createTextNode("Engine: "));
+    c3.appendChild(el("b", null, "GitHub Discussions"));
+    chips.appendChild(c3);
+    card.appendChild(chips);
+    return card;
+  }
+
+  /* One conversation row, preview treatment: avatar, title, excerpt,
+     meta with the section chip, replies count on the right. */
+  function threadRow(group, item, back, showCat) {
+    var row = el("button", "pt-thread");
+    row.type = "button";
+    row.appendChild(avatarEl(item.author));
+    var body = el("span", "pt-tbody");
+    body.appendChild(el("h3", null, item.title));
+    var excerpt = (item.bodyText || "").replace(/\s+/g, " ").trim();
+    if (excerpt) body.appendChild(el("span", "pt-excerpt", excerpt.slice(0, 180)));
+    var meta = el("span", "pt-meta");
+    if (showCat) {
+      meta.appendChild(el("span", "pt-cat",
+        sectionLabelFor(group, item.category && item.category.name)));
+    }
+    meta.appendChild(el("span", null,
+      (item.author ? item.author.login : "Someone") + " · " + relTime(item.createdAt)));
+    body.appendChild(meta);
+    row.appendChild(body);
+    var replies = item.comments ? item.comments.totalCount : 0;
+    var nums = el("span", "pt-nums");
+    nums.appendChild(el("b", null, String(replies)));
+    nums.appendChild(el("span", null, replies === 1 ? "reply" : "replies"));
+    nums.appendChild(el("span", "pt-last", relTime(item.updatedAt)));
+    row.appendChild(nums);
+    row.addEventListener("click", function () { showThread(group, item.number, back); });
+    return row;
+  }
+
+  function backPill(text, onClick) {
+    var b = el("button", "btn pt-back", text);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
   }
 
   /* ---------------- views ---------------- */
@@ -378,6 +885,7 @@
      on every page. There is one sign-in flow, not two. */
   function renderAuth() {
     authBox.textContent = "";
+    if (portalGroup) { renderPortalAuth(); return; }
     if (signedIn()) {
       var me = el("div", "comm-me");
       var u = currentUser();
@@ -402,6 +910,51 @@
     btn.addEventListener("click", function () { AUTH.startLogin(); });
     intro.appendChild(btn);
     authBox.appendChild(intro);
+  }
+
+  /* Portal sign-in module (right rail, preview position). The one
+     sign-in flow still lives in the header; this is its portal face. */
+  function renderPortalAuth() {
+    var mod = portalModule(signedIn() ? "Signed In" : "Sign In — No Password", null, "pt-alt");
+    var body = el("div", "pt-mod-b");
+    if (signedIn()) {
+      var u = currentUser();
+      var who = el("div", "pt-who");
+      who.appendChild(avatarEl(u));
+      var txt = el("div");
+      txt.appendChild(el("b", null, u ? u.login : ""));
+      txt.appendChild(el("span", null, "Signed in with GitHub"));
+      who.appendChild(txt);
+      body.appendChild(who);
+      body.appendChild(el("p", "pt-signin-note",
+        "You can post and reply across every FIN-DSP portal with this one sign-in."));
+      var wall = link("/wall/", "My Wall");
+      wall.className = "btn";
+      body.appendChild(wall);
+    } else {
+      body.appendChild(el("p", "pt-signin-note",
+        "One GitHub account works here and on every FIN-DSP portal. No new account, no new password."));
+      var steps = el("ol", "pt-steps");
+      [
+        "Tap the button and GitHub asks you to confirm it's you.",
+        "GitHub sends you straight back here, signed in.",
+        "Your posts carry your GitHub name — nothing else to set up."
+      ].forEach(function (t) {
+        var li = el("li");
+        li.appendChild(el("span", null, t));
+        steps.appendChild(li);
+      });
+      body.appendChild(steps);
+      var btn = el("button", "btn btn-primary", "Sign in with GitHub");
+      btn.type = "button";
+      btn.setAttribute("data-action", "login");
+      btn.style.width = "100%";
+      btn.style.marginTop = "10px";
+      btn.addEventListener("click", function () { AUTH.startLogin(); });
+      body.appendChild(btn);
+    }
+    mod.appendChild(body);
+    authBox.appendChild(mod);
   }
 
   function groupStatus(group) {
@@ -467,10 +1020,14 @@
   }
 
   function forumTabs() {
-    var row = el("div", "comm-tabs");
+    var row = el("div", "pt-toolbar");
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "Forum views");
     [["categories", "Categories"], ["latest", "Latest"], ["top", "Top"]].forEach(function (pair) {
-      var t = el("button", "comm-tab" + (state.forumTab === pair[0] ? " active" : ""), pair[1]);
+      var on = state.forumTab === pair[0];
+      var t = el("button", "pt-pill comm-tab" + (on ? " on active" : ""), pair[1]);
       t.type = "button";
+      t.setAttribute("aria-pressed", on ? "true" : "false");
       t.addEventListener("click", function () { renderSections(pair[0]); });
       row.appendChild(t);
     });
@@ -483,32 +1040,42 @@
     state.view = "sections";
     state.forumTab = tab || "categories";
     state.section = null;
-    var back = el("p", null);
-    var backLink = link("/community/", "← All groups");
-    back.appendChild(backLink);
-    viewBox.appendChild(back);
-    viewBox.appendChild(el("h2", "comm-h", group.name + " forum"));
-    if (group.tagline) viewBox.appendChild(el("p", "comm-lede", group.tagline));
-    viewBox.appendChild(forumTabs());
-    if (state.forumTab === "categories") {
-      renderSectionRows(group);
-    } else {
-      renderMerged(group, state.forumTab);
+    if (!portalGroup) {
+      var back = el("p", null);
+      back.appendChild(link("/community/", "← All groups"));
+      viewBox.appendChild(back);
+      viewBox.appendChild(el("h2", "comm-h", group.name + " forum"));
+      if (group.tagline) viewBox.appendChild(el("p", "comm-lede", group.tagline));
     }
+    viewBox.appendChild(welcomeCard(group));
+    viewBox.appendChild(forumTabs());
+    var body = el("div", "pt-forum-body");
+    viewBox.appendChild(body);
+    if (state.forumTab === "categories") {
+      renderSectionRows(group, body);
+    } else {
+      renderMerged(group, state.forumTab, body);
+    }
+    updatePortalNav();
+    if (portalGroup) fillPortalData(group);
+    else fillCounts(group);
   }
 
-  function renderSectionRows(group) {
+  function renderSectionRows(group, container) {
     var sections = group.sections || [];
     if (!sections.length) {
-      viewBox.appendChild(el("p", null, "No sections yet — check back soon."));
+      container.appendChild(el("p", null, "No sections yet — check back soon."));
       return;
     }
+    var list = el("div", "pt-section-list");
     sections.forEach(function (s, i) {
       var cat = categoryByName(group, s.name);
       var card = el("section", "comm-section");
-      card.appendChild(sectionHead(group, s,
-        el("h3", "comm-section-name", s.label || s.name), "comm-section-head"));
+      var head = sectionHead(group, s,
+        el("h3", "comm-section-name", s.label || s.name), "comm-section-head");
+      card.appendChild(head);
       if (s.desc) card.appendChild(el("p", "comm-section-desc", s.desc));
+      var foot = el("div", "pt-section-foot");
       var meta = el("p", "comm-section-meta");
       if (!cat) {
         meta.appendChild(el("span", null, "Not open yet."));
@@ -517,100 +1084,46 @@
         count.id = "comm-sec-count-" + i;
         meta.appendChild(count);
       }
-      card.appendChild(meta);
+      foot.appendChild(meta);
       if (cat) {
         var open = el("button", "btn", "Open");
         open.type = "button";
         open.addEventListener("click", function () { showSection(group, s); });
-        card.appendChild(open);
-      }
-      viewBox.appendChild(card);
-    });
-    loadSectionCounts(group, sections);
-  }
-
-  /* One aliased query fills in every section's conversation count. A
-     failed count leaves the row without a number — the section still
-     opens. */
-  function loadSectionCounts(group, sections) {
-    var q = aliasedQuery(group, sections, null, 1);
-    if (!q) return;
-    gql(q, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
-      var repo = data && data.repository;
-      if (!repo) return;
-      sections.forEach(function (s, i) {
-        var span = document.getElementById("comm-sec-count-" + i);
-        var node = repo["s" + i];
-        if (span && node && typeof node.totalCount === "number") {
-          span.textContent = node.totalCount + (node.totalCount === 1 ? " conversation" : " conversations");
-        } else if (span) {
-          span.textContent = "";
+        foot.appendChild(open);
+        var nameEl = head.querySelector(".comm-section-name");
+        if (nameEl) {
+          nameEl.style.cursor = "pointer";
+          nameEl.addEventListener("click", function () { showSection(group, s); });
         }
-      });
-    }).catch(function () { /* counts stay blank; sections still work */ });
+      }
+      card.appendChild(foot);
+      list.appendChild(card);
+    });
+    container.appendChild(list);
   }
 
-  /* Latest and Top: one aliased query pulls the newest / most-replied
-     conversations from every section, then merges and sorts them in
-     the browser — the same shape as forum.renoise.com's views. */
-  function renderMerged(group, tab) {
-    var sections = group.sections || [];
-    var field = tab === "top" ? "COMMENTS" : "UPDATED_AT";
-    viewBox.appendChild(el("p", null, "Loading…"));
-    var q = aliasedQuery(group, sections, field, 5);
-    if (!q) {
-      viewBox.appendChild(el("p", null, "Nothing here yet."));
-      return;
-    }
-    gql(q, { owner: CFG.org, name: group.discussionsRepo }).then(function (data) {
-      var repo = data && data.repository;
-      var items = [];
-      if (repo) {
-        sections.forEach(function (s, i) {
-          var node = repo["s" + i];
-          (node && node.nodes || []).forEach(function (d) { items.push(d); });
-        });
-      }
-      if (tab === "top") {
-        items.sort(function (a, b) {
-          var ca = (a.comments && a.comments.totalCount) || 0;
-          var cb = (b.comments && b.comments.totalCount) || 0;
-          if (cb !== ca) return cb - ca;
-          return new Date(b.updatedAt) - new Date(a.updatedAt);
-        });
-      } else {
-        items.sort(function (a, b) { return new Date(b.updatedAt) - new Date(a.updatedAt); });
-      }
-      items = items.slice(0, 20);
-      clear();
-      var back = el("p", null);
-      var backLink = link("/community/", "← All groups");
-      back.appendChild(backLink);
-      viewBox.appendChild(back);
-      viewBox.appendChild(el("h2", "comm-h", group.name + " forum"));
-      if (group.tagline) viewBox.appendChild(el("p", "comm-lede", group.tagline));
-      viewBox.appendChild(forumTabs());
+  /* Latest and Top: the newest / most-replied conversations from
+     every section, merged and sorted in the browser — the same
+     shape as forum.renoise.com's views. The pool is cached and
+     shared with the right rail. */
+  function renderMerged(group, tab, container) {
+    container.appendChild(el("p", null, "Loading…"));
+    fetchPool(group, tab).then(function (pool) {
+      var items = pool.slice(0, 20);
+      container.textContent = "";
+      var list = el("section", "pt-threadlist");
+      list.setAttribute("aria-label", "Conversations");
       if (!items.length) {
-        viewBox.appendChild(el("p", null, "No conversations yet — start the first one."));
-        return;
+        list.appendChild(el("div", "pt-empty", "No conversations yet — start the first one."));
+      } else {
+        items.forEach(function (item) {
+          list.appendChild(threadRow(group, item, "sections", true));
+        });
       }
-      var list = el("ul", "comm-list");
-      items.forEach(function (item) {
-        var li = el("li", "comm-item");
-        var a = link("#", item.title);
-        a.addEventListener("click", function (ev) { ev.preventDefault(); showThread(group, item.number, "sections"); });
-        li.appendChild(a);
-        var meta = el("p", "comm-meta",
-          sectionLabelFor(group, item.category && item.category.name) + " · " +
-          (item.author ? item.author.login : "Someone") + " · " + fmtDate(item.createdAt) +
-          " · " + (item.comments ? item.comments.totalCount : 0) + " " +
-          ((item.comments && item.comments.totalCount === 1) ? "reply" : "replies"));
-        li.appendChild(meta);
-        list.appendChild(li);
-      });
-      viewBox.appendChild(list);
+      container.appendChild(list);
     }).catch(function (err) {
       if (err && err.expired) { handleAuthLoss(); return; }
+      container.textContent = "";
       notice(err.message || "The conversations did not load. Try again.");
     });
   }
@@ -639,20 +1152,28 @@
     renderList(true);
   }
 
+  function listHeader(group) {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(backPill(
+      state.section ? "← " + group.name + " forum" : "← All groups",
+      function () {
+        if (state.section) renderSections(state.forumTab);
+        else if (portalGroup && group.sections && group.sections.length) renderSections("categories");
+        else renderGroups();
+      }));
+    frag.appendChild(listHead(group));
+    if (state.section && state.section.desc) {
+      frag.appendChild(el("p", "comm-lede", state.section.desc));
+    }
+    return frag;
+  }
+
   function renderList(loading) {
     clear();
     var group = state.group;
-    var back = el("p", null);
-    var backLink = link("#", state.section ? "← " + group.name + " forum" : "← All groups");
-    backLink.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      if (state.section) renderSections(state.forumTab);
-      else renderGroups();
-    });
-    back.appendChild(backLink);
-    viewBox.appendChild(back);
-    viewBox.appendChild(listHead(group));
+    viewBox.appendChild(listHeader(group));
     if (loading) viewBox.appendChild(el("p", null, "Loading…"));
+    updatePortalNav();
     var cat = state.listCat;
     if (!cat) {
       viewBox.appendChild(el("p", null, "This space isn't open yet. Check back soon."));
@@ -677,37 +1198,22 @@
   function drawList() {
     clear();
     var group = state.group;
-    var back = el("p", null);
-    var backLink = link("#", state.section ? "← " + group.name + " forum" : "← All groups");
-    backLink.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      if (state.section) renderSections(state.forumTab);
-      else renderGroups();
-    });
-    back.appendChild(backLink);
-    viewBox.appendChild(back);
-    viewBox.appendChild(listHead(group));
-    var start = el("button", "btn btn-primary", "Start a conversation");
+    viewBox.appendChild(listHeader(group));
+    var toolbar = el("div", "pt-toolbar");
+    var start = el("button", "btn btn-primary", "+ Start a conversation");
     start.type = "button";
     start.addEventListener("click", function () { showNew(group, state.section); });
-    viewBox.appendChild(start);
+    toolbar.appendChild(start);
+    viewBox.appendChild(toolbar);
+    var list = el("section", "pt-threadlist");
+    list.setAttribute("aria-label", "Conversations");
     if (!state.listItems.length) {
-      viewBox.appendChild(el("p", null, "No conversations yet — start the first one."));
-      return;
+      list.appendChild(el("div", "pt-empty", "No conversations yet — start the first one."));
+    } else {
+      state.listItems.forEach(function (item) {
+        list.appendChild(threadRow(group, item, "list", false));
+      });
     }
-    var list = el("ul", "comm-list");
-    state.listItems.forEach(function (item) {
-      var li = el("li", "comm-item");
-      var a = link("#", item.title);
-      a.addEventListener("click", function (ev) { ev.preventDefault(); showThread(group, item.number, "list"); });
-      li.appendChild(a);
-      var meta = el("p", "comm-meta",
-        (item.author ? item.author.login : "Someone") + " · " + fmtDate(item.createdAt) +
-        " · " + (item.comments ? item.comments.totalCount : 0) + " " +
-        ((item.comments && item.comments.totalCount === 1) ? "reply" : "replies"));
-      li.appendChild(meta);
-      list.appendChild(li);
-    });
     viewBox.appendChild(list);
     if (state.listHasMore) {
       var more = el("button", "btn", "Show more");
@@ -715,6 +1221,7 @@
       more.addEventListener("click", function () { renderList(false); });
       viewBox.appendChild(more);
     }
+    updatePortalNav();
   }
 
   function showThread(group, number, back) {
@@ -743,22 +1250,35 @@
       });
   }
 
+  function postCard(author, createdAt, bodyHTML, badge, isReply) {
+    var card = el("article", "pt-post" + (isReply ? " pt-reply-post" : ""));
+    var h = el("div", "pt-post-h");
+    h.appendChild(avatarEl(author));
+    h.appendChild(el("b", null, author ? author.login : "Someone"));
+    var when = el("span", "pt-when", relTime(createdAt));
+    when.title = fmtDate(createdAt);
+    h.appendChild(when);
+    if (badge) h.appendChild(el("span", "pt-badge", badge));
+    card.appendChild(h);
+    var b = el("div", "comm-body");
+    b.innerHTML = bodyHTML || "";
+    card.appendChild(b);
+    return card;
+  }
+
   function drawThread() {
     clear();
     var group = state.group;
     var t = state.thread;
-    var back = el("p", null);
-    var backLink = link("#", state.threadBack === "sections"
-      ? "← " + group.name + " forum"
-      : "← All conversations in " + (state.section ? state.section.label || state.section.name : group.name));
-    backLink.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      if (state.threadBack === "sections") { renderSections(state.forumTab); return; }
-      state.view = "list";
-      renderList(false);
-    });
-    back.appendChild(backLink);
-    viewBox.appendChild(back);
+    viewBox.appendChild(backPill(
+      state.threadBack === "sections"
+        ? "← " + group.name + " forum"
+        : "← All conversations in " + (state.section ? state.section.label || state.section.name : group.name),
+      function () {
+        if (state.threadBack === "sections") { renderSections(state.forumTab); return; }
+        state.view = "list";
+        renderList(false);
+      }));
     /* Just posted: say so plainly, on the post itself, with links
        onwards — the post must visibly land somewhere, not vanish.
        "View your post" is the post's own on-site address (good for
@@ -767,7 +1287,7 @@
     if (state.justPosted) {
       state.justPosted = false;
       var secLabel = sectionLabelFor(group, t.category && t.category.name);
-      var banner = el("div", "comm-group");
+      var banner = el("div", "pt-banner");
       banner.appendChild(el("p", null,
         "Your conversation is live in " + secLabel + " — here it is."));
       var viewLink = link("/community/" + group.id + "/?discussion=" + t.number,
@@ -799,30 +1319,28 @@
       }
       viewBox.appendChild(banner);
     }
-    viewBox.appendChild(el("h2", "comm-h", t.title));
-    viewBox.appendChild(el("p", "comm-meta",
-      "Started by " + (t.author ? t.author.login : "Someone") + " · " + fmtDate(t.createdAt)));
-    var body = el("div", "comm-body");
-    body.innerHTML = t.bodyHTML || "";
-    viewBox.appendChild(body);
     var comments = (t.comments && t.comments.nodes) || [];
-    viewBox.appendChild(el("h3", "comm-h", "Replies (" + comments.length + ")"));
-    if (!comments.length) viewBox.appendChild(el("p", null, "No replies yet — yours could be the first."));
+    viewBox.appendChild(el("h2", "pt-tv-title", t.title));
+    viewBox.appendChild(el("p", "comm-meta",
+      "Started by " + (t.author ? t.author.login : "Someone") + " · " + fmtDate(t.createdAt) +
+      " · " + comments.length + (comments.length === 1 ? " reply" : " replies")));
+    viewBox.appendChild(postCard(t.author, t.createdAt, t.bodyHTML,
+      sectionLabelFor(group, t.category && t.category.name), false));
+    if (!comments.length) {
+      viewBox.appendChild(el("p", "comm-note", "No replies yet — yours could be the first."));
+    }
     comments.forEach(function (c) {
-      var item = el("article", "comm-reply");
-      item.appendChild(el("p", "comm-meta",
-        (c.author ? c.author.login : "Someone") + " · " + fmtDate(c.createdAt)));
-      var b = el("div", "comm-body");
-      b.innerHTML = c.bodyHTML || "";
-      item.appendChild(b);
-      viewBox.appendChild(item);
+      viewBox.appendChild(postCard(c.author, c.createdAt, c.bodyHTML, null, true));
     });
     if (t.comments && t.comments.pageInfo && t.comments.pageInfo.hasNextPage) {
       viewBox.appendChild(el("p", "comm-note", "Showing the first 50 replies."));
     }
+    var card = el("section", "pt-composer");
+    card.appendChild(el("h4", null, "Write a reply"));
     var form = el("div", "comm-replybox");
     var label = el("label", null, "Write a reply");
     label.setAttribute("for", "commReplyText");
+    label.style.display = "none";
     form.appendChild(label);
     var ta = el("textarea", "comm-textarea");
     ta.id = "commReplyText";
@@ -844,7 +1362,9 @@
         });
     });
     form.appendChild(post);
-    viewBox.appendChild(form);
+    card.appendChild(form);
+    viewBox.appendChild(card);
+    updatePortalNav();
   }
 
   function showNew(group, section) {
@@ -862,23 +1382,21 @@
       state.listCat = pc ? { id: pc.id, name: pc.name, label: picked.label || picked.name } : null;
     }
     clear();
-    var back = el("p", null);
-    var backLink = link("#", "← All conversations in " + (picked ? picked.label || picked.name : group.name));
-    backLink.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      if (state.listCat) { state.view = "list"; renderList(false); }
-      else { showGroup(group); }
-    });
-    back.appendChild(backLink);
-    viewBox.appendChild(back);
+    viewBox.appendChild(backPill(
+      "← All conversations in " + (picked ? picked.label || picked.name : group.name),
+      function () {
+        if (state.listCat) { state.view = "list"; renderList(false); }
+        else { showGroup(group); }
+      }));
     /* Logo on the left, heading text right beside it, same row — the
        community composer has no group picker (the group is fixed by
        the forum you're in), so this is where the group's logo shows. */
+    var card = el("section", "pt-composer");
     var newHead = el("div", "comm-new-head");
     var headChip = groupLogoChip(group.id, group.name);
     if (headChip) newHead.appendChild(headChip);
     newHead.appendChild(el("h2", "comm-h", "Start a conversation in " + group.name));
-    viewBox.appendChild(newHead);
+    card.appendChild(newHead);
     var form = el("div", "comm-new");
     var sectionSel = null;
     if (sections.length) {
@@ -946,9 +1464,11 @@
       fileRemove.style.display = "";
     });
     fileRemove.addEventListener("click", function () { clearFile(); postWithout.style.display = "none"; });
-    form.appendChild(attachBtn);
-    form.appendChild(fileRemove);
-    form.appendChild(attachNote);
+    var attachRow = el("div", "pt-attach-row");
+    attachRow.appendChild(attachBtn);
+    attachRow.appendChild(fileRemove);
+    attachRow.appendChild(attachNote);
+    form.appendChild(attachRow);
     form.appendChild(fileInput);
     var post = el("button", "btn btn-primary", "Post it");
     post.type = "button";
@@ -1006,19 +1526,28 @@
     }
     post.addEventListener("click", function () { doPost(true); });
     postWithout.addEventListener("click", function () { doPost(false); });
-    form.appendChild(post);
-    form.appendChild(postWithout);
-    viewBox.appendChild(form);
+    var postRow = el("div", "pt-attach-row");
+    postRow.appendChild(post);
+    postRow.appendChild(postWithout);
+    form.appendChild(postRow);
+    card.appendChild(form);
+    viewBox.appendChild(card);
+    updatePortalNav();
   }
 
   /* ---------------- boot ---------------- */
   function renderAll() {
     renderAuth();
+    if (portalGroup) renderPortalFrame(portalGroup, false);
     if (!signedIn()) {
-      renderGroups();
+      if (portalGroup) renderPortalSignedOut(portalGroup);
+      else renderGroups();
       return;
     }
     bootstrapAll().then(function () {
+      /* Rooms are known now — refresh the frame so Live tags,
+         counts and activity fill in. */
+      if (portalGroup) renderPortalFrame(portalGroup, true);
       if (state.view === "sections" && state.group) renderSections(state.forumTab);
       else if (state.view === "list" && state.group) renderList(true);
       else if (state.view === "thread" && state.group) showThread(state.group, state.discussionNumber, state.threadBack);
@@ -1040,12 +1569,21 @@
             showGroup(grp);
           }
         }
+        else if (portalGroup) showGroup(portalGroup);
         else renderGroups();
       }
+      else if (portalGroup) showGroup(portalGroup);
       else renderGroups();
     }).catch(function (err) {
       notice(err.message || "The groups did not load. Try again.");
-      renderGroups();
+      if (portalGroup) {
+        clear();
+        viewBox.appendChild(welcomeCard(portalGroup));
+        viewBox.appendChild(el("p", null,
+          "Couldn't check this space right now — try signing out and back in."));
+      } else {
+        renderGroups();
+      }
     });
   }
 

@@ -54,7 +54,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>Renoise publishes no feed of its own — renoise.com carries no RSS. The live feed is the official forum: <a href="https://forum.renoise.com/latest.rss" target="_blank" rel="noopener">Renoise Forums — latest topics (RSS)</a> (verified live), where releases, betas and discussion all surface. Release news also appears on the front page at <a href="https://www.renoise.com/" target="_blank" rel="noopener">renoise.com</a> — 3.5 is the current version. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
-<a href="/community/renoise/">FIN-DSP Renoise forum</a>
+<a href="/community/renoise/">Renoise portal</a>
 <a href="https://www.renoise.com/" target="_blank" rel="noopener">Official site — renoise.com</a>
 <a href="https://forum.renoise.com/" target="_blank" rel="noopener">Official forum</a>
 <a href="/trackers/">← Back to Trackers</a>

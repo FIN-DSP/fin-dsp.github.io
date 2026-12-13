@@ -46,7 +46,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>OpenMPT's own site publishes no feed — openmpt.org/feed and /news both return 404. The live feed is the project's releases on GitHub: <a href="https://github.com/OpenMPT/openmpt/releases.atom" target="_blank" rel="noopener">OpenMPT releases (Atom feed)</a> (verified live; the same repository carries libopenmpt). The official site is <a href="https://openmpt.org/" target="_blank" rel="noopener">openmpt.org</a>. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
-<a href="/community/openmpt/">FIN-DSP OpenMPT forum</a>
+<a href="/community/openmpt/">OpenMPT portal</a>
 <a href="https://openmpt.org/" target="_blank" rel="noopener">Official site — openmpt.org</a>
 <a href="https://github.com/OpenMPT/openmpt" target="_blank" rel="noopener">Source and releases on GitHub</a>
 <a href="/trackers/">← Back to Trackers</a>

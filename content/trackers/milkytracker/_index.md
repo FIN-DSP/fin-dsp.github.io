@@ -46,7 +46,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>MilkyTracker's releases are published on GitHub: <a href="https://github.com/milkytracker/MilkyTracker/releases.atom" target="_blank" rel="noopener">MilkyTracker releases (Atom feed)</a> (verified live; latest v1.06). The official site is <a href="https://milkytracker.org/" target="_blank" rel="noopener">milkytracker.org</a>, with the manual at <a href="https://milkytracker.org/docs/manual/MilkyTracker.html" target="_blank" rel="noopener">milkytracker.org/docs/manual</a>. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
-<a href="/community/milkytracker/">FIN-DSP MilkyTracker forum</a>
+<a href="/community/milkytracker/">MilkyTracker portal</a>
 <a href="https://milkytracker.org/" target="_blank" rel="noopener">Official site — milkytracker.org</a>
 <a href="https://github.com/milkytracker/MilkyTracker" target="_blank" rel="noopener">Source and releases on GitHub</a>
 <a href="/trackers/">← Back to Trackers</a>
