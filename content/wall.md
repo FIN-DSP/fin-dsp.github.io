@@ -80,7 +80,6 @@ noindex: true
 .wl-follow-sm { font-size: 12px; padding: 3px 10px; }
 .wl-post-head .wl-follow { margin-left: auto; }
 .wl-post-head .wl-post-group + .wl-follow { margin-left: 0; }
-.wl-deg-panel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding: 10px 12px; background: var(--blue-wash); border: 1px solid var(--border-soft); }
 .wl-proj-contributor-wrap { display: inline-flex; align-items: center; gap: 7px; }
 .wl-repo-btn, .wl-title-btn, .wl-act-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-align: left; overflow-wrap: anywhere; }
 .wl-repo-btn:hover, .wl-title-btn:hover, .wl-act-btn:hover { text-decoration: underline; }
@@ -226,7 +225,8 @@ noindex: true
 .wl-deg-ring-label { font-family: "Share Tech Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; fill: var(--muted); }
 .wl-deg-edge { stroke: var(--line); stroke-width: 1.2; opacity: .55; }
 .wl-deg-edge-2 { opacity: .35; }
-.wl-deg-node a { cursor: pointer; }
+.wl-deg-node a { cursor: pointer; outline: none; }
+.wl-deg-node a:focus-visible .wl-deg-disc { stroke: var(--link); stroke-width: 4; }
 .wl-deg-disc { stroke-width: 2.5; }
 .wl-deg-you .wl-deg-disc { fill: var(--blue-wash); stroke: var(--link); }
 .wl-deg-d1 .wl-deg-disc { fill: var(--degree-1-bg, #1b3a17); stroke: var(--degree-1, #4ADE80); }

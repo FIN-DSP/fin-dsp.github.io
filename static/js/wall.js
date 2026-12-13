@@ -916,7 +916,7 @@
 
   /* Follow state shared by every surface that shows a name:
      profile, feed and comment authors, Discover, people lists,
-     Degrees panel, project owner/contributors. followingSet is
+     Degrees nodes open walls; project owner/contributors. followingSet is
      the one source of truth; every live button for a login is
      re-synced after a change, and the profile counts follow. */
   function isFollowing(login) {
@@ -2646,17 +2646,30 @@
   }
 
   /* One node: avatar disc (degree-coloured ring), label under it,
-     whole node a link to that person's wall. A heavier outer
-     ring marks people the viewer already follows. */
-  function degreeNode(person, x, y, r, cls, label, onSelect) {
+     whole node clickable straight to that person's wall inside
+     our site navigation (pjax, so the player keeps playing; the
+     profile wall carries Follow). A heavier outer ring marks
+     people the viewer already follows. The centre node is the
+     wall already open, so clicking it stays put. */
+  function degreeNode(person, x, y, r, cls, label) {
     var g = svgEl("g", { "class": "wl-deg-node " + cls });
-    var a = svgEl("a", { href: "/wall/?u=" + encodeURIComponent(person.login) });
-    if (onSelect) {
-      a.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        onSelect(person, label);
-      });
-    }
+    var href = "/wall/?u=" + encodeURIComponent(person.login);
+    var a = svgEl("a", { href: href, tabindex: "0",
+      "aria-label": "@" + person.login + label + " — open their wall" });
+    a.addEventListener("click", function (ev) {
+      /* Modified clicks keep the browser's own behaviour
+         (new tab/window); a plain click stays in our nav. A
+         drag-pan never reaches here — the stage suppresses the
+         click that follows a real drag. */
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey ||
+          ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      if (state.username &&
+          person.login.toLowerCase() === state.username.toLowerCase()) {
+        return; /* centre node: already on their wall */
+      }
+      goPjax(href);
+    });
     var title = svgEl("title");
     title.textContent = "@" + person.login + label;
     a.appendChild(title);
@@ -2751,71 +2764,27 @@
           "class": "wl-deg-edge wl-deg-edge-2" }));
       });
     });
-    /* nodes, outer first so inner labels stay readable */
-    function selectNode(person, label) {
-      pl.selected = { login: person.login,
-        avatar_url: person.avatar_url, label: label };
-      renderFeed();
-    }
+    /* nodes, outer first so inner labels stay readable; clicking
+       one opens that person's wall in our site nav */
     second.forEach(function (person, i) {
       view.appendChild(degreeNode(person, secondPos[i].x, secondPos[i].y, 13,
         "wl-deg-d2",
         " — 2nd degree, through " +
           person.via.map(function (v) { return "@" + v; }).join(", ") +
-          (isFollowing(person.login) ? " · you follow them" : ""),
-        selectNode));
+          (isFollowing(person.login) ? " · you follow them" : "")));
     });
     first.forEach(function (person, i) {
       view.appendChild(degreeNode(person, firstPos[i].x, firstPos[i].y, 17,
         "wl-deg-d1",
         " — 1st degree" +
-          (isFollowing(person.login) ? " · you follow them" : ""),
-        selectNode));
+          (isFollowing(person.login) ? " · you follow them" : "")));
     });
     var centre = { login: pl.login,
       avatar_url: state.profile && state.profile.avatar_url };
     view.appendChild(degreeNode(centre, cx, cy, 26, "wl-deg-you",
-      state.own ? " — you" : " — centre", selectNode));
+      state.own ? " — you" : " — centre"));
     stage.appendChild(svg);
     wrap.appendChild(stage);
-
-    /* Tap a node: follow them right here, or open their wall —
-       no need to leave the map to follow. */
-    if (pl.selected) {
-      var sel = pl.selected;
-      var panel = el("div", "wl-deg-panel");
-      if (sel.avatar_url) {
-        var sav = el("img", "wl-av");
-        sav.src = sel.avatar_url;
-        sav.alt = "";
-        sav.addEventListener("error", function () { sav.remove(); });
-        panel.appendChild(sav);
-      }
-      var selMain = el("div", "wl-person-main");
-      var selName = el("div", "wl-person-name");
-      selName.appendChild(link("/wall/?u=" + encodeURIComponent(sel.login),
-        "@" + sel.login));
-      selMain.appendChild(selName);
-      selMain.appendChild(el("p", "wl-meta",
-        String(sel.label || "").replace(/^ — /, "") ||
-        "On this map"));
-      panel.appendChild(selMain);
-      var selFollow = followButton(sel.login);
-      if (selFollow) panel.appendChild(selFollow);
-      var openWall = link("/wall/?u=" + encodeURIComponent(sel.login),
-        "Open their wall");
-      openWall.className = "btn";
-      panel.appendChild(openWall);
-      var closePanel = el("button", "btn", "Close");
-      closePanel.type = "button";
-      closePanel.addEventListener("click", function () {
-        pl.selected = null;
-        renderFeed();
-      });
-      panel.appendChild(closePanel);
-      wrap.appendChild(panel);
-      if (state.followHint) wrap.appendChild(followHintBlock());
-    }
 
     var legend = el("p", "wl-deg-legend");
     [["wl-deg-key-you", state.own ? "You" : "@" + pl.login],
@@ -2828,7 +2797,7 @@
     });
     legend.appendChild(el("span", "wl-deg-key",
       "Heavy ring = you follow them · scroll or pinch to zoom, " +
-      "drag to pan, tap a node to follow them or open their wall"));
+      "drag to pan, tap a node to open their wall"));
     wrap.appendChild(legend);
 
     var notes = [];
