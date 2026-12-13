@@ -754,7 +754,7 @@
       img.addEventListener("error", function () { thumb.remove(); });
       thumb.appendChild(img);
       if (p.image_credit) thumb.title = p.image_credit;
-      card.appendChild(thumb);
+      pad.appendChild(thumb);
     }
     var title = el("h3", "wl-featured-name");
     var titleLink = link(url, name, true);

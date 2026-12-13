@@ -43,8 +43,8 @@ type: "wall"
 .wl-group-head { display: flex; align-items: center; gap: 8px; }
 .wl-group-badge { margin-left: auto; flex: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #d92d20; color: #ffffff; font-size: 11.5px; font-weight: 700; line-height: 20px; text-align: center; }
 /* featured project (top of the centre column) */
-.wl-featured-thumb { display: block; }
-.wl-featured-thumb img { display: block; width: 100%; height: auto; max-height: 220px; object-fit: cover; }
+.wl-featured-thumb { display: block; margin: 0 0 12px; }
+.wl-featured-thumb img { display: block; width: 100%; height: 200px; object-fit: cover; }
 .wl-featured-name { font-size: 19px; margin: 2px 0 2px; overflow-wrap: anywhere; }
 .wl-featured-desc { font-size: 14px; color: var(--text-2); line-height: 1.55; margin: 8px 0 0; }
 .wl-featured-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
