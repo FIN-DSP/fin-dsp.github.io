@@ -76,6 +76,27 @@
     var L = window.FIN_DSP_GROUP_LOGOS;
     return L ? L.chip(id, name) : null;
   }
+  /* Section head: two square chips in a row before the heading — the
+     app's logo (whose category it is) and the section's concept icon
+     (what the section is about, static/js/section-icons.js). Similar
+     categories carry the same concept glyph in every app; only the
+     app logo changes. */
+  function sectionHead(group, section, heading, cls) {
+    var head = el("div", cls);
+    var appChip = groupLogoChip(group.id, group.name);
+    if (appChip) head.appendChild(appChip);
+    var icons = window.FIN_DSP_SECTION_ICONS;
+    if (icons) head.appendChild(icons.chip(section));
+    head.appendChild(heading);
+    return head;
+  }
+  /* The opened-section page header carries the same two chips; a
+     section-less group keeps the plain heading. */
+  function listHead(group) {
+    if (!state.section) return el("h2", "comm-h", "Conversations in " + group.name);
+    return sectionHead(group, state.section,
+      el("h2", "comm-h", state.section.label || state.section.name), "comm-list-head");
+  }
   function fmtDate(iso) {
     try {
       return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
@@ -485,7 +506,8 @@
     sections.forEach(function (s, i) {
       var cat = categoryByName(group, s.name);
       var card = el("section", "comm-section");
-      card.appendChild(el("h3", "comm-section-name", s.label || s.name));
+      card.appendChild(sectionHead(group, s,
+        el("h3", "comm-section-name", s.label || s.name), "comm-section-head"));
       if (s.desc) card.appendChild(el("p", "comm-section-desc", s.desc));
       var meta = el("p", "comm-section-meta");
       if (!cat) {
@@ -629,8 +651,7 @@
     });
     back.appendChild(backLink);
     viewBox.appendChild(back);
-    viewBox.appendChild(el("h2", "comm-h",
-      state.section ? state.section.label || state.section.name : "Conversations in " + group.name));
+    viewBox.appendChild(listHead(group));
     if (loading) viewBox.appendChild(el("p", null, "Loading…"));
     var cat = state.listCat;
     if (!cat) {
@@ -665,8 +686,7 @@
     });
     back.appendChild(backLink);
     viewBox.appendChild(back);
-    viewBox.appendChild(el("h2", "comm-h",
-      state.section ? state.section.label || state.section.name : "Conversations in " + group.name));
+    viewBox.appendChild(listHead(group));
     var start = el("button", "btn btn-primary", "Start a conversation");
     start.type = "button";
     start.addEventListener("click", function () { showNew(group, state.section); });

@@ -47,6 +47,14 @@
 .comm-tab.active { background: var(--blue-wash); color: var(--heading); border-color: var(--line); font-weight: 700; }
 .comm-section { border: 1px solid var(--border-soft); background: var(--surface); margin: 0 0 10px; padding: 12px; }
 .comm-section-name { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; color: var(--heading); margin: 0 0 4px; }
+/* Section head: the app logo chip and the section concept chip in a
+   row before the name — same treatment as the group card head. */
+.comm-section-head { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.comm-section-head .comm-section-name { margin: 0; flex: 1; min-width: 0; }
+/* Opened-section header: the same two chips beside the page heading,
+   the heading rule carried by the row so the look is unchanged. */
+.comm-list-head { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; margin: 18px 0 10px; }
+.comm-list-head .comm-h { margin: 0; padding: 0; border-bottom: 0; flex: 1; min-width: 0; }
 .comm-section-desc { font-size: 13px; color: var(--text-2); margin: 0 0 8px; }
 .comm-section-meta { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 #commNotice p { background: var(--blue-wash); border: 1px solid var(--line); padding: 8px 12px; color: var(--text); margin: 0 0 12px; }

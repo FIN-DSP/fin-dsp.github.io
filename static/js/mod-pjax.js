@@ -27,8 +27,8 @@
     /* The community app boots from the swapped-in markup and reads
        the group from the path (/community/<id>/), so it must re-run
        after a swap or the forum comes in empty. Sign-in and config
-       persist — only the app and its logo helper re-run. */
-    'group-logos.js', 'community.js'
+       persist — only the app and its logo/icon helpers re-run. */
+    'group-logos.js', 'section-icons.js', 'community.js'
   ];
   function baseName(src) {
     return (src || '').split('/').pop().split('?')[0];
