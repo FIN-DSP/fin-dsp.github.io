@@ -101,6 +101,16 @@
     return q;
   }
 
+  /* Internal navigation goes through the pjax layer so the
+     masthead player never stops; full load only as fallback. */
+  function goPjax(url) {
+    if (window.__findspPjax && window.__findspPjax.navigate) {
+      window.__findspPjax.navigate(url, true);
+    } else {
+      window.location.href = url;
+    }
+  }
+
   function resolveUsername() {
     var q = params();
     var me = AUTH && AUTH.getUser();
@@ -1284,7 +1294,7 @@
       return;
     }
     try { window.sessionStorage.setItem("findsp-share", quote); } catch (e) { /* ignore */ }
-    window.location.href = "/wall/";
+    goPjax("/wall/");
   }
 
   /* @mention autocomplete: candidates are people you follow plus
@@ -1635,7 +1645,7 @@
           data.createDiscussion.discussion.number;
         var gid = sel.value;
         if (num && gid) {
-          window.location.href = "/community/" + gid + "/?discussion=" + num + "&posted=1";
+          goPjax("/community/" + gid + "/?discussion=" + num + "&posted=1");
           return;
         }
         title.value = "";

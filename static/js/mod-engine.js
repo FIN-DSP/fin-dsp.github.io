@@ -1138,11 +1138,27 @@
   function stripNowPlaying(playing) {
     var t = queue[qi] || null;
     var title = t ? trackLabel(t) : (mod && mod.title ? cleanText(mod.title) : 'nothing playing yet.');
-    try {
-      sessionStorage.setItem('fin-dsp-now-playing', JSON.stringify({ title: title, playing: !!playing, path: currentPath }));
-    } catch (e) {}
+    saveNowPlaying(title, playing);
     if (stripTitleEl) stripTitleEl.textContent = 'FIN-DSP MOD Non-Radio — ' + title + (playing ? '' : ' · paused');
   }
+  /* Persist track + position so an unavoidable full load (refresh,
+     the Site Manual, sign-in return) resumes the music instead of
+     losing it. Saved on every state change and again on pagehide
+     with the live position. */
+  function saveNowPlaying(title, playing) {
+    try {
+      sessionStorage.setItem('fin-dsp-now-playing', JSON.stringify({
+        title: title, playing: !!playing, path: currentPath,
+        elapsed: getState().elapsed || 0
+      }));
+    } catch (e) {}
+  }
+  window.addEventListener('pagehide', function () {
+    if (currentPath) {
+      var t = queue[qi] || null;
+      saveNowPlaying(t ? trackLabel(t) : '', isPlaying());
+    }
+  });
   /* Strip wiring: click the strip cycles Off -> Visualizer -> Analyzer. */
   if (stripEl) stripEl.setAttribute('data-strip-mode', stripMode);
   if (stripModeEl) stripModeEl.textContent = 'Visuals: ' + stripModeLabel();
@@ -1300,6 +1316,39 @@
     if (saved && saved.title && stripTitleEl) {
       stripTitleEl.textContent = 'FIN-DSP MOD Non-Radio — ' + saved.title + (saved.playing ? '' : ' · paused');
     }
+  })();
+
+  /* Resume after a full load: if a track was playing when the page
+     went away, the first tap or keypress anywhere brings it back
+     (browsers will not start audio before a gesture). libopenmpt
+     tracks seek back to the saved position; classic tracks restart
+     — the classic engine jumps by pattern, not by second. Any
+     deliberate transport press disarms this first. */
+  (function armResume() {
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('fin-dsp-now-playing') || 'null'); } catch (e) {}
+    if (!saved || !saved.playing || !saved.path) return;
+    function resume() {
+      document.removeEventListener('pointerdown', resume, true);
+      document.removeEventListener('keydown', resume, true);
+      if (isPlaying()) return;
+      var tries = 0;
+      (function attempt() {
+        if (queue.length && qi !== -1 && queue[qi] && queue[qi].path === saved.path) {
+          playIndex(qi);
+          if (saved.elapsed > 2) {
+            var seekTries = 0;
+            (function seek() {
+              if (engine === 'openmpt' && window.OpenMPT && OpenMPT.hasModule()) {
+                try { OpenMPT.seek(saved.elapsed); } catch (e) {}
+              } else if (++seekTries < 20) setTimeout(seek, 250);
+            })();
+          }
+        } else if (++tries < 40) setTimeout(attempt, 250);
+      })();
+    }
+    document.addEventListener('pointerdown', resume, true);
+    document.addEventListener('keydown', resume, true);
   })();
 
   /* Load the library on every page, not just the player page — the strip

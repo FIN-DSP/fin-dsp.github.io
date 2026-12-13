@@ -57,8 +57,28 @@
     next();
   }
 
+  /* The swappable content of a page: everything in .site-shell
+     between the top nav and the footer. Most pages wrap that in
+     .layout; a section that does not (the wall shipped .wall-page
+     only, and clicking My Wall full-loaded and killed the player)
+     still swaps cleanly by range. New sections get player-safe
+     navigation for free as long as they render inside the shell. */
+  function contentRange(root) {
+    var shell = root.querySelector('.site-shell');
+    if (!shell) return null;
+    var kids = Array.prototype.slice.call(shell.children);
+    var start = -1, end = kids.length;
+    kids.forEach(function (el, i) {
+      if (el.classList && (el.classList.contains('topnav') ||
+          el.classList.contains('masthead'))) start = i;
+      if (el.classList && el.classList.contains('site-foot') && end === kids.length) end = i;
+    });
+    if (start === -1) return null;
+    return { shell: shell, nodes: kids.slice(start + 1, end) };
+  }
+
   var currentFetch = null;
-  function navigate(url, push) {
+  function navigate(url, push, replace) {
     var abs = new URL(url, window.location.href);
     if (currentFetch) { try { currentFetch.abort(); } catch (e) {} }
     var ctrl = new AbortController();
@@ -73,15 +93,32 @@
         var doc = new DOMParser().parseFromString(html, 'text/html');
         var newLayout = doc.querySelector('.layout');
         var oldLayout = document.querySelector('.layout');
+        var newRange = null, oldRange = null;
         if (!newLayout || !oldLayout) {
-          /* A page without the standard layout — fall back to a full load. */
-          window.location.href = abs.href;
-          return;
+          newRange = contentRange(doc);
+          oldRange = contentRange(document);
+          if (!newRange || !oldRange || !newRange.nodes.length) {
+            /* Not a shell page at all — fall back to a full load.
+               The engine persists track + position and resumes on
+               the next tap, so even this does not lose the music. */
+            window.location.href = abs.href;
+            return;
+          }
         }
         runTeardowns();
-        oldLayout.replaceWith(document.importNode(newLayout, true));
+        if (newLayout && oldLayout) {
+          oldLayout.replaceWith(document.importNode(newLayout, true));
+        } else {
+          var anchor = oldRange.shell.querySelector('.site-foot');
+          oldRange.nodes.forEach(function (n) { n.remove(); });
+          newRange.nodes.forEach(function (n) {
+            oldRange.shell.insertBefore(document.importNode(n, true), anchor);
+          });
+        }
         if (doc.title) document.title = doc.title;
-        if (push) {
+        if (replace) {
+          try { history.replaceState({ pjax: true }, '', abs.href); } catch (e) {}
+        } else if (push) {
           try { history.pushState({ pjax: true }, '', abs.href); } catch (e) {}
         }
         window.scrollTo(0, 0);
@@ -126,6 +163,9 @@
     var url;
     try { url = new URL(a.href, window.location.href); } catch (e) { return false; }
     if (url.origin !== window.location.origin) return false;
+    /* The mdBook Site Manual is its own app with its own chrome —
+       full load there; the engine resumes the track on return. */
+    if (url.pathname.indexOf('/docs/') === 0) return false;
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
     if (url.pathname === window.location.pathname && url.search === window.location.search) return false; /* same page (hash-only) */
     /* Only site pages: .html, / or a trailing-slash path. Anything else

@@ -1874,8 +1874,13 @@
         var grp = g ? (CFG.groups || []).filter(function (x) { return x.id === g; })[0] : null;
         if (grp) {
           var num2 = deepLinkDiscussion();
-          window.location.href = "/community/" + grp.id + "/" +
+          var dest = "/community/" + grp.id + "/" +
             (num2 ? "?discussion=" + num2 : "");
+          if (window.__findspPjax && window.__findspPjax.navigate) {
+            window.__findspPjax.navigate(dest, false, true);
+          } else {
+            window.location.href = dest;
+          }
           return;
         }
         renderGroups();
