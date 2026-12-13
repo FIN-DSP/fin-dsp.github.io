@@ -2193,6 +2193,16 @@
     container.textContent = "";
     var filter = state.filter;
 
+    /* Project Fork dashboard and the Degrees view swap the whole
+       centre — feed and composer out, dashboard in — while the
+       profile rail, My Groups and the right rail stay exactly
+       where they are. Nothing navigates away from the wall; the
+       composer stays in the page (draft intact), just hidden. */
+    var centreSwap = !!state.projectForks ||
+      !!(state.peopleList && state.peopleList.view === "degrees");
+    var composerEl = document.querySelector(".wl-center .wl-composer");
+    if (composerEl) composerEl.style.display = centreSwap ? "none" : "";
+
     if (state.peopleList) {
       container.appendChild(renderPeopleList());
       return;
