@@ -14,6 +14,7 @@
 <script src="/js/findsp-auth.js?v={{ md5 (readFile "static/js/findsp-auth.js") }}" defer></script>
 <script src="/js/findsp-bell.js?v={{ md5 (readFile "static/js/findsp-bell.js") }}" defer></script>
 {{ if or .IsHome (eq .RelPermalink "/discovery.html") }}
+<script src="/js/project-view.js?v={{ md5 (readFile "static/js/project-view.js") }}" defer></script>
 <script src="/js/projects.js?v={{ md5 (readFile "static/js/projects.js") }}" defer></script>
 {{ end }}
 {{ if .IsHome }}
@@ -42,6 +43,7 @@
 <script src="/js/community.js?v={{ md5 (readFile "static/js/community.js") }}" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/wall/" }}
+<script src="/js/project-view.js?v={{ md5 (readFile "static/js/project-view.js") }}" defer></script>
 <script src="/js/group-logos.js?v={{ md5 (readFile "static/js/group-logos.js") }}" defer></script>
 <script src="/js/wall.js?v={{ md5 (readFile "static/js/wall.js") }}" defer></script>
 {{ end }}

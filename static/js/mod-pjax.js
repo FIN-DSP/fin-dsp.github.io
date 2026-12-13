@@ -21,7 +21,7 @@
      never re-executed. */
   var RERUN = [
     'hero.js', 'sites-rotator.js', 'featured.js', 'ctp-music.js',
-    'projects.js', 'home-projects.js', 'findsp-radio.js',
+    'project-view.js', 'projects.js', 'home-projects.js', 'findsp-radio.js',
     'active-projects.js', 'freesound.js', 'music-search.js',
     'mod-player.js', 'jszip.min.js', 'winamp-skin.js',
     /* The community app boots from the swapped-in markup and reads
@@ -78,6 +78,11 @@
   }
 
   var currentFetch = null;
+  /* Pathname of the page currently rendered. A popstate that only
+     changes the query on the same pathname (Discovery list <->
+     project detail) belongs to the page, not to pjax: refetching
+     would throw away its list state and scroll position. */
+  var renderedPath = window.location.pathname;
   function navigate(url, push, replace) {
     var abs = new URL(url, window.location.href);
     if (currentFetch) { try { currentFetch.abort(); } catch (e) {} }
@@ -116,6 +121,7 @@
           });
         }
         if (doc.title) document.title = doc.title;
+        renderedPath = abs.pathname;
         if (replace) {
           try { history.replaceState({ pjax: true }, '', abs.href); } catch (e) {}
         } else if (push) {
@@ -184,6 +190,11 @@
   });
 
   window.addEventListener('popstate', function () {
+    if (window.location.pathname === renderedPath &&
+        window.__findspQueryPop) {
+      window.__findspQueryPop();
+      return;
+    }
     navigate(window.location.href, false);
   });
 

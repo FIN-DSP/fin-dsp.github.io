@@ -34,13 +34,18 @@
       var name = p.title || p.name || '';
       var url = p.url || '';
       if (!name || !url) return;
+      /* Inside our wrapper: the card opens the project on
+         Discovery, never github.com. */
+      var full = p.repo || p.full_name || p.source || '';
+      var href = full ? '/discovery.html?project=' + full : url;
       var text = p.description || p.excerpt || '';
       /* Keep the sidebar card short — one or two lines, not a paragraph. */
       if (text.length > 160) text = text.slice(0, 157).replace(/\s+\S*$/, '') + '…';
       var cat = p.category || '';
       var repo = p.repo || p.full_name || p.source || '';
       titleLink.textContent = name;
-      titleLink.href = url;
+      titleLink.href = href;
+      titleLink.removeAttribute('target');
       desc.textContent = text;
       if (spec) {
         var parts = [];
@@ -48,7 +53,9 @@
         if (repo) parts.push('<b>Source:</b> ' + repo);
         spec.innerHTML = parts.join('<br />');
       }
-      btn.href = url;
+      btn.href = href;
+      btn.removeAttribute('target');
+      btn.textContent = 'View project';
       /* Project image — same pull as the Discovery/homepage cards
          (social preview / README hero / logo fallback, in p.image).
          Full-width banner above the text, sized to the sidebar column
@@ -59,15 +66,14 @@
         if (!thumb) {
           thumb = document.createElement('a');
           thumb.className = 'f-thumb';
-          thumb.target = '_blank';
-          thumb.rel = 'noopener';
           var im = document.createElement('img');
           im.loading = 'lazy';
           im.alt = '';
           thumb.appendChild(im);
           feat.insertBefore(thumb, feat.querySelector('.f-text'));
         }
-        thumb.href = url;
+        thumb.href = href;
+        thumb.removeAttribute('target');
         var imEl = thumb.querySelector('img');
         imEl.onerror = function () { thumb.style.display = 'none'; };
         thumb.style.display = '';

@@ -22,16 +22,11 @@ noindex: true
   .wl-left::-webkit-scrollbar-thumb, .wl-right::-webkit-scrollbar-thumb { background: var(--line); }
   .wl-left::-webkit-scrollbar-track, .wl-right::-webkit-scrollbar-track { background: transparent; }
 }
-.wl-card { background: var(--surface); border: 1px solid var(--border-soft); }
 .wl-card-pad { padding: 14px 16px; }
 .wl-card-pad h4 { margin: 0 0 10px; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); }
 .wl-wall-h { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 24px; color: var(--heading); margin: 0 0 6px; letter-spacing: .5px; }
 .wl-lede { color: var(--text-2); margin: 0; font-size: 14px; line-height: 1.55; }
-.wl-note { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0 0 8px; }
-.wl-note:last-child { margin-bottom: 0; }
-.wl-empty { font-size: 14px; color: var(--muted); margin: 0 0 10px; padding: 0 16px 14px; line-height: 1.55; }
 .wl-credit { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
-.wl-meta { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
 /* profile */
 .wl-cover { height: 56px; background: var(--blue-wash); border-bottom: 1px solid var(--border-soft); }
 .wl-profile-top { padding: 0 16px 14px; margin-top: -22px; }
@@ -64,7 +59,6 @@ noindex: true
 .wl-post { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
 .wl-post:first-of-type { border-top: 0; }
 .wl-post-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.wl-av { width: 28px; height: 28px; border-radius: 50%; display: block; flex: none; }
 .wl-post-who { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
 .wl-post-author { font-weight: 700; font-size: 13.5px; }
 .wl-post-group { margin-left: auto; text-decoration: none; color: var(--text); font-weight: 700; font-size: 13px; }
@@ -84,28 +78,20 @@ noindex: true
 .wl-person:first-of-type { border-top: 0; }
 .wl-person-main { flex: 1; min-width: 0; }
 .wl-person-name { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
-.wl-follow { flex: none; }
-.wl-follow.following { opacity: .65; }
-.wl-follow.confirming { opacity: 1; border-color: #d92d20; color: #d92d20; }
-.wl-follow-sm { font-size: 12px; padding: 3px 10px; }
 .wl-post-head .wl-follow { margin-left: auto; }
 .wl-post-head .wl-post-group + .wl-follow { margin-left: 0; }
-.wl-proj-contributor-wrap { display: inline-flex; align-items: center; gap: 7px; }
 .wl-repo-btn, .wl-title-btn, .wl-act-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-align: left; overflow-wrap: anywhere; }
 .wl-repo-btn:hover, .wl-title-btn:hover, .wl-act-btn:hover { text-decoration: underline; }
 .wl-act-btn { color: var(--text); font-weight: 600; font-size: 14px; }
 .wl-title-btn { font-weight: 700; }
 .wl-featured-thumb-btn { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: none; cursor: pointer; }
 .wl-featured-thumb-btn img { display: block; width: 100%; height: 150px; object-fit: cover; }
-.wl-follow-hint { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
 .wl-trend { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box; background: transparent; border: 0; border-top: 1px solid var(--border-faint); padding: 10px 16px; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
 .wl-trend:first-of-type { border-top: 0; }
 .wl-trend:hover { background: var(--blue-wash); }
 .wl-trend-tag { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
 .wl-trend-count { font-size: 12px; color: var(--muted); white-space: nowrap; flex: none; }
 .wl-tag-banner { margin: 0; padding: 10px 16px; background: var(--blue-wash); border-top: 1px solid var(--border-faint); font-size: 13.5px; color: var(--text); }
-.wl-tag-clear { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--link); cursor: pointer; }
-.wl-tag-clear:hover { text-decoration: underline; }
 .wl-feed-note { padding: 10px 16px 14px; margin: 0; }
 .wl-attach-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 /* tabs */
@@ -161,64 +147,11 @@ noindex: true
 .wl-reply-btn { flex: none; }
 /* profile follow + clickable stats + people lists */
 .wl-profile-follow { margin-top: 12px; }
-.wl-profile-hint { padding: 10px 0 0; border-top: 0; }
 .wl-stat-btn { background: transparent; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 10px 2px; text-align: center; }
 .wl-stat-btn:hover b, .wl-stat-btn:hover span { color: var(--link); }
-.wl-people-back { margin: 0; padding: 4px 16px 10px; }
 /* Project Fork wall: summary, filters, square Fork/Original chips */
-.wl-proj-summary { margin: 0; padding: 0 16px 12px; font-size: 13.5px; color: var(--text-2); }
-.wl-proj-filters { padding-bottom: 6px; }
-.wl-proj-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.wl-proj-badge { flex: none; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--border-soft); border-radius: 0; padding: 2px 8px; }
-.wl-proj-badge.is-fork { color: var(--link); border-color: var(--link); background: var(--blue-wash); }
-.wl-proj-from { margin-top: 4px; overflow-wrap: anywhere; }
-.wl-proj-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.wl-proj-confirm-q { font-size: 13.5px; color: var(--text-2); }
-.wl-proj-forked { font-size: 13.5px; color: var(--text-2); }
-.wl-proj-error { color: var(--link); }
 /* In-wall project view: card opens here, never github.com */
-.wl-proj { cursor: pointer; }
 .wl-proj:hover { background: var(--blue-wash); }
-.wl-proj-open { background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-align: left; }
-.wl-proj-open:hover { text-decoration: underline; }
-.wl-proj-parent { overflow-wrap: anywhere; }
-.wl-proj-detail-head { border-top: 0; cursor: default; }
-.wl-proj-detail-head:hover { background: transparent; }
-.wl-proj-detail-name { font-weight: 700; font-size: 19px; color: var(--heading); overflow-wrap: anywhere; }
-.wl-proj-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px 14px; margin-top: 14px; }
-.wl-proj-meta-item { min-width: 0; }
-.wl-proj-meta-label { display: block; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.wl-proj-meta-value { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; overflow-wrap: anywhere; }
-.wl-proj-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.wl-proj-topic { font-family: "Share Tech Mono", monospace; font-size: 11.5px; color: var(--link); border: 1px solid var(--border-soft); background: var(--blue-wash); border-radius: 999px; padding: 2px 10px; overflow-wrap: anywhere; }
-.wl-proj-detail-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
-.wl-proj-detail-actions .wl-proj-actions { margin-top: 0; }
-.wl-proj-gh-link { font-size: 12.5px; color: var(--muted); }
-.wl-proj-block { padding: 14px 16px; border-top: 1px solid var(--border-faint); min-width: 0; }
-.wl-proj-block-h { margin: 0 0 10px; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); }
-.wl-readme { font-size: 14.5px; color: var(--text-2); line-height: 1.6; overflow-wrap: anywhere; min-width: 0; }
-.wl-readme h1, .wl-readme h2, .wl-readme h3, .wl-readme h4, .wl-readme h5, .wl-readme h6 { color: var(--heading); line-height: 1.3; margin: 18px 0 8px; }
-.wl-readme h1 { font-size: 22px; } .wl-readme h2 { font-size: 19px; } .wl-readme h3 { font-size: 16.5px; }
-.wl-readme p, .wl-readme ul, .wl-readme ol, .wl-readme blockquote { margin: 0 0 10px; }
-.wl-readme img { max-width: 100%; height: auto; }
-.wl-readme pre { overflow-x: auto; background: var(--blue-wash); border: 1px solid var(--border-soft); padding: 10px 12px; font-size: 12.5px; line-height: 1.5; }
-.wl-readme code { font-family: "Share Tech Mono", monospace; font-size: .92em; overflow-wrap: anywhere; }
-.wl-readme pre code { overflow-wrap: normal; }
-.wl-readme table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 10px; }
-.wl-readme th, .wl-readme td { border: 1px solid var(--border-soft); padding: 6px 10px; text-align: left; }
-.wl-readme blockquote { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
-.wl-readme hr { border: 0; border-top: 1px solid var(--border-soft); margin: 16px 0; }
-.wl-readme-plain { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Share Tech Mono", monospace; font-size: 12.5px; line-height: 1.55; color: var(--text-2); max-height: 480px; overflow-y: auto; margin: 0; }
-.wl-proj-commit { padding: 8px 0; border-top: 1px solid var(--border-faint); }
-.wl-proj-commit:first-of-type { border-top: 0; padding-top: 0; }
-.wl-proj-commit-msg { display: block; font-size: 14px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
-.wl-proj-commit-meta { display: block; }
-.wl-proj-release { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--border-faint); }
-.wl-proj-release:first-of-type { border-top: 0; padding-top: 0; }
-.wl-proj-release-name { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
-.wl-proj-contributors { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-.wl-proj-contributor { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; text-decoration: none; }
-.wl-proj-contributor:hover { text-decoration: underline; }
 /* People lists: Straight | Degrees toggle + CTPENN-styled nodal view.
    Degree colours are the CTPENN ring colours, theme variables where
    the theme defines them, CTPENN defaults otherwise. */
@@ -270,15 +203,12 @@ noindex: true
 .wl-composer .wl-grouppick-opt:hover, .wl-composer .wl-grouppick-opt:focus { background: var(--blue-wash); outline: none; }
 .wl-composer .wl-grouppick-opt[aria-selected="true"] { font-weight: 700; }
 /* feed sections */
-.wl-sec-h { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); padding: 12px 16px 8px; margin: 0; }
 .wl-act { padding: 10px 16px; border-top: 1px solid var(--border-faint); font-size: 14px; line-height: 1.5; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }
 .wl-act:first-of-type { border-top: 0; }
 .wl-act a { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
 .wl-time { font-size: 12px; color: var(--muted); white-space: nowrap; flex: none; }
-.wl-repo { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
 .wl-repo:first-of-type { border-top: 0; }
 .wl-repo-name { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
-.wl-repo-desc { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 4px 0 0; }
 .wl-conv { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
 .wl-conv:first-of-type { border-top: 0; }
 .wl-conv-title { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }

@@ -1822,3 +1822,80 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
     
 /* Long unbroken URLs must wrap on narrow screens, not run off the page. */
 .module-body a { overflow-wrap: anywhere; }
+
+/* Project view (project-view.js) — shared by the wall Project Forks
+   detail and Discovery. Colours from the theme variables, so it
+   follows all 72 themes. Classes keep the wl- prefix from the wall
+   where the view was born. */
+.wl-card { background: var(--surface); border: 1px solid var(--border-soft); }
+.wl-note { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0 0 8px; }
+.wl-note:last-child { margin-bottom: 0; }
+.wl-empty { font-size: 14px; color: var(--muted); margin: 0 0 10px; padding: 0 16px 14px; line-height: 1.55; }
+.wl-meta { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.wl-av { width: 28px; height: 28px; border-radius: 50%; display: block; flex: none; }
+.wl-follow { flex: none; }
+.wl-follow.following { opacity: .65; }
+.wl-follow.confirming { opacity: 1; border-color: #d92d20; color: #d92d20; }
+.wl-follow-sm { font-size: 12px; padding: 3px 10px; }
+.wl-proj-contributor-wrap { display: inline-flex; align-items: center; gap: 7px; }
+.wl-follow-hint { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
+.wl-tag-clear { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--link); cursor: pointer; }
+.wl-tag-clear:hover { text-decoration: underline; }
+.wl-profile-hint { padding: 10px 0 0; border-top: 0; }
+.wl-people-back { margin: 0; padding: 4px 16px 10px; }
+.wl-proj-summary { margin: 0; padding: 0 16px 12px; font-size: 13.5px; color: var(--text-2); }
+.wl-proj-filters { padding-bottom: 6px; }
+.wl-proj-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wl-proj-badge { flex: none; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--border-soft); border-radius: 0; padding: 2px 8px; }
+.wl-proj-badge.is-fork { color: var(--link); border-color: var(--link); background: var(--blue-wash); }
+.wl-proj-from { margin-top: 4px; overflow-wrap: anywhere; }
+.wl-proj-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.wl-proj-confirm-q { font-size: 13.5px; color: var(--text-2); }
+.wl-proj-forked { font-size: 13.5px; color: var(--text-2); }
+.wl-proj-error { color: var(--link); }
+.wl-proj { cursor: pointer; }
+.wl-proj-open { background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-align: left; }
+.wl-proj-open:hover { text-decoration: underline; }
+.wl-proj-parent { overflow-wrap: anywhere; }
+.wl-proj-detail-head { border-top: 0; cursor: default; }
+.wl-proj-detail-head:hover { background: transparent; }
+.wl-proj-detail-name { font-weight: 700; font-size: 19px; color: var(--heading); overflow-wrap: anywhere; }
+.wl-proj-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px 14px; margin-top: 14px; }
+.wl-proj-meta-item { min-width: 0; }
+.wl-proj-meta-label { display: block; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.wl-proj-meta-value { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; overflow-wrap: anywhere; }
+.wl-proj-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.wl-proj-topic { font-family: "Share Tech Mono", monospace; font-size: 11.5px; color: var(--link); border: 1px solid var(--border-soft); background: var(--blue-wash); border-radius: 999px; padding: 2px 10px; overflow-wrap: anywhere; }
+.wl-proj-detail-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+.wl-proj-detail-actions .wl-proj-actions { margin-top: 0; }
+.wl-proj-gh-link { font-size: 12.5px; color: var(--muted); }
+.wl-proj-block { padding: 14px 16px; border-top: 1px solid var(--border-faint); min-width: 0; }
+.wl-proj-block-h { margin: 0 0 10px; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); }
+.wl-readme { font-size: 14.5px; color: var(--text-2); line-height: 1.6; overflow-wrap: anywhere; min-width: 0; }
+.wl-readme h1, .wl-readme h2, .wl-readme h3, .wl-readme h4, .wl-readme h5, .wl-readme h6 { color: var(--heading); line-height: 1.3; margin: 18px 0 8px; }
+.wl-readme h1 { font-size: 22px; } .wl-readme h2 { font-size: 19px; } .wl-readme h3 { font-size: 16.5px; }
+.wl-readme p, .wl-readme ul, .wl-readme ol, .wl-readme blockquote { margin: 0 0 10px; }
+.wl-readme img { max-width: 100%; height: auto; }
+.wl-readme pre { overflow-x: auto; background: var(--blue-wash); border: 1px solid var(--border-soft); padding: 10px 12px; font-size: 12.5px; line-height: 1.5; }
+.wl-readme code { font-family: "Share Tech Mono", monospace; font-size: .92em; overflow-wrap: anywhere; }
+.wl-readme pre code { overflow-wrap: normal; }
+.wl-readme table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 10px; }
+.wl-readme th, .wl-readme td { border: 1px solid var(--border-soft); padding: 6px 10px; text-align: left; }
+.wl-readme blockquote { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+.wl-readme hr { border: 0; border-top: 1px solid var(--border-soft); margin: 16px 0; }
+.wl-readme-plain { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Share Tech Mono", monospace; font-size: 12.5px; line-height: 1.55; color: var(--text-2); max-height: 480px; overflow-y: auto; margin: 0; }
+.wl-proj-commit { padding: 8px 0; border-top: 1px solid var(--border-faint); }
+.wl-proj-commit:first-of-type { border-top: 0; padding-top: 0; }
+.wl-proj-commit-msg { display: block; font-size: 14px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.wl-proj-commit-meta { display: block; }
+.wl-proj-release { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--border-faint); }
+.wl-proj-release:first-of-type { border-top: 0; padding-top: 0; }
+.wl-proj-release-name { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
+.wl-proj-contributors { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.wl-proj-contributor { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+.wl-proj-contributor:hover { text-decoration: underline; }
+.wl-sec-h { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); padding: 12px 16px 8px; margin: 0; }
+.wl-repo { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
+.wl-repo-desc { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 4px 0 0; }
+.pv-detail { margin: 0 0 14px; }
+#projectDetail { min-width: 0; }

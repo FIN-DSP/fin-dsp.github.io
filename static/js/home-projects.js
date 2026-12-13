@@ -140,6 +140,12 @@
     }
     slice.forEach(function (a) {
       var url = field(a, ['url', 'link']);
+      /* Inside our wrapper: cards open the project on Discovery. */
+      var full = field(a, ['repo', 'full_name', 'source']) ||
+        (window.FIN_DSP_PROJECT
+          ? window.FIN_DSP_PROJECT.fullFromUrl(url) : '');
+      var href = full && window.FIN_DSP_PROJECT
+        ? window.FIN_DSP_PROJECT.detailUrl(full) : url;
       var item = document.createElement('article');
       item.className = 'news-item';
       var cat = field(a, ['category']);
@@ -160,10 +166,10 @@
          (social preview / README hero / logo), linked to the project.
          Text-only when the project carries no image. */
       var img = field(a, ['image']);
-      if (img && url) {
+      if (img && href) {
         var ilink = document.createElement('a');
         ilink.className = 'a-thumb';
-        ilink.href = url; ilink.target = '_blank'; ilink.rel = 'noopener';
+        ilink.href = href;
         var iimg = document.createElement('img');
         iimg.src = img; iimg.alt = field(a, ['name', 'title']) || '';
         iimg.loading = 'lazy';
@@ -175,9 +181,9 @@
       }
       var h = document.createElement('h3');
       var name = field(a, ['name', 'title']) || url || 'Project';
-      if (url) {
+      if (href) {
         var link = document.createElement('a');
-        link.href = url; link.target = '_blank'; link.rel = 'noopener';
+        link.href = href;
         link.textContent = name;
         h.appendChild(link);
       } else {

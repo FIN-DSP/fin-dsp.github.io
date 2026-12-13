@@ -1,5 +1,10 @@
 /* Latest Projects — reads projects.json at runtime, renders cards newest
-   first, 40 at a time, with a name search over the loaded cards. */
+   first, 40 at a time, with a name search over the loaded cards.
+   Cards open the project inside FIN-DSP (project-view.js, shared
+   with the wall): on Discovery the detail swaps in over the list
+   (?project=owner/name, Back restores list, filters and scroll);
+   from the homepage the card links to that Discovery deep link.
+   Nothing kicks the reader to github.com. */
 (function () {
   var PAGE = 40;
   var listEl = document.getElementById('projectList');
@@ -75,6 +80,11 @@
     }
     slice.forEach(function (a) {
       var url = field(a, ['url', 'link']);
+      var full = field(a, ['repo', 'full_name', 'source']) ||
+        (window.FIN_DSP_PROJECT
+          ? window.FIN_DSP_PROJECT.fullFromUrl(url) : '');
+      var href = full && window.FIN_DSP_PROJECT
+        ? window.FIN_DSP_PROJECT.detailUrl(full) : url;
       var card = document.createElement('article');
       card.className = 'article-card';
       var meta = document.createElement('div');
@@ -96,16 +106,30 @@
         meta.appendChild(document.createTextNode('  '));
       }
       var metaTxt = document.createElement('span');
-      metaTxt.textContent = [cat, src, dateTxt].filter(Boolean).join(' · ');
+      if (cat) metaTxt.appendChild(document.createTextNode(cat + ' · '));
+      if (src && href) {
+        var srcLink = document.createElement('a');
+        srcLink.href = href;
+        if (full) srcLink.setAttribute('data-project', full);
+        srcLink.textContent = src;
+        metaTxt.appendChild(srcLink);
+      } else if (src) {
+        metaTxt.appendChild(document.createTextNode(src));
+      }
+      if (dateTxt) {
+        metaTxt.appendChild(document.createTextNode(
+          (cat || src ? ' · ' : '') + dateTxt));
+      }
       meta.appendChild(metaTxt);
       card.appendChild(meta);
       /* Showcase image — only when the project carries one (its own
          screenshot, credited). Text-only otherwise. */
       var img = field(a, ['image']);
-      if (img && url) {
+      if (img && href) {
         var ilink = document.createElement('a');
         ilink.className = 'a-thumb';
-        ilink.href = url; ilink.target = '_blank'; ilink.rel = 'noopener';
+        ilink.href = href;
+        if (full) ilink.setAttribute('data-project', full);
         var iimg = document.createElement('img');
         iimg.src = img; iimg.alt = field(a, ['name', 'title']) || '';
         iimg.loading = 'lazy';
@@ -116,9 +140,10 @@
         card.appendChild(ilink);
       }
       var h = document.createElement('h3');
-      if (url) {
+      if (href) {
         var link = document.createElement('a');
-        link.href = url; link.target = '_blank'; link.rel = 'noopener';
+        link.href = href;
+        if (full) link.setAttribute('data-project', full);
         link.textContent = field(a, ['name', 'title']) || url;
         h.appendChild(link);
       } else {
@@ -135,10 +160,11 @@
           card.appendChild(p);
         });
       }
-      if (url) {
+      if (href) {
         var more = document.createElement('a');
         more.className = 'a-more';
-        more.href = url; more.target = '_blank'; more.rel = 'noopener';
+        more.href = href;
+        if (full) more.setAttribute('data-project', full);
         more.textContent = 'View the project';
         card.appendChild(more);
       }
@@ -217,6 +243,136 @@
       shown = PAGE;
       render();
     });
+  }
+
+
+  /* ---------------- project detail, inside the wrapper ----------------
+     Discovery only: the detail swaps in over the list module, the
+     masthead/player/nav stay put, and Back (button or browser)
+     restores the list with its filters and scroll position. The
+     deep link is /discovery.html?project=owner/name. Detail data
+     loads lazily on click — the list page stays light. */
+  var PV = window.FIN_DSP_PROJECT;
+  var isDiscovery = window.location.pathname === '/discovery.html';
+  var latestMod = document.getElementById('latest');
+  var detailBox = null;
+  var detailState = null; /* { full, detail, forkCtx } */
+  var listScrollY = 0;
+  var listTitle = document.title;
+
+  function projectParam() {
+    var m = window.location.search.match(/[?&]project=([^&]+)/);
+    if (!m) return '';
+    var full = decodeURIComponent(m[1]);
+    return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(full) ? full : '';
+  }
+  function renderDetail() {
+    if (!detailBox || !detailState) return;
+    detailBox.textContent = '';
+    var AUTH = window.FIN_DSP_AUTH;
+    detailBox.appendChild(PV.render(detailState.detail, {
+      backLabel: '← Back to Discovery',
+      onBack: function () {
+        if (detailState && detailState.pushed) {
+          window.history.back();
+        } else {
+          try {
+            window.history.replaceState({ pjax: true }, '',
+              '/discovery.html');
+          } catch (e) { /* ignore */ }
+          closeDetail();
+        }
+      },
+      forkActions: function (repoLike) {
+        return PV.forkActions(detailState.forkCtx, repoLike, {
+          rerender: renderDetail,
+          onOpenFork: function (full) { openDetail(full, true); }
+        });
+      },
+      onOpenProject: function (full) { openDetail(full, true); },
+      wallLinks: !!(AUTH && AUTH.signedIn()),
+      seedName: detailState.full
+    }));
+  }
+  function openDetail(full, push) {
+    if (!PV || !latestMod || !full) return;
+    if (!detailState) listScrollY = window.scrollY || 0;
+    if (!detailBox) {
+      detailBox = document.createElement('div');
+      detailBox.id = 'projectDetail';
+      latestMod.parentNode.insertBefore(detailBox, latestMod);
+    }
+    detailState = {
+      full: full, pushed: !!push,
+      detail: { full: full, repo: null, failed: false },
+      forkCtx: { confirm: null, forking: {}, forked: {}, forkError: {} }
+    };
+    latestMod.style.display = 'none';
+    detailBox.style.display = '';
+    document.title = full + ' · FIN-DSP Discovery';
+    renderDetail();
+    detailBox.scrollIntoView({ block: 'start' });
+    if (push) {
+      try {
+        window.history.pushState({ pjax: true, project: full }, '',
+          PV.detailUrl(full));
+      } catch (e) { /* ignore */ }
+    }
+    PV.load(full).then(function (d) {
+      if (!detailState || detailState.full !== full) return;
+      detailState.detail = d;
+      renderDetail();
+    });
+  }
+  function closeDetail() {
+    detailState = null;
+    if (detailBox) detailBox.style.display = 'none';
+    if (latestMod) latestMod.style.display = '';
+    document.title = listTitle;
+    window.scrollTo(0, listScrollY);
+  }
+  if (isDiscovery && PV && listEl) {
+    listEl.addEventListener('click', function (ev) {
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey ||
+          ev.shiftKey || ev.altKey) return;
+      var a = ev.target.closest ? ev.target.closest('a[data-project]') : null;
+      if (!a) return;
+      ev.preventDefault();
+      openDetail(a.getAttribute('data-project'), true);
+    });
+    /* Browser Back/Forward between list and detail is handled here,
+       not by pjax — the list state never left the page. mod-pjax
+       calls this instead of refetching when only the query changed. */
+    window.__findspQueryPop = function () {
+      var full = projectParam();
+      if (full) {
+        if (!detailState || detailState.full !== full) {
+          openDetail(full, false);
+          if (detailState) detailState.pushed = true;
+        }
+      } else if (detailState) {
+        closeDetail();
+      }
+    };
+    if (window.__findspTeardowns) {
+      window.__findspTeardowns.push(function () {
+        if (window.__findspQueryPop) delete window.__findspQueryPop;
+      });
+    }
+    /* Sign-in state changes re-draw an open detail (Follow/Fork
+       appear, owner links wake up). Registered once; always calls
+       the current run's render. */
+    window.__findspDiscoveryAuth = function () {
+      if (detailState) renderDetail();
+    };
+    if (window.FIN_DSP_AUTH && !window.__findspDiscoveryAuthHook) {
+      window.__findspDiscoveryAuthHook = true;
+      window.FIN_DSP_AUTH.onAuthChange(function () {
+        if (window.__findspDiscoveryAuth) window.__findspDiscoveryAuth();
+      });
+    }
+    var deepFull = projectParam();
+    if (deepFull) openDetail(deepFull, false);
   }
 
   fetch('projects.json')
