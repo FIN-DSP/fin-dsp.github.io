@@ -46,6 +46,20 @@ type: "wall"
 /* composer */
 .wl-composer .wl-input { display: block; width: 100%; box-sizing: border-box; background: var(--input-bg); color: var(--text); border: 1px solid var(--border-soft); padding: 8px 10px; font: inherit; font-size: 14px; margin: 0 0 10px; }
 .wl-composer .wl-input:focus { outline: 2px solid var(--line); outline-offset: 0; }
+/* group picker: custom dropdown — a native <select> cannot show images.
+   Logo on the left, name as text right beside it, same row, open and
+   closed. Colours come from the theme variables, like the inputs. */
+.wl-composer .wl-grouppick { position: relative; margin: 0 0 10px; }
+.wl-composer .wl-grouppick-btn { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; background: var(--input-bg); color: var(--text); border: 1px solid var(--border-soft); padding: 8px 10px; font: inherit; font-size: 14px; cursor: pointer; text-align: left; margin: 0; }
+.wl-composer .wl-grouppick-btn:focus { outline: 2px solid var(--line); outline-offset: 0; }
+.wl-composer .wl-grouppick-val { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.wl-composer .wl-grouppick-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wl-composer .wl-grouppick-caret { flex: none; color: var(--muted); }
+.wl-composer .wl-grouppick-list { position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 5; background: var(--surface); border: 1px solid var(--border-soft); box-sizing: border-box; }
+.wl-composer .wl-grouppick-opt { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; background: transparent; color: var(--text); border: 0; border-top: 1px solid var(--border-faint); padding: 8px 10px; font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+.wl-composer .wl-grouppick-opt:first-child { border-top: 0; }
+.wl-composer .wl-grouppick-opt:hover, .wl-composer .wl-grouppick-opt:focus { background: var(--blue-wash); outline: none; }
+.wl-composer .wl-grouppick-opt[aria-selected="true"] { font-weight: 700; }
 /* feed sections */
 .wl-sec-h { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); padding: 12px 16px 8px; margin: 0; }
 .wl-act { padding: 10px 16px; border-top: 1px solid var(--border-faint); font-size: 14px; line-height: 1.5; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }

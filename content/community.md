@@ -9,6 +9,12 @@ url: "/community/"
 .comm-lede { color: var(--text-2); margin: 0 0 12px; }
 .comm-group { border: 1px solid var(--border-soft); background: var(--surface); margin: 0 0 10px; padding: 12px; }
 .comm-group-name { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; color: var(--heading); margin: 0 0 4px; }
+/* Logo on the left, name right beside it, same row — group cards and
+   the composer heading. */
+.comm-group-head { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.comm-group-head .comm-group-name { margin: 0; flex: 1; min-width: 0; }
+.comm-new-head { display: flex; align-items: center; gap: 10px; margin: 18px 0 10px; }
+.comm-new-head .comm-h { margin: 0; flex: 1; min-width: 0; }
 .comm-group-tag { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 .comm-group-links { font-size: 13px; margin: 0 0 8px; }
 .comm-status { font-size: 13px; color: var(--text-2); margin: 0 0 8px; }

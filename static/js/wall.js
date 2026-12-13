@@ -108,6 +108,22 @@
   }
   function esc(s) { return (s === null || s === undefined) ? "" : String(s); }
 
+  /* Group logos (window.FIN_DSP_GROUP_LOGOS, static/js/group-logos.js).
+     A group with no logo renders text-only. */
+  function groupLogoChip(id, name) {
+    var L = window.FIN_DSP_GROUP_LOGOS;
+    return L ? L.chip(id, name) : null;
+  }
+
+  /* One shared outside-click closer for the custom group picker: the
+     composer re-renders, so this listener lives here, not per render.
+     The open picker registers itself; a click anywhere outside it
+     closes it. */
+  var openGroupPicker = null;
+  document.addEventListener("click", function (ev) {
+    if (openGroupPicker && !openGroupPicker.wrap.contains(ev.target)) openGroupPicker.close(false);
+  });
+
   /* ---------------- GitHub calls ---------------- */
   function rest(path) {
     return AUTH.authFetch(API + path).then(function (resp) {
@@ -497,14 +513,131 @@
     return card;
   }
 
+  /* Custom group picker: button + listbox. Logo on the left, group
+     name as text right beside it, same row — in every option and in
+     the closed button. Keyboard: Enter / Space / Down opens, arrows
+     move between options, Enter / Space picks, Escape closes, Tab
+     moves on (the list closes when focus leaves it). Clicking
+     outside closes it via the shared document listener above.
+     `sel` stays the state store; this picker only sets sel.value
+     and calls onPick() (fillSections). */
+  function buildGroupPicker(groups, sel, onPick) {
+    var wrap = el("div", "wl-grouppick");
+    var btn = el("button", "wl-input wl-grouppick-btn");
+    btn.type = "button";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Which group to post in");
+    var val = el("span", "wl-grouppick-val");
+    var caret = el("span", "wl-grouppick-caret", "▾");
+    btn.appendChild(val);
+    btn.appendChild(caret);
+    var list = el("div", "wl-grouppick-list");
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Groups");
+    list.hidden = true;
+    var opts = [];
+    groups.forEach(function (g) {
+      var opt = el("button", "wl-grouppick-opt");
+      opt.type = "button";
+      opt.setAttribute("role", "option");
+      opt.setAttribute("aria-selected", "false");
+      opt.setAttribute("data-gid", g.id);
+      var chip = groupLogoChip(g.id, g.name);
+      if (chip) opt.appendChild(chip);
+      opt.appendChild(el("span", "wl-grouppick-name", g.name));
+      opt.addEventListener("click", function () { choose(g.id); });
+      list.appendChild(opt);
+      opts.push(opt);
+    });
+    function sync() {
+      var g = groups.filter(function (gg) { return gg.id === sel.value; })[0] || null;
+      val.textContent = "";
+      if (g) {
+        var chip = groupLogoChip(g.id, g.name);
+        if (chip) val.appendChild(chip);
+        val.appendChild(el("span", "wl-grouppick-name", g.name));
+      } else {
+        val.appendChild(el("span", "wl-grouppick-name", "Pick a group…"));
+      }
+      opts.forEach(function (o) {
+        o.setAttribute("aria-selected", o.getAttribute("data-gid") === sel.value ? "true" : "false");
+      });
+    }
+    function close(focusBtn) {
+      list.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      if (openGroupPicker && openGroupPicker.wrap === wrap) openGroupPicker = null;
+      if (focusBtn) btn.focus();
+    }
+    function open() {
+      list.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      openGroupPicker = { wrap: wrap, close: close };
+      var cur = opts.filter(function (o) { return o.getAttribute("data-gid") === sel.value; })[0] || opts[0];
+      if (cur) cur.focus();
+    }
+    function choose(id) {
+      sel.value = id;
+      sync();
+      close(false);
+      btn.focus();
+      onPick();
+    }
+    btn.addEventListener("click", function () {
+      if (list.hidden) open(); else close(false);
+    });
+    btn.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" || ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (list.hidden) open();
+      }
+    });
+    list.addEventListener("keydown", function (ev) {
+      var idx = -1;
+      opts.forEach(function (o, i) { if (o === document.activeElement) idx = i; });
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        var n = opts[Math.min(opts.length - 1, idx + 1)];
+        if (n) n.focus();
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        if (idx <= 0) close(true);
+        else opts[idx - 1].focus();
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        close(true);
+      } else if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (idx >= 0) choose(opts[idx].getAttribute("data-gid"));
+      }
+    });
+    wrap.addEventListener("focusout", function (ev) {
+      if (!list.hidden && !wrap.contains(ev.relatedTarget)) close(false);
+    });
+    sync();
+    wrap.appendChild(btn);
+    wrap.appendChild(list);
+    return { wrap: wrap, sync: sync };
+  }
+
   function renderComposer() {
     var wrap = el("section", "wl-card wl-composer");
     var pad = el("div", "wl-card-pad");
     pad.appendChild(el("h4", null, "Write something"));
     pad.appendChild(el("p", "wl-note", "Starts a conversation in the group of your choice. It posts to GitHub under your name — it just doesn't look like GitHub here."));
     var groups = CFG.groups || [];
+    /* The group picker is a custom dropdown — a native <select> cannot
+       show images. Each row is the group's logo on the left with its
+       name as text right beside it, in the same row, open and closed.
+       The hidden native <select> stays the state store, so
+       fillSections(), doPost() and the reset path work exactly as
+       before: the custom picker only ever sets sel.value. */
     var sel = el("select", "wl-input");
     sel.setAttribute("aria-label", "Which group to post in");
+    sel.style.display = "none";
+    sel.setAttribute("aria-hidden", "true");
+    sel.tabIndex = -1;
     var pickOpt = el("option", null, "Pick a group…");
     pickOpt.value = "";
     sel.appendChild(pickOpt);
@@ -513,7 +646,6 @@
       o.value = g.id;
       sel.appendChild(o);
     });
-    pad.appendChild(sel);
     /* The section picker shows ONLY the sections of the group picked
        above — Renoise sections appear only when Renoise is the chosen
        group, and nothing shows before a group is picked. Never a
@@ -536,6 +668,9 @@
       }
     }
     sel.addEventListener("change", fillSections);
+    var groupPicker = buildGroupPicker(groups, sel, fillSections);
+    pad.appendChild(sel);
+    pad.appendChild(groupPicker.wrap);
     pad.appendChild(secSel);
     var title = el("input", "wl-input");
     title.type = "text";
@@ -646,6 +781,7 @@
         title.value = "";
         body.value = "";
         sel.value = "";
+        groupPicker.sync();
         clearFile();
         fillSections();
         post.disabled = false;

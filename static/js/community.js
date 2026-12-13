@@ -68,6 +68,15 @@
     if (blank) { a.target = "_blank"; a.rel = "noopener"; }
     return a;
   }
+  /* Group logos (window.FIN_DSP_GROUP_LOGOS, static/js/group-logos.js).
+     A group with no logo renders text-only. The community composer has
+     no group picker — the group is fixed by the forum you're in — so
+     the logo goes beside the composer's heading and on the group cards
+     instead. */
+  function groupLogoChip(id, name) {
+    var L = window.FIN_DSP_GROUP_LOGOS;
+    return L ? L.chip(id, name) : null;
+  }
   function fmtDate(iso) {
     try {
       return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
@@ -359,7 +368,13 @@
     viewBox.appendChild(el("p", "comm-lede", "Each app has its own space. Open one to see what's being talked about."));
     (CFG.groups || []).forEach(function (group) {
       var card = el("section", "comm-group");
-      card.appendChild(el("h3", "comm-group-name", group.name));
+      /* Logo on the left, group name right beside it, same row — the
+         cards are this page's group picker. */
+      var gHead = el("div", "comm-group-head");
+      var cardChip = groupLogoChip(group.id, group.name);
+      if (cardChip) gHead.appendChild(cardChip);
+      gHead.appendChild(el("h3", "comm-group-name", group.name));
+      card.appendChild(gHead);
       if (group.tagline) card.appendChild(el("p", "comm-group-tag", group.tagline));
       var links = el("p", "comm-group-links");
       if (group.portal) links.appendChild(link(group.portal, "Open the " + group.name + " portal"));
@@ -803,7 +818,14 @@
     });
     back.appendChild(backLink);
     viewBox.appendChild(back);
-    viewBox.appendChild(el("h2", "comm-h", "Start a conversation in " + group.name));
+    /* Logo on the left, heading text right beside it, same row — the
+       community composer has no group picker (the group is fixed by
+       the forum you're in), so this is where the group's logo shows. */
+    var newHead = el("div", "comm-new-head");
+    var headChip = groupLogoChip(group.id, group.name);
+    if (headChip) newHead.appendChild(headChip);
+    newHead.appendChild(el("h2", "comm-h", "Start a conversation in " + group.name));
+    viewBox.appendChild(newHead);
     var form = el("div", "comm-new");
     var sectionSel = null;
     if (sections.length) {
