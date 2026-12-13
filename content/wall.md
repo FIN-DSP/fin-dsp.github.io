@@ -160,8 +160,13 @@ noindex: true
    the theme defines them, CTPENN defaults otherwise. */
 .wl-people-toggle { padding-bottom: 10px; }
 .wl-deg-wrap { padding: 0 16px 14px; }
-.wl-deg-scroll { overflow: auto; border: 1px solid var(--border-soft); background: var(--surface); }
-.wl-deg-svg { display: block; height: auto; min-width: 100%; }
+.wl-deg-stage { position: relative; overflow: hidden; border: 1px solid var(--border-soft); background: var(--surface); }
+.wl-deg-stage:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.wl-deg-svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wl-deg-stage.wl-deg-grabbing .wl-deg-svg { cursor: grabbing; }
+.wl-deg-controls { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--border-soft); }
+.wl-deg-zoom-readout { min-width: 46px; text-align: center; font-family: "Share Tech Mono", monospace; font-size: 12.5px; color: var(--muted); }
+.wl-deg-reset-btn:disabled { opacity: .45; cursor: default; }
 .wl-deg-guide { fill: none; stroke: var(--border-soft); stroke-width: 1; stroke-dasharray: 3 5; }
 .wl-deg-ring-label { font-family: "Share Tech Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; fill: var(--muted); }
 .wl-deg-edge { stroke: var(--line); stroke-width: 1.2; opacity: .55; }
@@ -182,8 +187,7 @@ noindex: true
 .wl-deg-key-d1 { background: var(--degree-1-bg, #1b3a17); border-color: var(--degree-1, #4ADE80); }
 .wl-deg-key-d2 { background: var(--degree-2-bg, #3a2605); border-color: var(--degree-2, #F5B544); }
 .wl-deg-note { margin-top: 8px; }
-.wl-deg-zoom { display: flex; gap: 6px; margin-top: 10px; }
-.wl-deg-zoom-btn { min-width: 38px; }
+.wl-deg-zoom-btn { min-width: 36px; }
 .wl-composer .wl-input { display: block; width: 100%; box-sizing: border-box; background: var(--input-bg); color: var(--text); border: 1px solid var(--border-soft); padding: 8px 10px; font: inherit; font-size: 14px; margin: 0 0 10px; }
 .wl-composer .wl-input:focus { outline: 2px solid var(--line); outline-offset: 0; }
 /* group picker: custom dropdown — a native <select> cannot show images.

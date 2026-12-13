@@ -2415,7 +2415,7 @@
     state.projectForks = null;
     state.peopleList = { kind: kind, login: state.username, people: null,
       failed: false, view: "straight", second: null, secondFailed: false,
-      zoom: 1 };
+      zoom: 1, panX: 0, panY: 0 };
     renderFeed();
     if (feedContainer) {
       feedContainer.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2551,33 +2551,43 @@
       return pos(2, i, second.length, r2);
     });
 
-    var scroll = el("div", "wl-deg-scroll");
+    if (typeof pl.panX !== "number") { pl.panX = 0; pl.panY = 0; }
+    if (!pl.zoom) pl.zoom = 1;
+    var stage = el("div", "wl-deg-stage");
+    stage.tabIndex = 0;
+    stage.setAttribute("aria-label",
+      "Degrees map. Scroll or pinch to zoom, drag to pan, " +
+      "plus and minus keys zoom, 0 resets.");
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H,
       "class": "wl-deg-svg", role: "img",
       "aria-label": "Network map: " + pl.login + " at the centre, " +
         first.length + " first-degree and " + second.length +
         " second-degree people around them" });
-    svg.style.width = (pl.zoom * 100) + "%";
+    /* Everything graph-shaped lives in one viewport group, so zoom
+       and pan are a single transform — labels scale with the graph
+       and stay readable zoomed in. */
+    var view = svgEl("g", { "class": "wl-deg-viewport" });
+    svg.appendChild(view);
     /* ring guides + degree labels */
     [[r1, "1st degree"], [r2, "2nd degree"]].forEach(function (ring) {
-      svg.appendChild(svgEl("ellipse", { cx: cx, cy: cy,
+      view.appendChild(svgEl("ellipse", { cx: cx, cy: cy,
         rx: ring[0], ry: ring[0] * 0.92, "class": "wl-deg-guide" }));
       var t = svgEl("text", { x: cx - ring[0] * 0.72,
         y: cy - ring[0] * 0.92 * 0.72 - 6,
         "class": "wl-deg-ring-label", "text-anchor": "middle" });
       t.textContent = ring[1];
-      svg.appendChild(t);
+      view.appendChild(t);
     });
     /* links: centre -> 1st, 1st -> 2nd (through whoever connects) */
     firstPos.forEach(function (p) {
-      svg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: p.x, y2: p.y,
+      view.appendChild(svgEl("line", { x1: cx, y1: cy, x2: p.x, y2: p.y,
         "class": "wl-deg-edge" }));
     });
     second.forEach(function (person, i) {
       person.via.forEach(function (via) {
         var fi = firstIndex[via.toLowerCase()];
         if (fi === undefined) return;
-        svg.appendChild(svgEl("line", {
+        view.appendChild(svgEl("line", {
           x1: firstPos[fi].x, y1: firstPos[fi].y,
           x2: secondPos[i].x, y2: secondPos[i].y,
           "class": "wl-deg-edge wl-deg-edge-2" }));
@@ -2585,24 +2595,24 @@
     });
     /* nodes, outer first so inner labels stay readable */
     second.forEach(function (person, i) {
-      svg.appendChild(degreeNode(person, secondPos[i].x, secondPos[i].y, 13,
+      view.appendChild(degreeNode(person, secondPos[i].x, secondPos[i].y, 13,
         "wl-deg-d2",
         " — 2nd degree, through " +
           person.via.map(function (v) { return "@" + v; }).join(", ") +
           (isFollowing(person.login) ? " · you follow them" : "")));
     });
     first.forEach(function (person, i) {
-      svg.appendChild(degreeNode(person, firstPos[i].x, firstPos[i].y, 17,
+      view.appendChild(degreeNode(person, firstPos[i].x, firstPos[i].y, 17,
         "wl-deg-d1",
         " — 1st degree" +
           (isFollowing(person.login) ? " · you follow them" : "")));
     });
     var centre = { login: pl.login,
       avatar_url: state.profile && state.profile.avatar_url };
-    svg.appendChild(degreeNode(centre, cx, cy, 26, "wl-deg-you",
+    view.appendChild(degreeNode(centre, cx, cy, 26, "wl-deg-you",
       state.own ? " — you" : " — centre"));
-    scroll.appendChild(svg);
-    wrap.appendChild(scroll);
+    stage.appendChild(svg);
+    wrap.appendChild(stage);
 
     var legend = el("p", "wl-deg-legend");
     [["wl-deg-key-you", state.own ? "You" : "@" + pl.login],
@@ -2614,7 +2624,8 @@
       legend.appendChild(key);
     });
     legend.appendChild(el("span", "wl-deg-key",
-      "Heavy ring = you follow them · tap a node for their wall"));
+      "Heavy ring = you follow them · scroll or pinch to zoom, " +
+      "drag to pan, tap a node for their wall"));
     wrap.appendChild(legend);
 
     var notes = [];
@@ -2639,28 +2650,176 @@
       wrap.appendChild(el("p", "wl-note wl-deg-note", note));
     });
 
-    var zoomRow = el("div", "wl-deg-zoom");
-    [["−", 1 / 1.5, "Zoom out"], ["+", 1.5, "Zoom in"]].forEach(function (pair) {
-      var b = el("button", "btn wl-deg-zoom-btn", pair[0]);
-      b.type = "button";
-      b.title = pair[2];
-      b.setAttribute("aria-label", pair[2]);
-      b.addEventListener("click", function () {
-        pl.zoom = Math.min(3.4, Math.max(1, pl.zoom * pair[1]));
-        renderFeed();
-      });
-      zoomRow.appendChild(b);
-    });
-    if (pl.zoom > 1) {
-      var fit = el("button", "btn wl-deg-zoom-btn", "Fit");
-      fit.type = "button";
-      fit.addEventListener("click", function () {
-        pl.zoom = 1;
-        renderFeed();
-      });
-      zoomRow.appendChild(fit);
+    /* Zoom / pan, map-style, at every width: wheel zooms centred
+       on the cursor, drag pans, two fingers pinch, and the overlay
+       controls (+ / readout / − / Reset) are always visible. State
+       lives on the people list, so a re-render (2nd degree landing)
+       keeps the view; interactions update the transform directly
+       instead of re-rendering, so gestures stay smooth. */
+    var MIN_ZOOM = 0.5, MAX_ZOOM = 4;
+    var controls = el("div", "wl-deg-controls");
+    var zoomOutBtn = el("button", "btn wl-deg-zoom-btn", "−");
+    zoomOutBtn.type = "button";
+    zoomOutBtn.title = "Zoom out";
+    zoomOutBtn.setAttribute("aria-label", "Zoom out");
+    var readout = el("span", "wl-deg-zoom-readout", "100%");
+    readout.setAttribute("aria-live", "off");
+    var zoomInBtn = el("button", "btn wl-deg-zoom-btn", "+");
+    zoomInBtn.type = "button";
+    zoomInBtn.title = "Zoom in";
+    zoomInBtn.setAttribute("aria-label", "Zoom in");
+    var resetBtn = el("button", "btn wl-deg-zoom-btn wl-deg-reset-btn",
+      "Reset");
+    resetBtn.type = "button";
+    resetBtn.title = "Reset zoom and pan";
+    resetBtn.setAttribute("aria-label", "Reset zoom and pan");
+    controls.appendChild(zoomOutBtn);
+    controls.appendChild(readout);
+    controls.appendChild(zoomInBtn);
+    controls.appendChild(resetBtn);
+    stage.appendChild(controls);
+
+    function clampPan() {
+      /* Keep at least a strip of the graph inside the frame. */
+      pl.panX = Math.min(W - 80, Math.max(80 - W * pl.zoom, pl.panX));
+      pl.panY = Math.min(H - 80, Math.max(80 - H * pl.zoom, pl.panY));
     }
-    wrap.appendChild(zoomRow);
+    function applyView() {
+      clampPan();
+      view.setAttribute("transform",
+        "translate(" + pl.panX + " " + pl.panY + ") scale(" + pl.zoom + ")");
+      readout.textContent = Math.round(pl.zoom * 100) + "%";
+      resetBtn.disabled =
+        pl.zoom === 1 && pl.panX === 0 && pl.panY === 0;
+    }
+    function zoomAt(pt, factor) {
+      var next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, pl.zoom * factor));
+      if (next === pl.zoom) return;
+      var k = next / pl.zoom;
+      pl.panX = pt.x - (pt.x - pl.panX) * k;
+      pl.panY = pt.y - (pt.y - pl.panY) * k;
+      pl.zoom = next;
+      applyView();
+    }
+    function resetView() {
+      pl.zoom = 1;
+      pl.panX = 0;
+      pl.panY = 0;
+      applyView();
+    }
+    function toSvg(clientX, clientY) {
+      var r = svg.getBoundingClientRect();
+      return { x: (clientX - r.left) * W / r.width,
+               y: (clientY - r.top) * H / r.height };
+    }
+    zoomInBtn.addEventListener("click", function () {
+      zoomAt({ x: cx, y: cy }, 1.4);
+    });
+    zoomOutBtn.addEventListener("click", function () {
+      zoomAt({ x: cx, y: cy }, 1 / 1.4);
+    });
+    resetBtn.addEventListener("click", resetView);
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var step = e.deltaMode === 1 ? 0.05 : 0.0015;
+      zoomAt(toSvg(e.clientX, e.clientY), Math.exp(-e.deltaY * step));
+    }, { passive: false });
+    stage.addEventListener("dblclick", function (e) {
+      if (e.target.closest && e.target.closest(".wl-deg-controls")) return;
+      zoomAt(toSvg(e.clientX, e.clientY), e.shiftKey ? 1 / 1.6 : 1.6);
+    });
+    stage.addEventListener("keydown", function (e) {
+      if (e.key === "+" || e.key === "=") {
+        e.preventDefault(); zoomAt({ x: cx, y: cy }, 1.4);
+      } else if (e.key === "-" || e.key === "_") {
+        e.preventDefault(); zoomAt({ x: cx, y: cy }, 1 / 1.4);
+      } else if (e.key === "0") {
+        e.preventDefault(); resetView();
+      }
+    });
+
+    /* Pointer gestures: one pointer drags to pan (a real drag
+       suppresses the node click that follows it, a tap still
+       follows the node link), two pointers pinch to zoom. */
+    var pointers = {};
+    var drag = null;
+    var pinch = null;
+    var suppressClick = false;
+    function pointerList() {
+      return Object.keys(pointers).map(function (id) { return pointers[id]; });
+    }
+    function pinchState() {
+      var pts = pointerList();
+      var dx = pts[0].x - pts[1].x, dy = pts[0].y - pts[1].y;
+      return { dist: Math.sqrt(dx * dx + dy * dy),
+               midX: (pts[0].x + pts[1].x) / 2,
+               midY: (pts[0].y + pts[1].y) / 2 };
+    }
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button > 0) return;
+      if (e.target.closest && e.target.closest(".wl-deg-controls")) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      if (pointerList().length === 2) {
+        pinch = pinchState();
+        drag = null;
+        suppressClick = true;
+      } else if (pointerList().length === 1) {
+        drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY,
+                 panX: pl.panX, panY: pl.panY, moved: false };
+      }
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var r = svg.getBoundingClientRect();
+      var unit = W / r.width;
+      if (pinch && pointerList().length >= 2) {
+        var now = pinchState();
+        pl.panX += (now.midX - pinch.midX) * unit;
+        pl.panY += (now.midY - pinch.midY) * unit;
+        if (pinch.dist > 0) {
+          zoomAt(toSvg(now.midX, now.midY), now.dist / pinch.dist);
+        } else {
+          applyView();
+        }
+        pinch = now;
+        return;
+      }
+      if (!drag || drag.id !== e.pointerId) return;
+      var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+      if (!drag.moved && Math.sqrt(dx * dx + dy * dy) < 5) return;
+      drag.moved = true;
+      stage.classList.add("wl-deg-grabbing");
+      pl.panX = drag.panX + dx * unit;
+      pl.panY = drag.panY + dy * unit;
+      applyView();
+    });
+    function endPointer(e) {
+      delete pointers[e.pointerId];
+      if (pointerList().length < 2) pinch = null;
+      if (drag && drag.id === e.pointerId) {
+        if (drag.moved) suppressClick = true;
+        drag = null;
+        stage.classList.remove("wl-deg-grabbing");
+      }
+      if (suppressClick) {
+        setTimeout(function () { suppressClick = false; }, 350);
+      }
+    }
+    stage.addEventListener("pointerup", endPointer);
+    stage.addEventListener("pointercancel", endPointer);
+    stage.addEventListener("click", function (e) {
+      if (!suppressClick) return;
+      if (e.target.closest && e.target.closest(".wl-deg-controls")) return;
+      suppressClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+    stage.addEventListener("dragstart", function (e) {
+      e.preventDefault();
+    });
+    applyView();
     return wrap;
   }
 
