@@ -39,6 +39,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>Furnace's releases are published on GitHub: <a href="https://github.com/tildearrow/furnace/releases.atom" target="_blank" rel="noopener">Furnace releases (Atom feed)</a> (verified live; carries both stable releases and developer builds). The project lives at <a href="https://github.com/tildearrow/furnace" target="_blank" rel="noopener">github.com/tildearrow/furnace</a> — there is no separate official site. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
+<a href="/community/furnace/">Furnace portal</a>
 <a href="https://github.com/tildearrow/furnace" target="_blank" rel="noopener">Official repo — github.com/tildearrow/furnace</a>
 <a href="/trackers/">← Back to Trackers</a>
 </div>

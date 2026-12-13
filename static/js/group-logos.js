@@ -22,7 +22,8 @@
     renoise: BASE + "renoise-square.png",
     openmpt: BASE + "openmpt.png",
     milkytracker: BASE + "milkytracker.png",
-    sunvox: BASE + "sunvox-square.png"
+    sunvox: BASE + "sunvox-square.png",
+    furnace: BASE + "furnace.png"
   };
 
   function logoURL(id) { return LOGOS[id] || null; }

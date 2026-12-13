@@ -95,7 +95,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p>Open-source multi-system chiptune tracker. Emulates a long list of sound chips — NES, Game Boy, arcade FM, Sega, PC Engine and more — with VGM export and DefleMask compatibility. The most actively developed tracker project today.</p>
 <p class="trk-ver"><b>Versions:</b> 0.5 (2022) · 0.6 (2023–2025, current line; latest 0.6.8.3, Jun 2025)</p>
 <p class="trk-ver"><b>Formats:</b> .fur native; .vgm export; .dmf (DefleMask) import.</p>
-<p class="trk-links"><a href="https://github.com/tildearrow/furnace" target="_blank" rel="noopener">Official site</a><a href="/trackers/furnace/">Furnace portal →</a></p>
+<p class="trk-links"><a href="https://github.com/tildearrow/furnace" target="_blank" rel="noopener">Official site</a><a href="/trackers/furnace/">Furnace summary</a><a href="/community/furnace/">Furnace portal →</a></p>
 </div>
 </details>
 <details class="trk">

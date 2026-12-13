@@ -158,9 +158,35 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
         { name: "SunVox — Techniques and Tricks", label: "Techniques and Tricks", desc: "Composing techniques, routing tricks and sound-design tips for SunVox." },
         { name: "SunVox — Bugs", label: "Bugs", desc: "Bug reports for SunVox — what happened, on which device, and how to make it happen again." }
       ]
+    },
+    /* Tier order: Renoise (T1) · OpenMPT, MilkyTracker, SunVox,
+       Schism Tracker (T2) · Furnace (T3). Schism Tracker's slot is
+       reserved between SunVox and Furnace — insert its group there
+       when built, so the portals list always matches the tiers. */
+    {
+      id: "furnace",
+      name: "Furnace",
+      tagline: "2021–present · one tracker, dozens of sound chips",
+      portal: "/trackers/furnace/",
+      /* Attached files for this group go ONLY to this offsite repo. */
+      attachmentsRepo: "fin-dsp-attachments-furnace",
+      discussionsRepo: "fin-dsp-discussions-furnace",
+      /* No graded hero asset yet — the theme-colored pattern grid
+         fills the hero band for now (see heroArt in community.js). */
+      heroArt: "grid",
+      /* Furnace has no forum of its own — standard section set. */
+      sections: [
+        { name: "Furnace — News", label: "News", desc: "News about Furnace — releases, developer builds and chip support." },
+        { name: "Furnace — Support", label: "Support", desc: "Support forum for Furnace — setup, chips, instruments and exports." },
+        { name: "Furnace — Community", label: "Community", desc: "Anything else you might want to discuss with the Furnace community." },
+        { name: "Furnace — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your chiptunes? Post about your creations here." },
+        { name: "Furnace — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Furnace please post a detailed description here." },
+        { name: "Furnace — Feature Requests", label: "Feature Requests", desc: "Please post your Furnace feature requests here — new chips, formats and workflow ideas." }
+      ]
     }
     /* Next group — copy one of the blocks above and change id / name /
        tagline / portal / attachmentsRepo / discussionsRepo / sections,
-       and add its clean link page (content/community-<id>.md). */
+       and add its clean link page (content/community-<id>.md). Keep
+       the groups array in tier order. */
   ]
 };
