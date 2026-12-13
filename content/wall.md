@@ -12,6 +12,16 @@ noindex: true
 #wallApp { min-width: 0; }
 .wl-grid { display: grid; grid-template-columns: 264px minmax(0, 1fr) 300px; gap: 14px; align-items: start; width: 100%; }
 .wl-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+/* Rails scroll in view like the portal columns: sticky under the masthead,
+   own vertical scroll, centre feed scrolls with the page. */
+@media (min-width: 701px) {
+  .wl-left, .wl-right { position: sticky; top: 14px; max-height: calc(100vh - 28px);
+    overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+    padding-bottom: 4px; }
+  .wl-left::-webkit-scrollbar, .wl-right::-webkit-scrollbar { width: 6px; }
+  .wl-left::-webkit-scrollbar-thumb, .wl-right::-webkit-scrollbar-thumb { background: var(--line); }
+  .wl-left::-webkit-scrollbar-track, .wl-right::-webkit-scrollbar-track { background: transparent; }
+}
 .wl-card { background: var(--surface); border: 1px solid var(--border-soft); }
 .wl-card-pad { padding: 14px 16px; }
 .wl-card-pad h4 { margin: 0 0 10px; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); }
