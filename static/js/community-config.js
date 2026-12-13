@@ -36,6 +36,14 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
   org: "FIN-DSP",
   repo: ".github",
 
+  /* Where attached files live. OFFSITE ONLY — never in the site repo
+   * (fin-dsp.github.io) and never in the discussions repo (.github):
+   * "themes and attachments = space", so files go to a separate repo
+   * per tracker, and the post carries only the link. A group uploads
+   * to its own attachmentsRepo; anything FIN-DSP-level goes to
+   * generalAttachmentsRepo. */
+  generalAttachmentsRepo: "fin-dsp-attachments-general",
+
   /* Where sign-in lands: your own wall. */
   landing: "/wall/",
 
@@ -54,6 +62,8 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
       name: "Renoise",
       tagline: "2002–present · the top tracker in the industry today",
       portal: "/trackers/renoise/",
+      /* Attached files for this group go ONLY to this offsite repo. */
+      attachmentsRepo: "fin-dsp-attachments-renoise",
       /* Original single category, kept untouched (Dec 13, 2026). */
       category: "Renoise",
       sections: [

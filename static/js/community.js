@@ -213,6 +213,89 @@
     "}"
   ].join("\n");
 
+  /* ---------------- file attachments (offsite only) ---------------- */
+  /* Attached files NEVER go to the site repo or the discussions repo:
+   * they go to the picked group's offsite attachments repo (Renoise ->
+   * fin-dsp-attachments-renoise, anything general ->
+   * fin-dsp-attachments-general), and the post carries only the link.
+   * The upload uses the same signed-in token as the composer. */
+  var ATTACH_MAX_BYTES = 25 * 1024 * 1024; /* 25 MB — keeps uploads quick on slow connections */
+  var ATTACH_API = "https://api.github.com";
+
+  function fmtSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  /* Keep the name readable but safe for a URL path: no slashes, no
+     spaces, no odd characters. The original name is kept as the link
+     text in the post. */
+  function sanitizeFilename(name) {
+    var base = String(name || "file").split(/[\\/]/).pop();
+    base = base.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/-+/g, "-").replace(/^\.+/, "");
+    if (!base || base === "." || base === "..") base = "file";
+    return base;
+  }
+
+  function uploadStamp(d) {
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  function attachmentRepoFor(group) {
+    if (group && group.attachmentsRepo) return group.attachmentsRepo;
+    return CFG.generalAttachmentsRepo || null;
+  }
+
+  /* Uploads one file to the group's offsite attachments repo and
+     resolves with { name, url } — the original filename and the file's
+     public link. Rejects with a plain-language error. */
+  function uploadAttachment(group, file) {
+    var repo = attachmentRepoFor(group);
+    var me = currentUser();
+    if (!repo) return Promise.reject(new Error("There is nowhere to put attached files for this group yet."));
+    if (!me || !me.login) return Promise.reject(new Error("Sign in again and it will work."));
+    if (file.size > ATTACH_MAX_BYTES) {
+      return Promise.reject(new Error("That file is " + fmtSize(file.size) + " — the limit is 25 MB. Pick a smaller file."));
+    }
+    var safe = sanitizeFilename(file.name);
+    var path = "uploads/" + me.login + "/" + uploadStamp(new Date()) + "-" + safe;
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("That file could not be read. Try again.")); };
+      reader.onload = function () {
+        var dataUrl = String(reader.result || "");
+        var b64 = dataUrl.indexOf(",") >= 0 ? dataUrl.split(",")[1] : "";
+        if (!b64) { reject(new Error("That file could not be read. Try again.")); return; }
+        AUTH.authFetch(ATTACH_API + "/repos/" + CFG.org + "/" + repo + "/contents/" + path, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: "Upload " + file.name + " (attached in FIN-DSP)", content: b64 })
+        }).then(function (resp) {
+          return resp.json().then(function (body) {
+            if (!resp.ok) {
+              var err = new Error("Check your connection and try again.");
+              if (resp.status === 403) err.message = "GitHub is busy right now — wait a minute and try again.";
+              if (resp.status === 404) err.message = "The file store for this group could not be found. Try again later.";
+              throw err;
+            }
+            var url = body && body.content && body.content.download_url;
+            if (!url) url = "https://raw.githubusercontent.com/" + CFG.org + "/" + repo + "/main/" + path;
+            resolve({ name: file.name, url: url });
+          });
+        }).catch(function (e) { reject(e); });
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* Markdown link text: the original filename, with brackets escaped
+     so the link still reads. */
+  function mdLinkText(name) {
+    return String(name || "file").replace(/\[/g, "\\[").replace(/\]/g, "\\]");
+  }
+
   /* ---------------- sign-in: shared module ---------------- */
   /* Device flow, token, header states and sign-out all live in
      findsp-auth.js. This page only reacts when the sign-in state
@@ -708,9 +791,54 @@
     body.rows = 8;
     body.placeholder = "Say it in your own words…";
     form.appendChild(body);
+    /* Attach a file — optional, one file per conversation. The file
+       uploads first to the group's offsite attachments repo; the post
+       then carries only the link. */
+    var fileState = { file: null };
+    var attachNote = el("p", "comm-note", "");
+    var attachBtn = el("button", "btn", "Attach a file");
+    attachBtn.type = "button";
+    var fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.style.display = "none";
+    fileInput.setAttribute("aria-label", "Choose a file to attach");
+    var fileRemove = el("button", "btn", "Remove");
+    fileRemove.type = "button";
+    fileRemove.style.display = "none";
+    function clearFile() {
+      fileState.file = null;
+      fileInput.value = "";
+      attachNote.textContent = "";
+      fileRemove.style.display = "none";
+    }
+    function setAttachNote(msg) { attachNote.textContent = msg || ""; }
+    attachBtn.addEventListener("click", function () { fileInput.click(); });
+    fileInput.addEventListener("change", function () {
+      var f = fileInput.files && fileInput.files[0];
+      if (!f) { clearFile(); return; }
+      if (f.size > ATTACH_MAX_BYTES) {
+        clearFile();
+        setAttachNote("That file is " + fmtSize(f.size) + " — the limit is 25 MB. Pick a smaller file.");
+        return;
+      }
+      fileState.file = f;
+      setAttachNote("Attached: " + f.name + " (" + fmtSize(f.size) + ")");
+      fileRemove.style.display = "";
+    });
+    fileRemove.addEventListener("click", function () { clearFile(); postWithout.style.display = "none"; });
+    form.appendChild(attachBtn);
+    form.appendChild(fileRemove);
+    form.appendChild(attachNote);
+    form.appendChild(fileInput);
     var post = el("button", "btn btn-primary", "Post it");
     post.type = "button";
-    post.addEventListener("click", function () {
+    /* Shown only after an upload fails: post the same conversation
+       without the file, the user's choice — never a silent link-less
+       post. */
+    var postWithout = el("button", "btn", "Post without the file");
+    postWithout.type = "button";
+    postWithout.style.display = "none";
+    function doPost(withFile) {
       var t = title.value.trim();
       var b = body.value.trim();
       if (!t) { notice("Give your conversation a title first."); return; }
@@ -726,18 +854,36 @@
       }
       if (!cat || !state.repoId) { notice("This space isn't open yet. Check back soon."); return; }
       post.disabled = true;
+      postWithout.style.display = "none";
       notice("");
-      gql(NEW_MUTATION, { repoId: state.repoId, categoryId: cat.id, title: t, body: b })
-        .then(function (data) {
-          var num = data.createDiscussion.discussion.number;
-          showThread(group, num);
-        })
-        .catch(function (err) {
-          post.disabled = false;
-          notice(err.message || "Your conversation did not post. Try again.");
+      var bodyPromise = Promise.resolve(b);
+      if (withFile && fileState.file) {
+        setAttachNote("Uploading " + fileState.file.name + "…");
+        bodyPromise = uploadAttachment(group, fileState.file).then(function (att) {
+          setAttachNote("");
+          return b + "\n\n[" + mdLinkText(att.name) + "](" + att.url + ")";
+        }).catch(function (err) {
+          if (err && err.expired) throw err;
+          setAttachNote("");
+          postWithout.style.display = "";
+          throw new Error("Your file did not upload. " + (err.message || "Try again, or post without it."));
         });
-    });
+      }
+      bodyPromise.then(function (fullBody) {
+        return gql(NEW_MUTATION, { repoId: state.repoId, categoryId: cat.id, title: t, body: fullBody });
+      }).then(function (data) {
+        var num = data.createDiscussion.discussion.number;
+        showThread(group, num);
+      }).catch(function (err) {
+        post.disabled = false;
+        if (err && err.expired) { notice("Your sign-in expired. Sign in again and it will work."); return; }
+        notice(err.message || "Your conversation did not post. Try again.");
+      });
+    }
+    post.addEventListener("click", function () { doPost(true); });
+    postWithout.addEventListener("click", function () { doPost(false); });
     form.appendChild(post);
+    form.appendChild(postWithout);
     viewBox.appendChild(form);
   }
 
