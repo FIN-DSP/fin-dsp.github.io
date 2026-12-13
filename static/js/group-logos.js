@@ -19,7 +19,7 @@
   var BASE = "https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/tracker-logos/";
 
   var LOGOS = {
-    renoise: BASE + "renoise.png",
+    renoise: BASE + "renoise-square.png",
     openmpt: BASE + "openmpt.png",
     milkytracker: BASE + "milkytracker.png"
   };
