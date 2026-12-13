@@ -104,7 +104,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p>Free, open-source tracker for Windows built on wavetable synthesis and sampling — wavetable editing, more than 100 instrument macros, and visualisation. A new name rising fast in the tracker revival.</p>
 <p class="trk-ver"><b>Versions:</b> 1.0 (2024); active development since.</p>
 <p class="trk-ver"><b>Formats:</b> wavetable instruments; sample-based tracking.</p>
-<p class="trk-links"><a href="https://cdm.link/squiggy-wavetracker/" target="_blank" rel="noopener">News / download</a><a href="/trackers/wavetracker/">WaveTracker portal →</a></p>
+<p class="trk-links"><a href="https://wavetracker.org/" target="_blank" rel="noopener">Official site</a><a href="https://cdm.link/squiggy-wavetracker/" target="_blank" rel="noopener">News / download</a><a href="/trackers/wavetracker/">WaveTracker summary</a><a href="/community/wavetracker/">WaveTracker portal →</a></p>
 </div>
 </details>
 <details class="trk">

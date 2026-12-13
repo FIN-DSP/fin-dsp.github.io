@@ -42,6 +42,7 @@ layout: "portal"
 <li><a href="https://cdm.link/tag/wavetables/feed/" target="_blank" rel="noopener">CDM wavetables feed (RSS)</a> — CDM covered the 1.0 launch and tracks wavetable tools.</li>
 </ul>
 <div class="portal-links">
+<a href="/community/wavetracker/">WaveTracker portal</a>
 <a href="https://wavetracker.org/" target="_blank" rel="noopener">Official site — wavetracker.org</a>
 <a href="https://cdm.link/squiggy-wavetracker/" target="_blank" rel="noopener">News / download — CDM</a>
 <a href="/trackers/">← Back to Trackers</a>

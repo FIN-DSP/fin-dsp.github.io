@@ -160,9 +160,10 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
       ]
     },
     /* Tier order: Renoise (T1) · OpenMPT, MilkyTracker, SunVox,
-       Schism Tracker (T2) · Furnace (T3). Schism Tracker's slot is
-       reserved between SunVox and Furnace — insert its group there
-       when built, so the portals list always matches the tiers. */
+       Schism Tracker (T2) · Furnace, WaveTracker (T3). Schism
+       Tracker's slot is reserved between SunVox and Furnace —
+       insert its group there when built, so the portals list
+       always matches the tiers. */
     {
       id: "furnace",
       name: "Furnace",
@@ -182,6 +183,27 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
         { name: "Furnace — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your chiptunes? Post about your creations here." },
         { name: "Furnace — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Furnace please post a detailed description here." },
         { name: "Furnace — Feature Requests", label: "Feature Requests", desc: "Please post your Furnace feature requests here — new chips, formats and workflow ideas." }
+      ]
+    },
+    {
+      id: "wavetracker",
+      name: "WaveTracker",
+      tagline: "2024–present · free open-source wavetable tracker",
+      portal: "/trackers/wavetracker/",
+      /* Attached files for this group go ONLY to this offsite repo. */
+      attachmentsRepo: "fin-dsp-attachments-wavetracker",
+      discussionsRepo: "fin-dsp-discussions-wavetracker",
+      /* No graded hero asset yet — the theme-colored pattern grid
+         fills the hero band for now (see heroArt in community.js). */
+      heroArt: "grid",
+      /* WaveTracker has no forum of its own — standard section set. */
+      sections: [
+        { name: "WaveTracker — News", label: "News", desc: "News about WaveTracker — releases and development updates." },
+        { name: "WaveTracker — Support", label: "Support", desc: "Support forum for WaveTracker — setup, instruments, waves and exports." },
+        { name: "WaveTracker — Community", label: "Community", desc: "Anything else you might want to discuss with the WaveTracker community." },
+        { name: "WaveTracker — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "WaveTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in WaveTracker please post a detailed description here." },
+        { name: "WaveTracker — Feature Requests", label: "Feature Requests", desc: "Please post your WaveTracker feature requests here." }
       ]
     }
     /* Next group — copy one of the blocks above and change id / name /

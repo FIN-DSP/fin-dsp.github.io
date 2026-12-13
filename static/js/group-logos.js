@@ -23,7 +23,8 @@
     openmpt: BASE + "openmpt.png",
     milkytracker: BASE + "milkytracker.png",
     sunvox: BASE + "sunvox-square.png",
-    furnace: BASE + "furnace.png"
+    furnace: BASE + "furnace.png",
+    wavetracker: BASE + "wavetracker.png"
   };
 
   function logoURL(id) { return LOGOS[id] || null; }
