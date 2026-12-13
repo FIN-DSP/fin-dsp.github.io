@@ -155,6 +155,49 @@ noindex: true
 .wl-proj-confirm-q { font-size: 13.5px; color: var(--text-2); }
 .wl-proj-forked { font-size: 13.5px; color: var(--text-2); }
 .wl-proj-error { color: var(--link); }
+/* In-wall project view: card opens here, never github.com */
+.wl-proj { cursor: pointer; }
+.wl-proj:hover { background: var(--blue-wash); }
+.wl-proj-open { background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-align: left; }
+.wl-proj-open:hover { text-decoration: underline; }
+.wl-proj-parent { overflow-wrap: anywhere; }
+.wl-proj-detail-head { border-top: 0; cursor: default; }
+.wl-proj-detail-head:hover { background: transparent; }
+.wl-proj-detail-name { font-weight: 700; font-size: 19px; color: var(--heading); overflow-wrap: anywhere; }
+.wl-proj-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px 14px; margin-top: 14px; }
+.wl-proj-meta-item { min-width: 0; }
+.wl-proj-meta-label { display: block; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.wl-proj-meta-value { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; overflow-wrap: anywhere; }
+.wl-proj-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.wl-proj-topic { font-family: "Share Tech Mono", monospace; font-size: 11.5px; color: var(--link); border: 1px solid var(--border-soft); background: var(--blue-wash); border-radius: 999px; padding: 2px 10px; overflow-wrap: anywhere; }
+.wl-proj-detail-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+.wl-proj-detail-actions .wl-proj-actions { margin-top: 0; }
+.wl-proj-gh-link { font-size: 12.5px; color: var(--muted); }
+.wl-proj-block { padding: 14px 16px; border-top: 1px solid var(--border-faint); min-width: 0; }
+.wl-proj-block-h { margin: 0 0 10px; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); }
+.wl-readme { font-size: 14.5px; color: var(--text-2); line-height: 1.6; overflow-wrap: anywhere; min-width: 0; }
+.wl-readme h1, .wl-readme h2, .wl-readme h3, .wl-readme h4, .wl-readme h5, .wl-readme h6 { color: var(--heading); line-height: 1.3; margin: 18px 0 8px; }
+.wl-readme h1 { font-size: 22px; } .wl-readme h2 { font-size: 19px; } .wl-readme h3 { font-size: 16.5px; }
+.wl-readme p, .wl-readme ul, .wl-readme ol, .wl-readme blockquote { margin: 0 0 10px; }
+.wl-readme img { max-width: 100%; height: auto; }
+.wl-readme pre { overflow-x: auto; background: var(--blue-wash); border: 1px solid var(--border-soft); padding: 10px 12px; font-size: 12.5px; line-height: 1.5; }
+.wl-readme code { font-family: "Share Tech Mono", monospace; font-size: .92em; overflow-wrap: anywhere; }
+.wl-readme pre code { overflow-wrap: normal; }
+.wl-readme table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 10px; }
+.wl-readme th, .wl-readme td { border: 1px solid var(--border-soft); padding: 6px 10px; text-align: left; }
+.wl-readme blockquote { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+.wl-readme hr { border: 0; border-top: 1px solid var(--border-soft); margin: 16px 0; }
+.wl-readme-plain { white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Share Tech Mono", monospace; font-size: 12.5px; line-height: 1.55; color: var(--text-2); max-height: 480px; overflow-y: auto; margin: 0; }
+.wl-proj-commit { padding: 8px 0; border-top: 1px solid var(--border-faint); }
+.wl-proj-commit:first-of-type { border-top: 0; padding-top: 0; }
+.wl-proj-commit-msg { display: block; font-size: 14px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.wl-proj-commit-meta { display: block; }
+.wl-proj-release { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--border-faint); }
+.wl-proj-release:first-of-type { border-top: 0; padding-top: 0; }
+.wl-proj-release-name { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
+.wl-proj-contributors { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.wl-proj-contributor { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+.wl-proj-contributor:hover { text-decoration: underline; }
 /* People lists: Straight | Degrees toggle + CTPENN-styled nodal view.
    Degree colours are the CTPENN ring colours, theme variables where
    the theme defines them, CTPENN defaults otherwise. */
