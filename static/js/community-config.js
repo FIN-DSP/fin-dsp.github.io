@@ -42,8 +42,15 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
   /* Where sign-in lands: your own wall. */
   landing: "/wall/",
 
-  /* The wall (phase 1). */
-  wall: { enabled: true },
+  /* The wall. Personal wall posts live as discussions in their own
+   * repo (fin-dsp-discussions-wall), in the category named below —
+   * looked up by exact name at runtime, never by a hard-coded ID.
+   * Attachments on wall posts go to generalAttachmentsRepo above. */
+  wall: {
+    enabled: true,
+    discussionsRepo: "fin-dsp-discussions-wall",
+    category: "Wall"
+  },
 
   /* Groups. One entry per app space. `discussionsRepo` is the
    * group's own discussions repo (one per tracker — see above).

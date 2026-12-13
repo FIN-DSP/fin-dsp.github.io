@@ -91,6 +91,58 @@ type: "wall"
 .wl-tab { border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
 .wl-tab.active { background: var(--heading); color: var(--surface); border-color: var(--heading); }
 /* composer */
+.wl-composer .wl-card-pad { display: flex; flex-direction: column; }
+.wl-composer h4 { order: 0; }
+.wl-composer-note { order: 1; }
+.wl-mode-row { order: 2; display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+/* Wall mode: body first, title optional below it, group pickers hidden.
+   Group mode: pickers, then title, then body — exactly as before. */
+.wl-mode-wall .wl-body-wrap { order: 3; }
+.wl-mode-wall .wl-f-title { order: 4; }
+.wl-mode-wall .wl-grouppick, .wl-mode-wall .wl-f-secsel { display: none; }
+.wl-mode-group .wl-grouppick { order: 3; }
+.wl-mode-group .wl-f-secsel { order: 4; }
+.wl-mode-group .wl-f-title { order: 5; }
+.wl-mode-group .wl-body-wrap { order: 6; }
+.wl-attach-row { order: 7; }
+.wl-attach-note { order: 8; }
+.wl-attach-note:empty { display: none; }
+.wl-post-row { order: 9; display: flex; gap: 8px; flex-wrap: wrap; }
+.wl-body-wrap { position: relative; }
+.wl-body-wrap .wl-input { margin-bottom: 10px; }
+/* @mention autocomplete under the composer / reply box */
+.wl-mention-list { position: absolute; left: 0; top: calc(100% - 8px); z-index: 6; min-width: 200px; max-width: 100%; background: var(--surface); border: 1px solid var(--border-soft); box-sizing: border-box; }
+.wl-mention-opt { display: block; width: 100%; box-sizing: border-box; background: transparent; border: 0; border-top: 1px solid var(--border-faint); padding: 8px 10px; font: inherit; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; text-align: left; }
+.wl-mention-opt:first-child { border-top: 0; }
+.wl-mention-opt:hover, .wl-mention-opt.active { background: var(--blue-wash); }
+/* social post cards: body excerpt, image, Like / Comments / Share */
+.wl-post-body { font-size: 14.5px; color: var(--text-2); line-height: 1.55; margin: 6px 0 0; overflow-wrap: anywhere; }
+.wl-post-img { display: block; margin-top: 10px; }
+.wl-post-img img { display: block; width: 100%; height: 220px; object-fit: cover; border: 1px solid var(--border-soft); box-sizing: border-box; }
+.wl-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-faint); }
+.wl-action-btn { border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.wl-action-btn:hover { background: var(--blue-wash); }
+.wl-action-btn:disabled { opacity: .6; cursor: default; }
+.wl-like-btn.liked { color: var(--link); border-color: var(--link); background: var(--blue-wash); }
+/* inline comments */
+.wl-thread { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-faint); }
+.wl-comment { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border-faint); }
+.wl-comment:first-child { border-top: 0; padding-top: 2px; }
+.wl-av-sm { width: 24px; height: 24px; }
+.wl-comment-main { flex: 1; min-width: 0; }
+.wl-comment-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.wl-comment-body { font-size: 14px; color: var(--text-2); line-height: 1.5; margin: 3px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.wl-reply-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; }
+.wl-reply-wrap { position: relative; flex: 1; min-width: 0; }
+.wl-reply-body { display: block; width: 100%; box-sizing: border-box; background: var(--input-bg); color: var(--text); border: 1px solid var(--border-soft); padding: 8px 10px; font: inherit; font-size: 14px; margin: 0; resize: vertical; }
+.wl-reply-body:focus { outline: 2px solid var(--line); outline-offset: 0; }
+.wl-reply-btn { flex: none; }
+/* profile follow + clickable stats + people lists */
+.wl-profile-follow { margin-top: 12px; }
+.wl-profile-hint { padding: 10px 0 0; border-top: 0; }
+.wl-stat-btn { background: transparent; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 10px 2px; text-align: center; }
+.wl-stat-btn:hover b, .wl-stat-btn:hover span { color: var(--link); }
+.wl-people-back { margin: 0; padding: 4px 16px 10px; }
 .wl-composer .wl-input { display: block; width: 100%; box-sizing: border-box; background: var(--input-bg); color: var(--text); border: 1px solid var(--border-soft); padding: 8px 10px; font: inherit; font-size: 14px; margin: 0 0 10px; }
 .wl-composer .wl-input:focus { outline: 2px solid var(--line); outline-offset: 0; }
 /* group picker: custom dropdown — a native <select> cannot show images.

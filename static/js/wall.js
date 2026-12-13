@@ -13,6 +13,21 @@
  * sign-in prompt where a sign-in is needed (conversations, releases
  * and the year in blocks all need a token to read).
  *
+ * The social layer (Dec 13, 2026): the composer posts to your own
+ * wall by default — a personal post is a discussion in the wall
+ * repo (fin-dsp-discussions-wall, category "Wall") — and "Post to a
+ * group" reveals the group + section pickers, posting exactly as
+ * before. The All chip is a social feed: wall posts from you and
+ * the people you follow, group conversations, releases and
+ * activity, newest first. Every post card carries Like (a GitHub
+ * heart reaction), inline Comments (read and reply without leaving
+ * the feed) and Share (quote it onto your own wall). @mentions
+ * notify natively and surface in the bell. Image attachments render
+ * in the card; track attachments play inline. Profiles carry
+ * Follow/Unfollow and clickable Following/Followers lists. There
+ * are no direct messages — GitHub has no messaging to build on, and
+ * the wall does not fake it.
+ *
  * The feed (Dec 13, 2026 expansion): filter chips — All / Tracks /
  * Releases / Discussions / Discover. All merges group conversations,
  * releases from developers you follow, and activity. A conversation
@@ -57,9 +72,11 @@
     repos: null,
     calendar: null,   /* { total, weeks } */
     conversations: null, /* merged group conversations, newest first */
+    wallPosts: null,  /* newest wall-repo posts (unfiltered; scoped at render) */
     rooms: {},        /* groupId -> { repoId, categories, failed } — each group has its own discussions repo */
     filter: "all",    /* all | tracks | releases | discussions | discover */
     tag: null,        /* hashtag filter for the Discussions view */
+    peopleList: null, /* { kind, login, people, failed } — Following/Followers list view */
     following: null,  /* viewer's following logins (own wall) */
     followingSet: {},
     releases: null,   /* [{ repoFull, owner, name, tag, at, url }] */
@@ -200,14 +217,72 @@
     "}"
   ].join("\n");
 
-  /* Body included: track posts and hashtags are read from it. */
+  /* Body included: track posts, images and hashtags are read from
+     it. Reactions included: the Like button reads its count and
+     viewer state from the heart reaction group. */
+  var POST_FIELDS = "id number title body createdAt author { login avatarUrl } " +
+    "comments { totalCount } category { name } " +
+    "reactionGroups { content viewerHasReacted reactors { totalCount } }";
+
   var CONVERSATIONS_QUERY = [
     "query($owner: String!, $name: String!) {",
     "  repository(owner: $owner, name: $name) {",
     "    discussions(first: 20, orderBy: { field: CREATED_AT, direction: DESC }) {",
-    "      nodes { number title body createdAt author { login avatarUrl }",
-    "        comments { totalCount } category { name } }",
+    "      nodes { " + POST_FIELDS + " }",
     "    }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  /* Wall posts: the newest posts in the wall repo's "Wall" category.
+     Scoped at render (own wall: you + people you follow; someone
+     else's wall: them), so one fetch serves both. */
+  var WALL_POSTS_QUERY = [
+    "query($owner: String!, $name: String!, $categoryId: ID!) {",
+    "  repository(owner: $owner, name: $name) {",
+    "    discussions(first: 50, categoryId: $categoryId,",
+    "      orderBy: { field: CREATED_AT, direction: DESC }) {",
+    "      nodes { " + POST_FIELDS + " }",
+    "    }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  /* Inline comments: read a post's replies without leaving the feed. */
+  var COMMENTS_QUERY = [
+    "query($id: ID!) {",
+    "  node(id: $id) {",
+    "    ... on Discussion {",
+    "      comments(first: 50) {",
+    "        nodes { id body createdAt author { login avatarUrl } }",
+    "      }",
+    "    }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  var REPLY_MUTATION = [
+    "mutation($discussionId: ID!, $body: String!) {",
+    "  addDiscussionComment(input: { discussionId: $discussionId, body: $body }) {",
+    "    comment { id body createdAt author { login avatarUrl } }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  /* Like = a heart reaction on the discussion, one type used
+     consistently everywhere a Like button appears. */
+  var LIKE_MUTATION = [
+    "mutation($subjectId: ID!) {",
+    "  addReaction(input: { subjectId: $subjectId, content: HEART }) {",
+    "    reaction { content }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  var UNLIKE_MUTATION = [
+    "mutation($subjectId: ID!) {",
+    "  removeReaction(input: { subjectId: $subjectId, content: HEART }) {",
+    "    reaction { content }",
     "  }",
     "}"
   ].join("\n");
@@ -225,7 +300,7 @@
     "mutation($repoId: ID!, $categoryId: ID!, $title: String!, $body: String!) {",
     "  createDiscussion(input: { repositoryId: $repoId, categoryId: $categoryId,",
     "    title: $title, body: $body }) {",
-    "    discussion { number title }",
+    "    discussion { id number title createdAt }",
     "  }",
     "}"
   ].join("\n");
@@ -406,6 +481,124 @@
       return { url: raw, name: name, ext: ext };
     }
     return null;
+  }
+
+  /* ---------------- post cards: images, excerpts, likes ---------------- */
+  var IMAGE_EXTS = ["png", "jpg", "jpeg", "gif", "webp", "avif"];
+
+  /* An image post links an image file in one of our attachments
+     repos (the composer writes ![name](url) for images; a plain
+     [name](url) link counts too). The card shows it banner-cropped;
+     clicking opens the full image. */
+  function imageOf(d) {
+    var body = d.body || "";
+    if (!body) return null;
+    var re = /!?\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)\]"'<>]+)/g;
+    var m;
+    while ((m = re.exec(body)) !== null) {
+      var url = m[2] || m[3] || "";
+      var raw = null;
+      var rawMatch = url.match(/^https:\/\/raw\.githubusercontent\.com\/FIN-DSP\/(fin-dsp-attachments-[a-z0-9-]+)\/(.+)$/i);
+      if (rawMatch) {
+        raw = url;
+      } else {
+        var blobMatch = url.match(/^https:\/\/github\.com\/FIN-DSP\/(fin-dsp-attachments-[a-z0-9-]+)\/blob\/(.+)$/i);
+        if (blobMatch) raw = "https://raw.githubusercontent.com/FIN-DSP/" + blobMatch[1] + "/" + blobMatch[2];
+      }
+      if (!raw) continue;
+      if (IMAGE_EXTS.indexOf(extOf(raw)) === -1) continue;
+      return { url: raw, alt: m[1] || "" };
+    }
+    return null;
+  }
+
+  /* Plain-text reading of a post body for the feed card: markdown
+     stripped, attachment links removed (the track/image card shows
+     them), whitespace collapsed, truncated at a word boundary. When
+     the title was derived from the body's first line, that line is
+     dropped so the card does not say the same thing twice. */
+  function bodyExcerpt(d, max) {
+    var body = String(d.body || "");
+    if (!body) return "";
+    var lines = body.split("\n");
+    var firstIdx = -1;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].trim()) { firstIdx = i; break; }
+    }
+    if (firstIdx >= 0 && d.title &&
+        stripMdLine(lines[firstIdx]) === String(d.title).trim()) {
+      lines.splice(firstIdx, 1);
+      body = lines.join("\n");
+    }
+    var text = body
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, function (m, label, url) {
+        /* Attachment links are shown as cards, not text. */
+        if (/fin-dsp-attachments-/.test(url)) return " ";
+        return label || url;
+      })
+      .replace(/https?:\/\/raw\.githubusercontent\.com\/FIN-DSP\/fin-dsp-attachments-[^\s)]+/g, " ")
+      .replace(/^>\s?/gm, "")
+      .replace(/^#{1,6}\s+/gm, "")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/__([^_]+)__/g, "$1")
+      .replace(/\s+/g, " ")
+      .trim();
+    max = max || 300;
+    if (text.length > max) {
+      text = text.slice(0, max).replace(/\s+\S*$/, "") + "…";
+    }
+    return text;
+  }
+  function stripMdLine(line) {
+    return String(line || "")
+      .replace(/^>\s?/, "")
+      .replace(/^#{1,6}\s+/, "")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .trim();
+  }
+
+  /* Discussions need a title; a wall post with none takes its first
+     meaningful line. */
+  function deriveTitle(body) {
+    var lines = String(body || "").split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      var t = stripMdLine(lines[i]);
+      if (!t) continue;
+      if (t.length > 80) t = t.slice(0, 80).replace(/\s+\S*$/, "") + "…";
+      return t;
+    }
+    return "Wall post";
+  }
+
+  /* Like state from the heart reaction group. */
+  function likeState(d) {
+    var groups = d.reactionGroups || [];
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].content === "HEART") {
+        return {
+          count: groups[i].reactors ? groups[i].reactors.totalCount : 0,
+          liked: !!groups[i].viewerHasReacted
+        };
+      }
+    }
+    return { count: 0, liked: false };
+  }
+  function setLikeState(d, liked, count) {
+    if (!d.reactionGroups) d.reactionGroups = [];
+    for (var i = 0; i < d.reactionGroups.length; i++) {
+      if (d.reactionGroups[i].content === "HEART") {
+        d.reactionGroups[i].viewerHasReacted = liked;
+        if (!d.reactionGroups[i].reactors) d.reactionGroups[i].reactors = { totalCount: 0 };
+        d.reactionGroups[i].reactors.totalCount = count;
+        return;
+      }
+    }
+    d.reactionGroups.push({
+      content: "HEART", viewerHasReacted: liked,
+      reactors: { totalCount: count }
+    });
   }
 
   /* Inline playback through the site's existing player engine — the
@@ -610,12 +803,13 @@
     return sec;
   }
 
-  /* Tracks stat: the wall owner's own conversations carrying a
-     module file, from the conversations already loaded. */
+  /* Tracks stat: the wall owner's own track posts — group
+     conversations and wall posts carrying a module file. */
   function ownTrackCount() {
-    if (!state.conversations || !state.username) return null;
+    if (!state.username) return null;
+    if (!state.conversations && !state.wallPosts) return null;
     var n = 0;
-    state.conversations.forEach(function (d) {
+    (state.conversations || []).concat(state.wallPosts || []).forEach(function (d) {
       if (d.author && d.author.login &&
           d.author.login.toLowerCase() === state.username.toLowerCase() &&
           trackOf(d)) n++;
@@ -646,20 +840,117 @@
     var gh = link("https://github.com/" + p.login, "View on GitHub", true);
     gh.className = "wl-gh-link";
     top.appendChild(gh);
+    /* Someone else's wall: Follow / Following, right in the profile.
+       Needs the follow permission; an old token gets the quiet
+       sign-in-again hint, never a broken button. */
+    if (AUTH.signedIn() && !state.own) {
+      var followRow = el("div", "wl-profile-follow");
+      var followBtn = el("button", "btn wl-follow", "");
+      followBtn.type = "button";
+      syncFollowBtn(followBtn, p.login);
+      followBtn.addEventListener("click", function () {
+        toggleFollow(p.login, followBtn);
+      });
+      followRow.appendChild(followBtn);
+      top.appendChild(followRow);
+      if (state.followHint) top.appendChild(followHintBlock());
+    }
     card.appendChild(top);
     /* Profile stats: following / followers / projects from GitHub,
-       tracks counted from their track posts in the groups. */
+       tracks counted from their track posts. Following and
+       Followers open the people list. */
     var tracks = ownTrackCount();
     var stats = el("div", "wl-stats wl-stats-4");
-    [["Following", p.following], ["Followers", p.followers],
-     ["Tracks", tracks], ["Projects", p.public_repos]].forEach(function (pair) {
-      var d = el("div", null);
-      d.appendChild(el("b", null, pair[1] === null || pair[1] === undefined ? "…" : String(pair[1])));
-      d.appendChild(el("span", null, pair[0]));
-      stats.appendChild(d);
+    [["Following", p.following, "following"], ["Followers", p.followers, "followers"],
+     ["Tracks", tracks, null], ["Projects", p.public_repos, null]].forEach(function (pair) {
+      var cell;
+      if (pair[2]) {
+        cell = el("button", "wl-stat-btn");
+        cell.type = "button";
+        cell.title = "See who " + (pair[2] === "following" ? "they follow" : "follows them");
+        (function (kind) {
+          cell.addEventListener("click", function () { openPeople(kind); });
+        })(pair[2]);
+      } else {
+        cell = el("div", null);
+      }
+      cell.appendChild(el("b", null, pair[1] === null || pair[1] === undefined ? "…" : String(pair[1])));
+      cell.appendChild(el("span", null, pair[0]));
+      stats.appendChild(cell);
     });
     card.appendChild(stats);
     return card;
+  }
+
+  /* Follow state shared by the profile button, Discover rows and
+     people lists. followingSet is the one source of truth. */
+  function isFollowing(login) {
+    return !!state.followingSet[String(login || "").toLowerCase()];
+  }
+  function syncFollowBtn(btn, login) {
+    var on = isFollowing(login);
+    btn.textContent = on ? "Following" : "Follow";
+    btn.classList.toggle("following", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.title = on ? "Unfollow @" + login : "Follow @" + login;
+  }
+  function followHintBlock() {
+    var hint = el("div", "wl-follow-hint wl-profile-hint");
+    hint.appendChild(el("p", "wl-note", "Following needs one more permission from GitHub. Sign in again to turn it on — everything else keeps working either way."));
+    var again = el("button", "btn", "Sign in again");
+    again.type = "button";
+    again.addEventListener("click", function () { AUTH.startLogin(); });
+    hint.appendChild(again);
+    return hint;
+  }
+  /* Follow or unfollow, updating followingSet and the button in
+     place. Resolves true on success. An old token without the
+     follow permission flips the hint on and re-renders. */
+  function setFollow(login, want, btn) {
+    btn.disabled = true;
+    btn.textContent = want ? "Following…" : "Unfollowing…";
+    return AUTH.authFetch(API + "/user/following/" + encodeURIComponent(login),
+      { method: want ? "PUT" : "DELETE" })
+      .then(function (resp) {
+        if (resp.status === 204 || resp.ok) {
+          var key = login.toLowerCase();
+          if (want) {
+            state.followingSet[key] = true;
+            if (state.following && state.following.indexOf(login) === -1) {
+              state.following.push(login);
+            }
+          } else {
+            delete state.followingSet[key];
+            if (state.following) {
+              state.following = state.following.filter(function (l) {
+                return l.toLowerCase() !== key;
+              });
+            }
+          }
+          btn.disabled = false;
+          syncFollowBtn(btn, login);
+          return true;
+        }
+        btn.disabled = false;
+        syncFollowBtn(btn, login);
+        state.followHint = true;
+        render();
+        return false;
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        syncFollowBtn(btn, login);
+        if (err && err.expired) {
+          notice("Your sign-in expired. Sign in again and it will work.");
+          return false;
+        }
+        state.followHint = true;
+        render();
+        return false;
+      });
+  }
+  function toggleFollow(login, btn) {
+    return setFollow(login, !isFollowing(login), btn);
   }
 
   function renderGroupsCard() {
@@ -939,11 +1230,189 @@
     return { wrap: wrap, sync: sync };
   }
 
+  /* ---------------- composer ---------------- */
+  /* The composer posts to your own wall by default — "Share
+     something…", body first, title optional (derived from the first
+     line). "Post to a group" reveals the group + section pickers
+     and posts exactly as the group composer always has. Mode and
+     share prefill survive re-renders; typed text does not (same as
+     before). */
+  var composerMode = "wall"; /* wall | group */
+  var composerRefs = null;   /* live field refs for Share */
+  var pendingShare = null;   /* share payload waiting for the composer */
+  /* Draft survives re-renders (boot loads rebuild the composer a
+     few times; typed text and share prefills must not vanish). */
+  var composerDraft = { title: "", body: "" };
+
+  function shareQuote(d) {
+    var author = d.author && d.author.login ? d.author.login : "";
+    var href = d.group
+      ? window.location.origin + "/community/" + d.group.id + "/?discussion=" + d.number
+      : window.location.origin + "/wall/?u=" + encodeURIComponent(author);
+    var lines = ["> **" + (d.title || "Post") + "**" + (author ? " — @" + author : "")];
+    var excerpt = bodyExcerpt(d, 200);
+    if (excerpt) lines.push("> " + excerpt);
+    lines.push("> " + href);
+    return lines.join("\n");
+  }
+
+  /* Share a post onto your own wall: composer in wall mode, your
+     words area on top, the quoted original below. On someone else's
+     wall there is no composer, so the share rides sessionStorage
+     back to your own wall. */
+  function sharePost(d) {
+    if (!AUTH.signedIn()) {
+      notice("Sign in to share posts to your wall.");
+      return;
+    }
+    var quote = shareQuote(d);
+    if (state.own && composerRefs) {
+      composerRefs.setMode("wall");
+      var body = composerRefs.body;
+      var existing = body.value.trim();
+      body.value = existing && existing.indexOf(quote) === -1
+        ? existing + "\n\n" + quote
+        : "\n\n" + quote;
+      composerDraft.body = body.value;
+      composerRefs.section.scrollIntoView({ behavior: "smooth", block: "center" });
+      body.focus();
+      try { body.setSelectionRange(0, 0); } catch (e) { /* ignore */ }
+      notice("Sharing to your wall — add your own words on top, then post.");
+      return;
+    }
+    try { window.sessionStorage.setItem("findsp-share", quote); } catch (e) { /* ignore */ }
+    window.location.href = "/wall/";
+  }
+
+  /* @mention autocomplete: candidates are people you follow plus
+     recent posters. Typing @partial opens a short list; click,
+     Enter or Tab completes it. The @mention itself is plain text
+     in the body — GitHub notifies the person natively and it
+     surfaces in the bell. */
+  function mentionCandidates() {
+    var me = AUTH.getUser();
+    var seen = {};
+    var out = [];
+    function add(login) {
+      if (!login) return;
+      var key = login.toLowerCase();
+      if (seen[key]) return;
+      if (me && key === me.login.toLowerCase()) return;
+      seen[key] = true;
+      out.push(login);
+    }
+    (state.following || []).forEach(add);
+    (state.conversations || []).forEach(function (d) {
+      if (d.author) add(d.author.login);
+    });
+    (state.wallPosts || []).forEach(function (d) {
+      if (d.author) add(d.author.login);
+    });
+    return out;
+  }
+
+  function attachMentionAutocomplete(textarea, wrap) {
+    var list = el("div", "wl-mention-list");
+    list.hidden = true;
+    wrap.appendChild(list);
+    var items = [];
+    var active = -1;
+    var matchStart = -1;
+
+    function close() {
+      list.hidden = true;
+      list.textContent = "";
+      items = [];
+      active = -1;
+      matchStart = -1;
+    }
+    function pick(login) {
+      var val = textarea.value;
+      var cursor = textarea.selectionStart || val.length;
+      var before = val.slice(0, matchStart);
+      var after = val.slice(cursor);
+      var insert = "@" + login + " ";
+      textarea.value = before + insert + after;
+      textarea.dispatchEvent(new Event("input", { bubbles: true }));
+      var pos = before.length + insert.length;
+      textarea.focus();
+      try { textarea.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+      close();
+    }
+    function paint() {
+      list.textContent = "";
+      items.forEach(function (login, i) {
+        var row = el("button", "wl-mention-opt" + (i === active ? " active" : ""), "@" + login);
+        row.type = "button";
+        row.addEventListener("mousedown", function (ev) {
+          ev.preventDefault(); /* keep focus in the textarea */
+          pick(login);
+        });
+        list.appendChild(row);
+      });
+      list.hidden = !items.length;
+    }
+    textarea.addEventListener("input", function () {
+      var cursor = textarea.selectionStart || 0;
+      var before = textarea.value.slice(0, cursor);
+      var m = before.match(/(^|\s)@([A-Za-z0-9-]{1,39})$/);
+      if (!m) { close(); return; }
+      var partial = m[2].toLowerCase();
+      matchStart = cursor - m[2].length - 1;
+      var all = mentionCandidates();
+      var prefix = all.filter(function (l) {
+        return l.toLowerCase().indexOf(partial) === 0;
+      });
+      var rest = all.filter(function (l) {
+        return l.toLowerCase().indexOf(partial) > 0;
+      });
+      items = prefix.concat(rest).slice(0, 6);
+      active = items.length ? 0 : -1;
+      paint();
+    });
+    textarea.addEventListener("keydown", function (ev) {
+      if (list.hidden || !items.length) return;
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        active = Math.min(items.length - 1, active + 1);
+        paint();
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        active = Math.max(0, active - 1);
+        paint();
+      } else if (ev.key === "Enter" || ev.key === "Tab") {
+        ev.preventDefault();
+        pick(items[active]);
+      } else if (ev.key === "Escape") {
+        close();
+      }
+    });
+    textarea.addEventListener("blur", function () {
+      /* mousedown on an option already handled; a plain blur closes. */
+      setTimeout(close, 120);
+    });
+  }
+
   function renderComposer() {
-    var wrap = el("section", "wl-card wl-composer");
+    var wrap = el("section", "wl-card wl-composer wl-mode-" + composerMode);
     var pad = el("div", "wl-card-pad");
     pad.appendChild(el("h4", null, "Write something"));
-    pad.appendChild(el("p", "wl-note", "Starts a conversation in the group of your choice. It posts to GitHub under your name — it just doesn't look like GitHub here. Add a track and it plays right in the feed."));
+    var note = el("p", "wl-note wl-composer-note",
+      "Share it on your wall, or post it to a group. It posts under your name — it just doesn't look like GitHub here. Add a track and it plays right in the feed.");
+    pad.appendChild(note);
+
+    /* Mode toggle: your wall (default) or a group. */
+    var modeRow = el("div", "wl-mode-row");
+    modeRow.setAttribute("role", "group");
+    modeRow.setAttribute("aria-label", "Where this post goes");
+    var modeWallBtn = el("button", "wl-tab", "My wall");
+    modeWallBtn.type = "button";
+    var modeGroupBtn = el("button", "wl-tab", "Post to a group");
+    modeGroupBtn.type = "button";
+    modeRow.appendChild(modeWallBtn);
+    modeRow.appendChild(modeGroupBtn);
+    pad.appendChild(modeRow);
+
     var groups = CFG.groups || [];
     /* The group picker is a custom dropdown — a native <select> cannot
        show images. Each row is the group's logo on the left with its
@@ -968,7 +1437,7 @@
        above — Renoise sections appear only when Renoise is the chosen
        group, and nothing shows before a group is picked. Never a
        combined list across groups. */
-    var secSel = el("select", "wl-input");
+    var secSel = el("select", "wl-input wl-f-secsel");
     secSel.setAttribute("aria-label", "Which section to post in");
     secSel.style.display = "none";
     function fillSections() {
@@ -990,21 +1459,33 @@
     pad.appendChild(sel);
     pad.appendChild(groupPicker.wrap);
     pad.appendChild(secSel);
-    var title = el("input", "wl-input");
+
+    var title = el("input", "wl-input wl-f-title");
     title.type = "text";
-    title.placeholder = "Title — what is this about?";
+    title.value = composerDraft.title;
+    title.addEventListener("input", function () {
+      composerDraft.title = title.value;
+    });
     pad.appendChild(title);
-    var body = el("textarea", "wl-input");
+    var bodyWrap = el("div", "wl-body-wrap");
+    var body = el("textarea", "wl-input wl-f-body");
     body.rows = 4;
-    body.placeholder = "Say it in your own words…";
-    pad.appendChild(body);
-    /* Attach a file / Add a track — optional, one file per
-       conversation. Both go through the same upload: the file goes
-       first to the picked group's offsite attachments repo; the post
-       then carries only the link. "Add track" is the module-file
-       picker; a track post plays inline in the feed. */
-    var fileState = { file: null, isTrack: false };
-    var attachNote = el("p", "wl-note", "");
+    body.value = composerDraft.body;
+    body.addEventListener("input", function () {
+      composerDraft.body = body.value;
+    });
+    bodyWrap.appendChild(body);
+    pad.appendChild(bodyWrap);
+    attachMentionAutocomplete(body, bodyWrap);
+
+    /* Attach a file / Add a track — optional, one file per post.
+       Both go through the same upload: the file goes first to the
+       offsite attachments repo (the group's own in group mode, the
+       general one for wall posts); the post then carries only the
+       link. "Add track" is the module-file picker; a track post
+       plays inline in the feed. An image shows in the feed card. */
+    var fileState = { file: null, isTrack: false, isImage: false };
+    var attachNote = el("p", "wl-note wl-attach-note", "");
     var attachBtn = el("button", "btn", "Attach a file");
     attachBtn.type = "button";
     var trackBtn = el("button", "btn", "Add track");
@@ -1025,6 +1506,7 @@
     function clearFile() {
       fileState.file = null;
       fileState.isTrack = false;
+      fileState.isImage = false;
       fileInput.value = "";
       trackInput.value = "";
       attachNote.textContent = "";
@@ -1041,9 +1523,12 @@
       }
       fileState.file = f;
       fileState.isTrack = isTrack && MODULE_EXTS.indexOf(extOf(f.name)) !== -1;
+      fileState.isImage = IMAGE_EXTS.indexOf(extOf(f.name)) !== -1;
       setAttachNote(fileState.isTrack
         ? "Track attached: " + f.name + " (" + fmtSize(f.size) + ") — it will play right in the feed."
-        : "Attached: " + f.name + " (" + fmtSize(f.size) + ")");
+        : fileState.isImage
+          ? "Image attached: " + f.name + " (" + fmtSize(f.size) + ") — it will show in the feed."
+          : "Attached: " + f.name + " (" + fmtSize(f.size) + ")");
       fileRemove.style.display = "";
     }
     attachBtn.addEventListener("click", function () { fileInput.click(); });
@@ -1059,15 +1544,57 @@
     pad.appendChild(attachNote);
     pad.appendChild(fileInput);
     pad.appendChild(trackInput);
+
     var post = el("button", "btn btn-primary", "Post it");
     post.type = "button";
-    /* Shown only after an upload fails: post the same conversation
-       without the file, the user's choice — never a silent link-less
-       post. */
+    /* Shown only after an upload fails: post the same post without
+       the file, the user's choice — never a silent link-less post. */
     var postWithout = el("button", "btn", "Post without the file");
     postWithout.type = "button";
     postWithout.style.display = "none";
-    function doPost(withFile) {
+    var postRow = el("div", "wl-post-row");
+    postRow.appendChild(post);
+    postRow.appendChild(postWithout);
+    pad.appendChild(postRow);
+
+    function setMode(mode) {
+      composerMode = mode;
+      wrap.className = "wl-card wl-composer wl-mode-" + mode;
+      modeWallBtn.classList.toggle("active", mode === "wall");
+      modeGroupBtn.classList.toggle("active", mode === "group");
+      modeWallBtn.setAttribute("aria-pressed", mode === "wall" ? "true" : "false");
+      modeGroupBtn.setAttribute("aria-pressed", mode === "group" ? "true" : "false");
+      if (mode === "wall") {
+        title.placeholder = "Title (optional) — we'll use your first line";
+        body.placeholder = "Share something…";
+      } else {
+        title.placeholder = "Title — what is this about?";
+        body.placeholder = "Say it in your own words…";
+      }
+    }
+    modeWallBtn.addEventListener("click", function () { setMode("wall"); });
+    modeGroupBtn.addEventListener("click", function () { setMode("group"); });
+
+    /* Upload-then-post, shared by both modes: resolves the final
+       body (with the attachment link appended) or rejects with a
+       plain-language error and offers "Post without the file". */
+    function bodyWithAttachment(group, b, withFile) {
+      if (!withFile || !fileState.file) return Promise.resolve(b);
+      setAttachNote("Uploading " + fileState.file.name + "…");
+      return uploadAttachment(group, fileState.file).then(function (att) {
+        setAttachNote("");
+        var linkMd = (fileState.isImage ? "!" : "") +
+          "[" + mdLinkText(att.name) + "](" + att.url + ")";
+        return b + "\n\n" + linkMd;
+      }).catch(function (err) {
+        if (err && err.expired) throw err;
+        setAttachNote("");
+        postWithout.style.display = "";
+        throw new Error("Your file did not upload. " + (err.message || "Try again, or post without it."));
+      });
+    }
+
+    function doPostGroup(withFile) {
       var group = groups.filter(function (g) { return g.id === sel.value; })[0] || null;
       if (!group) { notice("Pick a group first — the conversation needs a home."); return; }
       var t = title.value.trim();
@@ -1089,19 +1616,9 @@
           cat = room.categories ? room.categories[group.name.toLowerCase()] : null;
         }
         if (!cat || !room.repoId) throw new Error("This space isn't open yet. Check back soon.");
-        if (withFile && fileState.file) {
-          setAttachNote("Uploading " + fileState.file.name + "…");
-          return uploadAttachment(group, fileState.file).then(function (att) {
-            setAttachNote("");
-            return { repoId: room.repoId, cat: cat, body: b + "\n\n[" + mdLinkText(att.name) + "](" + att.url + ")" };
-          }).catch(function (err) {
-            if (err && err.expired) throw err;
-            setAttachNote("");
-            postWithout.style.display = "";
-            throw new Error("Your file did not upload. " + (err.message || "Try again, or post without it."));
-          });
-        }
-        return { repoId: room.repoId, cat: cat, body: b };
+        return bodyWithAttachment(group, b, withFile).then(function (finalBody) {
+          return { repoId: room.repoId, cat: cat, body: finalBody };
+        });
       }).then(function (res) {
         return AUTH.gql(NEW_MUTATION, { repoId: res.repoId, categoryId: res.cat.id, title: t, body: res.body });
       }).then(function (data) {
@@ -1120,6 +1637,7 @@
         }
         title.value = "";
         body.value = "";
+        composerDraft = { title: "", body: "" };
         sel.value = "";
         groupPicker.sync();
         clearFile();
@@ -1134,10 +1652,93 @@
         notice(err.message || "Your conversation did not post. Try again.");
       });
     }
+
+    function doPostWall(withFile) {
+      var b = body.value.trim();
+      if (!b) { notice("Write something first — then it can go on your wall."); return; }
+      var t = title.value.trim() || deriveTitle(b);
+      post.disabled = true;
+      postWithout.style.display = "none";
+      notice("");
+      bootstrapWall().then(function (room) {
+        var cat = room.categories
+          ? room.categories[wallCategoryName().toLowerCase()] : null;
+        if (!cat || !room.repoId) {
+          throw new Error("Your wall isn't open yet. Check back soon.");
+        }
+        /* Wall attachments go to the general attachments repo. */
+        return bodyWithAttachment(null, b, withFile).then(function (finalBody) {
+          return { repoId: room.repoId, cat: cat, body: finalBody };
+        });
+      }).then(function (res) {
+        return AUTH.gql(NEW_MUTATION, { repoId: res.repoId, categoryId: res.cat.id, title: t, body: res.body })
+          .then(function (data) { return { data: data, body: res.body }; });
+      }).then(function (out) {
+        /* The new post lands at the top of the feed with a
+           confirmation — same spirit as the group post landing. */
+        var disc = out.data && out.data.createDiscussion &&
+          out.data.createDiscussion.discussion;
+        var me = AUTH.getUser();
+        var postObj = {
+          id: disc ? disc.id : null,
+          number: disc ? disc.number : 0,
+          title: t,
+          body: out.body,
+          createdAt: disc && disc.createdAt ? disc.createdAt : new Date().toISOString(),
+          author: me ? { login: me.login, avatarUrl: me.avatarUrl || null } : null,
+          comments: { totalCount: 0 },
+          category: { name: wallCategoryName() },
+          reactionGroups: [],
+          wall: true,
+          group: null
+        };
+        if (!state.wallPosts) state.wallPosts = [];
+        state.wallPosts.unshift(postObj);
+        clearWallPostsCache();
+        title.value = "";
+        body.value = "";
+        composerDraft = { title: "", body: "" };
+        clearFile();
+        post.disabled = false;
+        state.peopleList = null;
+        if (state.filter !== "all" && state.filter !== "tracks") state.filter = "all";
+        notice("Posted to your wall.");
+        render();
+        if (feedContainer) {
+          feedContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }).catch(function (err) {
+        post.disabled = false;
+        if (err && err.expired) { notice("Your sign-in expired. Sign in again and it will work."); return; }
+        notice(err.message || "Your post did not go up. Try again.");
+      });
+    }
+
+    function doPost(withFile) {
+      if (composerMode === "group") doPostGroup(withFile);
+      else doPostWall(withFile);
+    }
     post.addEventListener("click", function () { doPost(true); });
     postWithout.addEventListener("click", function () { doPost(false); });
-    pad.appendChild(post);
-    pad.appendChild(postWithout);
+
+    /* A share that rode sessionStorage back from someone else's
+       wall lands here, ready for your own words on top. */
+    var share = pendingShare;
+    if (!share) {
+      try {
+        share = window.sessionStorage.getItem("findsp-share");
+        if (share) window.sessionStorage.removeItem("findsp-share");
+      } catch (e) { share = null; }
+    }
+    pendingShare = null;
+    if (share) {
+      composerMode = "wall";
+      composerDraft.body = "\n\n" + share;
+      body.value = composerDraft.body;
+    }
+
+    setMode(composerMode);
+    composerRefs = { section: wrap, body: body, title: title, setMode: setMode };
     wrap.appendChild(pad);
     return wrap;
   }
@@ -1169,6 +1770,25 @@
     return room.loading;
   }
 
+  /* The wall repo is bootstrapped the same way, as a pseudo-group:
+     personal posts live in its "Wall" category (looked up by exact
+     name, never a hard-coded ID). */
+  function wallRepo() {
+    return (CFG.wall && CFG.wall.discussionsRepo) || "fin-dsp-discussions-wall";
+  }
+  function wallCategoryName() {
+    return (CFG.wall && CFG.wall.category) || "Wall";
+  }
+  function bootstrapWall() {
+    return bootstrapGroup({
+      id: "__wall", name: wallCategoryName(), discussionsRepo: wallRepo()
+    });
+  }
+  function clearWallPostsCache() {
+    try { window.sessionStorage.removeItem("findsp-wall-posts"); }
+    catch (e) { /* ignore */ }
+  }
+
   /* ---------------- the feed ---------------- */
   /* Conversations in scope for this wall: everyone's on your own
      wall (your feed), only theirs on someone else's wall. */
@@ -1181,8 +1801,34 @@
     });
   }
 
+  /* Wall posts in scope: on your own wall, yours plus posts from
+     people you follow (the social feed); on someone else's wall,
+     theirs. Filtered at render so following/unfollowing takes
+     effect without a refetch. */
+  function scopedWallPosts() {
+    var all = state.wallPosts || [];
+    if (!state.own) {
+      return all.filter(function (d) {
+        return d.author && d.author.login &&
+          d.author.login.toLowerCase() === state.username.toLowerCase();
+      });
+    }
+    var me = AUTH.getUser();
+    return all.filter(function (d) {
+      var login = d.author && d.author.login;
+      if (!login) return false;
+      if (me && login.toLowerCase() === me.login.toLowerCase()) return true;
+      return !!state.followingSet[login.toLowerCase()];
+    });
+  }
+
   function conversationHref(d) {
     return d.group ? "/community/" + d.group.id + "/?discussion=" + d.number : "/community/";
+  }
+  function postHref(d) {
+    if (d.group) return conversationHref(d);
+    var login = d.author && d.author.login ? d.author.login : "";
+    return "/wall/?u=" + encodeURIComponent(login);
   }
 
   function authorHead(d) {
@@ -1208,6 +1854,9 @@
       g.className = "wl-post-group";
       g.appendChild(groupHead(d.group));
       head.appendChild(g);
+    } else if (d.wall) {
+      var chip = el("span", "wl-kind wl-post-group", "Wall post");
+      head.appendChild(chip);
     }
     return head;
   }
@@ -1231,18 +1880,221 @@
     return card;
   }
 
-  function conversationItem(d) {
-    var item = el("article", "wl-post");
+  /* One feed card for a wall post or a group conversation: author,
+     title, body excerpt, image/track card, then Like / Comments /
+     Share. Comments expand inline — read and reply without leaving
+     the feed; the title still links to the full thread. */
+  function postItem(d) {
+    var item = el("article", "wl-post" + (d.wall ? " wl-wallpost" : ""));
     item.appendChild(authorHead(d));
     var title = el("h4", "wl-post-title");
-    title.appendChild(link(conversationHref(d), d.title));
+    title.appendChild(link(postHref(d), d.title));
     item.appendChild(title);
+    var excerpt = bodyExcerpt(d);
+    if (excerpt) item.appendChild(el("p", "wl-post-body", excerpt));
+    var image = imageOf(d);
+    if (image) {
+      var imgLink = link(image.url, null, true);
+      imgLink.className = "wl-post-img";
+      imgLink.title = "Open the full image";
+      var img = el("img");
+      img.src = image.url;
+      img.alt = image.alt || "";
+      img.loading = "lazy";
+      img.addEventListener("error", function () { imgLink.remove(); });
+      imgLink.appendChild(img);
+      item.appendChild(imgLink);
+    }
     var track = trackOf(d);
     if (track) item.appendChild(trackCard(d, track));
-    var replies = d.comments ? d.comments.totalCount : 0;
-    item.appendChild(el("p", "wl-meta",
-      sectionLabel(d) + " · " + replies + " " + (replies === 1 ? "reply" : "replies")));
+    if (d.group) {
+      item.appendChild(el("p", "wl-meta", sectionLabel(d)));
+    }
+    item.appendChild(postActions(d, item));
     return item;
+  }
+
+  function postActions(d, item) {
+    var bar = el("div", "wl-actions");
+
+    /* Like — a heart reaction, optimistic with rollback. */
+    var like = likeState(d);
+    var likeBtn = el("button", "wl-action-btn wl-like-btn" + (like.liked ? " liked" : ""));
+    likeBtn.type = "button";
+    likeBtn.setAttribute("aria-pressed", like.liked ? "true" : "false");
+    function paintLike() {
+      var s = likeState(d);
+      likeBtn.textContent = (s.liked ? "♥" : "♡") + " Like" +
+        (s.count ? " · " + s.count : "");
+      likeBtn.classList.toggle("liked", s.liked);
+      likeBtn.setAttribute("aria-pressed", s.liked ? "true" : "false");
+      likeBtn.title = s.liked ? "Unlike this post" : "Like this post";
+    }
+    paintLike();
+    likeBtn.addEventListener("click", function () {
+      if (!AUTH.signedIn()) { notice("Sign in to like posts."); return; }
+      if (!d.id || likeBtn.disabled) return;
+      var before = likeState(d);
+      var want = !before.liked;
+      setLikeState(d, want, Math.max(0, before.count + (want ? 1 : -1)));
+      paintLike();
+      likeBtn.disabled = true;
+      AUTH.gql(want ? LIKE_MUTATION : UNLIKE_MUTATION, { subjectId: d.id })
+        .then(function () { likeBtn.disabled = false; })
+        .catch(function (err) {
+          setLikeState(d, before.liked, before.count);
+          paintLike();
+          likeBtn.disabled = false;
+          if (err && err.expired) {
+            notice("Your sign-in expired. Sign in again and it will work.");
+          } else {
+            notice("That like did not go through. Try again.");
+          }
+        });
+    });
+    bar.appendChild(likeBtn);
+
+    /* Comments — expand the thread inline. */
+    var replies = d.comments ? d.comments.totalCount : 0;
+    var commentsBtn = el("button", "wl-action-btn wl-comments-btn",
+      "Comments" + (replies ? " · " + replies : ""));
+    commentsBtn.type = "button";
+    commentsBtn.setAttribute("aria-expanded", "false");
+    var thread = null;
+    commentsBtn.addEventListener("click", function () {
+      if (thread) {
+        var open = thread.hidden;
+        thread.hidden = !open;
+        commentsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        return;
+      }
+      thread = buildThread(d, function (count) {
+        commentsBtn.textContent = "Comments" + (count ? " · " + count : "");
+      });
+      item.appendChild(thread);
+      commentsBtn.setAttribute("aria-expanded", "true");
+    });
+    bar.appendChild(commentsBtn);
+
+    /* Share — quote it onto your own wall. */
+    var shareBtn = el("button", "wl-action-btn wl-share-btn", "Share");
+    shareBtn.type = "button";
+    shareBtn.title = "Share to your wall";
+    shareBtn.addEventListener("click", function () { sharePost(d); });
+    bar.appendChild(shareBtn);
+
+    return bar;
+  }
+
+  /* The inline thread under a post: replies, then a reply box.
+     Comments load on first expand; a posted reply appends in place
+     and the card's count follows. */
+  function buildThread(d, onCount) {
+    var box = el("div", "wl-thread");
+    var list = el("div", "wl-comments");
+    list.appendChild(el("p", "wl-note", "Loading replies…"));
+    box.appendChild(list);
+
+    function commentRow(c) {
+      var row = el("div", "wl-comment");
+      if (c.author && c.author.avatarUrl) {
+        var img = el("img", "wl-av wl-av-sm");
+        img.src = c.author.avatarUrl;
+        img.alt = "";
+        img.loading = "lazy";
+        img.addEventListener("error", function () { img.remove(); });
+        row.appendChild(img);
+      }
+      var main = el("div", "wl-comment-main");
+      var head = el("div", "wl-comment-head");
+      if (c.author && c.author.login) {
+        var a = link("/wall/?u=" + encodeURIComponent(c.author.login),
+          "@" + c.author.login);
+        a.className = "wl-post-author";
+        head.appendChild(a);
+      }
+      head.appendChild(el("span", "wl-time", relTime(c.createdAt)));
+      main.appendChild(head);
+      String(c.body || "").split(/\n{2,}/).forEach(function (para) {
+        var t = para.trim();
+        if (t) main.appendChild(el("p", "wl-comment-body", t));
+      });
+      row.appendChild(main);
+      return row;
+    }
+
+    var loaded = false;
+    if (d.id) {
+      AUTH.gql(COMMENTS_QUERY, { id: d.id }).then(function (data) {
+        var nodes = data && data.node && data.node.comments
+          ? (data.node.comments.nodes || []) : [];
+        list.textContent = "";
+        if (!nodes.length) {
+          list.appendChild(el("p", "wl-note", "No replies yet. Be the first."));
+        }
+        nodes.forEach(function (c) { list.appendChild(commentRow(c)); });
+        loaded = true;
+        if (d.comments) d.comments.totalCount = nodes.length;
+        onCount(nodes.length);
+      }).catch(function (err) {
+        list.textContent = "";
+        list.appendChild(el("p", "wl-note",
+          err && err.expired
+            ? "Your sign-in expired. Sign in again to read replies."
+            : "Replies did not load. Try again in a moment."));
+      });
+    } else {
+      list.textContent = "";
+      list.appendChild(el("p", "wl-note", "No replies yet. Be the first."));
+      loaded = true;
+    }
+
+    if (AUTH.signedIn()) {
+      var replyWrap = el("div", "wl-reply-wrap");
+      var replyBody = el("textarea", "wl-input wl-reply-body");
+      replyBody.rows = 2;
+      replyBody.placeholder = "Write a reply…";
+      replyBody.setAttribute("aria-label", "Write a reply");
+      replyWrap.appendChild(replyBody);
+      attachMentionAutocomplete(replyBody, replyWrap);
+      var replyBtn = el("button", "btn wl-reply-btn", "Reply");
+      replyBtn.type = "button";
+      replyBtn.addEventListener("click", function () {
+        var b = replyBody.value.trim();
+        if (!b) { notice("Write a reply first."); return; }
+        if (!d.id) { notice("This post cannot take replies yet. Try again in a moment."); return; }
+        replyBtn.disabled = true;
+        AUTH.gql(REPLY_MUTATION, { discussionId: d.id, body: b }).then(function (data) {
+          var c = data && data.addDiscussionComment && data.addDiscussionComment.comment;
+          replyBody.value = "";
+          replyBtn.disabled = false;
+          if (!loaded) {
+            list.textContent = "";
+            loaded = true;
+          }
+          var empty = list.querySelector(".wl-note");
+          if (empty && /No replies yet/.test(empty.textContent)) empty.remove();
+          if (c) list.appendChild(commentRow(c));
+          if (!d.comments) d.comments = { totalCount: 0 };
+          d.comments.totalCount += 1;
+          onCount(d.comments.totalCount);
+        }).catch(function (err) {
+          replyBtn.disabled = false;
+          if (err && err.expired) {
+            notice("Your sign-in expired. Sign in again and it will work.");
+          } else {
+            notice("Your reply did not post. Try again.");
+          }
+        });
+      });
+      var replyRow = el("div", "wl-reply-row");
+      replyRow.appendChild(replyWrap);
+      replyRow.appendChild(replyBtn);
+      box.appendChild(replyRow);
+    } else {
+      box.appendChild(el("p", "wl-note", "Sign in to reply."));
+    }
+    return box;
   }
 
   function releaseItem(r) {
@@ -1272,15 +2124,24 @@
     return row;
   }
 
-  /* Merged feed items for a chip, newest first. */
+  /* Merged feed items for a chip, newest first. All is the social
+     feed: wall posts (yours + people you follow), group
+     conversations, releases and activity. Tracks draws track posts
+     from walls and groups. Discussions stays group conversations. */
   function feedItems(filter) {
     var items = [];
+    if (filter === "all" || filter === "tracks") {
+      scopedWallPosts().forEach(function (d) {
+        if (filter === "tracks" && !trackOf(d)) return;
+        items.push({ kind: "post", at: d.createdAt, d: d });
+      });
+    }
     if (filter === "all" || filter === "tracks" || filter === "discussions") {
       scopedConversations().forEach(function (d) {
         var track = trackOf(d);
         if (filter === "tracks" && !track) return;
         if (filter === "discussions" && state.tag && !hasTag(d, state.tag)) return;
-        items.push({ kind: "conversation", at: d.createdAt, d: d });
+        items.push({ kind: "post", at: d.createdAt, d: d });
       });
     }
     if (filter === "all" || filter === "releases") {
@@ -1302,6 +2163,11 @@
     container.textContent = "";
     var filter = state.filter;
 
+    if (state.peopleList) {
+      container.appendChild(renderPeopleList());
+      return;
+    }
+
     if (filter === "discover") {
       container.appendChild(renderDiscover());
       container.appendChild(renderTrending());
@@ -1318,7 +2184,7 @@
 
     if (!AUTH.signedIn() && filter !== "all") {
       var prompts = {
-        tracks: "Sign in to hear tracks posted in the groups — reading conversations needs a sign-in, even the public ones.",
+        tracks: "Sign in to hear tracks posted on walls and in the groups — reading posts needs a sign-in, even the public ones.",
         releases: "Sign in to see releases from the developers you follow.",
         discussions: "Sign in to see what they've been talking about — reading conversations needs a sign-in, even the public ones."
       };
@@ -1339,7 +2205,8 @@
       sec.appendChild(banner);
     }
 
-    var loading = (filter !== "releases" && AUTH.signedIn() && state.conversations === null) ||
+    var loading = (filter !== "releases" && AUTH.signedIn() &&
+                    (state.conversations === null || state.wallPosts === null)) ||
                   ((filter === "all" || filter === "releases") && AUTH.signedIn() && state.releases === null && !state.releasesFailed);
     var items = feedItems(filter);
 
@@ -1348,7 +2215,7 @@
         sec.appendChild(el("p", "wl-empty", "Loading…"));
       } else if (filter === "tracks") {
         sec.appendChild(el("p", "wl-empty", state.own
-          ? "No track posts yet. Add a track from the box above and it plays right here in the feed."
+          ? "No track posts yet. Add a track from the box above — on your wall or in a group — and it plays right here in the feed."
           : "No track posts from them yet."));
       } else if (filter === "releases") {
         sec.appendChild(el("p", "wl-empty", state.releasesFailed
@@ -1366,13 +2233,13 @@
       container.appendChild(sec);
       if (filter === "all" && !AUTH.signedIn()) {
         container.appendChild(signInPrompt(section("Join in", "join"),
-          "Sign in to see group conversations, track posts and releases — reading them needs a sign-in, even the public ones."));
+          "Sign in to see wall posts, group conversations, track posts and releases — reading them needs a sign-in, even the public ones."));
       }
       return;
     }
 
     items.slice(0, 30).forEach(function (it) {
-      if (it.kind === "conversation") sec.appendChild(conversationItem(it.d));
+      if (it.kind === "post") sec.appendChild(postItem(it.d));
       else if (it.kind === "release") sec.appendChild(releaseItem(it.r));
       else sec.appendChild(activityItem(it));
     });
@@ -1385,17 +2252,17 @@
     container.appendChild(sec);
     if (filter === "all" && !AUTH.signedIn()) {
       container.appendChild(signInPrompt(section("Join in", "join"),
-        "Sign in to see group conversations, track posts and releases — reading them needs a sign-in, even the public ones."));
+        "Sign in to see wall posts, group conversations, track posts and releases — reading them needs a sign-in, even the public ones."));
     }
   }
 
-  /* Developers to Discover: recent posters across the groups,
-     excluding you and people you already follow. */
+  /* Developers to Discover: recent posters across the groups and
+     the walls, excluding you and people you already follow. */
   function discoverPeople() {
     var me = AUTH.getUser();
     var seen = {};
     var people = [];
-    (state.conversations || []).forEach(function (d) {
+    function consider(d) {
       var login = d.author && d.author.login;
       if (!login) return;
       var key = login.toLowerCase();
@@ -1406,10 +2273,13 @@
       people.push({
         login: login,
         avatarUrl: d.author.avatarUrl,
-        group: d.group,
-        section: sectionLabel(d)
+        group: d.group || null,
+        section: d.group ? sectionLabel(d) : null,
+        wall: !!d.wall
       });
-    });
+    }
+    (state.wallPosts || []).forEach(consider);
+    (state.conversations || []).forEach(consider);
     return people.slice(0, 8);
   }
 
@@ -1418,7 +2288,7 @@
     if (!AUTH.signedIn()) {
       return signInPrompt(sec, "Sign in to meet the developers posting in the groups and follow them.");
     }
-    if (state.conversations === null) {
+    if (state.conversations === null && state.wallPosts === null) {
       sec.appendChild(el("p", "wl-empty", "Loading…"));
       return sec;
     }
@@ -1441,55 +2311,24 @@
       var nameRow = el("div", "wl-person-name");
       nameRow.appendChild(link("/wall/?u=" + encodeURIComponent(person.login), "@" + person.login));
       main.appendChild(nameRow);
-      var meta = el("p", "wl-meta", "Posted in " + (person.group ? person.group.name : "Community") +
-        (person.section ? " · " + person.section : ""));
+      var meta = el("p", "wl-meta", person.wall
+        ? "Posted on their wall"
+        : "Posted in " + (person.group ? person.group.name : "Community") +
+          (person.section ? " · " + person.section : ""));
       main.appendChild(meta);
       row.appendChild(main);
       var follow = el("button", "btn wl-follow", "Follow");
       follow.type = "button";
-      follow.addEventListener("click", function () { followPerson(person, follow); });
+      follow.addEventListener("click", function () {
+        /* They leave the suggestion list on next load; the button
+           confirms it now. */
+        setFollow(person.login, true, follow);
+      });
       row.appendChild(follow);
       sec.appendChild(row);
     });
-    if (state.followHint) {
-      var hint = el("div", "wl-follow-hint");
-      hint.appendChild(el("p", "wl-note", "Following needs one more permission from GitHub. Sign in again to turn it on — everything else keeps working either way."));
-      var again = el("button", "btn", "Sign in again");
-      again.type = "button";
-      again.addEventListener("click", function () { AUTH.startLogin(); });
-      hint.appendChild(again);
-      sec.appendChild(hint);
-    }
+    if (state.followHint) sec.appendChild(followHintBlock());
     return sec;
-  }
-
-  function followPerson(person, btn) {
-    btn.disabled = true;
-    btn.textContent = "Following…";
-    AUTH.authFetch(API + "/user/following/" + encodeURIComponent(person.login), { method: "PUT" })
-      .then(function (resp) {
-        if (resp.status === 204 || resp.ok) {
-          state.followingSet[person.login.toLowerCase()] = true;
-          btn.textContent = "Following";
-          btn.classList.add("following");
-          /* They leave the suggestion list on next load; the button
-             confirms it now. */
-          return;
-        }
-        /* Old token without the follow permission (or another
-           refusal): quiet hint, button back to Follow. */
-        btn.disabled = false;
-        btn.textContent = "Follow";
-        state.followHint = true;
-        renderFeed();
-      })
-      .catch(function (err) {
-        btn.disabled = false;
-        btn.textContent = "Follow";
-        if (err && err.expired) { notice("Your sign-in expired. Sign in again and it will work."); return; }
-        state.followHint = true;
-        renderFeed();
-      });
   }
 
   function renderTrending() {
@@ -1524,6 +2363,94 @@
     return sec;
   }
 
+  /* Following / Followers lists: opened from the profile stats,
+     shown in place of the feed with a way back. Public lists — they
+     load signed out too; Follow buttons need a sign-in. */
+  function openPeople(kind) {
+    state.peopleList = { kind: kind, login: state.username, people: null, failed: false };
+    renderFeed();
+    if (feedContainer) {
+      feedContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    rest("/users/" + encodeURIComponent(state.username) + "/" + kind + "?per_page=100")
+      .then(function (list) {
+        if (!state.peopleList || state.peopleList.kind !== kind) return;
+        state.peopleList.people = Array.isArray(list) ? list : [];
+        renderFeed();
+      })
+      .catch(function () {
+        if (!state.peopleList || state.peopleList.kind !== kind) return;
+        state.peopleList.failed = true;
+        state.peopleList.people = [];
+        renderFeed();
+      });
+  }
+
+  function renderPeopleList() {
+    var pl = state.peopleList;
+    var title = pl.kind === "following"
+      ? (state.own ? "People you follow" : "People they follow")
+      : (state.own ? "Your followers" : "Their followers");
+    var sec = section(title, "people");
+    var backRow = el("p", "wl-people-back");
+    var back = el("button", "wl-tag-clear", "← Back to the feed");
+    back.type = "button";
+    back.addEventListener("click", function () {
+      state.peopleList = null;
+      renderFeed();
+    });
+    backRow.appendChild(back);
+    sec.appendChild(backRow);
+    if (pl.people === null) {
+      sec.appendChild(el("p", "wl-empty", "Loading…"));
+      return sec;
+    }
+    if (pl.failed) {
+      sec.appendChild(el("p", "wl-empty", "That list did not load. Try again later."));
+      return sec;
+    }
+    if (!pl.people.length) {
+      sec.appendChild(el("p", "wl-empty", pl.kind === "following"
+        ? "Not following anyone yet."
+        : "No followers yet."));
+      return sec;
+    }
+    var me = AUTH.getUser();
+    pl.people.forEach(function (person) {
+      var row = el("div", "wl-person");
+      if (person.avatar_url) {
+        var img = el("img", "wl-av");
+        img.src = person.avatar_url;
+        img.alt = "";
+        img.loading = "lazy";
+        img.addEventListener("error", function () { img.remove(); });
+        row.appendChild(img);
+      }
+      var main = el("div", "wl-person-main");
+      var nameRow = el("div", "wl-person-name");
+      nameRow.appendChild(link("/wall/?u=" + encodeURIComponent(person.login),
+        "@" + person.login));
+      main.appendChild(nameRow);
+      row.appendChild(main);
+      if (AUTH.signedIn() && me &&
+          person.login.toLowerCase() !== me.login.toLowerCase()) {
+        var follow = el("button", "btn wl-follow", "");
+        follow.type = "button";
+        syncFollowBtn(follow, person.login);
+        follow.addEventListener("click", function () {
+          toggleFollow(person.login, follow);
+        });
+        row.appendChild(follow);
+      }
+      sec.appendChild(row);
+    });
+    if (pl.people.length >= 100) {
+      sec.appendChild(el("p", "wl-note wl-feed-note", "Showing the first 100."));
+    }
+    if (state.followHint) sec.appendChild(followHintBlock());
+    return sec;
+  }
+
   /* ---------------- loading ---------------- */
   function loadPublic() {
     var u = state.username;
@@ -1542,6 +2469,7 @@
         state.calendar = cal ? { total: cal.totalContributions, weeks: cal.weeks || [] } : { total: 0, weeks: [] };
       }).catch(function () { state.calendar = { total: 0, weeks: [] }; }),
       loadConversations(),
+      loadWallPosts(),
       loadFollowing().then(loadReleases)
     ]);
   }
@@ -1565,6 +2493,47 @@
       lists.forEach(function (l) { merged = merged.concat(l); });
       merged.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
       state.conversations = merged;
+    });
+  }
+
+  /* Wall posts: the newest 50 in the wall repo's "Wall" category,
+     cached in sessionStorage for a minute (posting clears the
+     cache). Scoping happens at render. If the category is not open
+     yet, the wall simply has no posts — never a blank page. */
+  var WALL_POSTS_CACHE_MS = 60 * 1000;
+  function loadWallPosts() {
+    if (!AUTH.signedIn()) return Promise.resolve();
+    try {
+      var cached = JSON.parse(window.sessionStorage.getItem("findsp-wall-posts") || "null");
+      if (cached && cached.at && Date.now() - cached.at < WALL_POSTS_CACHE_MS &&
+          Array.isArray(cached.items)) {
+        state.wallPosts = cached.items;
+        return Promise.resolve();
+      }
+    } catch (e) { /* cache unavailable: fetch fresh */ }
+    return bootstrapWall().then(function (room) {
+      var cat = room.categories
+        ? room.categories[wallCategoryName().toLowerCase()] : null;
+      if (!cat) return [];
+      return AUTH.gql(WALL_POSTS_QUERY, {
+        owner: CFG.org, name: wallRepo(), categoryId: cat.id
+      }).then(function (data) {
+        var repo = data && data.repository;
+        return repo ? (repo.discussions.nodes || []) : [];
+      });
+    }).then(function (nodes) {
+      nodes.forEach(function (d) {
+        d.wall = true;
+        d.group = null;
+        d.created_at = d.createdAt;
+      });
+      state.wallPosts = nodes;
+      try {
+        window.sessionStorage.setItem("findsp-wall-posts",
+          JSON.stringify({ at: Date.now(), items: nodes }));
+      } catch (e) { /* ignore */ }
+    }).catch(function () {
+      state.wallPosts = [];
     });
   }
 
@@ -1723,8 +2692,8 @@
     headPad.appendChild(el("h1", "wl-wall-h", state.own ? "My Wall" : "@" + state.username + "'s wall"));
     headPad.appendChild(el("p", "wl-lede",
       state.own
-        ? "Everything from the developers you follow and the groups you're in — activity, releases and conversations, drawn like a social feed instead of a repository list."
-        : "Their public activity, work and conversations on FIN-DSP — drawn from GitHub, like a social feed instead of a repository list."));
+        ? "Posts from you and the developers you follow, your groups, releases and activity — drawn like a social feed instead of a repository list."
+        : "Their wall posts, conversations, work and activity on FIN-DSP — drawn from GitHub, like a social feed instead of a repository list."));
     head.appendChild(headPad);
     var chips = el("div", "wl-tabs wl-chips");
     [["all", "All"], ["tracks", "Tracks"], ["releases", "Releases"],
@@ -1734,7 +2703,8 @@
       t.setAttribute("data-filter", pair[0]);
       t.setAttribute("aria-pressed", state.filter === pair[0] ? "true" : "false");
       t.addEventListener("click", function () {
-        if (state.filter === pair[0]) return;
+        state.peopleList = null;
+        if (state.filter === pair[0]) { renderFeed(); return; }
         state.filter = pair[0];
         if (pair[0] !== "discussions") state.tag = null;
         stopPlayback(); /* leaving the view stops the track */
@@ -1787,6 +2757,8 @@
     state.repos = null;
     state.calendar = null;
     state.conversations = null;
+    state.wallPosts = null;
+    state.peopleList = null;
     state.rooms = {};
     state.following = null;
     state.followingSet = {};
