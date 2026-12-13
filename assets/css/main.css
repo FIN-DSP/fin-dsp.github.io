@@ -5,7 +5,7 @@
 
 button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       * { box-sizing: border-box; }
-      :root { --page-max: 1180px; }
+      :root { --page-max: 1180px; --on-blue:#071c28; } /* fallback: matches default CTP Midnight theme */
       html[data-width="nuke"] { --page-max: 1180px; }
       html[data-width="full"] { --page-max: 100%; }
       html { scroll-behavior: smooth; }
@@ -302,7 +302,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .support-logo { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border-soft); background: #000000; }
       .support-logo-link { display: block; line-height: 0; cursor: pointer; }
       .support-actions { margin: 10px 0 8px; text-align: center; }
-      .btn-primary { background: var(--blue); border-color: var(--line); color: #ffffff !important; }
+      .btn-primary { background: var(--blue); border-color: var(--line); color: var(--on-blue) !important; }
 
       /* ---------- Ads (kept from the template; unused on FIN-DSP) ---------- */
       .ad { display: block; border: 1px solid var(--border-soft); background: var(--blue-wash); padding: 10px 12px; margin-bottom: 10px; }
@@ -393,7 +393,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTP PHASE I — the faithful 2006 ctpenergy.com look: white content areas, black text, vivid royal blue #0000FE blocks, black menus, masthead blue #3345FD */
   [data-theme="ctp-phase-i"]{
     color-scheme:light;
-    --navy:#2233A7; --navy-dark:#0A0A2E; --blue:#0000FE; --blue-mid:#3345FD;
+    --navy:#2233A7; --navy-dark:#0A0A2E; --blue:#0000FE; --blue-mid:#3345FD; --on-blue:#ffffff;
     --blue-pale:#C9D2FF; --blue-wash:#FFFFFF; --blue-soft:#A9B8FF;
     --page:#FFFFFF; --text:#000000; --text-2:#111111; --text-3:#222222; --muted:#2B3A73; --line:#0000FE;
     --outer:#000000; --surface:#FFFFFF; --heading:#2233A7; --link:#0000FE; --link-hover:#000080;
@@ -439,7 +439,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CLUB CTP LIGHT — CTP Phase I masthead blue #3345FD: bg #E9EDFF, panels white, primary #2233A7, text #0A0A2E */
   [data-theme="club-ctp-light"]{
     color-scheme:light;
-    --navy:#2233A7; --navy-dark:#0A0A2E; --blue:#3345FD; --blue-mid:#4B66FF;
+    --navy:#2233A7; --navy-dark:#0A0A2E; --blue:#3345FD; --blue-mid:#4B66FF; --on-blue:#ffffff;
     --blue-pale:#C9D2FF; --blue-wash:#E9EDFF; --blue-soft:#A9B8FF;
     --page:#E9EDFF; --text:#0A0A2E; --text-2:#0A0A2E; --text-3:#1A1A4E; --muted:#2B3A73; --line:#3345FD;
     --outer:#000000; --surface:#FFFFFF; --heading:#2233A7; --link:#2233A7; --link-hover:#0A0A2E;
@@ -485,7 +485,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CLUB CTP MEDIUM — bg #8597F9, panels #C9D2FF, primary #2233A7, text #0A0A2E */
   [data-theme="club-ctp-medium"]{
     color-scheme:light;
-    --navy:#2233A7; --navy-dark:#0A0A2E; --blue:#2B43FF; --blue-mid:#4B66FF;
+    --navy:#2233A7; --navy-dark:#0A0A2E; --blue:#2B43FF; --blue-mid:#4B66FF; --on-blue:#ffffff;
     --blue-pale:#A9B8FF; --blue-wash:#9FB0FF; --blue-soft:#7A8CFF;
     --page:#8597F9; --text:#0A0A2E; --text-2:#0A0A2E; --text-3:#1A1A4E; --muted:#1A1A5E; --line:#2233A7;
     --outer:#0A0A2E; --surface:#C9D2FF; --heading:#0A0A2E; --link:#2233A7; --link-hover:#000000;
@@ -531,7 +531,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CLUB CTP MEDIUM DARK — bg #2233A7, panels #2836B0, primary #4B66FF, text #E9EDFF */
   [data-theme="club-ctp-medium-dark"]{
     color-scheme:dark;
-    --navy:#4B66FF; --navy-dark:#8597F9; --blue:#4B66FF; --blue-mid:#5A6CFF;
+    --navy:#4B66FF; --navy-dark:#8597F9; --blue:#4B66FF; --blue-mid:#5A6CFF; --on-blue:#ffffff;
     --blue-pale:#2836B0; --blue-wash:#0A0A2E; --blue-soft:#2B3A73;
     --page:#2233A7; --text:#E9EDFF; --text-2:#E9EDFF; --text-3:#C9D2FF; --muted:#A9B8FF; --line:#4B66FF;
     --outer:#0A0A2E; --surface:#2836B0; --heading:#8597F9; --link:#8597F9; --link-hover:#FFFFFF;
@@ -574,7 +574,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CLUB CTP DARK — bg #0A0A2E, panels #1A1A4E, primary #4B66FF, text #FFFFFF */
   [data-theme="club-ctp-dark"]{
     color-scheme:dark;
-    --navy:#4B66FF; --navy-dark:#8597F9; --blue:#4B66FF; --blue-mid:#5A6CFF;
+    --navy:#4B66FF; --navy-dark:#8597F9; --blue:#4B66FF; --blue-mid:#5A6CFF; --on-blue:#ffffff;
     --blue-pale:#2233A7; --blue-wash:#0A0A2E; --blue-soft:#2836B0;
     --page:#0A0A2E; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#E9EDFF; --muted:#A9B8FF; --line:#4B66FF;
     --outer:#000000; --surface:#1A1A4E; --heading:#8597F9; --link:#8597F9; --link-hover:#FFFFFF;
@@ -616,7 +616,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="club-ctp-dark"] .col-left .promo .big{color:#FFFFFF}
 [data-theme="calamares"]{
     color-scheme:dark;
-    --navy:#2AA5C4; --navy-dark:#7ED4E8; --blue:#2AA5C4; --blue-mid:#4CB8D4;
+    --navy:#2AA5C4; --navy-dark:#7ED4E8; --blue:#2AA5C4; --blue-mid:#4CB8D4; --on-blue:#071c28;
     --blue-pale:#12303F; --blue-wash:#1E5566; --blue-soft:#16424F;
     --page:#0A0F14; --text:#E6EEF1; --text-2:#D7E3E8; --text-3:#C2D2D8; --muted:#8FA6AD; --line:#2AA5C4;
     --outer:#05080A; --surface:#131C22; --heading:#7ED4E8; --link:#2AA5C4; --link-hover:#7ED4E8;
@@ -627,7 +627,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="light"]{
     color-scheme:light;
-    --navy:#003366; --navy-dark:#001f3f; --blue:#006699; --blue-mid:#3399cc;
+    --navy:#003366; --navy-dark:#001f3f; --blue:#006699; --blue-mid:#3399cc; --on-blue:#ffffff;
     --blue-pale:#dee3e7; --blue-wash:#f2f5f8; --blue-soft:#d6e0eb;
     --page:#e9edf1; --text:#000000; --text-2:#222222; --text-3:#333333; --muted:#444444; --line:#003366;
     --outer:#000000; --surface:#ffffff; --heading:#003366; --link:#006699; --link-hover:#000000;
@@ -641,7 +641,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="light"] .masthead .wordmark .tag{color:#b0bec5}
 [data-theme="medium"]{
     color-scheme:light;
-    --navy:#1f425f; --navy-dark:#132c42; --blue:#356a8a; --blue-mid:#5f8dab;
+    --navy:#1f425f; --navy-dark:#132c42; --blue:#356a8a; --blue-mid:#5f8dab; --on-blue:#ffffff;
     --blue-pale:#b9cbd9; --blue-wash:#c6d4e0; --blue-soft:#aebfd0;
     --page:#8fa6b8; --text:#0d1d2b; --text-2:#1c2f3f; --text-3:#24384a; --muted:#24384a; --line:#1f425f;
     --outer:#263645; --surface:#d9e3ec; --heading:#12334f; --link:#174a6b; --link-hover:#000000;
@@ -655,7 +655,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="medium"] .masthead .wordmark .tag{color:#c6d4e0}
 [data-theme="eos"]{
     color-scheme:dark;
-    --navy:#00aeef; --navy-dark:#7ed6ff; --blue:#00aeef; --blue-mid:#29bdf0;
+    --navy:#00aeef; --navy-dark:#7ed6ff; --blue:#00aeef; --blue-mid:#29bdf0; --on-blue:#071c28;
     --blue-pale:#223845; --blue-wash:#0d1b24; --blue-soft:#16425c;
     --page:#1f2937; --text:#ffffff; --text-2:#f3f4f6; --text-3:#e5e7eb; --muted:#d1d5db; --line:#00aeef;
     --outer:#000000; --surface:#1f2937; --heading:#5ed4ff; --link:#5ed4ff; --link-hover:#ffffff;
@@ -666,7 +666,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="eos-light"]{
     color-scheme:light;
-    --navy:#062f4f; --navy-dark:#011631; --blue:#00aeef; --blue-mid:#00aeef;
+    --navy:#062f4f; --navy-dark:#011631; --blue:#00aeef; --blue-mid:#00aeef; --on-blue:#071c28;
     --blue-pale:#d7e3ee; --blue-wash:#eaf2f8; --blue-soft:#c0c8d0;
     --page:#eaf2f8; --text:#011631; --text-2:#011631; --text-3:#021d38; --muted:#062f4f; --line:#00aeef;
     --outer:#c0c8d0; --surface:#ffffff; --heading:#062f4f; --link:#062f4f; --link-hover:#011631;
@@ -677,7 +677,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="eos-medium"]{
     color-scheme:light;
-    --navy:#0b395d; --navy-dark:#011631; --blue:#0b395d; --blue-mid:#00aeef;
+    --navy:#0b395d; --navy-dark:#011631; --blue:#0b395d; --blue-mid:#00aeef; --on-blue:#ffffff;
     --blue-pale:#c7d7e5; --blue-wash:#cddce9; --blue-soft:#b0c4d6;
     --page:#9db8cc; --text:#011631; --text-2:#011631; --text-3:#021d38; --muted:#062f4f; --line:#0b395d;
     --outer:#062f4f; --surface:#d7e3ee; --heading:#0b395d; --link:#062f4f; --link-hover:#011631;
@@ -691,7 +691,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="eos-medium"] .masthead .wordmark .tag{color:#c0c8d0}
 [data-theme="eos-medium-dark"]{
     color-scheme:dark;
-    --navy:#00aeef; --navy-dark:#7ed6ff; --blue:#00aeef; --blue-mid:#29bdf0;
+    --navy:#00aeef; --navy-dark:#7ed6ff; --blue:#00aeef; --blue-mid:#29bdf0; --on-blue:#071c28;
     --blue-pale:#0b395d; --blue-wash:#021d38; --blue-soft:#0e4a73;
     --page:#062f4f; --text:#eaf2f8; --text-2:#eaf2f8; --text-3:#d7e3ee; --muted:#c0c8d0; --line:#00aeef;
     --outer:#011631; --surface:#0b395d; --heading:#7ed6ff; --link:#7ed6ff; --link-hover:#ffffff;
@@ -704,7 +704,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="eos-medium-dark"] .masthead .wordmark .name{color:#7ed6ff}
 [data-theme="eos-dark"]{
     color-scheme:dark;
-    --navy:#00aeef; --navy-dark:#7ed6ff; --blue:#00aeef; --blue-mid:#29bdf0;
+    --navy:#00aeef; --navy-dark:#7ed6ff; --blue:#00aeef; --blue-mid:#29bdf0; --on-blue:#071c28;
     --blue-pale:#062f4f; --blue-wash:#021d38; --blue-soft:#0b395d;
     --page:#011631; --text:#ffffff; --text-2:#ffffff; --text-3:#eaf2f8; --muted:#c0c8d0; --line:#00aeef;
     --outer:#000000; --surface:#021d38; --heading:#5ed4ff; --link:#5ed4ff; --link-hover:#ffffff;
@@ -717,7 +717,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="eos-dark"] .masthead .wordmark .name{color:#5ed4ff}
 [data-theme="space-cadet-light"]{
     color-scheme:light;
-    --navy:#333365; --navy-dark:#1A1A33; --blue:#333365; --blue-mid:#4A4A80;
+    --navy:#333365; --navy-dark:#1A1A33; --blue:#333365; --blue-mid:#4A4A80; --on-blue:#ffffff;
     --blue-pale:#D5D5E8; --blue-wash:#E8E8F2; --blue-soft:#C5C5D6;
     --page:#E8E8F2; --text:#1A1A33; --text-2:#1A1A33; --text-3:#26264D; --muted:#4A4A66; --line:#333365;
     --outer:#C5C5D6; --surface:#FFFFFF; --heading:#333365; --link:#333365; --link-hover:#1A1A33;
@@ -728,7 +728,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="space-cadet-medium"]{
     color-scheme:light;
-    --navy:#333365; --navy-dark:#1A1A33; --blue:#333365; --blue-mid:#4A4A80;
+    --navy:#333365; --navy-dark:#1A1A33; --blue:#333365; --blue-mid:#4A4A80; --on-blue:#ffffff;
     --blue-pale:#A8A8C4; --blue-wash:#9AA0BC; --blue-soft:#9A9AB8;
     --page:#8F8FB0; --text:#1A1A33; --text-2:#1A1A33; --text-3:#26264D; --muted:#26264d; --line:#333365;
     --outer:#333365; --surface:#B8B8CC; --heading:#232348; --link:#2A2A55; --link-hover:#1A1A33;
@@ -742,7 +742,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="space-cadet-medium"] .masthead .wordmark .tag{color:#B8B8CC}
 [data-theme="space-cadet-medium-dark"]{
     color-scheme:dark;
-    --navy:#9A9AD0; --navy-dark:#B8B8E8; --blue:#9A9AD0; --blue-mid:#A8A8DC;
+    --navy:#9A9AD0; --navy-dark:#B8B8E8; --blue:#9A9AD0; --blue-mid:#A8A8DC; --on-blue:#071c28;
     --blue-pale:#45457C; --blue-wash:#26264D; --blue-soft:#3A3A6E;
     --page:#333365; --text:#E8E8F0; --text-2:#E8E8F0; --text-3:#D5D5E8; --muted:#c5c5d6; --line:#9A9AD0;
     --outer:#1A1A33; --surface:#45457C; --heading:#B8B8E8; --link:#B8B8E8; --link-hover:#FFFFFF;
@@ -755,7 +755,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="space-cadet-medium-dark"] .masthead .wordmark .name{color:#B8B8E8}
 [data-theme="space-cadet-dark"]{
     color-scheme:dark;
-    --navy:#8A8AC8; --navy-dark:#A8A8E0; --blue:#8A8AC8; --blue-mid:#9A9AD8;
+    --navy:#8A8AC8; --navy-dark:#A8A8E0; --blue:#8A8AC8; --blue-mid:#9A9AD8; --on-blue:#071c28;
     --blue-pale:#1F1F40; --blue-wash:#14142B; --blue-soft:#26264D;
     --page:#14142B; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#E8E8F0; --muted:#B8B8CC; --line:#8A8AC8;
     --outer:#000000; --surface:#1F1F40; --heading:#A8A8E0; --link:#A8A8E0; --link-hover:#FFFFFF;
@@ -770,7 +770,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTP FOUNDER — bg #16394b, panels #184e67, primary #4c9cbd, text #ffffff */
 [data-theme="founder"]{
     color-scheme:dark;
-    --navy:#4c9cbd; --navy-dark:#8fd8ef; --blue:#4c9cbd; --blue-mid:#6fc3dd;
+    --navy:#4c9cbd; --navy-dark:#8fd8ef; --blue:#4c9cbd; --blue-mid:#6fc3dd; --on-blue:#071c28;
     --blue-pale:#1b4a63; --blue-wash:#0c2536; --blue-soft:#184e67;
     --page:#16394b; --text:#ffffff; --text-2:#f3f4f6; --text-3:#e5e7eb; --muted:#a8c4d4; --line:#4c9cbd;
     --outer:#071c28; --surface:#184e67; --heading:#8fd8ef; --link:#8fd8ef; --link-hover:#ffffff;
@@ -782,7 +782,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTP FOUNDER LIGHT — bg #e8f1f6, panels white, primary #16394b with #1b6d92 accents, text #071c28 */
 [data-theme="founder-light"]{
     color-scheme:light;
-    --navy:#16394b; --navy-dark:#071c28; --blue:#1b6d92; --blue-mid:#4c9cbd;
+    --navy:#16394b; --navy-dark:#071c28; --blue:#1b6d92; --blue-mid:#4c9cbd; --on-blue:#ffffff;
     --blue-pale:#c7dbe6; --blue-wash:#e8f1f6; --blue-soft:#a8c4d4;
     --page:#e8f1f6; --text:#071c28; --text-2:#071c28; --text-3:#0c2536; --muted:#16394b; --line:#1b6d92;
     --outer:#a8c4d4; --surface:#ffffff; --heading:#16394b; --link:#16394b; --link-hover:#071c28;
@@ -794,7 +794,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTP FOUNDER MEDIUM — bg #7a9db3, panels #c7dbe6, primary #16394b, text #071c28 */
 [data-theme="founder-medium"]{
     color-scheme:light;
-    --navy:#16394b; --navy-dark:#071c28; --blue:#16394b; --blue-mid:#1b6d92;
+    --navy:#16394b; --navy-dark:#071c28; --blue:#16394b; --blue-mid:#1b6d92; --on-blue:#ffffff;
     --blue-pale:#9db8cc; --blue-wash:#a8c4d4; --blue-soft:#8fb0c4;
     --page:#7a9db3; --text:#071c28; --text-2:#071c28; --text-3:#0c2536; --muted:#16394b; --line:#16394b;
     --outer:#16394b; --surface:#c7dbe6; --heading:#0c2536; --link:#0c2536; --link-hover:#071c28;
@@ -810,7 +810,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTP FOUNDER MEDIUM DARK — bg #0c2536, panels #16394b, primary #4c9cbd, text #eaf2f8 */
 [data-theme="founder-medium-dark"]{
     color-scheme:dark;
-    --navy:#4c9cbd; --navy-dark:#8fd8ef; --blue:#4c9cbd; --blue-mid:#6fc3dd;
+    --navy:#4c9cbd; --navy-dark:#8fd8ef; --blue:#4c9cbd; --blue-mid:#6fc3dd; --on-blue:#071c28;
     --blue-pale:#184e67; --blue-wash:#071c28; --blue-soft:#1b4a63;
     --page:#0c2536; --text:#eaf2f8; --text-2:#eaf2f8; --text-3:#d7e3ee; --muted:#a8c4d4; --line:#4c9cbd;
     --outer:#071c28; --surface:#16394b; --heading:#8fd8ef; --link:#8fd8ef; --link-hover:#ffffff;
@@ -822,7 +822,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTP FOUNDER DARK — bg #030f19, panels #071c28, primary #4c9cbd, text #ffffff */
 [data-theme="founder-dark"]{
     color-scheme:dark;
-    --navy:#4c9cbd; --navy-dark:#8fd8ef; --blue:#4c9cbd; --blue-mid:#6fc3dd;
+    --navy:#4c9cbd; --navy-dark:#8fd8ef; --blue:#4c9cbd; --blue-mid:#6fc3dd; --on-blue:#071c28;
     --blue-pale:#16394b; --blue-wash:#071c28; --blue-soft:#184e67;
     --page:#030f19; --text:#ffffff; --text-2:#ffffff; --text-3:#eaf2f8; --muted:#a8c4d4; --line:#4c9cbd;
     --outer:#000000; --surface:#071c28; --heading:#8fd8ef; --link:#8fd8ef; --link-hover:#ffffff;
@@ -833,7 +833,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="midnight-blue"]{
     color-scheme:dark;
-    --navy:#5B8DEF; --navy-dark:#8FB4FF; --blue:#5B8DEF; --blue-mid:#6E9EF5;
+    --navy:#5B8DEF; --navy-dark:#8FB4FF; --blue:#5B8DEF; --blue-mid:#6E9EF5; --on-blue:#071c28;
     --blue-pale:#1A2440; --blue-wash:#0A1128; --blue-soft:#1E2C4A;
     --page:#0A1128; --text:#E8EEF7; --text-2:#E8EEF7; --text-3:#D5DDF0; --muted:#A8B4CC; --line:#5B8DEF;
     --outer:#05081A; --surface:#141D33; --heading:#8FB4FF; --link:#8FB4FF; --link-hover:#FFFFFF;
@@ -846,7 +846,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="midnight-blue"] .masthead .wordmark .name{color:#8FB4FF}
 [data-theme="midnight"]{
     color-scheme:dark;
-    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8; --on-blue:#071c28;
     --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
     --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#B8B8B8;
     --outer:#000000; --surface:#111111; --heading:#E0E0E0; --link:#E0E0E0; --link-hover:#FFFFFF;
@@ -858,7 +858,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTPETEAMS — Midnight black-and-white, title and mark letters in the bright blue sampled from the CTPETEAMS triangle glow (#5ED0F0). Default template for CTPETEAMS. */
 [data-theme="ctpeteams"]{
     color-scheme:dark;
-    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8; --on-blue:#071c28;
     --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
     --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#B8B8B8;
     --outer:#000000; --surface:#111111; --heading:#E0E0E0; --link:#E0E0E0; --link-hover:#FFFFFF;
@@ -873,7 +873,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTPETEAMS II — Midnight black, blue primary (#5ED0F0) with orange accent (#F0A75E), blue lines. Alternate CTPETEAMS variant. */
 [data-theme="ctpeteams-ii"]{
     color-scheme:dark;
-    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8; --on-blue:#071c28;
     --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
     --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#5ED0F0;
     --outer:#000000; --surface:#111111; --heading:#F0A75E; --link:#F0A75E; --link-hover:#FFFFFF;
@@ -891,7 +891,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTPENN — Midnight black-and-white, title and mark letters in the lighter orange (#F0A75E). Default template for CTPENN. */
 [data-theme="ctpenn"]{
     color-scheme:dark;
-    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8; --on-blue:#071c28;
     --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
     --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#B8B8B8;
     --outer:#000000; --surface:#111111; --heading:#E0E0E0; --link:#E0E0E0; --link-hover:#FFFFFF;
@@ -906,7 +906,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* CTPENN II — Midnight black, orange primary (#F0A75E) with blue accent (#5ED0F0), blue lines. Alternate CTPENN variant. */
 [data-theme="ctpenn-ii"]{
     color-scheme:dark;
-    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8; --on-blue:#071c28;
     --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
     --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#5ED0F0;
     --outer:#000000; --surface:#111111; --heading:#5ED0F0; --link:#5ED0F0; --link-hover:#FFFFFF;
@@ -925,7 +925,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="midnight"] .masthead .wordmark .name{color:#E0E0E0}
 [data-theme="tecknotronic-psy"]{
     color-scheme:dark;
-    --navy:#00aeef; --navy-dark:#7ed6ff; --blue:#00aeef; --blue-mid:#29bdf0;
+    --navy:#00aeef; --navy-dark:#7ed6ff; --blue:#00aeef; --blue-mid:#29bdf0; --on-blue:#071c28;
     --blue-pale:#1c2b33; --blue-wash:#0a0a0a; --blue-soft:#223840;
     --page:#000000; --text:#ffffff; --text-2:#f3f4f6; --text-3:#e5e7eb; --muted:#c0c8d0; --line:#00aeef;
     --outer:#000000; --surface:#1a1a1a; --heading:#5ed4ff; --link:#5ed4ff; --link-hover:#ffffff;
@@ -938,7 +938,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="tecknotronic-psy"] .masthead .wordmark .name{color:#5ed4ff}
 [data-theme="tecknotronic-matrix"]{
     color-scheme:dark;
-    --navy:#00ff41; --navy-dark:#7dff9e; --blue:#00ff41; --blue-mid:#33ff66;
+    --navy:#00ff41; --navy-dark:#7dff9e; --blue:#00ff41; --blue-mid:#33ff66; --on-blue:#071c28;
     --blue-pale:#12261a; --blue-wash:#0a0a0a; --blue-soft:#1d3325;
     --page:#000000; --text:#ffffff; --text-2:#f3f4f6; --text-3:#e5e7eb; --muted:#c0c8d0; --line:#00ff41;
     --outer:#000000; --surface:#1a1a1a; --heading:#5eff8a; --link:#5eff8a; --link-hover:#ffffff;
@@ -951,7 +951,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="tecknotronic-matrix"] .masthead .wordmark .name{color:#5eff8a}
 [data-theme="ctpix"]{
     color-scheme:dark;
-    --navy:#53bffc; --navy-dark:#8bf; --blue:#53bffc; --blue-mid:#4499ff;
+    --navy:#53bffc; --navy-dark:#8bf; --blue:#53bffc; --blue-mid:#4499ff; --on-blue:#071c28;
     --blue-pale:#0f3147; --blue-wash:#0b0a0a; --blue-soft:#1b1a1a;
     --page:#0b0a0a; --text:#d9d9d9; --text-2:#d9d9d9; --text-3:#eaeaea; --muted:#aaa; --line:#53bffc;
     --outer:#000000; --surface:#1b1a1a; --heading:#eaeaea; --link:#53bffc; --link-hover:#ccf;
@@ -964,7 +964,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="ctpix"] .masthead .wordmark .name{color:#eaeaea}
 [data-theme="cdomain-light"]{
     color-scheme:light;
-    --navy:#1c2447; --navy-dark:#10142e; --blue:#6a5ae0; --blue-mid:#2f6fd0;
+    --navy:#1c2447; --navy-dark:#10142e; --blue:#6a5ae0; --blue-mid:#2f6fd0; --on-blue:#ffffff;
     --blue-pale:#d5dbf2; --blue-wash:#f2f4fd; --blue-soft:#c9d2ee;
     --page:#e8ecf9; --text:#1c2447; --text-2:#1c2447; --text-3:#10142e; --muted:#4a5578; --line:#6a5ae0;
     --outer:#c9d2ee; --surface:#ffffff; --heading:#10142e; --link:#2763c7; --link-hover:#1b4fa8;
@@ -977,7 +977,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="cdomain-light"] .masthead .wordmark .name{color:#2f6fd0}
 [data-theme="cdomain-medium"]{
     color-scheme:dark;
-    --navy:#a89aff; --navy-dark:#c3d4ff; --blue:#8fd0ff; --blue-mid:#a89aff;
+    --navy:#a89aff; --navy-dark:#c3d4ff; --blue:#8fd0ff; --blue-mid:#a89aff; --on-blue:#071c28;
     --blue-pale:#3d4680; --blue-wash:#2b3160; --blue-soft:#333c6e;
     --page:#2a3260; --text:#e2e8ff; --text-2:#e2e8ff; --text-3:#f5f7ff; --muted:#bcc6ee; --line:#a89aff;
     --outer:#232a52; --surface:#333c6e; --heading:#f5f7ff; --link:#8fd0ff; --link-hover:#e0efff;
@@ -990,7 +990,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="cdomain-medium"] .masthead .wordmark .name{color:#f5f7ff}
 [data-theme="cdomain-medium-dark"]{
     color-scheme:dark;
-    --navy:#9a8cff; --navy-dark:#a9c6ff; --blue:#7cc8ff; --blue-mid:#9a8cff;
+    --navy:#9a8cff; --navy-dark:#a9c6ff; --blue:#7cc8ff; --blue-mid:#9a8cff; --on-blue:#071c28;
     --blue-pale:#2a3260; --blue-wash:#171b36; --blue-soft:#1c2247;
     --page:#141a38; --text:#dde5ff; --text-2:#dde5ff; --text-3:#f2f5ff; --muted:#aebadd; --line:#9a8cff;
     --outer:#0d1129; --surface:#1c2247; --heading:#f2f5ff; --link:#7cc8ff; --link-hover:#d6e8ff;
@@ -1003,7 +1003,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="cdomain-medium-dark"] .masthead .wordmark .name{color:#f2f5ff}
 [data-theme="cdomain-dark"]{
     color-scheme:dark;
-    --navy:#8a7cff; --navy-dark:#8fb8ff; --blue:#6fc4ff; --blue-mid:#8a7cff;
+    --navy:#8a7cff; --navy-dark:#8fb8ff; --blue:#6fc4ff; --blue-mid:#8a7cff; --on-blue:#071c28;
     --blue-pale:#1c2247; --blue-wash:#0b0f26; --blue-soft:#10142e;
     --page:#070b1d; --text:#d9e4ff; --text-2:#d9e4ff; --text-3:#f0f4ff; --muted:#a9b8e8; --line:#8a7cff;
     --outer:#05070f; --surface:#10142e; --heading:#f0f4ff; --link:#6fc4ff; --link-hover:#cfe6ff;
@@ -1018,7 +1018,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* C-DOMAIN SINGULARITY — bg #0A1D2C, panels #12293D, primary cyan #3ED2E8, text #E6F5FA */
 [data-theme="cdomain-singularity"]{
     color-scheme:dark;
-    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4; --on-blue:#071c28;
     --blue-pale:#14455C; --blue-wash:#0A1D2C; --blue-soft:#0F3A4E;
     --page:#0A1D2C; --text:#E6F5FA; --text-2:#E6F5FA; --text-3:#FFFFFF; --muted:#9DBFD0; --line:#3ED2E8;
     --outer:#051626; --surface:#12293D; --heading:#FFFFFF; --link:#3ED2E8; --link-hover:#FFFFFF;
@@ -1033,7 +1033,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* C-DOMAIN SINGULARITY LIGHT — bg #E4F2F7, panels white, primary #0B6E84 with #1FA8C4 accents, text #0A2536 */
 [data-theme="cdomain-singularity-light"]{
     color-scheme:light;
-    --navy:#0A2536; --navy-dark:#051626; --blue:#0B6E84; --blue-mid:#1FA8C4;
+    --navy:#0A2536; --navy-dark:#051626; --blue:#0B6E84; --blue-mid:#1FA8C4; --on-blue:#ffffff;
     --blue-pale:#BFDCE8; --blue-wash:#E4F2F7; --blue-soft:#9DBFD0;
     --page:#E4F2F7; --text:#0A2536; --text-2:#0A2536; --text-3:#051626; --muted:#0F3A4E; --line:#1FA8C4;
     --outer:#9DBFD0; --surface:#FFFFFF; --heading:#0A2536; --link:#0B6E84; --link-hover:#051626;
@@ -1048,7 +1048,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* C-DOMAIN SINGULARITY MEDIUM — bg #8FB6C6, panels #C7DEE8, primary #0B4A5E, text #0A2536 */
 [data-theme="cdomain-singularity-medium"]{
     color-scheme:light;
-    --navy:#0B4A5E; --navy-dark:#051626; --blue:#0B4A5E; --blue-mid:#0B6E84;
+    --navy:#0B4A5E; --navy-dark:#051626; --blue:#0B4A5E; --blue-mid:#0B6E84; --on-blue:#ffffff;
     --blue-pale:#A8C9D8; --blue-wash:#BFDCE8; --blue-soft:#8FB6C6;
     --page:#8FB6C6; --text:#0A2536; --text-2:#0A2536; --text-3:#051626; --muted:#0F3A4E; --line:#0F6B80;
     --outer:#0B4A5E; --surface:#C7DEE8; --heading:#0A2536; --link:#0B4A5E; --link-hover:#051626;
@@ -1063,7 +1063,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* C-DOMAIN SINGULARITY MEDIUM DARK — bg #0F3A4E, panels #14455C, primary #3ED2E8, text #D8EEF5 */
 [data-theme="cdomain-singularity-medium-dark"]{
     color-scheme:dark;
-    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4; --on-blue:#071c28;
     --blue-pale:#14455C; --blue-wash:#0A1D2C; --blue-soft:#0F3A4E;
     --page:#0F3A4E; --text:#D8EEF5; --text-2:#D8EEF5; --text-3:#E6F5FA; --muted:#9DBFD0; --line:#3ED2E8;
     --outer:#051626; --surface:#14455C; --heading:#E6F5FA; --link:#3ED2E8; --link-hover:#FFFFFF;
@@ -1078,7 +1078,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   /* C-DOMAIN SINGULARITY DARK — bg #051626, panels #0A1D2C, primary #3ED2E8, text #FFFFFF */
 [data-theme="cdomain-singularity-dark"]{
     color-scheme:dark;
-    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4; --on-blue:#071c28;
     --blue-pale:#0F3A4E; --blue-wash:#051626; --blue-soft:#0A1D2C;
     --page:#051626; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#E6F5FA; --muted:#9DBFD0; --line:#3ED2E8;
     --outer:#000000; --surface:#0A1D2C; --heading:#FFFFFF; --link:#3ED2E8; --link-hover:#FFFFFF;
@@ -1093,7 +1093,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 
 [data-theme="frey-light"]{
     color-scheme:light;
-    --navy:#294155; --navy-dark:#12283b; --blue:#294155; --blue-mid:#3a5364;
+    --navy:#294155; --navy-dark:#12283b; --blue:#294155; --blue-mid:#3a5364; --on-blue:#ffffff;
     --blue-pale:#9ab9cf; --blue-wash:#aecbdc; --blue-soft:#8fadc3;
     --page:#aecbdc; --text:#12283b; --text-2:#12283b; --text-3:#243a4c; --muted:#3a5364; --line:#294155;
     --outer:#9ab9cf; --surface:#ffffff; --heading:#12283b; --link:#294155; --link-hover:#12283b;
@@ -1106,7 +1106,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="frey-light"] .masthead .wordmark .name{color:#294155}
 [data-theme="frey-medium"]{
     color-scheme:light;
-    --navy:#294155; --navy-dark:#12283b; --blue:#243a4c; --blue-mid:#3a5364;
+    --navy:#294155; --navy-dark:#12283b; --blue:#243a4c; --blue-mid:#3a5364; --on-blue:#ffffff;
     --blue-pale:#9ab9cf; --blue-wash:#8fadc3; --blue-soft:#6b879b;
     --page:#8fadc3; --text:#12283b; --text-2:#12283b; --text-3:#243a4c; --muted:#243a4c; --line:#294155;
     --outer:#aecbdc; --surface:#aecbdc; --heading:#12283b; --link:#243a4c; --link-hover:#12283b;
@@ -1119,7 +1119,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="frey-medium"] .masthead .wordmark .name{color:#12283b}
 [data-theme="frey-medium-dark"]{
     color-scheme:dark;
-    --navy:#8fadc3; --navy-dark:#aecbdc; --blue:#9ab9cf; --blue-mid:#8fadc3;
+    --navy:#8fadc3; --navy-dark:#aecbdc; --blue:#9ab9cf; --blue-mid:#8fadc3; --on-blue:#071c28;
     --blue-pale:#20374b; --blue-wash:#243a4c; --blue-soft:#4e6875;
     --page:#294155; --text:#aecbdc; --text-2:#aecbdc; --text-3:#ffffff; --muted:#aecbdc; --line:#8fadc3;
     --outer:#20374b; --surface:#3a5364; --heading:#ffffff; --link:#aecbdc; --link-hover:#ffffff;
@@ -1132,7 +1132,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="frey-medium-dark"] .masthead .wordmark .name{color:#ffffff}
 [data-theme="frey-dark"]{
     color-scheme:dark;
-    --navy:#8fadc3; --navy-dark:#aecbdc; --blue:#6b879b; --blue-mid:#8fadc3;
+    --navy:#8fadc3; --navy-dark:#aecbdc; --blue:#6b879b; --blue-mid:#8fadc3; --on-blue:#071c28;
     --blue-pale:#243a4c; --blue-wash:#12283b; --blue-soft:#294155;
     --page:#12283b; --text:#aecbdc; --text-2:#aecbdc; --text-3:#ffffff; --muted:#9ab9cf; --line:#6b879b;
     --outer:#12283b; --surface:#20374b; --heading:#ffffff; --link:#8fadc3; --link-hover:#aecbdc;
@@ -1145,7 +1145,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="frey-dark"] .masthead .wordmark .name{color:#ffffff}
 [data-theme="dark"]{
     color-scheme:dark;
-    --navy:#7fb8e6; --navy-dark:#99ccff; --blue:#4da3d8; --blue-mid:#3399cc;
+    --navy:#7fb8e6; --navy-dark:#99ccff; --blue:#4da3d8; --blue-mid:#3399cc; --on-blue:#071c28;
     --blue-pale:#1d3a54; --blue-wash:#12283e; --blue-soft:#1a324d;
     --page:#060d16; --text:#ffffff; --text-2:#ffffff; --text-3:#ffffff; --muted:#ffffff; --line:#3399cc;
     --outer:#000000; --surface:#0f2236; --heading:#99ccff; --link:#66b8ec; --link-hover:#ffffff;
@@ -1156,7 +1156,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="nuke-dark"]{
     color-scheme:dark;
-    --navy:#1e3a54; --navy-dark:#05080f; --blue:#00f3ff; --blue-mid:#00ff66;
+    --navy:#1e3a54; --navy-dark:#05080f; --blue:#00f3ff; --blue-mid:#00ff66; --on-blue:#071c28;
     --blue-pale:#1e2638; --blue-wash:#05080f; --blue-soft:#0f2c42;
     --page:#0a0d14; --text:#e2e8f0; --text-2:#e2e8f0; --text-3:#e2e8f0; --muted:#8493a8; --line:#00f3ff;
     --outer:#0a0d14; --surface:#111622; --heading:#00f3ff; --link:#00f3ff; --link-hover:#ffffff;
@@ -1167,7 +1167,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="matrix"]{
     color-scheme:dark;
-    --navy:#0f4d0f; --navy-dark:#020502; --blue:#00ff41; --blue-mid:#39ff14;
+    --navy:#0f4d0f; --navy-dark:#020502; --blue:#00ff41; --blue-mid:#39ff14; --on-blue:#071c28;
     --blue-pale:#102610; --blue-wash:#020502; --blue-soft:#0d380d;
     --page:#030803; --text:#bbf7d0; --text-2:#bbf7d0; --text-3:#bbf7d0; --muted:#4ade80; --line:#00ff41;
     --outer:#030803; --surface:#0a140a; --heading:#00ff41; --link:#00ff41; --link-hover:#ffffff;
@@ -1178,7 +1178,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="amber"]{
     color-scheme:dark;
-    --navy:#573b00; --navy-dark:#080500; --blue:#ffaa00; --blue-mid:#ffd700;
+    --navy:#573b00; --navy-dark:#080500; --blue:#ffaa00; --blue-mid:#ffd700; --on-blue:#071c28;
     --blue-pale:#2b1f05; --blue-wash:#080500; --blue-soft:#422d00;
     --page:#0d0900; --text:#ffedd5; --text-2:#ffedd5; --text-3:#ffedd5; --muted:#fbbf24; --line:#ffaa00;
     --outer:#0d0900; --surface:#171102; --heading:#ffaa00; --link:#ffaa00; --link-hover:#ffffff;
@@ -1189,7 +1189,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="catppuccin"]{
     color-scheme:dark;
-    --navy:#494d64; --navy-dark:#181825; --blue:#c6a0f6; --blue-mid:#8bd5ca;
+    --navy:#494d64; --navy-dark:#181825; --blue:#c6a0f6; --blue-mid:#8bd5ca; --on-blue:#071c28;
     --blue-pale:#363a4f; --blue-wash:#181825; --blue-soft:#3b2d54;
     --page:#1e1e2e; --text:#cad3f5; --text-2:#cad3f5; --text-3:#cad3f5; --muted:#a5adce; --line:#c6a0f6;
     --outer:#1e1e2e; --surface:#24273a; --heading:#c6a0f6; --link:#c6a0f6; --link-hover:#ffffff;
@@ -1200,7 +1200,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="cerulean"]{
     color-scheme:dark;
-    --navy:#19354f; --navy-dark:#03070d; --blue:#00a4e4; --blue-mid:#38bdf8;
+    --navy:#19354f; --navy-dark:#03070d; --blue:#00a4e4; --blue-mid:#38bdf8; --on-blue:#071c28;
     --blue-pale:#16283d; --blue-wash:#03070d; --blue-soft:#023859;
     --page:#050b14; --text:#e0f2fe; --text-2:#e0f2fe; --text-3:#e0f2fe; --muted:#7dd3fc; --line:#00a4e4;
     --outer:#050b14; --surface:#0d1522; --heading:#00a4e4; --link:#00a4e4; --link-hover:#ffffff;
@@ -1211,7 +1211,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="synthwave"]{
     color-scheme:dark;
-    --navy:#5c1875; --navy-dark:#090214; --blue:#ff007f; --blue-mid:#00f3ff;
+    --navy:#5c1875; --navy-dark:#090214; --blue:#ff007f; --blue-mid:#00f3ff; --on-blue:#071c28;
     --blue-pale:#2d0e52; --blue-wash:#090214; --blue-soft:#590a44;
     --page:#120524; --text:#fde8ff; --text-2:#fde8ff; --text-3:#fde8ff; --muted:#f472b6; --line:#ff007f;
     --outer:#120524; --surface:#1a0933; --heading:#ff007f; --link:#00f3ff; --link-hover:#ffffff;
@@ -1222,7 +1222,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="dracula"]{
     color-scheme:dark;
-    --navy:#4a1525; --navy-dark:#08070d; --blue:#ff5555; --blue-mid:#bd93f9;
+    --navy:#4a1525; --navy-dark:#08070d; --blue:#ff5555; --blue-mid:#bd93f9; --on-blue:#071c28;
     --blue-pale:#2b1f3d; --blue-wash:#08070d; --blue-soft:#541221;
     --page:#0f0e17; --text:#f8f8f2; --text-2:#f8f8f2; --text-3:#f8f8f2; --muted:#ff79c6; --line:#ff5555;
     --outer:#0f0e17; --surface:#181524; --heading:#ff5555; --link:#bd93f9; --link-hover:#ffffff;
@@ -1233,7 +1233,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="nord"]{
     color-scheme:dark;
-    --navy:#4c566a; --navy-dark:#191c24; --blue:#88c0d0; --blue-mid:#8fbcbb;
+    --navy:#4c566a; --navy-dark:#191c24; --blue:#88c0d0; --blue-mid:#8fbcbb; --on-blue:#071c28;
     --blue-pale:#3b4252; --blue-wash:#191c24; --blue-soft:#434c5e;
     --page:#1e222a; --text:#e5e9f0; --text-2:#e5e9f0; --text-3:#e5e9f0; --muted:#81a1c1; --line:#88c0d0;
     --outer:#1e222a; --surface:#242933; --heading:#88c0d0; --link:#88c0d0; --link-hover:#ffffff;
@@ -1244,7 +1244,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="cyberpunk"]{
     color-scheme:dark;
-    --navy:#474a0c; --navy-dark:#060701; --blue:#ffee00; --blue-mid:#00ff66;
+    --navy:#474a0c; --navy-dark:#060701; --blue:#ffee00; --blue-mid:#00ff66; --on-blue:#071c28;
     --blue-pale:#2d2e0b; --blue-wash:#060701; --blue-soft:#4a4d04;
     --page:#0c0d04; --text:#fef08a; --text-2:#fef08a; --text-3:#fef08a; --muted:#eab308; --line:#ffee00;
     --outer:#0c0d04; --surface:#161708; --heading:#ffee00; --link:#ffee00; --link-hover:#ffffff;
@@ -1255,7 +1255,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="tokyonight"]{
     color-scheme:dark;
-    --navy:#3b4261; --navy-dark:#13141f; --blue:#7dcfff; --blue-mid:#f7768e;
+    --navy:#3b4261; --navy-dark:#13141f; --blue:#7dcfff; --blue-mid:#f7768e; --on-blue:#071c28;
     --blue-pale:#30344a; --blue-wash:#13141f; --blue-soft:#413566;
     --page:#1a1b26; --text:#c0caf5; --text-2:#c0caf5; --text-3:#c0caf5; --muted:#bb9af7; --line:#7dcfff;
     --outer:#1a1b26; --surface:#202330; --heading:#7dcfff; --link:#7dcfff; --link-hover:#ffffff;
@@ -1266,7 +1266,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="solarized"]{
     color-scheme:dark;
-    --navy:#0f4f5c; --navy-dark:#00141a; --blue:#2aa198; --blue-mid:#b58900;
+    --navy:#0f4f5c; --navy-dark:#00141a; --blue:#2aa198; --blue-mid:#b58900; --on-blue:#071c28;
     --blue-pale:#073642; --blue-wash:#00141a; --blue-soft:#0f4f5c;
     --page:#001e26; --text:#839496; --text-2:#93a1a1; --text-3:#93a1a1; --muted:#93a1a1; --line:#2aa198;
     --outer:#001e26; --surface:#002b36; --heading:#fdf6e3; --link:#2aa198; --link-hover:#fdf6e3;
@@ -1279,7 +1279,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="solarized"] .masthead .wordmark .name{color:#fdf6e3}
 [data-theme="void-signal"]{
     color-scheme:dark;
-    --navy:#7C5CFF; --navy-dark:#B3A1FF; --blue:#7C5CFF; --blue-mid:#9378FF;
+    --navy:#7C5CFF; --navy-dark:#B3A1FF; --blue:#7C5CFF; --blue-mid:#9378FF; --on-blue:#000000;
     --blue-pale:#1A1B2E; --blue-wash:#07070C; --blue-soft:#1E1F33;
     --page:#07070C; --text:#E8E8F0; --text-2:#E8E8F0; --text-3:#D5D5E8; --muted:#A8A8C0; --line:#7C5CFF;
     --outer:#000000; --surface:#11121A; --heading:#B3A1FF; --link:#B3A1FF; --link-hover:#FFFFFF;
@@ -1292,7 +1292,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="void-signal"] .masthead .wordmark .name{color:#B3A1FF}
 [data-theme="plasma-field"]{
     color-scheme:dark;
-    --navy:#FF3D6E; --navy-dark:#FF8FAB; --blue:#FF3D6E; --blue-mid:#FF5C85;
+    --navy:#FF3D6E; --navy-dark:#FF8FAB; --blue:#FF3D6E; --blue-mid:#FF5C85; --on-blue:#071c28;
     --blue-pale:#2A1420; --blue-wash:#0C0608; --blue-soft:#2E1826;
     --page:#0C0608; --text:#F3E9EC; --text-2:#F3E9EC; --text-3:#E8D5DB; --muted:#C0A8B2; --line:#FF3D6E;
     --outer:#000000; --surface:#170D12; --heading:#FF8FAB; --link:#FF8FAB; --link-hover:#FFFFFF;
@@ -1305,7 +1305,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="plasma-field"] .masthead .wordmark .name{color:#FF8FAB}
 [data-theme="cathode-green"]{
     color-scheme:dark;
-    --navy:#29E08F; --navy-dark:#6FF2B0; --blue:#29E08F; --blue-mid:#4AE8A3;
+    --navy:#29E08F; --navy-dark:#6FF2B0; --blue:#29E08F; --blue-mid:#4AE8A3; --on-blue:#071c28;
     --blue-pale:#14261E; --blue-wash:#040D0A; --blue-soft:#182B23;
     --page:#040D0A; --text:#E6F5EE; --text-2:#E6F5EE; --text-3:#D5EBE0; --muted:#A8C4B6; --line:#29E08F;
     --outer:#000000; --surface:#0C1712; --heading:#6FF2B0; --link:#6FF2B0; --link-hover:#FFFFFF;
@@ -1318,7 +1318,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="cathode-green"] .masthead .wordmark .name{color:#6FF2B0}
 [data-theme="deep-current"]{
     color-scheme:dark;
-    --navy:#31A6FF; --navy-dark:#7CC6FF; --blue:#31A6FF; --blue-mid:#4DB2FF;
+    --navy:#31A6FF; --navy-dark:#7CC6FF; --blue:#31A6FF; --blue-mid:#4DB2FF; --on-blue:#071c28;
     --blue-pale:#142A3D; --blue-wash:#05101A; --blue-soft:#183049;
     --page:#05101A; --text:#E6F0F7; --text-2:#E6F0F7; --text-3:#D5E3EE; --muted:#A8BCCB; --line:#31A6FF;
     --outer:#000000; --surface:#0C1D2B; --heading:#7CC6FF; --link:#7CC6FF; --link-hover:#FFFFFF;
@@ -1331,7 +1331,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="deep-current"] .masthead .wordmark .name{color:#7CC6FF}
 [data-theme="convergence"]{
     color-scheme:dark;
-    --navy:#729BB3; --navy-dark:#BFDDE9; --blue:#729BB3; --blue-mid:#91B9CD;
+    --navy:#729BB3; --navy-dark:#BFDDE9; --blue:#729BB3; --blue-mid:#91B9CD; --on-blue:#071c28;
     --blue-pale:#294962; --blue-wash:#142639; --blue-soft:#243B51;
     --page:#1A344B; --text:#EAF2F8; --text-2:#EAF2F8; --text-3:#D7E3EE; --muted:#91B9CD; --line:#729BB3;
     --outer:#0E1B2B; --surface:#243B51; --heading:#BFDDE9; --link:#BFDDE9; --link-hover:#FFFFFF;
@@ -1342,7 +1342,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="convergence-light"]{
     color-scheme:light;
-    --navy:#142639; --navy-dark:#0E1B2B; --blue:#294962; --blue-mid:#3D617B;
+    --navy:#142639; --navy-dark:#0E1B2B; --blue:#294962; --blue-mid:#3D617B; --on-blue:#ffffff;
     --blue-pale:#A9CEDE; --blue-wash:#BFDDE9; --blue-soft:#91B9CD;
     --page:#BFDDE9; --text:#0E1B2B; --text-2:#0E1B2B; --text-3:#142639; --muted:#294962; --line:#294962;
     --outer:#91B9CD; --surface:#ffffff; --heading:#142639; --link:#142639; --link-hover:#0E1B2B;
@@ -1353,7 +1353,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="convergence-medium"]{
     color-scheme:light;
-    --navy:#142639; --navy-dark:#0E1B2B; --blue:#142639; --blue-mid:#294962;
+    --navy:#142639; --navy-dark:#0E1B2B; --blue:#142639; --blue-mid:#294962; --on-blue:#ffffff;
     --blue-pale:#91B9CD; --blue-wash:#5B839B; --blue-soft:#5B839B;
     --page:#729BB3; --text:#0E1B2B; --text-2:#0E1B2B; --text-3:#142639; --muted:#1A344B; --line:#142639;
     --outer:#1A344B; --surface:#A9CEDE; --heading:#0E1B2B; --link:#0E1B2B; --link-hover:#020205;
@@ -1368,7 +1368,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   [data-theme="convergence-medium"] .masthead .wordmark .tag{color:#91B9CD}
 [data-theme="convergence-medium-dark"]{
     color-scheme:dark;
-    --navy:#729BB3; --navy-dark:#BFDDE9; --blue:#729BB3; --blue-mid:#91B9CD;
+    --navy:#729BB3; --navy-dark:#BFDDE9; --blue:#729BB3; --blue-mid:#91B9CD; --on-blue:#071c28;
     --blue-pale:#243B51; --blue-wash:#09121F; --blue-soft:#243B51;
     --page:#0E1B2B; --text:#EAF2F8; --text-2:#EAF2F8; --text-3:#D7E3EE; --muted:#91B9CD; --line:#729BB3;
     --outer:#050A14; --surface:#1A344B; --heading:#BFDDE9; --link:#BFDDE9; --link-hover:#FFFFFF;
@@ -1379,7 +1379,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="convergence-dark"]{
     color-scheme:dark;
-    --navy:#729BB3; --navy-dark:#BFDDE9; --blue:#729BB3; --blue-mid:#91B9CD;
+    --navy:#729BB3; --navy-dark:#BFDDE9; --blue:#729BB3; --blue-mid:#91B9CD; --on-blue:#071c28;
     --blue-pale:#1A344B; --blue-wash:#050A14; --blue-soft:#142639;
     --page:#02050B; --text:#EAF2F8; --text-2:#EAF2F8; --text-3:#D7E3EE; --muted:#91B9CD; --line:#729BB3;
     --outer:#020205; --surface:#0E1B2B; --heading:#BFDDE9; --link:#BFDDE9; --link-hover:#FFFFFF;
@@ -1390,7 +1390,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 [data-theme="corporate"]{
     color-scheme:light;
-    --navy:#1e3a8a; --navy-dark:#1e40af; --blue:#2563eb; --blue-mid:#0284c7;
+    --navy:#1e3a8a; --navy-dark:#1e40af; --blue:#2563eb; --blue-mid:#0284c7; --on-blue:#ffffff;
     --blue-pale:#cbd5e1; --blue-wash:#f1f5f9; --blue-soft:#aebfd4;
     --page:#f8fafc; --text:#1e293b; --text-2:#1e293b; --text-3:#475569; --muted:#64748b; --line:#2563eb;
     --outer:#e2e8f0; --surface:#ffffff; --heading:#1e3a8a; --link:#2563eb; --link-hover:#0f172a;
@@ -1403,7 +1403,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 /* CTP L-Files News Dark — black background, white text, white borders. */
 [data-theme="l-files-dark"]{
     color-scheme:dark;
-    --navy:#FFFFFF; --navy-dark:#FFFFFF; --blue:#FFFFFF; --blue-mid:#CCCCCC;
+    --navy:#FFFFFF; --navy-dark:#FFFFFF; --blue:#FFFFFF; --blue-mid:#CCCCCC; --on-blue:#071c28;
     --blue-pale:#1A1A1A; --blue-wash:#111111; --blue-soft:#222222;
     --page:#000000; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#E8E8E8; --muted:#CCCCCC; --line:#FFFFFF;
     --outer:#000000; --surface:#111111; --heading:#FFFFFF; --link:#FFFFFF; --link-hover:#FFFFFF;
@@ -1415,7 +1415,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 /* CTP L-Files News Light — black-and-white newspaper: white backgrounds, softer white panels, black borders. */
 [data-theme="l-files-white"]{
     color-scheme:light;
-    --navy:#000000; --navy-dark:#000000; --blue:#000000; --blue-mid:#333333;
+    --navy:#000000; --navy-dark:#000000; --blue:#000000; --blue-mid:#333333; --on-blue:#ffffff;
     --blue-pale:#E8E8E8; --blue-wash:#F0F0F0; --blue-soft:#D8D8D8;
     --page:#FFFFFF; --text:#000000; --text-2:#111111; --text-3:#222222; --muted:#444444; --line:#000000;
     --outer:#FFFFFF; --surface:#FAFAFA; --heading:#000000; --link:#000000; --link-hover:#000000;
@@ -1441,7 +1441,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 /* CTP L-Files Light — the white end. */
 [data-theme="l-files-ctp-light"]{
     color-scheme:light;
-    --navy:#102030; --navy-dark:#000010; --blue:#2393D5; --blue-mid:#289EDB;
+    --navy:#102030; --navy-dark:#000010; --blue:#2393D5; --blue-mid:#289EDB; --on-blue:#071c28;
     --blue-pale:#D6E0EB; --blue-wash:#E9E6DE; --blue-soft:#C9D6E2;
     --page:#F0F0F0; --text:#000010; --text-2:#102030; --text-3:#203040; --muted:#3A4A5A; --line:#2393D5;
     --outer:#FFFFFF; --surface:#FFFFFF; --heading:#102030; --link:#1B7AB8; --link-hover:#000010;
@@ -1455,7 +1455,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
    the masthead wordmark needs light text on its dark --outer. */
 [data-theme="l-files-ctp-medium"]{
     color-scheme:light;
-    --navy:#102030; --navy-dark:#000010; --blue:#1B7AB8; --blue-mid:#2393D5;
+    --navy:#102030; --navy-dark:#000010; --blue:#1B7AB8; --blue-mid:#2393D5; --on-blue:#ffffff;
     --blue-pale:#8FB4CC; --blue-wash:#B8CFDE; --blue-soft:#9DB8CC;
     --page:#A8C4D8; --text:#000010; --text-2:#000010; --text-3:#102030; --muted:#203040; --line:#102030;
     --outer:#102030; --surface:#CDDCE9; --heading:#000010; --link:#102030; --link-hover:#000010;
@@ -1469,7 +1469,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 /* CTP L-Files Medium Dark. */
 [data-theme="l-files-ctp-medium-dark"]{
     color-scheme:dark;
-    --navy:#289EDB; --navy-dark:#69A0C1; --blue:#289EDB; --blue-mid:#2393D5;
+    --navy:#289EDB; --navy-dark:#69A0C1; --blue:#289EDB; --blue-mid:#2393D5; --on-blue:#071c28;
     --blue-pale:#102030; --blue-wash:#102030; --blue-soft:#203040;
     --page:#102030; --text:#F0F0F0; --text-2:#E9E6DE; --text-3:#D6E0EB; --muted:#9DB8CC; --line:#2393D5;
     --outer:#000010; --surface:#203040; --heading:#69A0C1; --link:#69A0C1; --link-hover:#FFFFFF;
@@ -1481,7 +1481,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 /* CTP L-Files Dark — the deep navy-black end. */
 [data-theme="l-files-ctp-dark"]{
     color-scheme:dark;
-    --navy:#289EDB; --navy-dark:#69A0C1; --blue:#289EDB; --blue-mid:#2393D5;
+    --navy:#289EDB; --navy-dark:#69A0C1; --blue:#289EDB; --blue-mid:#2393D5; --on-blue:#071c28;
     --blue-pale:#102030; --blue-wash:#102030; --blue-soft:#203040;
     --page:#000010; --text:#FFFFFF; --text-2:#F0F0F0; --text-3:#E9E6DE; --muted:#9DB8CC; --line:#2393D5;
     --outer:#000000; --surface:#102030; --heading:#F0F0F0; --link:#289EDB; --link-hover:#FFFFFF;
