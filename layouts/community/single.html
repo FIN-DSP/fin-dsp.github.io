@@ -108,6 +108,10 @@
 .pt-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .pt-col > * { flex: none; }
 #portalRight { display: flex; flex-direction: column; gap: 16px; }
+.pt-featured .f-text h3 { margin: 0 0 6px; font-size: 18px; }
+.pt-featured .f-text p { margin: 0 0 8px; }
+.pt-featured .f-text .spec { font-size: 12.5px; color: var(--muted); }
+.pt-featured .f-text .btn { margin-top: 2px; }
 @media (min-width: 1021px) {
   .pt-left, .pt-right { position: sticky; top: 14px; max-height: calc(100vh - 28px);
     overflow-y: auto; scrollbar-width: thin; padding-bottom: 4px; }
@@ -427,6 +431,10 @@
 .pt-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .pt-col > * { flex: none; }
 #portalRight { display: flex; flex-direction: column; gap: 16px; }
+.pt-featured .f-text h3 { margin: 0 0 6px; font-size: 18px; }
+.pt-featured .f-text p { margin: 0 0 8px; }
+.pt-featured .f-text .spec { font-size: 12.5px; color: var(--muted); }
+.pt-featured .f-text .btn { margin-top: 2px; }
 @media (min-width: 1021px) {
   .pt-left, .pt-right { position: sticky; top: 14px; max-height: calc(100vh - 28px);
     overflow-y: auto; scrollbar-width: thin; padding-bottom: 4px; }
@@ -626,6 +634,20 @@
       </div>
     </main>
     <aside class="pt-col pt-right" aria-label="Portal sidebar">
+      <section class="pt-mod pt-featured" aria-label="Featured FIN-DSP project">
+        <div class="pt-mod-h">Featured FIN-DSP Project</div>
+        <div class="pt-mod-b">
+          <div class="featured">
+            <a class="f-thumb" href="https://github.com/FIN-DSP/tutka" target="_blank" rel="noopener" title="FIN-DSP/tutka · own screenshot"><img src="https://raw.githubusercontent.com/FIN-DSP/tutka/main/images/tutka_screenshot.png" alt="Tutka" loading="lazy" onerror="this.closest('.f-thumb').style.display='none'" /></a>
+            <div class="f-text">
+              <h3><a href="https://github.com/FIN-DSP/tutka" target="_blank" rel="noopener">Tutka</a></h3>
+              <p>Tutka is a free (as in freedom) tracker style MIDI sequencer for GNU/Linux and Mac OS X.</p>
+              <p class="spec"><b>Type:</b> Tracker-style MIDI sequencer<br /><b>Source:</b> FIN-DSP on GitHub</p>
+              <a class="btn" href="https://github.com/FIN-DSP/tutka" target="_blank" rel="noopener">View project</a>
+            </div>
+          </div>
+        </div>
+      </section>
       <div id="commAuth"></div>
       <section class="pt-mod" id="portalAbout">
         <div class="pt-mod-h" id="portalAboutHead">About</div>
