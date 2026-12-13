@@ -43,6 +43,7 @@
     discussionNumber: 0,
     thread: null,
     threadBack: "list",    /* where a thread's back link returns to */
+    justPosted: false,     /* set after a successful post: the thread shows a "your conversation is live" banner */
     listItems: [],
     listCursor: null,
     listHasMore: false,
@@ -97,7 +98,7 @@
 
   function bootstrap() {
     if (state.categories) return Promise.resolve();
-    return gql(BOOTSTRAP_QUERY, { owner: CFG.org, repo: CFG.repo }).then(function (data) {
+    return gql(BOOTSTRAP_QUERY, { owner: CFG.org, name: CFG.repo }).then(function (data) {
       var repo = data && data.repository;
       if (!repo) throw new Error("The conversation home could not be found. Try again later.");
       state.repoId = repo.id;
@@ -184,7 +185,7 @@
     "query($owner: String!, $name: String!, $number: Int!) {",
     "  repository(owner: $owner, name: $name) {",
     "    discussion(number: $number) {",
-    "      id number title bodyHTML createdAt",
+    "      id number title bodyHTML url createdAt",
     "      author { login avatarUrl }",
     "      category { name }",
     "      comments(first: 50) {",
@@ -665,8 +666,12 @@
       .catch(function (err) {
         if (err && err.expired) { handleAuthLoss(); return; }
         notice(err.message || "That conversation did not load. Try again.");
-        state.view = "list";
-        drawList();
+        state.justPosted = false;
+        /* No list to fall back to (e.g. a direct link to one
+           conversation) — go back to the forum, not a dead list. */
+        if (state.listCat) { state.view = "list"; drawList(); }
+        else if (state.group && state.group.sections && state.group.sections.length) { renderSections(state.forumTab); }
+        else { renderGroups(); }
       });
   }
 
@@ -686,6 +691,36 @@
     });
     back.appendChild(backLink);
     viewBox.appendChild(back);
+    /* Just posted: say so plainly, on the post itself, with links
+       onwards — the post must visibly land somewhere, not vanish.
+       "View your post" is the post's own on-site address (good for
+       copying and sharing); the section link goes back to the fresh
+       list; the GitHub copy is a small secondary link only. */
+    if (state.justPosted) {
+      state.justPosted = false;
+      var secLabel = sectionLabelFor(group, t.category && t.category.name);
+      var banner = el("div", "comm-group");
+      banner.appendChild(el("p", null,
+        "Your conversation is live in " + secLabel + " — here it is."));
+      var viewLink = link("/community/?group=" + encodeURIComponent(group.id) +
+        "&discussion=" + t.number, "View your post");
+      banner.appendChild(viewLink);
+      banner.appendChild(document.createTextNode(" · "));
+      var secLink = link("#", "See all conversations in " + secLabel);
+      secLink.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        if (state.section) showSection(group, state.section);
+        else renderSections(state.forumTab);
+      });
+      banner.appendChild(secLink);
+      if (t.url) {
+        banner.appendChild(document.createTextNode(" · "));
+        var gh = link(t.url, "Open on GitHub", true);
+        gh.className = "comm-note";
+        banner.appendChild(gh);
+      }
+      viewBox.appendChild(banner);
+    }
     viewBox.appendChild(el("h2", "comm-h", t.title));
     viewBox.appendChild(el("p", "comm-meta",
       "Started by " + (t.author ? t.author.login : "Someone") + " · " + fmtDate(t.createdAt)));
@@ -873,6 +908,9 @@
         return gql(NEW_MUTATION, { repoId: state.repoId, categoryId: cat.id, title: t, body: fullBody });
       }).then(function (data) {
         var num = data.createDiscussion.discussion.number;
+        /* Land on the post, with the confirmation banner — it must
+           visibly go somewhere, not vanish after posting. */
+        state.justPosted = true;
         showThread(group, num);
       }).catch(function (err) {
         post.disabled = false;
@@ -903,7 +941,19 @@
         deepLinked = true;
         var g = deepLinkGroup();
         var grp = g ? (CFG.groups || []).filter(function (x) { return x.id === g; })[0] : null;
-        if (grp && groupIsOpen(grp)) showGroup(grp);
+        if (grp && groupIsOpen(grp)) {
+          /* /community/?group=renoise&discussion=42 — a direct link to
+             one conversation, e.g. where the wall composer lands after
+             a post. &posted=1 adds the "your conversation is live"
+             banner on it. */
+          var num = deepLinkDiscussion();
+          if (num) {
+            if (deepLinkPosted()) state.justPosted = true;
+            showThread(grp, num, "sections");
+          } else {
+            showGroup(grp);
+          }
+        }
         else renderGroups();
       }
       else renderGroups();
@@ -920,6 +970,19 @@
       var m = window.location.search.match(/[?&]group=([^&]+)/);
       return m ? decodeURIComponent(m[1]) : null;
     } catch (e) { return null; }
+  }
+
+  /* /community/?group=renoise&discussion=42 — a direct link to one
+     conversation, and &posted=1 marks it as just posted (the banner). */
+  function deepLinkDiscussion() {
+    try {
+      var m = window.location.search.match(/[?&]discussion=(\d+)/);
+      return m ? parseInt(m[1], 10) : 0;
+    } catch (e) { return 0; }
+  }
+  function deepLinkPosted() {
+    try { return /[?&]posted=1(&|$)/.test(window.location.search); }
+    catch (e) { return false; }
   }
 
   if (AUTH) AUTH.onAuthChange(function () {
