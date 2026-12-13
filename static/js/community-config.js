@@ -84,15 +84,50 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
         { name: "Other Trackers", label: "Other Trackers", desc: "Talk about other interesting trackers and related music apps." },
         { name: "Site Feedback", label: "Site Feedback", desc: "Talk about this forum — how it's organised, how it works, and how to make it better." }
       ]
-    }
-    /* Next group — copy the block above and change id / name / tagline /
-       portal / category. Example:
-    ,{
+    },
+    {
+      id: "openmpt",
+      name: "OpenMPT",
+      tagline: "1997–present · the broadest traditional tracker — MOD, XM, IT, S3M and VST",
+      portal: "/trackers/openmpt/",
+      /* Attached files for this group go ONLY to this offsite repo. */
+      attachmentsRepo: "fin-dsp-attachments-openmpt",
+      sections: [
+        { name: "OpenMPT — Help and Questions", label: "Help and Questions", desc: "Ask here if you need help with OpenMPT, plugins, etc." },
+        { name: "OpenMPT — Technical Documents", label: "Technical Documents", desc: "Questions and tutorials worth keeping. Reply-only — post in the help forum and a moderator moves the good ones here." },
+        { name: "OpenMPT — Development Corner", label: "Development Corner", desc: "For questions about the OpenMPT / libopenmpt source code and general development related discussion." },
+        { name: "OpenMPT — General Chatter", label: "General Chatter", desc: "For general topics and off-topic talk." },
+        { name: "OpenMPT — Compos", label: "Compos", desc: "OpenMPT music competitions." },
+        { name: "OpenMPT — Free Music Downloads", label: "Free Music Downloads", desc: "Post links to your music here so people can find it easily — include genre, file type and file size." },
+        { name: "OpenMPT — MPT-FR", label: "MPT-FR", desc: "The French sub-community, previously an independent website called MPT-FR." },
+        { name: "OpenMPT — Forum général (FR)", label: "Forum général (FR)", desc: "General discussion in French." },
+        { name: "OpenMPT — OpenMPT (FR)", label: "OpenMPT (FR)", desc: "OpenMPT discussion in French." },
+        { name: "OpenMPT — Bug Reports", label: "Bug Reports", desc: "Bug reports — new bugs go to the OpenMPT issue tracker; discuss them here first." },
+        { name: "OpenMPT — Bug Report Archive", label: "Bug Report Archive", desc: "Archived bug reports." },
+        { name: "OpenMPT — Feature Requests", label: "Feature Requests", desc: "Feature requests — new ones go to the OpenMPT issue tracker; discuss them here first." },
+        { name: "OpenMPT — Feature Request Archive", label: "Feature Request Archive", desc: "Archived feature requests." }
+      ]
+    },
+    {
       id: "milkytracker",
       name: "MilkyTracker",
-      tagline: "The open-source FastTracker II clone — still going",
+      tagline: "2005–present · FastTracker II, rebuilt for every platform",
       portal: "/trackers/milkytracker/",
-      category: "MilkyTracker"
-    } */
+      /* Attached files for this group go ONLY to this offsite repo. */
+      attachmentsRepo: "fin-dsp-attachments-milkytracker",
+      sections: [
+        { name: "MilkyTracker — News", label: "News", desc: "News about MilkyTracker." },
+        { name: "MilkyTracker — Support", label: "Support", desc: "Support forum for MilkyTracker." },
+        { name: "MilkyTracker — Community", label: "Community", desc: "Anything else you might want to discuss with the MilkyTracker community." },
+        { name: "MilkyTracker — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "MilkyTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in MilkyTracker please post detailed description here." },
+        { name: "MilkyTracker — Bug Report Archive", label: "Bug Report Archive", desc: "Archived bug reports." },
+        { name: "MilkyTracker — Feature Requests", label: "Feature Requests", desc: "Please post your MilkyTracker feature requests here." },
+        { name: "MilkyTracker — Feature Request Archive", label: "Feature Request Archive", desc: "Archived feature requests." },
+        { name: "MilkyTracker — MilkyPlay", label: "MilkyPlay", desc: "Talk about the MilkyPlay MOD player application — bugs and comments welcome." }
+      ]
+    }
+    /* Next group — copy one of the blocks above and change id / name /
+       tagline / portal / attachmentsRepo / sections. */
   ]
 };

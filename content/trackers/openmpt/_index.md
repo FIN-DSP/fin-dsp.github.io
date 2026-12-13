@@ -9,6 +9,8 @@ layout: "portal"
 <span class="portal-tag">1997–present · the broadest traditional tracker — MOD, XM, IT, S3M and VST</span>
 </div>
 <p>Open-source tracker for Windows, descended from ModPlug Tracker. Edits .mod, .xm, .it, .s3m and its own .mptm natively — and its libopenmpt playback library is the engine that powers the FIN-DSP player itself.</p>
+<h2>Talk OpenMPT</h2>
+<p>The FIN-DSP OpenMPT forum is open in Community — 13 sections from Help and Questions and Technical Documents to General Chatter, Free Music Downloads, Development Corner and the French MPT-FR boards. <a href="/community/?group=openmpt">Open the OpenMPT forum</a> to read and join in; signing in with GitHub is all it takes.</p>
 <h2>History</h2>
 <p>OpenMPT began as MOD Plugin, a browser plug-in for playing module files, written by Olivier Lapicque. From it grew ModPlug Player and ModPlug Tracker, first released in September 1997 — one of the first trackers for Windows, letting musicians open FastTracker and Impulse Tracker modules in an ordinary window instead of rebooting into DOS. In December 1999 Lapicque sent the playback code to Kenton Varda for an XMMS plugin, and in 2001 that code was split off as libmodplug. With no time to continue, Lapicque released the whole ModPlug Tracker source under an open-source licence in January 2004, and a group of tracker musicians and programmers took it up as OpenMPT.</p>
 <p>The project has been in continuous development since, relicensed from GPL to BSD in 2009 and going 64-bit in 2014. Its playback core, libopenmpt, is developed in the same repository and ships in players everywhere — FFmpeg includes a libopenmpt-based module decoder, and it is the engine the FIN-DSP player uses for .it and the rest of the extended formats.</p>
@@ -44,6 +46,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>OpenMPT's own site publishes no feed — openmpt.org/feed and /news both return 404. The live feed is the project's releases on GitHub: <a href="https://github.com/OpenMPT/openmpt/releases.atom" target="_blank" rel="noopener">OpenMPT releases (Atom feed)</a> (verified live; the same repository carries libopenmpt). The official site is <a href="https://openmpt.org/" target="_blank" rel="noopener">openmpt.org</a>. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
+<a href="/community/?group=openmpt">FIN-DSP OpenMPT forum</a>
 <a href="https://openmpt.org/" target="_blank" rel="noopener">Official site — openmpt.org</a>
 <a href="https://github.com/OpenMPT/openmpt" target="_blank" rel="noopener">Source and releases on GitHub</a>
 <a href="/trackers/">← Back to Trackers</a>
