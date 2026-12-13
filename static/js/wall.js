@@ -431,9 +431,11 @@
   function eventLine(ev) {
     var repo = ev.repo ? ev.repo.name : "";
     var p = ev.payload || {};
-    var repoLink = repo ? "https://github.com/" + repo : null;
     function item(text, href) {
-      return { text: text, href: href || repoLink };
+      /* No explicit href: the line is about the repo itself, so
+         it opens the project inside the wall. Issue/PR/release
+         lines keep their explicit link. */
+      return { text: text, href: href || null, repo: href ? null : repo };
     }
     switch (ev.type) {
       case "PushEvent": {
@@ -873,13 +875,8 @@
        sign-in-again hint, never a broken button. */
     if (AUTH.signedIn() && !state.own) {
       var followRow = el("div", "wl-profile-follow");
-      var followBtn = el("button", "btn wl-follow", "");
-      followBtn.type = "button";
-      syncFollowBtn(followBtn, p.login);
-      followBtn.addEventListener("click", function () {
-        toggleFollow(p.login, followBtn);
-      });
-      followRow.appendChild(followBtn);
+      var followBtn = followButton(p.login);
+      if (followBtn) followRow.appendChild(followBtn);
       top.appendChild(followRow);
       if (state.followHint) top.appendChild(followHintBlock());
     }
@@ -908,6 +905,7 @@
       } else {
         cell = el("div", null);
       }
+      cell.setAttribute("data-stat", pair[0].toLowerCase());
       cell.appendChild(el("b", null, pair[1] === null || pair[1] === undefined ? "…" : String(pair[1])));
       cell.appendChild(el("span", null, pair[0]));
       stats.appendChild(cell);
@@ -916,17 +914,49 @@
     return card;
   }
 
-  /* Follow state shared by the profile button, Discover rows and
-     people lists. followingSet is the one source of truth. */
+  /* Follow state shared by every surface that shows a name:
+     profile, feed and comment authors, Discover, people lists,
+     Degrees panel, project owner/contributors. followingSet is
+     the one source of truth; every live button for a login is
+     re-synced after a change, and the profile counts follow. */
   function isFollowing(login) {
     return !!state.followingSet[String(login || "").toLowerCase()];
   }
   function syncFollowBtn(btn, login) {
     var on = isFollowing(login);
+    btn.removeAttribute("data-confirming");
+    btn.classList.remove("confirming");
     btn.textContent = on ? "Following" : "Follow";
     btn.classList.toggle("following", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.title = on ? "Unfollow @" + login : "Follow @" + login;
+  }
+  function syncAllFollowBtns(login) {
+    var key = String(login || "").toLowerCase();
+    document.querySelectorAll("[data-follow-login]").forEach(function (btn) {
+      if (btn.getAttribute("data-follow-login").toLowerCase() === key) {
+        syncFollowBtn(btn, login);
+      }
+    });
+  }
+  /* One Follow/Following button for a person, or null for the
+     viewer themself / signed out. Unfollow is two-step: first
+     click arms "Unfollow?", second click does it. */
+  function followButton(login, cls) {
+    if (!login || !AUTH.signedIn()) return null;
+    var me = AUTH.getUser();
+    if (me && me.login &&
+        me.login.toLowerCase() === String(login).toLowerCase()) return null;
+    var btn = el("button", "btn wl-follow" + (cls ? " " + cls : ""), "");
+    btn.type = "button";
+    btn.setAttribute("data-follow-login", login);
+    syncFollowBtn(btn, login);
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      toggleFollow(login, btn);
+    });
+    return btn;
   }
   function followHintBlock() {
     var hint = el("div", "wl-follow-hint wl-profile-hint");
@@ -937,11 +967,34 @@
     hint.appendChild(again);
     return hint;
   }
-  /* Follow or unfollow, updating followingSet and the button in
-     place. Resolves true on success. An old token without the
-     follow permission flips the hint on and re-renders. */
+  /* Old token without the follow permission: show the hint right
+     where the click happened, no full re-render, no lost place. */
+  function showFollowHint(btn) {
+    state.followHint = true;
+    notice("Following needs one more permission from GitHub. " +
+      "Sign in again to turn it on.");
+    if (btn && btn.parentNode &&
+        !btn.parentNode.querySelector(".wl-follow-hint")) {
+      btn.parentNode.appendChild(followHintBlock());
+    }
+  }
+  function updateStatCounts() {
+    if (!state.profile) return;
+    [["following", state.profile.following],
+     ["followers", state.profile.followers]].forEach(function (pair) {
+      var cell = document.querySelector(
+        '.wl-stats [data-stat="' + pair[0] + '"] b');
+      if (cell && typeof pair[1] === "number") {
+        cell.textContent = String(pair[1]);
+      }
+    });
+  }
+  /* Follow or unfollow, updating followingSet, every button for
+     that login, and the profile counts in place. Resolves true
+     on success. */
   function setFollow(login, want, btn) {
     btn.disabled = true;
+    btn.removeAttribute("data-confirming");
     btn.textContent = want ? "Following…" : "Unfollowing…";
     return AUTH.authFetch(API + "/user/following/" + encodeURIComponent(login),
       { method: want ? "PUT" : "DELETE" })
@@ -961,29 +1014,62 @@
               });
             }
           }
+          /* Counts follow the click: their Followers on their
+             wall, your Following on yours. */
+          if (state.profile) {
+            if (state.profile.login &&
+                state.profile.login.toLowerCase() === key &&
+                typeof state.profile.followers === "number") {
+              state.profile.followers = Math.max(0,
+                state.profile.followers + (want ? 1 : -1));
+            }
+            if (state.own && typeof state.profile.following === "number") {
+              state.profile.following = Math.max(0,
+                state.profile.following + (want ? 1 : -1));
+            }
+            updateStatCounts();
+          }
           btn.disabled = false;
-          syncFollowBtn(btn, login);
+          syncAllFollowBtns(login);
           return true;
         }
         btn.disabled = false;
-        syncFollowBtn(btn, login);
-        state.followHint = true;
-        render();
+        syncAllFollowBtns(login);
+        var remaining = resp.headers && resp.headers.get
+          ? resp.headers.get("x-ratelimit-remaining") : null;
+        if (resp.status === 403 && remaining === "0") {
+          notice("GitHub is busy right now — wait a minute and try again.");
+        } else {
+          showFollowHint(btn);
+        }
         return false;
       })
       .catch(function (err) {
         btn.disabled = false;
-        syncFollowBtn(btn, login);
+        syncAllFollowBtns(login);
         if (err && err.expired) {
           notice("Your sign-in expired. Sign in again and it will work.");
           return false;
         }
-        state.followHint = true;
-        render();
+        showFollowHint(btn);
         return false;
       });
   }
   function toggleFollow(login, btn) {
+    if (isFollowing(login) && !btn.getAttribute("data-confirming")) {
+      /* Arm the unfollow; a second click within a few seconds
+         confirms, anything else leaves them followed. */
+      btn.setAttribute("data-confirming", "1");
+      btn.classList.add("confirming");
+      btn.textContent = "Unfollow?";
+      btn.title = "Click again to unfollow @" + login;
+      setTimeout(function () {
+        if (btn.getAttribute("data-confirming")) {
+          syncFollowBtn(btn, login);
+        }
+      }, 4000);
+      return Promise.resolve(false);
+    }
     return setFollow(login, !isFollowing(login), btn);
   }
 
@@ -1039,8 +1125,14 @@
     state.repos.slice(0, 6).forEach(function (r) {
       var item = el("div", "wl-repo");
       var head = el("div", "wl-repo-head");
-      var a = link(r.html_url, r.full_name, true);
-      a.className = "wl-repo-name";
+      var a = el("button", "wl-repo-name wl-repo-btn", r.full_name);
+      a.type = "button";
+      a.title = "Open " + r.full_name + " inside FIN-DSP";
+      (function (full) {
+        a.addEventListener("click", function () {
+          openProjectAnywhere(full);
+        });
+      })(r.full_name);
       head.appendChild(a);
       item.appendChild(head);
       if (r.description) item.appendChild(el("p", "wl-repo-desc", esc(r.description)));
@@ -1069,8 +1161,18 @@
     }
     var name = p.title || p.name || "";
     var url = p.url || "";
+    var featuredFull = (p.full_name || p.repo || "");
+    var featuredInWall = featuredFull.indexOf("/") !== -1;
     if (p.image) {
-      var thumb = link(url, null, true);
+      var thumb = featuredInWall
+        ? el("button", "wl-featured-thumb-btn") : link(url, null, true);
+      if (featuredInWall) {
+        thumb.type = "button";
+        thumb.title = "Open " + featuredFull + " inside FIN-DSP";
+        thumb.addEventListener("click", function () {
+          openProjectAnywhere(featuredFull);
+        });
+      }
       thumb.className = "wl-featured-thumb";
       var img = el("img");
       img.src = p.image;
@@ -1082,8 +1184,16 @@
       pad.appendChild(thumb);
     }
     var title = el("h3", "wl-featured-name");
-    var titleLink = link(url, name, true);
-    title.appendChild(titleLink);
+    if (featuredInWall) {
+      var titleBtn = el("button", "wl-title-btn", name);
+      titleBtn.type = "button";
+      titleBtn.addEventListener("click", function () {
+        openProjectAnywhere(featuredFull);
+      });
+      title.appendChild(titleBtn);
+    } else {
+      title.appendChild(link(url, name, true));
+    }
     pad.appendChild(title);
     var metaBits = [];
     if (p.full_name || p.repo) metaBits.push(p.full_name || p.repo);
@@ -1097,8 +1207,17 @@
     if (text.length > 240) text = text.slice(0, 237).replace(/\s+\S*$/, "") + "…";
     if (text) pad.appendChild(el("p", "wl-featured-desc", text));
     var actions = el("div", "wl-featured-actions");
-    var view = link(url, "View project", true);
-    view.className = "btn btn-primary";
+    var view;
+    if (featuredInWall) {
+      view = el("button", "btn btn-primary", "View project");
+      view.type = "button";
+      view.addEventListener("click", function () {
+        openProjectAnywhere(featuredFull);
+      });
+    } else {
+      view = link(url, "View project", true);
+      view.className = "btn btn-primary";
+    }
     actions.appendChild(view);
     var more = link("/discovery.html", "More in Discovery");
     more.className = "btn";
@@ -1892,6 +2011,10 @@
       var chip = el("span", "wl-kind wl-post-group", "Wall post");
       head.appendChild(chip);
     }
+    if (d.author && d.author.login) {
+      var fb = followButton(d.author.login, "wl-follow-sm");
+      if (fb) head.appendChild(fb);
+    }
     return head;
   }
 
@@ -2048,6 +2171,10 @@
         head.appendChild(a);
       }
       head.appendChild(el("span", "wl-time", relTime(c.createdAt)));
+      if (c.author && c.author.login) {
+        var cfb = followButton(c.author.login, "wl-follow-sm");
+        if (cfb) head.appendChild(cfb);
+      }
       main.appendChild(head);
       String(c.body || "").split(/\n{2,}/).forEach(function (para) {
         var t = para.trim();
@@ -2141,9 +2268,22 @@
     who.appendChild(a);
     who.appendChild(el("span", "wl-time", relTime(r.at)));
     head.appendChild(who);
+    var rfb = followButton(r.owner, "wl-follow-sm");
+    if (rfb) head.appendChild(rfb);
     item.appendChild(head);
     var title = el("h4", "wl-post-title");
-    title.appendChild(link(r.url, (r.name || r.tag || "New release"), true));
+    if (r.repoFull && r.repoFull.indexOf("/") !== -1) {
+      var relBtn = el("button", "wl-title-btn",
+        (r.name || r.tag || "New release"));
+      relBtn.type = "button";
+      relBtn.title = "Open " + r.repoFull + " inside FIN-DSP";
+      relBtn.addEventListener("click", function () {
+        openProjectAnywhere(r.repoFull);
+      });
+      title.appendChild(relBtn);
+    } else {
+      title.appendChild(link(r.url, (r.name || r.tag || "New release"), true));
+    }
     item.appendChild(title);
     item.appendChild(el("p", "wl-meta",
       r.repoFull + (r.tag && r.name && r.tag !== r.name ? " · " + r.tag : "")));
@@ -2152,7 +2292,21 @@
 
   function activityItem(it) {
     var row = el("div", "wl-act");
-    var a = it.line.href ? link(it.line.href, it.line.text, true) : el("span", null, it.line.text);
+    var a;
+    if (it.line.repo && it.line.repo.indexOf("/") !== -1) {
+      a = el("button", "wl-act-btn", it.line.text);
+      a.type = "button";
+      a.title = "Open " + it.line.repo + " inside FIN-DSP";
+      (function (full) {
+        a.addEventListener("click", function () {
+          openProjectAnywhere(full);
+        });
+      })(it.line.repo);
+    } else if (it.line.href) {
+      a = link(it.line.href, it.line.text, true);
+    } else {
+      a = el("span", null, it.line.text);
+    }
     row.appendChild(a);
     row.appendChild(el("span", "wl-time", relTime(it.at)));
     return row;
@@ -2366,14 +2520,8 @@
           (person.section ? " · " + person.section : ""));
       main.appendChild(meta);
       row.appendChild(main);
-      var follow = el("button", "btn wl-follow", "Follow");
-      follow.type = "button";
-      follow.addEventListener("click", function () {
-        /* They leave the suggestion list on next load; the button
-           confirms it now. */
-        setFollow(person.login, true, follow);
-      });
-      row.appendChild(follow);
+      var follow = followButton(person.login);
+      if (follow) row.appendChild(follow);
       sec.appendChild(row);
     });
     if (state.followHint) sec.appendChild(followHintBlock());
@@ -2500,9 +2648,15 @@
   /* One node: avatar disc (degree-coloured ring), label under it,
      whole node a link to that person's wall. A heavier outer
      ring marks people the viewer already follows. */
-  function degreeNode(person, x, y, r, cls, label) {
+  function degreeNode(person, x, y, r, cls, label, onSelect) {
     var g = svgEl("g", { "class": "wl-deg-node " + cls });
     var a = svgEl("a", { href: "/wall/?u=" + encodeURIComponent(person.login) });
+    if (onSelect) {
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        onSelect(person, label);
+      });
+    }
     var title = svgEl("title");
     title.textContent = "@" + person.login + label;
     a.appendChild(title);
@@ -2598,25 +2752,70 @@
       });
     });
     /* nodes, outer first so inner labels stay readable */
+    function selectNode(person, label) {
+      pl.selected = { login: person.login,
+        avatar_url: person.avatar_url, label: label };
+      renderFeed();
+    }
     second.forEach(function (person, i) {
       view.appendChild(degreeNode(person, secondPos[i].x, secondPos[i].y, 13,
         "wl-deg-d2",
         " — 2nd degree, through " +
           person.via.map(function (v) { return "@" + v; }).join(", ") +
-          (isFollowing(person.login) ? " · you follow them" : "")));
+          (isFollowing(person.login) ? " · you follow them" : ""),
+        selectNode));
     });
     first.forEach(function (person, i) {
       view.appendChild(degreeNode(person, firstPos[i].x, firstPos[i].y, 17,
         "wl-deg-d1",
         " — 1st degree" +
-          (isFollowing(person.login) ? " · you follow them" : "")));
+          (isFollowing(person.login) ? " · you follow them" : ""),
+        selectNode));
     });
     var centre = { login: pl.login,
       avatar_url: state.profile && state.profile.avatar_url };
     view.appendChild(degreeNode(centre, cx, cy, 26, "wl-deg-you",
-      state.own ? " — you" : " — centre"));
+      state.own ? " — you" : " — centre", selectNode));
     stage.appendChild(svg);
     wrap.appendChild(stage);
+
+    /* Tap a node: follow them right here, or open their wall —
+       no need to leave the map to follow. */
+    if (pl.selected) {
+      var sel = pl.selected;
+      var panel = el("div", "wl-deg-panel");
+      if (sel.avatar_url) {
+        var sav = el("img", "wl-av");
+        sav.src = sel.avatar_url;
+        sav.alt = "";
+        sav.addEventListener("error", function () { sav.remove(); });
+        panel.appendChild(sav);
+      }
+      var selMain = el("div", "wl-person-main");
+      var selName = el("div", "wl-person-name");
+      selName.appendChild(link("/wall/?u=" + encodeURIComponent(sel.login),
+        "@" + sel.login));
+      selMain.appendChild(selName);
+      selMain.appendChild(el("p", "wl-meta",
+        String(sel.label || "").replace(/^ — /, "") ||
+        "On this map"));
+      panel.appendChild(selMain);
+      var selFollow = followButton(sel.login);
+      if (selFollow) panel.appendChild(selFollow);
+      var openWall = link("/wall/?u=" + encodeURIComponent(sel.login),
+        "Open their wall");
+      openWall.className = "btn";
+      panel.appendChild(openWall);
+      var closePanel = el("button", "btn", "Close");
+      closePanel.type = "button";
+      closePanel.addEventListener("click", function () {
+        pl.selected = null;
+        renderFeed();
+      });
+      panel.appendChild(closePanel);
+      wrap.appendChild(panel);
+      if (state.followHint) wrap.appendChild(followHintBlock());
+    }
 
     var legend = el("p", "wl-deg-legend");
     [["wl-deg-key-you", state.own ? "You" : "@" + pl.login],
@@ -2629,7 +2828,7 @@
     });
     legend.appendChild(el("span", "wl-deg-key",
       "Heavy ring = you follow them · scroll or pinch to zoom, " +
-      "drag to pan, tap a node for their wall"));
+      "drag to pan, tap a node to follow them or open their wall"));
     wrap.appendChild(legend);
 
     var notes = [];
@@ -2894,16 +3093,8 @@
         "@" + person.login));
       main.appendChild(nameRow);
       row.appendChild(main);
-      if (AUTH.signedIn() && me &&
-          person.login.toLowerCase() !== me.login.toLowerCase()) {
-        var follow = el("button", "btn wl-follow", "");
-        follow.type = "button";
-        syncFollowBtn(follow, person.login);
-        follow.addEventListener("click", function () {
-          toggleFollow(person.login, follow);
-        });
-        row.appendChild(follow);
-      }
+      var follow = followButton(person.login);
+      if (follow) row.appendChild(follow);
       sec.appendChild(row);
     });
     if (pl.people.length >= 100) {
@@ -2938,18 +3129,15 @@
     "}"
   ].join("\n");
 
-  function openProjects() {
-    state.peopleList = null;
-    state.projectForks = {
+  function newProjectForks() {
+    return {
       login: state.username, repos: null, total: null,
       failed: false, error: null, filter: "all",
       confirm: null, forking: {}, forked: {}, forkError: {},
       detail: null /* in-wall project view, see openProject */
     };
-    renderFeed();
-    if (feedContainer) {
-      feedContainer.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  }
+  function loadProjectList() {
     AUTH.gql(PROJECTS_QUERY, { login: state.username })
       .then(function (data) {
         var pf = state.projectForks;
@@ -2968,6 +3156,27 @@
         pf.repos = [];
         renderFeed();
       });
+  }
+  function openProjects() {
+    state.peopleList = null;
+    state.projectForks = newProjectForks();
+    renderFeed();
+    if (feedContainer) {
+      feedContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    loadProjectList();
+  }
+  /* Open a project inside the wall from anywhere — My Work,
+     Featured, activity, releases. The list loads behind the
+     detail so Back to Project Forks lands on a real list. */
+  function openProjectAnywhere(full) {
+    if (!full || full.indexOf("/") === -1) return;
+    state.peopleList = null;
+    if (!state.projectForks) {
+      state.projectForks = newProjectForks();
+      loadProjectList();
+    }
+    openProject(full, null);
   }
 
   function forkProject(repo) {
@@ -3519,6 +3728,8 @@
       owner: { login: ownerLogin }
     });
     var actionRow = el("div", "wl-proj-detail-actions");
+    var ownerFollow = followButton(ownerLogin);
+    if (ownerFollow) actionRow.appendChild(ownerFollow);
     if (actions) actionRow.appendChild(actions);
     var gh = link(repo.html_url || ("https://github.com/" + full),
       "Open on GitHub", true);
@@ -3625,7 +3836,11 @@
           a.appendChild(img);
         }
         a.appendChild(el("span", null, "@" + person.login));
-        people.appendChild(a);
+        var wrap = el("span", "wl-proj-contributor-wrap");
+        wrap.appendChild(a);
+        var cfb2 = followButton(person.login, "wl-follow-sm");
+        if (cfb2) wrap.appendChild(cfb2);
+        people.appendChild(wrap);
       });
       contribSec.appendChild(people);
     }

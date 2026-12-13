@@ -76,6 +76,18 @@ noindex: true
 .wl-person-name { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
 .wl-follow { flex: none; }
 .wl-follow.following { opacity: .65; }
+.wl-follow.confirming { opacity: 1; border-color: #d92d20; color: #d92d20; }
+.wl-follow-sm { font-size: 12px; padding: 3px 10px; }
+.wl-post-head .wl-follow { margin-left: auto; }
+.wl-post-head .wl-post-group + .wl-follow { margin-left: 0; }
+.wl-deg-panel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding: 10px 12px; background: var(--blue-wash); border: 1px solid var(--border-soft); }
+.wl-proj-contributor-wrap { display: inline-flex; align-items: center; gap: 7px; }
+.wl-repo-btn, .wl-title-btn, .wl-act-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.wl-repo-btn:hover, .wl-title-btn:hover, .wl-act-btn:hover { text-decoration: underline; }
+.wl-act-btn { color: var(--text); font-weight: 600; font-size: 14px; }
+.wl-title-btn { font-weight: 700; }
+.wl-featured-thumb-btn { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: none; cursor: pointer; }
+.wl-featured-thumb-btn img { display: block; width: 100%; height: 150px; object-fit: cover; }
 .wl-follow-hint { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
 .wl-trend { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box; background: transparent; border: 0; border-top: 1px solid var(--border-faint); padding: 10px 16px; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
 .wl-trend:first-of-type { border-top: 0; }
