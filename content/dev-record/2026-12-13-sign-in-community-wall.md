@@ -1,7 +1,7 @@
 ---
-title: "GitHub sign-in, per-app community forums, My Wall, library at 2,113 tracks"
+title: "GitHub sign-in, per-app portals, social wall, Discovery in-wrapper, library at 2,143 tracks"
 date: 2026-12-13
-summary: "Sign-in works end to end and lands on My Wall; Renoise, OpenMPT and MilkyTracker each have their own forum page, discussions repo and attachments repo; library grew to 2,113 tracks."
+summary: "Sign-in live and landing on My Wall; per-app forums and portals, social wall, Project Forks and Degrees view, Discovery in-wrapper at 351 projects, library at 2,143 tracks."
 ---
 
 - Sign-in fixed end to end: GitHub auth-code flow with PKCE, token exchange through a Cloudflare Worker. Sign in sits top-right on every page and lands on My Wall. No new account, no new password.
@@ -13,3 +13,18 @@ summary: "Sign-in works end to end and lands on My Wall; Renoise, OpenMPT and Mi
 - Contrast fixes: primary buttons and masthead sign-in controls readable in all 72 themes.
 - Library: 106 modules pulled in; 2,113 tracks total.
 - Wall expansion underway: notifications bell, track posts with inline player, feed filters, group unread badges, developers to discover, trending topics, releases in the feed, profile stats, Featured FIN-DSP Project at the top of the wall.
+- Evening: wall became a social layer — post to your own wall, following feed, likes, inline comments, share, @mentions with autocomplete, image and track posts.
+- Portal UI shipped: each app portal merges around its forum with its own look below the site masthead; Featured FIN-DSP Project top-right; outside-site sidebars do not carry into portals.
+- Portal hero assets: Renoise preview artwork restored; OpenMPT and MilkyTracker heroes from real screenshots; 216 theme-matched variants across 72 themes, cover-crop only. SVG pattern-grid artwork preserved on record.
+- Member gate: forums public-readable signed out, sign-in to post; wall and profiles gated behind sign-in. Legal page gained a trademark disclaimer.
+- Player persistence site-wide: navigation no longer kills the masthead mod player, including My Wall.
+- SunVox, Furnace and WaveTracker portals live, each with its own discussions and attachments repos and sections matched to their community boards. MilkyTracker gained a Milky Tracker Dev section.
+- Project Forks dashboard inside the wall; Following/Followers Straight | Degrees toggle with CTPENN-styled nodal view, zoom/pan/reset, nodes open profiles inside the site.
+- Follow reachable from profiles, feed, comments, releases, Discover, people lists, project owners and contributors; two-step unfollow.
+- Discovery built into the site wrapper: project detail, README, commits, contributors and downloadable releases without leaving FIN-DSP. Discovery at 351 projects; GitHub card images given a dark treatment in every theme.
+- Sign-in bug fixed: masthead button handler passed the click event as the return destination; storage fallback chain added.
+- Library at 2,143 tracks after 30 verified classics pulled in.
+- Migration contingency: private FIN-DSP/fin-dsp-migration repo with architecture map, Cloudflare Pages runbook, backend replacement plan and export scripts.
+- Open-source community code synced to FIN-DSP/fin-dsp-community and ctp-eos/fin-dsp-community: generic portal code only, no site navigation, headers or identifiers.
+- Messaging and mail designed, not built: end-to-end encrypted, client-side keys, ciphertext-only server.
+- Structure decision: only conventional computer trackers in tracker groups; compositional environments (Psycle, Buzz, BespokeSynth, SunVox) and hardware trackers get their own sections.
