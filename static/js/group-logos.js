@@ -21,7 +21,8 @@
   var LOGOS = {
     renoise: BASE + "renoise-square.png",
     openmpt: BASE + "openmpt.png",
-    milkytracker: BASE + "milkytracker.png"
+    milkytracker: BASE + "milkytracker.png",
+    sunvox: BASE + "sunvox-square.png"
   };
 
   function logoURL(id) { return LOGOS[id] || null; }

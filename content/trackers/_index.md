@@ -75,7 +75,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p class="trk-ver"><b>Versions:</b> 1.0 (2008) · 1.5 (2010) · 1.7 (2012) · 1.9.4 (2018) · 1.9.6 (2020) · 2.0 (2022) · 2.1 (2023) · 2.1.2 (2024) · 2.1.4 (2025, current)</p>
 <p class="trk-ver"><b>Formats:</b> .sunvox native; imports .xm and .mod; exports WAV and MIDI.</p>
 <p class="trk-ver"><b>DAW:</b> modular synth engine, MIDI, AUv3 on iOS.</p>
-<p class="trk-links"><a href="https://warmplace.ru/soft/sunvox/" target="_blank" rel="noopener">Official site</a><a href="/trackers/sunvox/">SunVox portal →</a></p>
+<p class="trk-links"><a href="https://warmplace.ru/soft/sunvox/" target="_blank" rel="noopener">Official site</a><a href="/trackers/sunvox/">SunVox summary</a><a href="/community/sunvox/">SunVox portal →</a></p>
 </div>
 </details>
 <details class="trk">

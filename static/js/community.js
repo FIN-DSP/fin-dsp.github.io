@@ -718,7 +718,14 @@
   var heroImg = null;
   var heroGroup = null;
   function heroArt(group) {
-    if (HERO_ART_SVG_GRID) return heroArtSvgGrid(group);
+    /* A group with heroArt: "grid" in config (no graded asset yet,
+       e.g. SunVox) uses the pattern grid; the graded-asset portals
+       are untouched. */
+    if (HERO_ART_SVG_GRID || group.heroArt === "grid") {
+      heroImg = null;
+      heroGroup = null;
+      return heroArtSvgGrid(group);
+    }
     heroGroup = group;
     var img = el("img", "pt-hero-art");
     img.alt = "";

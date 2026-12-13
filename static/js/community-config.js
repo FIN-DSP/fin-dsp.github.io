@@ -138,6 +138,26 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
         { name: "MilkyTracker — MilkyPlay", label: "MilkyPlay", desc: "Talk about the MilkyPlay MOD player application — bugs and comments welcome." },
         { name: "Milky Tracker Dev", label: "Milky Tracker Dev", desc: "Extending MilkyTracker — per-channel DSP, Csound integration, new features, development." }
       ]
+    },
+    {
+      id: "sunvox",
+      name: "SunVox",
+      tagline: "2008–present · modular synth + tracker, on almost anything",
+      portal: "/trackers/sunvox/",
+      /* Attached files for this group go ONLY to this offsite repo. */
+      attachmentsRepo: "fin-dsp-attachments-sunvox",
+      discussionsRepo: "fin-dsp-discussions-sunvox",
+      /* No graded hero asset yet — the theme-colored pattern grid
+         fills the hero band for now (see heroArt in community.js). */
+      heroArt: "grid",
+      /* Sections match SunVox's own forum at warmplace.ru. */
+      sections: [
+        { name: "SunVox — General", label: "General", desc: "General SunVox talk — news, questions and everything that doesn't fit anywhere else." },
+        { name: "SunVox — Modules", label: "Modules", desc: "Share and discuss SunVox modules, metamodules and project files." },
+        { name: "SunVox — Feature Requests", label: "Feature Requests", desc: "Ideas and feature requests for SunVox." },
+        { name: "SunVox — Techniques and Tricks", label: "Techniques and Tricks", desc: "Composing techniques, routing tricks and sound-design tips for SunVox." },
+        { name: "SunVox — Bugs", label: "Bugs", desc: "Bug reports for SunVox — what happened, on which device, and how to make it happen again." }
+      ]
     }
     /* Next group — copy one of the blocks above and change id / name /
        tagline / portal / attachmentsRepo / discussionsRepo / sections,

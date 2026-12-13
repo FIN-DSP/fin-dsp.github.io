@@ -45,6 +45,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>SunVox publishes no feed — warmplace.ru carries no RSS, and no SunVox feed could be verified. Release news and downloads live on the official page at <a href="https://warmplace.ru/soft/sunvox/" target="_blank" rel="noopener">warmplace.ru/soft/sunvox</a> (2.1.4 is current). For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
+<a href="/community/sunvox/">SunVox portal</a>
 <a href="https://warmplace.ru/soft/sunvox/" target="_blank" rel="noopener">Official site — warmplace.ru/soft/sunvox</a>
 <a href="/trackers/">← Back to Trackers</a>
 </div>
