@@ -10,10 +10,15 @@
  */
 
 window.FIN_DSP_COMMUNITY_CONFIG = {
-  /* GitHub sign-in (device flow — code login, no server).
-   * The Client ID is a public identifier, not a secret: it appears in the
-   * login flow by design. There is NO client secret for this app and none
-   * must ever be created or stored. */
+  /* GitHub sign-in. Dec 13, 2026: the device flow below cannot run
+   * from a browser page — GitHub's login endpoints send no CORS
+   * headers and answer 404 to the preflight, so the request never
+   * reaches GitHub. Sign-in stays wired to startLogin (which now says
+   * so plainly) until the project owner decides on the small
+   * server-side token-exchange piece. The Client ID is a public
+   * identifier, not a secret: it appears in the login flow by design.
+   * There is NO client secret in this repo and none must ever be
+   * stored here. */
   clientId: "Ov23liJC5W0GEkGXOZtd",
 
   /* Where the conversations live. One repo, one group per app: each group

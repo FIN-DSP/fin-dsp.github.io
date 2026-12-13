@@ -4,6 +4,20 @@
  * asks GitHub for a code, the user types it at github.com/device, the
  * page polls GitHub for the token. No server of ours, no secret.
  *
+ * Dec 13, 2026: the device flow does NOT work from a browser page.
+ * GitHub's login endpoints (github.com/login/...) send no
+ * Access-Control-Allow-Origin header and answer 404 to the CORS
+ * OPTIONS preflight, so the browser blocks the request before GitHub
+ * answers — verified by curl and by GitHub's own docs ("CORS
+ * pre-flight requests (OPTIONS) are not supported at this time").
+ * The authorization-code flow with PKCE does not fix it either: the
+ * code-to-token exchange is the same kind of POST to the same host,
+ * and GitHub's docs still require client_secret for the exchange.
+ * Any working sign-in needs a tiny server-side token exchange (the
+ * secret lives there, never in this repo). Until the project owner
+ * decides on that piece, startLogin fails with a plain-language note
+ * saying so. Everything else in this module is unchanged.
+ *
  * The token lives in sessionStorage only (same keys the Community page
  * has always used). It is never written to a file, never put in a URL,
  * and never sent anywhere except api.github.com and github.com/login.
@@ -170,8 +184,18 @@
       renderHeader();
       try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
       pollForToken();
-    }).catch(function () {
-      showPanelNote("The sign-in did not start. Try again.");
+    }).catch(function (err) {
+      /* A failed fetch rejects with a TypeError and no response at all:
+         the browser blocked the request before GitHub could answer
+         (GitHub's login endpoints send no CORS headers and 404 the
+         OPTIONS preflight — verified Dec 13, 2026). Say so plainly
+         instead of a bare "try again". A non-TypeError means GitHub
+         answered and refused, which is a different failure. */
+      if (err instanceof TypeError) {
+        showPanelNote("GitHub did not answer the sign-in request from this page — the browser blocked it before it arrived. Sign-in needs a small server piece before it can work. Your GitHub account is untouched.");
+      } else {
+        showPanelNote("The sign-in did not start. Try again.");
+      }
       renderHeader();
     });
   }
