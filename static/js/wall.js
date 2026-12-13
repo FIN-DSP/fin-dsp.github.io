@@ -628,7 +628,21 @@
         return { cat: cat, body: b };
       }).then(function (res) {
         return AUTH.gql(NEW_MUTATION, { repoId: state.repoId, categoryId: res.cat.id, title: t, body: res.body });
-      }).then(function () {
+      }).then(function (data) {
+        /* Take the user to the post: the forum shows it on the site,
+           with a confirmation banner. The group picker still holds
+           the group the post went to, so the landing link is built
+           from it. If the new post's number somehow didn't come back,
+           fall through to the old notice instead of stranding the
+           user. */
+        var num = data && data.createDiscussion && data.createDiscussion.discussion &&
+          data.createDiscussion.discussion.number;
+        var gid = sel.value;
+        if (num && gid) {
+          window.location.href = "/community/?group=" + encodeURIComponent(gid) +
+            "&discussion=" + num + "&posted=1";
+          return;
+        }
         title.value = "";
         body.value = "";
         sel.value = "";

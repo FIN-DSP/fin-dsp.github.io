@@ -709,7 +709,17 @@
       var secLink = link("#", "See all conversations in " + secLabel);
       secLink.addEventListener("click", function (ev) {
         ev.preventDefault();
-        if (state.section) showSection(group, state.section);
+        /* The thread's own category names the section — that works
+           even when the user landed here from a link (wall composer,
+           shared address) and no section was picked in this session. */
+        var sec = state.section;
+        if (!sec && group.sections) {
+          var catName = t.category && t.category.name;
+          for (var i = 0; i < group.sections.length; i++) {
+            if (group.sections[i].name === catName) { sec = group.sections[i]; break; }
+          }
+        }
+        if (sec) showSection(group, sec);
         else renderSections(state.forumTab);
       });
       banner.appendChild(secLink);
