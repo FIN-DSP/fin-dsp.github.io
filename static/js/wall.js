@@ -1,0 +1,609 @@
+/* FIN-DSP Wall — your own wall, drawn from public GitHub data.
+ *
+ * Static only. The browser asks GitHub's API for the data and draws
+ * the wall: profile, recent activity, work, conversations, and the
+ * year in blocks. GitHub holds the data — FIN-DSP makes it feel like
+ * a social network. No server of ours, nothing stored here.
+ *
+ * Own wall: /wall/ (signed in) — with a "Write something" box.
+ * Someone else's wall: /wall/?u=<username> — public blocks only.
+ * Signed-out visitors see the public blocks and a sign-in prompt
+ * where a sign-in is needed (conversations and the year in blocks
+ * both need a token to read).
+ *
+ * No listening data exists on GitHub, so the wall never invents a
+ * "now playing" block. Empty blocks say so plainly.
+ *
+ * Plain language on purpose: GitHub words (repo, category, discussion,
+ * PR, fork, commit) never appear in anything the user reads. The one
+ * GitHub touchpoint is "Sign in with GitHub" in the header.
+ */
+(function () {
+  "use strict";
+
+  var CFG = window.FIN_DSP_COMMUNITY_CONFIG || {};
+  var AUTH = window.FIN_DSP_AUTH;
+  var API = "https://api.github.com";
+
+  var app = document.getElementById("wallApp");
+  if (!app) return;
+  var noticeBox = document.getElementById("wallNotice");
+
+  /* ---------------- state ---------------- */
+  var state = {
+    username: null,   /* whose wall this is */
+    own: false,       /* signed-in user looking at their own wall */
+    profile: null,
+    events: null,
+    repos: null,
+    calendar: null,   /* { total, weeks } */
+    conversations: null,
+    repoId: null,
+    categories: null,
+    filter: "all"     /* all | activity | conversations | work */
+  };
+
+  function params() {
+    var q = {};
+    try {
+      var s = window.location.search.replace(/^\?/, "");
+      s.split("&").forEach(function (pair) {
+        var kv = pair.split("=");
+        if (kv[0]) q[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+      });
+    } catch (e) { /* ignore */ }
+    return q;
+  }
+
+  function resolveUsername() {
+    var q = params();
+    var me = AUTH && AUTH.getUser();
+    if (q.u) {
+      state.username = q.u;
+      state.own = !!(me && me.login && me.login.toLowerCase() === q.u.toLowerCase());
+    } else if (me) {
+      state.username = me.login;
+      state.own = true;
+    } else {
+      state.username = null;
+      state.own = false;
+    }
+  }
+
+  /* ---------------- small helpers ---------------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function link(href, text, blank) {
+    var a = el("a", null, text);
+    a.href = href;
+    if (blank) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+  function fmtDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    } catch (e) { return ""; }
+  }
+  function relTime(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return "";
+    var s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+    if (s < 60) return "just now";
+    var m = Math.floor(s / 60);
+    if (m < 60) return m + (m === 1 ? " minute ago" : " minutes ago");
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
+    var d = Math.floor(h / 24);
+    if (d < 30) return d + (d === 1 ? " day ago" : " days ago");
+    return fmtDate(iso);
+  }
+  function notice(msg) {
+    noticeBox.textContent = "";
+    if (!msg) return;
+    noticeBox.appendChild(el("p", null, msg));
+  }
+  function esc(s) { return (s === null || s === undefined) ? "" : String(s); }
+
+  /* ---------------- GitHub calls ---------------- */
+  function rest(path) {
+    return AUTH.authFetch(API + path).then(function (resp) {
+      if (!resp.ok) {
+        if (resp.status === 403) throw new Error("GitHub is busy right now — wait a minute and try again.");
+        throw new Error("Something went wrong talking to GitHub. Try again.");
+      }
+      return resp.json();
+    });
+  }
+
+  var CALENDAR_QUERY = [
+    "query($login: String!) {",
+    "  user(login: $login) {",
+    "    contributionsCollection {",
+    "      contributionCalendar {",
+    "        totalContributions",
+    "        weeks { contributionDays { date contributionCount } }",
+    "      }",
+    "    }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  var CONVERSATIONS_QUERY = [
+    "query($owner: String!, $name: String!) {",
+    "  repository(owner: $owner, name: $name) {",
+    "    discussions(first: 10, orderBy: { field: CREATED_AT, direction: DESC }) {",
+    "      nodes { number title createdAt author { login avatarUrl }",
+    "        comments { totalCount } category { name } }",
+    "    }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  var BOOTSTRAP_QUERY = [
+    "query($owner: String!, $name: String!) {",
+    "  repository(owner: $owner, name: $name) {",
+    "    id",
+    "    discussionCategories(first: 50) { nodes { id name slug } }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  var NEW_MUTATION = [
+    "mutation($repoId: ID!, $categoryId: ID!, $title: String!, $body: String!) {",
+    "  createDiscussion(input: { repositoryId: $repoId, categoryId: $categoryId,",
+    "    title: $title, body: $body }) {",
+    "    discussion { number title }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  /* ---------------- activity in plain language ---------------- */
+  /* REST event types -> one plain line. Types with no plain reading
+     are skipped (the wall shows what it can say plainly, nothing else). */
+  function eventLine(ev) {
+    var repo = ev.repo ? ev.repo.name : "";
+    var p = ev.payload || {};
+    var repoLink = repo ? "https://github.com/" + repo : null;
+    function item(text, href) {
+      return { text: text, href: href || repoLink };
+    }
+    switch (ev.type) {
+      case "PushEvent": {
+        var n = (p.commits || []).length;
+        return item("Pushed " + (n > 1 ? n + " new changes" : "a new change") + " to " + repo);
+      }
+      case "CreateEvent":
+        if (p.ref_type === "repository") return item("Started a new project: " + repo);
+        if (p.ref_type === "tag") return item("Tagged a new release in " + repo);
+        if (p.ref_type === "branch") return item("Opened a new branch in " + repo);
+        return null;
+      case "IssuesEvent": {
+        var url = p.issue ? p.issue.html_url : null;
+        if (p.action === "opened") return item("Opened a request in " + repo, url);
+        if (p.action === "closed") return item("Closed a request in " + repo, url);
+        if (p.action === "reopened") return item("Reopened a request in " + repo, url);
+        return null;
+      }
+      case "IssueCommentEvent":
+        return item("Replied to a request in " + repo, p.comment ? p.comment.html_url : null);
+      case "PullRequestEvent": {
+        var prUrl = p.pull_request ? p.pull_request.html_url : null;
+        if (p.action === "opened") return item("Proposed a change to " + repo, prUrl);
+        if (p.action === "closed" && p.pull_request && p.pull_request.merged) return item("Got a change into " + repo, prUrl);
+        if (p.action === "closed") return item("Closed a proposed change in " + repo, prUrl);
+        return null;
+      }
+      case "PullRequestReviewEvent":
+        return item("Reviewed a change in " + repo, p.review ? p.review.html_url : null);
+      case "WatchEvent":
+        return item("Starred " + repo);
+      case "ForkEvent":
+        return item("Made their own copy of " + repo, p.forkee ? p.forkee.html_url : null);
+      case "ReleaseEvent":
+        return item("Shipped a new release of " + repo, p.release ? p.release.html_url : null);
+      case "PublicEvent":
+        return item("Made " + repo + " public");
+      default:
+        return null;
+    }
+  }
+
+  /* ---------------- rendering ---------------- */
+  function section(title, type) {
+    var s = el("section", "wl-card wl-feed-sec");
+    s.setAttribute("data-sec", type);
+    s.appendChild(el("h3", "wl-sec-h", title));
+    return s;
+  }
+
+  function renderProfileCard() {
+    var p = state.profile;
+    var card = el("section", "wl-card wl-profile");
+    if (!p) {
+      card.appendChild(el("p", "wl-empty", "This profile did not load. Try again later."));
+      return card;
+    }
+    var cover = el("div", "wl-cover");
+    card.appendChild(cover);
+    var top = el("div", "wl-profile-top");
+    if (p.avatar_url) {
+      var img = el("img", "wl-av-lg");
+      img.src = p.avatar_url;
+      img.alt = "";
+      img.addEventListener("error", function () { img.remove(); });
+      top.appendChild(img);
+    }
+    top.appendChild(el("h2", null, esc(p.name || p.login)));
+    top.appendChild(el("span", "wl-handle", "@" + p.login));
+    if (p.bio) top.appendChild(el("p", "wl-bio", esc(p.bio)));
+    var gh = link("https://github.com/" + p.login, "View on GitHub", true);
+    gh.className = "wl-gh-link";
+    top.appendChild(gh);
+    card.appendChild(top);
+    var stats = el("div", "wl-stats");
+    [["Following", p.following], ["Followers", p.followers], ["Projects", p.public_repos]].forEach(function (pair) {
+      var d = el("div", null);
+      d.appendChild(el("b", null, String(pair[1] === null || pair[1] === undefined ? 0 : pair[1])));
+      d.appendChild(el("span", null, pair[0]));
+      stats.appendChild(d);
+    });
+    card.appendChild(stats);
+    return card;
+  }
+
+  function renderGroupsCard() {
+    var card = el("section", "wl-card");
+    var pad = el("div", "wl-card-pad");
+    pad.appendChild(el("h4", null, "My Groups"));
+    card.appendChild(pad);
+    var list = el("div", "wl-groups");
+    (CFG.groups || []).forEach(function (group) {
+      var row = link("/community/", group.name);
+      row.className = "wl-group-row";
+      var small = el("small", null, group.tagline || "Open the group to talk here");
+      row.appendChild(small);
+      list.appendChild(row);
+    });
+    if (!(CFG.groups || []).length) {
+      list.appendChild(el("p", "wl-empty", "No groups yet — the first one opens soon."));
+    }
+    card.appendChild(list);
+    var note = el("div", "wl-card-pad");
+    note.appendChild(el("p", "wl-note", "Each app has its own space, kept separate. A group opens in Community, where the talking happens."));
+    card.appendChild(note);
+    return card;
+  }
+
+  function renderActivity() {
+    var sec = section("What they're doing", "activity");
+    if (state.events === null) {
+      sec.appendChild(el("p", "wl-empty", "Loading…"));
+      return sec;
+    }
+    var items = [];
+    state.events.forEach(function (ev) {
+      var line = eventLine(ev);
+      if (line) items.push({ line: line, at: ev.created_at });
+    });
+    if (!items.length) {
+      sec.appendChild(el("p", "wl-empty", "Nothing here yet — no public activity to show."));
+      return sec;
+    }
+    items.slice(0, 20).forEach(function (it) {
+      var row = el("div", "wl-act");
+      var a = it.line.href ? link(it.line.href, it.line.text, true) : el("span", null, it.line.text);
+      row.appendChild(a);
+      row.appendChild(el("span", "wl-time", relTime(it.at)));
+      sec.appendChild(row);
+    });
+    return sec;
+  }
+
+  function renderWork() {
+    var sec = section("Their work", "work");
+    if (state.repos === null) {
+      sec.appendChild(el("p", "wl-empty", "Loading…"));
+      return sec;
+    }
+    if (!state.repos.length) {
+      sec.appendChild(el("p", "wl-empty", "No public projects to show yet."));
+      return sec;
+    }
+    state.repos.forEach(function (r) {
+      var card = el("div", "wl-repo");
+      var head = el("div", "wl-repo-head");
+      var a = link(r.html_url, r.full_name, true);
+      a.className = "wl-repo-name";
+      head.appendChild(a);
+      card.appendChild(head);
+      if (r.description) card.appendChild(el("p", "wl-repo-desc", esc(r.description)));
+      var meta = el("p", "wl-meta", (r.language ? r.language + " · " : "") + "Last pushed " + relTime(r.pushed_at));
+      card.appendChild(meta);
+      sec.appendChild(card);
+    });
+    return sec;
+  }
+
+  function renderConversations() {
+    var sec = section("Their conversations", "conversations");
+    if (!AUTH.signedIn()) {
+      sec.appendChild(el("p", "wl-empty", "Sign in to see what they've been talking about — reading conversations needs a sign-in, even the public ones."));
+      var btn = el("button", "btn btn-primary", "Sign in with GitHub");
+      btn.type = "button";
+      btn.addEventListener("click", function () { AUTH.startLogin(); });
+      sec.appendChild(btn);
+      return sec;
+    }
+    if (state.conversations === null) {
+      sec.appendChild(el("p", "wl-empty", "Loading…"));
+      return sec;
+    }
+    var mine = state.conversations.filter(function (d) {
+      return d.author && d.author.login && d.author.login.toLowerCase() === state.username.toLowerCase();
+    });
+    if (!mine.length) {
+      sec.appendChild(el("p", "wl-empty", "No conversations in the FIN-DSP groups yet."));
+      return sec;
+    }
+    mine.forEach(function (d) {
+      var row = el("div", "wl-conv");
+      var a = link("/community/", d.title);
+      a.className = "wl-conv-title";
+      row.appendChild(a);
+      row.appendChild(el("p", "wl-meta",
+        (d.category ? d.category.name : "Community") + " · " + relTime(d.created_at) +
+        " · " + (d.comments ? d.comments.totalCount : 0) + " " +
+        ((d.comments && d.comments.totalCount === 1) ? "reply" : "replies")));
+      sec.appendChild(row);
+    });
+    var open = el("p", "wl-note");
+    open.appendChild(link("/community/", "Open Community to read and reply"));
+    sec.appendChild(open);
+    return sec;
+  }
+
+  function renderCalendarCard() {
+    var card = el("section", "wl-card");
+    var pad = el("div", "wl-card-pad");
+    pad.appendChild(el("h4", null, "Their year in blocks"));
+    card.appendChild(pad);
+    if (!AUTH.signedIn()) {
+      var p = el("div", "wl-card-pad");
+      p.appendChild(el("p", "wl-empty", "Sign in to see the year in blocks — it needs a sign-in to load."));
+      card.appendChild(p);
+      return card;
+    }
+    if (state.calendar === null) {
+      var l = el("div", "wl-card-pad");
+      l.appendChild(el("p", "wl-empty", "Loading…"));
+      card.appendChild(l);
+      return card;
+    }
+    var body = el("div", "wl-card-pad");
+    body.appendChild(el("p", "wl-cal-total", state.calendar.total + " contributions in the last year"));
+    var grid = el("div", "wl-cal");
+    state.calendar.weeks.forEach(function (week) {
+      var col = el("div", "wl-cal-col");
+      week.contributionDays.forEach(function (day) {
+        var cell = el("span", "wl-cal-day");
+        var c = day.contributionCount;
+        cell.style.opacity = c === 0 ? "0.14" : c <= 2 ? "0.35" : c <= 5 ? "0.55" : c <= 9 ? "0.8" : "1";
+        cell.title = day.date + ": " + c + (c === 1 ? " contribution" : " contributions");
+        col.appendChild(cell);
+      });
+      grid.appendChild(col);
+    });
+    body.appendChild(grid);
+    body.appendChild(el("p", "wl-note", "A picture of how active they've been — not a scoreboard."));
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderHowCard() {
+    var card = el("section", "wl-card");
+    var pad = el("div", "wl-card-pad");
+    pad.appendChild(el("h4", null, "How this wall works"));
+    pad.appendChild(el("p", "wl-note", "Everything here is drawn from this person's public GitHub activity — what they pushed, started, starred and talked about. FIN-DSP stores none of it; the page asks GitHub and draws what comes back."));
+    pad.appendChild(el("p", "wl-note", "Signing in connects your GitHub account so you can join in. FIN-DSP never sees your password, GitHub handles the sign-in, and signing out here signs you out of FIN-DSP only."));
+    pad.appendChild(el("p", "wl-credit", "FIN-DSP via CTP Energy Software Group."));
+    card.appendChild(pad);
+    return card;
+  }
+
+  function renderComposer() {
+    var wrap = el("section", "wl-card wl-composer");
+    var pad = el("div", "wl-card-pad");
+    pad.appendChild(el("h4", null, "Write something"));
+    pad.appendChild(el("p", "wl-note", "Starts a conversation in the group of your choice. It posts to GitHub under your name — it just doesn't look like GitHub here."));
+    var groups = CFG.groups || [];
+    var sel = el("select", "wl-input");
+    sel.setAttribute("aria-label", "Which group to post in");
+    groups.forEach(function (g) {
+      var o = el("option", null, g.name);
+      o.value = g.id;
+      sel.appendChild(o);
+    });
+    pad.appendChild(sel);
+    var title = el("input", "wl-input");
+    title.type = "text";
+    title.placeholder = "Title — what is this about?";
+    pad.appendChild(title);
+    var body = el("textarea", "wl-input");
+    body.rows = 4;
+    body.placeholder = "Say it in your own words…";
+    pad.appendChild(body);
+    var post = el("button", "btn btn-primary", "Post it");
+    post.type = "button";
+    post.addEventListener("click", function () {
+      var t = title.value.trim();
+      var b = body.value.trim();
+      if (!t) { notice("Give your conversation a title first."); return; }
+      if (!b) { notice("Write a few words about it first."); return; }
+      post.disabled = true;
+      notice("");
+      bootstrap().then(function () {
+        var group = groups.filter(function (g) { return g.id === sel.value; })[0] || groups[0];
+        var cat = state.categories ? state.categories[(group.category || group.name).toLowerCase()] : null;
+        if (!cat || !state.repoId) throw new Error("This space isn't open yet. Check back soon.");
+        return AUTH.gql(NEW_MUTATION, { repoId: state.repoId, categoryId: cat.id, title: t, body: b });
+      }).then(function () {
+        title.value = "";
+        body.value = "";
+        post.disabled = false;
+        notice("Posted. Open Community to see it.");
+        state.conversations = null;
+        loadConversations().then(render);
+      }).catch(function (err) {
+        post.disabled = false;
+        if (err && err.expired) { notice("Your sign-in expired. Sign in again and it will work."); return; }
+        notice(err.message || "Your conversation did not post. Try again.");
+      });
+    });
+    pad.appendChild(post);
+    wrap.appendChild(pad);
+    return wrap;
+  }
+
+  function bootstrap() {
+    if (state.categories) return Promise.resolve();
+    return AUTH.gql(BOOTSTRAP_QUERY, { owner: CFG.org, name: CFG.repo }).then(function (data) {
+      var repo = data && data.repository;
+      if (!repo) throw new Error("The conversation home could not be found. Try again later.");
+      state.repoId = repo.id;
+      state.categories = {};
+      (repo.discussionCategories.nodes || []).forEach(function (c) {
+        state.categories[c.name.toLowerCase()] = c;
+      });
+    });
+  }
+
+  function applyFilter() {
+    app.querySelectorAll(".wl-feed-sec").forEach(function (sec) {
+      var type = sec.getAttribute("data-sec");
+      sec.style.display = (state.filter === "all" || state.filter === type) ? "" : "none";
+    });
+    app.querySelectorAll(".wl-tab").forEach(function (t) {
+      t.classList.toggle("active", t.getAttribute("data-filter") === state.filter);
+    });
+  }
+
+  /* ---------------- loading ---------------- */
+  function loadPublic() {
+    var u = state.username;
+    return Promise.all([
+      rest("/users/" + encodeURIComponent(u)).then(function (p) { state.profile = p; }).catch(function () { state.profile = null; }),
+      rest("/users/" + encodeURIComponent(u) + "/events/public?per_page=30").then(function (e) { state.events = e; }).catch(function () { state.events = []; }),
+      rest("/users/" + encodeURIComponent(u) + "/repos?sort=pushed&per_page=10").then(function (r) { state.repos = r; }).catch(function () { state.repos = []; })
+    ]);
+  }
+
+  function loadSignedIn() {
+    if (!AUTH.signedIn()) return Promise.resolve();
+    return Promise.all([
+      AUTH.gql(CALENDAR_QUERY, { login: state.username }).then(function (data) {
+        var cal = data && data.user && data.user.contributionsCollection && data.user.contributionsCollection.contributionCalendar;
+        state.calendar = cal ? { total: cal.totalContributions, weeks: cal.weeks || [] } : { total: 0, weeks: [] };
+      }).catch(function () { state.calendar = { total: 0, weeks: [] }; }),
+      loadConversations()
+    ]);
+  }
+
+  function loadConversations() {
+    if (!AUTH.signedIn()) return Promise.resolve();
+    return AUTH.gql(CONVERSATIONS_QUERY, { owner: CFG.org, name: CFG.repo }).then(function (data) {
+      var repo = data && data.repository;
+      state.conversations = repo ? (repo.discussions.nodes || []) : [];
+    }).catch(function () { state.conversations = []; });
+  }
+
+  /* ---------------- render ---------------- */
+  function render() {
+    resolveUsername();
+    app.textContent = "";
+
+    /* Signed out, no one to show. */
+    if (!state.username) {
+      var prompt = el("section", "wl-card wl-prompt");
+      var pad = el("div", "wl-card-pad");
+      pad.appendChild(el("h2", "wl-wall-h", "Your wall"));
+      pad.appendChild(el("p", "wl-lede", "Sign in and you land here — your activity, your work, your conversations, drawn like a social feed instead of a repository list."));
+      var btn = el("button", "btn btn-primary", "Sign in with GitHub");
+      btn.type = "button";
+      btn.addEventListener("click", function () { AUTH.startLogin(); });
+      pad.appendChild(btn);
+      prompt.appendChild(pad);
+      app.appendChild(prompt);
+      app.appendChild(renderHowCard());
+      return;
+    }
+
+    var grid = el("div", "wl-grid");
+
+    /* Left: who this is + their groups. */
+    var left = el("div", "wl-col wl-left");
+    left.appendChild(renderProfileCard());
+    left.appendChild(renderGroupsCard());
+    grid.appendChild(left);
+
+    /* Centre: the wall. */
+    var center = el("main", "wl-col wl-center");
+    var head = el("section", "wl-card");
+    var headPad = el("div", "wl-card-pad");
+    headPad.appendChild(el("h1", "wl-wall-h", state.own ? "Your Wall" : "@" + state.username + "'s wall"));
+    headPad.appendChild(el("p", "wl-lede",
+      state.own
+        ? "Everything from the developers you follow and the groups you're in — activity, releases and conversations, drawn like a social feed instead of a repository list."
+        : "Their public activity, work and conversations on FIN-DSP — drawn from GitHub, like a social feed instead of a repository list."));
+    head.appendChild(headPad);
+    var tabs = el("div", "wl-tabs");
+    [["all", "All"], ["activity", "Activity"], ["conversations", "Conversations"], ["work", "Work"]].forEach(function (pair) {
+      var t = el("button", "wl-tab" + (state.filter === pair[0] ? " active" : ""), pair[1]);
+      t.type = "button";
+      t.setAttribute("data-filter", pair[0]);
+      t.addEventListener("click", function () { state.filter = pair[0]; applyFilter(); });
+      tabs.appendChild(t);
+    });
+    head.appendChild(tabs);
+    center.appendChild(head);
+    if (state.own) center.appendChild(renderComposer());
+    center.appendChild(renderActivity());
+    center.appendChild(renderWork());
+    center.appendChild(renderConversations());
+    grid.appendChild(center);
+
+    /* Right: the year in blocks + how it works. */
+    var right = el("div", "wl-col wl-right");
+    right.appendChild(renderCalendarCard());
+    right.appendChild(renderHowCard());
+    grid.appendChild(right);
+
+    app.appendChild(grid);
+    applyFilter();
+  }
+
+  function boot() {
+    resolveUsername();
+    render();
+    if (!state.username) return;
+    loadPublic().then(function () { render(); return loadSignedIn(); }).then(function () { render(); }).catch(function (err) {
+      if (err && err.expired) { notice("Your sign-in expired. Sign in again and it will work."); }
+      render();
+    });
+  }
+
+  if (AUTH) AUTH.onAuthChange(function () {
+    state.profile = null;
+    state.events = null;
+    state.repos = null;
+    state.calendar = null;
+    state.conversations = null;
+    state.categories = null;
+    state.repoId = null;
+    boot();
+  });
+  boot();
+})();

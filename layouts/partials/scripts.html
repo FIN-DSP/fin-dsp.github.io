@@ -5,6 +5,8 @@
 <script src="/js/ctp-music.js" defer></script>
 <script src="/js/sites-rotator.js" defer></script>
 <script src="/js/featured.js" defer></script>
+<script src="/js/community-config.js" defer></script>
+<script src="/js/findsp-auth.js" defer></script>
 {{ if or .IsHome (eq .RelPermalink "/discovery.html") }}
 <script src="/js/projects.js" defer></script>
 {{ end }}
@@ -29,6 +31,8 @@
 <script src="/js/music-search.js" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/community/" }}
-<script src="/js/community-config.js" defer></script>
 <script src="/js/community.js" defer></script>
+{{ end }}
+{{ if eq .RelPermalink "/wall/" }}
+<script src="/js/wall.js" defer></script>
 {{ end }}

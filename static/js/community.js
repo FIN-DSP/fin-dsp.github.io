@@ -1,4 +1,7 @@
 /* FIN-DSP Community — the UI layer over GitHub conversations.
+ * Sign-in lives in the shared module static/js/findsp-auth.js (the
+ * header sign-in on every page). This file uses it — same token, same
+ * sign-in — and owns only the groups / conversations views.
  *
  * Static only. Every call goes from this browser straight to GitHub:
  *   - sign-in: GitHub device flow (code login, no server, no secret)
@@ -21,13 +24,7 @@
   "use strict";
 
   var CFG = window.FIN_DSP_COMMUNITY_CONFIG || {};
-  var TOKEN_KEY = "findsp-community-token";
-  var USER_KEY = "findsp-community-user";
-  var GRAPHQL_URL = "https://api.github.com/graphql";
-  var DEVICE_CODE_URL = "https://github.com/login/device/code";
-  var ACCESS_TOKEN_URL = "https://github.com/login/oauth/access_token";
-  var USER_URL = "https://api.github.com/user";
-  var VERIFY_URL = "https://github.com/device";
+  var AUTH = window.FIN_DSP_AUTH;
 
   var app = document.getElementById("communityApp");
   if (!app) return;
@@ -37,8 +34,6 @@
 
   /* ---------------- state ---------------- */
   var state = {
-    token: null,
-    user: null,            /* { login, avatarUrl } */
     repoId: null,
     categories: null,      /* Map: lower-case category name -> { id, name } */
     view: "groups",        /* groups | list | thread | new */
@@ -47,15 +42,12 @@
     thread: null,
     listItems: [],
     listCursor: null,
-    listHasMore: false,
-    login: null            /* { userCode, deviceCode, interval, expiresAt, timer } */
+    listHasMore: false
   };
 
-  try {
-    state.token = window.sessionStorage.getItem(TOKEN_KEY) || null;
-    var savedUser = window.sessionStorage.getItem(USER_KEY);
-    state.user = savedUser ? JSON.parse(savedUser) : null;
-  } catch (e) { /* storage unavailable: treat as signed out */ }
+  /* Sign-in state lives in the shared auth module. */
+  function signedIn() { return AUTH && AUTH.signedIn(); }
+  function currentUser() { return AUTH ? AUTH.getUser() : null; }
 
   /* ---------------- small helpers ---------------- */
   function el(tag, cls, text) {
@@ -82,36 +74,11 @@
   }
   function clear() { viewBox.textContent = ""; }
 
-  function apiErrorMessage(status, body) {
-    if (status === 401) return "Your sign-in expired. Sign in again and it will work.";
-    if (status === 403) return "GitHub is busy right now — wait a minute and try again.";
-    if (body && body.errors && body.errors.length) {
-      var m = body.errors[0].message || "";
-      /* Translate GitHub's wording into plain language. */
-      if (/could not resolve to a discussion/i.test(m)) return "That conversation could not be found. It may have been removed.";
-      if (/could not resolve to a repository/i.test(m)) return "The conversation home could not be found. Try again later.";
-      return m || "GitHub did not accept that. Try again.";
-    }
-    return "Something went wrong talking to GitHub. Try again.";
-  }
-
-  /* ---------------- GitHub calls ---------------- */
+  /* ---------------- GitHub calls (shared auth module) ---------------- */
   function gql(query, variables) {
-    return fetch(GRAPHQL_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/vnd.github+json",
-        "Authorization": "Bearer " + state.token
-      },
-      body: JSON.stringify({ query: query, variables: variables || {} })
-    }).then(function (resp) {
-      return resp.json().then(function (body) {
-        if (!resp.ok) throw new Error(apiErrorMessage(resp.status, body));
-        if (body.errors && body.errors.length) throw new Error(apiErrorMessage(resp.status, body));
-        return body.data;
-      });
-    });
+    /* The auth module sends the token and signs the user out in place
+       on a 401, so this page never holds a stale token. */
+    return AUTH.gql(query, variables);
   }
 
   var BOOTSTRAP_QUERY = [
@@ -188,169 +155,38 @@
     "}"
   ].join("\n");
 
-  /* ---------------- sign-in: device flow ---------------- */
-  function stopLoginPoll() {
-    if (state.login && state.login.timer) window.clearTimeout(state.login.timer);
-    state.login = null;
-  }
-
-  function startLogin() {
-    notice("");
-    var btn = authBox.querySelector("[data-action='login']");
-    if (btn) btn.disabled = true;
-    fetch(DEVICE_CODE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ client_id: CFG.clientId, scope: "public_repo" })
-    }).then(function (resp) {
-      return resp.json().then(function (body) {
-        if (!resp.ok) throw new Error("GitHub did not start the sign-in. Try again.");
-        return body;
-      });
-    }).then(function (body) {
-      state.login = {
-        userCode: body.user_code,
-        deviceCode: body.device_code,
-        interval: (body.interval || 5) * 1000,
-        expiresAt: Date.now() + (body.expires_in || 900) * 1000,
-        timer: null
-      };
-      renderAuth();
-      pollForToken();
-    }).catch(function (err) {
-      notice(err.message || "The sign-in did not start. Try again.");
-      renderAuth();
-    });
-  }
-
-  function pollForToken() {
-    var login = state.login;
-    if (!login) return;
-    if (Date.now() > login.expiresAt) {
-      stopLoginPoll();
-      notice("That code ran out — codes last 15 minutes. Sign in again for a fresh one.");
-      renderAuth();
-      return;
-    }
-    fetch(ACCESS_TOKEN_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        client_id: CFG.clientId,
-        device_code: login.deviceCode,
-        grant_type: "urn:ietf:params:oauth:grant-type:device_code"
-      })
-    }).then(function (resp) { return resp.json(); }).then(function (body) {
-      if (!state.login) return; /* cancelled while waiting */
-      if (body.access_token) {
-        finishLogin(body.access_token);
-        return;
-      }
-      var err = body.error || "";
-      if (err === "authorization_pending") {
-        state.login.timer = window.setTimeout(pollForToken, state.login.interval);
-      } else if (err === "slow_down") {
-        state.login.interval += 5000;
-        state.login.timer = window.setTimeout(pollForToken, state.login.interval);
-      } else if (err === "expired_token") {
-        stopLoginPoll();
-        notice("That code ran out — codes last 15 minutes. Sign in again for a fresh one.");
-        renderAuth();
-      } else if (err === "access_denied") {
-        stopLoginPoll();
-        notice("Sign-in was cancelled on GitHub's side. Nothing was connected.");
-        renderAuth();
-      } else {
-        stopLoginPoll();
-        notice("The sign-in did not finish. Try again.");
-        renderAuth();
-      }
-    }).catch(function () {
-      if (!state.login) return;
-      state.login.timer = window.setTimeout(pollForToken, state.login.interval);
-    });
-  }
-
-  function finishLogin(token) {
-    stopLoginPoll();
-    state.token = token;
-    fetch(USER_URL, { headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token } })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error("signed-in");
-        return resp.json();
-      })
-      .then(function (me) {
-        state.user = { login: me.login, avatarUrl: me.avatar_url };
-        try {
-          window.sessionStorage.setItem(TOKEN_KEY, token);
-          window.sessionStorage.setItem(USER_KEY, JSON.stringify(state.user));
-        } catch (e) { /* storage unavailable: stay signed in for this page only */ }
-        state.categories = null;
-        notice("");
-        renderAll();
-      })
-      .catch(function () {
-        state.token = null;
-        state.user = null;
-        notice("Signed in, but GitHub did not hand back your profile. Try signing in again.");
-        renderAll();
-      });
-  }
-
-  function signOut() {
-    stopLoginPoll();
-    state.token = null;
-    state.user = null;
+  /* ---------------- sign-in: shared module ---------------- */
+  /* Device flow, token, header states and sign-out all live in
+     findsp-auth.js. This page only reacts when the sign-in state
+     changes (for example, the token expiring mid-session). */
+  function handleAuthLoss() {
     state.categories = null;
     state.repoId = null;
-    try {
-      window.sessionStorage.removeItem(TOKEN_KEY);
-      window.sessionStorage.removeItem(USER_KEY);
-    } catch (e) { /* ignore */ }
     state.view = "groups";
     state.group = null;
-    notice("");
+    notice("Your sign-in expired. Sign in again and it will work.");
     renderAll();
   }
 
-  function signedIn() { return !!state.token && !!state.user; }
-
   /* ---------------- views ---------------- */
+  /* The sign-in box here is only a pointer at the header flow — the
+     code panel and the sign-out button live in the header, top right,
+     on every page. There is one sign-in flow, not two. */
   function renderAuth() {
     authBox.textContent = "";
-    if (state.login) {
-      var box = el("div", "comm-code");
-      box.appendChild(el("p", "comm-code-label", "Your sign-in code"));
-      box.appendChild(el("p", "comm-code-value", state.login.userCode));
-      var how = el("p", null, "Open ");
-      how.appendChild(link(VERIFY_URL, "github.com/device", true));
-      how.appendChild(document.createTextNode(" in a new tab and type this code. This page signs you in by itself once you do."));
-      box.appendChild(how);
-      box.appendChild(el("p", "comm-wait", "Waiting for your code…"));
-      var cancel = el("button", "btn", "Cancel sign-in");
-      cancel.type = "button";
-      cancel.addEventListener("click", function () {
-        stopLoginPoll();
-        notice("");
-        renderAuth();
-      });
-      box.appendChild(cancel);
-      authBox.appendChild(box);
-      return;
-    }
     if (signedIn()) {
       var me = el("div", "comm-me");
-      if (state.user.avatarUrl) {
+      var u = currentUser();
+      if (u && u.avatarUrl) {
         var img = el("img", "comm-avatar");
-        img.src = state.user.avatarUrl;
+        img.src = u.avatarUrl;
         img.alt = "";
         me.appendChild(img);
       }
-      me.appendChild(el("span", null, "Signed in as " + state.user.login));
-      var out = el("button", "btn", "Sign out");
-      out.type = "button";
-      out.addEventListener("click", signOut);
-      me.appendChild(out);
+      me.appendChild(el("span", null, "Signed in as " + (u ? u.login : "")));
+      me.appendChild(document.createTextNode(" — "));
+      me.appendChild(link("/wall/", "Your wall"));
+      me.appendChild(document.createTextNode(" is one click away, top right."));
       authBox.appendChild(me);
       return;
     }
@@ -359,7 +195,7 @@
     var btn = el("button", "btn btn-primary", "Sign in with GitHub");
     btn.type = "button";
     btn.setAttribute("data-action", "login");
-    btn.addEventListener("click", startLogin);
+    btn.addEventListener("click", function () { AUTH.startLogin(); });
     intro.appendChild(btn);
     authBox.appendChild(intro);
   }
@@ -437,7 +273,7 @@
       state.listCursor = d.pageInfo.endCursor;
       drawList();
     }).catch(function (err) {
-      if (err && /expired/i.test(err.message || "")) { signOut(); return; }
+      if (err && err.expired) { handleAuthLoss(); return; }
       notice(err.message || "The conversations did not load. Try again.");
       drawList();
     });
@@ -496,7 +332,7 @@
         drawThread();
       })
       .catch(function (err) {
-        if (err && /expired/i.test(err.message || "")) { signOut(); return; }
+        if (err && err.expired) { handleAuthLoss(); return; }
         notice(err.message || "That conversation did not load. Try again.");
         state.view = "list";
         drawList();
@@ -630,5 +466,10 @@
     });
   }
 
+  if (AUTH) AUTH.onAuthChange(function () {
+    state.categories = null;
+    state.repoId = null;
+    renderAll();
+  });
   renderAll();
 })();

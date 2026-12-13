@@ -28,6 +28,12 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
   org: "FIN-DSP",
   repo: ".github",
 
+  /* Where sign-in lands: your own wall. */
+  landing: "/wall/",
+
+  /* The wall (phase 1). */
+  wall: { enabled: true },
+
   /* Groups. One entry per app space. */
   groups: [
     {
