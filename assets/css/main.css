@@ -1888,9 +1888,23 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 .wl-proj-commit:first-of-type { border-top: 0; padding-top: 0; }
 .wl-proj-commit-msg { display: block; font-size: 14px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
 .wl-proj-commit-meta { display: block; }
-.wl-proj-release { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--border-faint); }
+.wl-proj-release { padding: 8px 0; border-top: 1px solid var(--border-faint); min-width: 0; }
 .wl-proj-release:first-of-type { border-top: 0; padding-top: 0; }
+.wl-proj-release-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; background: none; border: 0; padding: 2px 0; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
+.wl-proj-release-head:hover .wl-proj-release-name { color: var(--link); text-decoration: underline; }
+.wl-proj-release-chev { flex: none; color: var(--muted); font-size: 12px; }
 .wl-proj-release-name { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
+.wl-proj-release-date { overflow-wrap: anywhere; }
+.wl-proj-release-body { padding: 8px 0 4px 20px; min-width: 0; }
+.wl-proj-release-notes { min-width: 0; }
+.wl-proj-downloads { margin-top: 12px; }
+.wl-proj-downloads-h { margin: 0 0 6px; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); }
+.wl-proj-assets { list-style: none; margin: 0; padding: 0; }
+.wl-proj-asset { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 5px 0; border-top: 1px solid var(--border-faint); min-width: 0; }
+.wl-proj-asset:first-child { border-top: 0; }
+.wl-proj-asset-link { font-weight: 700; font-size: 13.5px; overflow-wrap: anywhere; }
+.wl-proj-asset-meta { overflow-wrap: anywhere; }
+.wl-proj-release-foot { margin: 10px 0 0; }
 .wl-proj-contributors { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .wl-proj-contributor { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; text-decoration: none; }
 .wl-proj-contributor:hover { text-decoration: underline; }

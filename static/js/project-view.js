@@ -2,7 +2,9 @@
  *
  * Shared by the wall (Project Forks detail) and Discovery: clicking
  * a project opens it here on FIN-DSP — details, README, recent
- * commits, latest releases, contributors — and nothing kicks the
+ * commits, latest releases (expandable in-page: notes rendered,
+ * assets and source downloadable without leaving FIN-DSP),
+ * contributors — and nothing kicks the
  * reader to github.com. "Open on GitHub" is a small secondary link
  * only. Data is GitHub's API: with the signed-in token when signed
  * in, public reads when signed out (rate-limited per visitor, with
@@ -496,6 +498,145 @@
     return btn;
   }
 
+
+  /* ---------------- Releases ----------------
+     Each release expands in-page: notes rendered through the
+     same markdown + sanitiser path as the README, downloadable
+     assets and source archives as direct download links. The
+     title never navigates to github.com; "Open on GitHub" is a
+     small secondary link in the expanded body. Notes HTML is
+     cached per release so re-renders do not refetch. */
+  var releaseNotesCache = {}; /* full@id -> Promise<html|null> */
+  function fmtBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + " B";
+    var units = ["KB", "MB", "GB"];
+    var v = n / 1024, i = 0;
+    while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+    return (v >= 100 ? Math.round(v) : v.toFixed(1)) + " " + units[i];
+  }
+  function releaseNotesHtml(full, r) {
+    var key = full + "@" + (r.id || r.tag_name || r.name || "");
+    if (!releaseNotesCache[key]) {
+      releaseNotesCache[key] = apiFetch("/markdown", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: r.body, mode: "gfm", context: full })
+      }).then(function (resp) {
+        if (!resp.ok) throw new Error("markdown");
+        return resp.text();
+      }).catch(function () { return null; });
+    }
+    return releaseNotesCache[key];
+  }
+  function downloadLink(url, label, meta) {
+    var row = el("li", "wl-proj-asset");
+    var a = el("a", "wl-proj-asset-link", label);
+    a.href = url;
+    a.setAttribute("download", "");
+    a.rel = "noopener";
+    row.appendChild(a);
+    if (meta) row.appendChild(el("span", "wl-meta wl-proj-asset-meta", meta));
+    return row;
+  }
+  function renderRelease(full, branch, r, expanded) {
+    var wrap = el("div", "wl-proj-release");
+    var head = el("button", "wl-proj-release-head");
+    head.type = "button";
+    head.setAttribute("aria-expanded", expanded ? "true" : "false");
+    var chev = el("span", "wl-proj-release-chev", expanded ? "▾" : "▸");
+    chev.setAttribute("aria-hidden", "true");
+    head.appendChild(chev);
+    head.appendChild(el("span", "wl-proj-release-name",
+      r.name || r.tag_name || "Release"));
+    if (r.tag_name && r.name && r.tag_name !== r.name) {
+      head.appendChild(el("span", "wl-proj-badge", r.tag_name));
+    }
+    if (r.prerelease) {
+      head.appendChild(el("span", "wl-proj-badge", "Pre-release"));
+    }
+    if (r.published_at) {
+      head.appendChild(el("span", "wl-meta wl-proj-release-date",
+        fmtDate(r.published_at) + " · " + relTime(r.published_at)));
+    }
+    wrap.appendChild(head);
+
+    var body = el("div", "wl-proj-release-body");
+    if (!expanded) body.hidden = true;
+    wrap.appendChild(body);
+
+    var built = false;
+    function buildBody() {
+      if (built) return;
+      built = true;
+      var notes = el("div", "wl-proj-release-notes");
+      body.appendChild(notes);
+      if (r.body && String(r.body).trim()) {
+        notes.appendChild(el("p", "wl-meta", "Loading release notes…"));
+        releaseNotesHtml(full, r).then(function (html) {
+          notes.textContent = "";
+          if (html) {
+            notes.appendChild(sanitizeReadme(html, full, branch, ""));
+          } else {
+            /* Rendering failed — the words still show, plain. */
+            notes.appendChild(el("pre", "wl-readme-plain", String(r.body)));
+          }
+        });
+      } else {
+        notes.appendChild(el("p", "wl-meta", "No release notes."));
+      }
+
+      var assets = (r.assets || []).filter(function (a) {
+        return a && a.browser_download_url &&
+          /^https:\/\//i.test(a.browser_download_url);
+      });
+      var dl = el("div", "wl-proj-downloads");
+      dl.appendChild(el("h5", "wl-proj-downloads-h", "Downloads"));
+      var list = el("ul", "wl-proj-assets");
+      assets.forEach(function (a) {
+        var meta = fmtBytes(a.size);
+        if (a.download_count !== undefined && a.download_count !== null) {
+          meta += " · " + Number(a.download_count).toLocaleString() +
+            (a.download_count === 1 ? " download" : " downloads");
+        }
+        list.appendChild(downloadLink(
+          a.browser_download_url, a.name || "Download", meta));
+      });
+      if (r.zipball_url && /^https:\/\//i.test(r.zipball_url)) {
+        list.appendChild(downloadLink(
+          r.zipball_url, "Source code (zip)", ""));
+      }
+      if (r.tarball_url && /^https:\/\//i.test(r.tarball_url)) {
+        list.appendChild(downloadLink(
+          r.tarball_url, "Source code (tar.gz)", ""));
+      }
+      if (list.childNodes.length) {
+        dl.appendChild(list);
+      } else {
+        dl.appendChild(el("p", "wl-meta",
+          "No downloadable files on this release."));
+      }
+      body.appendChild(dl);
+
+      if (r.html_url) {
+        var foot = el("p", "wl-proj-release-foot");
+        var gh = link(r.html_url, "Open on GitHub", true);
+        gh.className = "wl-proj-gh-link";
+        foot.appendChild(gh);
+        body.appendChild(foot);
+      }
+    }
+    if (expanded) buildBody();
+    head.addEventListener("click", function () {
+      var open = body.hidden;
+      body.hidden = !open;
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      chev.textContent = open ? "▾" : "▸";
+      if (open) buildBody();
+    });
+    return wrap;
+  }
+
   /* ---------------- render ---------------- */
   function projMetaItem(label, value) {
     var item = el("div", "wl-proj-meta-item");
@@ -697,20 +838,10 @@
     } else if (!d.releases || !d.releases.length) {
       relSec.appendChild(el("p", "wl-meta", "No releases yet."));
     } else {
-      d.releases.forEach(function (r) {
-        var row = el("div", "wl-proj-release");
-        row.appendChild(el("span", "wl-proj-release-name",
-          r.name || r.tag_name || "Release"));
-        if (r.tag_name && r.name && r.tag_name !== r.name) {
-          row.appendChild(el("span", "wl-proj-badge", r.tag_name));
-        }
-        if (r.prerelease) {
-          row.appendChild(el("span", "wl-proj-badge", "Pre-release"));
-        }
-        if (r.published_at) {
-          row.appendChild(el("span", "wl-meta", relTime(r.published_at)));
-        }
-        relSec.appendChild(row);
+      d.releases.forEach(function (r, i) {
+        /* Latest release open by default so its downloads are
+           right there; the rest expand on click. */
+        relSec.appendChild(renderRelease(full, branch, r, i === 0));
       });
     }
     sec.appendChild(relSec);
