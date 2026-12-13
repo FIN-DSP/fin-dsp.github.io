@@ -2931,11 +2931,18 @@
       if (e.button !== undefined && e.button > 0) return;
       if (e.target.closest && e.target.closest(".wl-deg-controls")) return;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      /* No pointer capture yet: capturing on the stage retargets
+         the click that follows to the stage, so a tap on a node
+         never reaches the node's link and nothing happens. The
+         stage captures only once a drag really moves (or a pinch
+         starts), when the click is going to be suppressed anyway. */
       if (pointerList().length === 2) {
         pinch = pinchState();
         drag = null;
         suppressClick = true;
+        Object.keys(pointers).forEach(function (id) {
+          try { stage.setPointerCapture(Number(id)); } catch (err) {}
+        });
       } else if (pointerList().length === 1) {
         drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY,
                  panX: pl.panX, panY: pl.panY, moved: false };
@@ -2961,6 +2968,11 @@
       if (!drag || drag.id !== e.pointerId) return;
       var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
       if (!drag.moved && Math.sqrt(dx * dx + dy * dy) < 5) return;
+      if (!drag.moved) {
+        /* A real drag now — capture so the pan tracks even when
+           the pointer leaves the stage. */
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       drag.moved = true;
       stage.classList.add("wl-deg-grabbing");
       pl.panX = drag.panX + dx * unit;
