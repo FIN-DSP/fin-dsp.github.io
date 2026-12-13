@@ -2,6 +2,7 @@
 title: "Wall"
 url: "/wall/"
 type: "wall"
+noindex: true
 ---
 
 <style>
@@ -179,6 +180,13 @@ type: "wall"
 .wl-cal-col { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .wl-cal-day { display: block; height: 9px; background: var(--link); border-radius: 2px; }
 .wl-prompt { max-width: 640px; }
+/* The gate: signed-out wall is a sign-in screen, nothing else. */
+.wl-gate { max-width: 560px; margin: 28px auto; }
+.wl-gate .wl-card-pad { padding: 28px; }
+.wl-gate-kick { font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--heading); margin: 0 0 8px; }
+.wl-gate .wl-lede { margin: 0 0 10px; }
+.wl-gate .btn { margin-top: 10px; }
+.wl-gate-out { margin-top: 16px; }
 .wl-prompt .btn { margin-top: 4px; }
 #wallNotice p { background: var(--blue-wash); border: 1px solid var(--line); padding: 8px 12px; color: var(--text); margin: 0 0 12px; }
 @media (max-width: 1020px) {

@@ -16,9 +16,14 @@
  * appear in anything the user reads. The one GitHub touchpoint is the
  * "Sign in with GitHub" button.
  *
- * Reading needs a sign-in. GitHub's conversation API requires a token
- * even for public conversations, so signed-out visitors see the groups
- * and a sign-in prompt — not the conversations themselves.
+ * Reading the forums is open — like forum.renoise.com, anyone can
+ * read the portals signed out. GitHub's GraphQL API requires a
+ * token even for public conversations, so signed-out reading goes
+ * through the public REST API (no token, the visitor's own rate
+ * limit); signed-in reading and all posting use GraphQL with the
+ * user's token. Posting, replying and liking need a sign-in. The
+ * member layer (walls, profiles, people lists) is gated in
+ * wall.js — that is the inside; the forums are the public face.
  */
 (function () {
   "use strict";
@@ -171,6 +176,93 @@
         return roomFor(g);
       });
     }));
+  }
+
+  /* ---------------- public reading (signed out) ----------------
+     The forums are public-readable, like forum.renoise.com: hero,
+     sections, conversations and threads all read without a
+     sign-in. GraphQL needs a token even for public conversations,
+     so signed-out reading uses GitHub's public REST API — no
+     token, the visitor's own rate limit (60 calls an hour is
+     plenty for reading: a portal load is two calls). Posting,
+     replying and liking still need a sign-in. REST answers are
+     normalized into the same shapes the GraphQL paths produce, so
+     every renderer below works unchanged either way. */
+  var PUBLIC_API = "https://api.github.com";
+  function publicFetch(path) {
+    return fetch(PUBLIC_API + path, {
+      headers: { "Accept": "application/vnd.github.html+json" }
+    }).then(function (resp) {
+      if (!resp.ok) {
+        var err = new Error((resp.status === 403 || resp.status === 429)
+          ? "GitHub is busy right now — sign in and reading keeps working, or wait a minute and try again."
+          : "The conversations did not load. Try again.");
+        err.publicFailed = true;
+        throw err;
+      }
+      return resp.json();
+    });
+  }
+  function normalizePublic(d) {
+    return {
+      number: d.number,
+      title: d.title,
+      bodyText: (d.body || "").replace(/[#>*`_~\[\]()!-]/g, " "),
+      bodyHTML: d.body_html || "",
+      url: d.html_url,
+      createdAt: d.created_at,
+      updatedAt: d.updated_at,
+      author: d.user ? { login: d.user.login, avatarUrl: d.user.avatar_url } : null,
+      comments: { totalCount: d.comments || 0 },
+      category: d.category ? { name: d.category.name } : null
+    };
+  }
+  /* One signed-out bootstrap per group: its categories (so sections
+     know they are open) and its newest conversations (counts,
+     Latest and Top all derive from that one list). */
+  function bootstrapPublic(group) {
+    var room = roomFor(group);
+    if (room && (room.categories || room.failed)) return Promise.resolve(room);
+    if (room && room.loading) return room.loading;
+    room = state.rooms[group.id] = {
+      repoId: null, categories: null, failed: false, loading: null,
+      publicRead: true, publicItems: null
+    };
+    var base = "/repos/" + CFG.org + "/" + group.discussionsRepo;
+    room.loading = Promise.all([
+      publicFetch(base + "/discussions/categories?per_page=100"),
+      publicFetch(base + "/discussions?per_page=100&sort=updated&direction=desc")
+    ]).then(function (res) {
+      room.categories = {};
+      (res[0] || []).forEach(function (c) {
+        room.categories[c.name.toLowerCase()] = { id: c.id, name: c.name, slug: c.slug };
+      });
+      room.publicItems = (res[1] || []).map(normalizePublic);
+      room.loading = null;
+      return room;
+    }).catch(function (err) {
+      room.loading = null;
+      room.failed = true;
+      throw err;
+    });
+    return room.loading;
+  }
+  function bootstrapPublicAll() {
+    return Promise.all((CFG.groups || []).map(function (g) {
+      return bootstrapPublic(g).catch(function () { return roomFor(g); });
+    }));
+  }
+  /* Public items scoped to the group's own sections, like the
+     signed-in pools — default categories never leak in. */
+  function publicSectionItems(group) {
+    var room = roomFor(group);
+    if (!room || !room.publicItems) return null;
+    var names = {};
+    (group.sections || []).forEach(function (s) { names[s.name.toLowerCase()] = true; });
+    if (!Object.keys(names).length) return room.publicItems.slice();
+    return room.publicItems.filter(function (d) {
+      return d.category && names[d.category.name.toLowerCase()];
+    });
   }
 
   /* Look a category up by its exact name in the group's own repo.
@@ -428,6 +520,24 @@
      share one fetch each instead of asking GitHub four times. */
   function fetchCounts(group) {
     if (state.portalCounts[group.id]) return Promise.resolve(state.portalCounts[group.id]);
+    if (!signedIn()) {
+      /* Signed out: counts derive from the public bootstrap list. */
+      var items = publicSectionItems(group);
+      if (!items) return Promise.resolve(null);
+      var bySection = {}, total = 0;
+      (group.sections || []).forEach(function (s) { bySection[s.name] = 0; });
+      items.forEach(function (d) {
+        var name = d.category && d.category.name;
+        (group.sections || []).forEach(function (s) {
+          if (name && s.name.toLowerCase() === name.toLowerCase()) {
+            bySection[s.name] += 1;
+            total += 1;
+          }
+        });
+      });
+      state.portalCounts[group.id] = { bySection: bySection, total: total };
+      return Promise.resolve(state.portalCounts[group.id]);
+    }
     var loading = state.portalLoading[group.id] || (state.portalLoading[group.id] = {});
     if (loading.counts) return loading.counts;
     var sections = group.sections || [];
@@ -453,6 +563,23 @@
   function fetchPool(group, tab) {
     var pools = state.portalPools[group.id] || (state.portalPools[group.id] = {});
     if (pools[tab]) return Promise.resolve(pools[tab]);
+    if (!signedIn()) {
+      /* Signed out: Latest / Top derive from the public list. */
+      var items = publicSectionItems(group);
+      if (!items) return Promise.resolve([]);
+      if (tab === "top") {
+        items.sort(function (a, b) {
+          var ca = (a.comments && a.comments.totalCount) || 0;
+          var cb = (b.comments && b.comments.totalCount) || 0;
+          if (cb !== ca) return cb - ca;
+          return new Date(b.updatedAt) - new Date(a.updatedAt);
+        });
+      } else {
+        items.sort(function (a, b) { return new Date(b.updatedAt) - new Date(a.updatedAt); });
+      }
+      pools[tab] = items;
+      return Promise.resolve(items);
+    }
     var loading = state.portalLoading[group.id] || (state.portalLoading[group.id] = {});
     if (loading[tab]) return loading[tab];
     var sections = group.sections || [];
@@ -540,13 +667,19 @@
     fillCounts(group);
     fetchPool(group, "latest").then(function (items) {
       fillTrendList("ptLatestBody", group, items.slice(0, 5), "latest");
-    }).catch(function () { /* right rail stays quiet; centre reports errors */ });
+    }).catch(function () {
+      var b = document.getElementById("ptLatestBody");
+      if (b) b.textContent = "Couldn't load right now.";
+    });
     fetchPool(group, "top").then(function (items) {
       var withReplies = items.filter(function (d) {
         return d.comments && d.comments.totalCount > 0;
       });
       fillTrendList("ptTrendBody", group, withReplies.slice(0, 5), "top");
-    }).catch(function () { /* as above */ });
+    }).catch(function () {
+      var b = document.getElementById("ptTrendBody");
+      if (b) b.textContent = "Couldn't load right now.";
+    });
   }
 
   function portalModule(title, count, altCls) {
@@ -560,11 +693,72 @@
     return mod;
   }
 
+  /* Portal hero artwork: the real asset per app — Renoise looks
+     like Renoise, OpenMPT and MilkyTracker each have their own —
+     graded to every site theme and served from the media repo
+     (config portalHeroBase, <group id>-<theme>.webp). The variant
+     swaps the instant the theme switches; only the current theme's
+     variant ever loads. Cover-crop, never letterboxed.
+
+     PRESERVED ALTERNATE (owner, Dec 13, 2026: "don't delete those
+     assets — those look cool too"): heroArtSvgGrid below is the
+     theme-driven SVG pattern-grid artwork the portals shipped
+     with first. It stays in the codebase, flagged off, so it can
+     be brought back; an archive copy with its CSS lives in
+     ~/workspace/fin-dsp-community/portal-heroes/. */
+  var HERO_ART_SVG_GRID = false;
+
+  function heroTheme() {
+    return document.documentElement.getAttribute("data-theme") || "midnight";
+  }
+  function heroUrl(group) {
+    var base = CFG.portalHeroBase || "";
+    return base + group.id + "-" + heroTheme() + ".webp";
+  }
+  var heroImg = null;
+  var heroGroup = null;
+  function heroArt(group) {
+    if (HERO_ART_SVG_GRID) return heroArtSvgGrid(group);
+    heroGroup = group;
+    var img = el("img", "pt-hero-art");
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    img.decoding = "async";
+    img.src = heroUrl(group);
+    img.addEventListener("error", function () {
+      /* A variant that fails to load falls back to the default
+         theme's variant once, then hides — the hero band and title
+         stand on their own. */
+      var fallback = (CFG.portalHeroBase || "") + group.id + "-midnight.webp";
+      if (img.src !== fallback) img.src = fallback;
+      else img.style.display = "none";
+    });
+    heroImg = img;
+    return img;
+  }
+  /* Theme switch -> swap the hero variant. Preload first so the
+     band never flashes empty; the old variant stays until the new
+     one is ready. Registered once — community.js re-runs after
+     pjax swaps, and heroImg always points at the live hero. */
+  if (!window.__findspHeroThemeHook) {
+    window.__findspHeroThemeHook = true;
+    new MutationObserver(function () {
+      if (!heroImg || !heroGroup || HERO_ART_SVG_GRID) return;
+      var url = heroUrl(heroGroup);
+      if (heroImg.src === url) return;
+      var pre = new Image();
+      pre.onload = function () { if (heroImg) heroImg.src = url; };
+      pre.src = url;
+    }).observe(document.documentElement,
+      { attributes: true, attributeFilter: ["data-theme"] });
+  }
+
   /* Pattern-editor grid artwork, theme-driven: inline SVG cells
      colored from the theme variables, so the hero recolors the
      instant the theme switches — all 72 themes, zero image weight.
-     Seeded per app so each portal's pattern is its own. */
-  function heroArt(group) {
+     Seeded per app so each portal's pattern is its own.
+     (Preserved alternate — see HERO_ART_SVG_GRID above.) */
+  function heroArtSvgGrid(group) {
     var NS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "pt-hero-art");
@@ -674,7 +868,7 @@
       allN.id = "pt-sec-count-total";
       allBtn.appendChild(allN);
       allBtn.addEventListener("click", function () {
-        if (signedIn()) renderSections("categories");
+        renderSections("categories");
       });
       allLi.appendChild(allBtn);
       ul.appendChild(allLi);
@@ -691,7 +885,7 @@
         n.id = "pt-sec-count-" + i;
         b.appendChild(n);
         b.addEventListener("click", function () {
-          if (signedIn()) showSection(group, s);
+          showSection(group, s);
         });
         li.appendChild(b);
         ul.appendChild(li);
@@ -707,7 +901,7 @@
     [
       "Every post lives in GitHub Discussions — GitHub is the engine and the database.",
       "This page is just a friendlier face on it. Nothing to install, no second account.",
-      "Sign in with GitHub — no new account, no new password, and your posts carry your name.",
+      "Reading is open to everyone. Sign in with GitHub to post — no new account, no new password, and your posts carry your name.",
       "The same face fits every tracker — each app has its own portal, kept separate."
     ].forEach(function (t) {
       var li = el("li");
@@ -752,16 +946,14 @@
     var latest = portalModule("Latest Activity", null, "pt-alt");
     var latestBody = el("div", "pt-mod-b");
     latestBody.id = "ptLatestBody";
-    latestBody.appendChild(el("p", "pt-signin-note",
-      signedIn() ? "Loading…" : "Sign in to see what's happening here."));
+    latestBody.appendChild(el("p", "pt-signin-note", "Loading…"));
     latest.appendChild(latestBody);
     portalRight.appendChild(latest);
 
     var trend = portalModule("Trending in " + group.name, null, "pt-alt2");
     var trendBody = el("div", "pt-mod-b");
     trendBody.id = "ptTrendBody";
-    trendBody.appendChild(el("p", "pt-signin-note",
-      signedIn() ? "Loading…" : "Sign in to see what's trending."));
+    trendBody.appendChild(el("p", "pt-signin-note", "Loading…"));
     trend.appendChild(trendBody);
     portalRight.appendChild(trend);
 
@@ -809,16 +1001,21 @@
      activity fill in after the bootstrap (withData). */
   function renderPortalFrame(group, withData) {
     if (!portalGroup) return;
+    /* Per-app identity: the wrap carries the app's brand accents
+       (hero kick, module squares, active markers) so each portal
+       reads as its own place inside the shared layout. */
+    var wrap = document.querySelector(".portal-wrap");
+    if (wrap) wrap.classList.add("pt-app-" + group.id);
     renderPortalHero(group);
     renderPortalLeft(group);
     renderPortalRight(group);
     updatePortalNav();
-    if (withData && signedIn()) fillPortalData(group);
+    if (withData) fillPortalData(group);
   }
 
-  /* Signed out on a group page: the portal frame with a welcome and
-     a sign-in prompt in the centre — the group and the way in, no
-     conversations (reading needs a sign-in). */
+  /* Fallback centre when public reading could not load (GitHub
+     busy / rate limit): the welcome, why, and the way in — signing
+     in reads through the user's own token instead. */
   function renderPortalSignedOut(group) {
     clear();
     state.view = "sections";
@@ -830,7 +1027,8 @@
     var txt = el("div");
     txt.appendChild(el("h2", null, "Sign in to join in"));
     txt.appendChild(el("p", null,
-      "Sign in to read what's happening in " + group.name + " and join in. " +
+      "Reading " + group.name + " is open to everyone, but GitHub is busy right now. " +
+      "Sign in and reading keeps working — and you can post. " +
       "Signing in connects your GitHub account — FIN-DSP never sees your password, GitHub handles the sign-in."));
     card.appendChild(txt);
     var actions = el("div", "pt-actions");
@@ -941,7 +1139,7 @@
       return;
     }
     var intro = el("div", "comm-signin");
-    intro.appendChild(el("p", null, "Sign in to read what's happening and join in. Signing in connects your GitHub account — FIN-DSP never sees your password, GitHub handles the sign-in."));
+    intro.appendChild(el("p", null, "Reading the forums is open to everyone. Sign in to post, reply and make a wall your own. Signing in connects your GitHub account — FIN-DSP never sees your password, GitHub handles the sign-in."));
     var btn = el("button", "btn btn-primary", "Sign in with GitHub");
     btn.type = "button";
     btn.setAttribute("data-action", "login");
@@ -996,14 +1194,21 @@
   }
 
   function groupStatus(group) {
-    /* Order matters: signed-out visitors have not looked the categories
-       up yet (that lookup needs a sign-in), so never call a group
-       "not open yet" before knowing. */
-    if (!signedIn()) return { open: false, line: "Sign in to read what's happening here and join in." };
+    /* The forums are public-readable: signed-out visitors get the
+       real state from the public bootstrap, and the group opens
+       either way. Sign-in is for posting and the member layer. */
     var room = roomFor(group);
-    if (!room || !room.categories) return { open: false, line: "Couldn't check this space right now — try signing out and back in." };
+    if (!room || !room.categories) {
+      return { open: true, line: "Open to read — sign in to post and join in." };
+    }
     if (!groupIsOpen(group)) return { open: false, line: "Not open yet — this space is ready here, but the conversation room behind it hasn't been set up yet. Check back soon." };
-    return { open: true, line: "" };
+    if (!signedIn() && room.publicItems) {
+      var items = publicSectionItems(group) || [];
+      var n = items.length;
+      return { open: true, line: n + (n === 1 ? " conversation" : " conversations") +
+        " · open to read — sign in to post." };
+    }
+    return { open: true, line: signedIn() ? "" : "Open to read — sign in to post and join in." };
   }
 
   function renderGroups() {
@@ -1217,6 +1422,22 @@
       viewBox.appendChild(el("p", null, "This space isn't open yet. Check back soon."));
       return;
     }
+    if (!signedIn()) {
+      /* Public read: the section's conversations over REST. */
+      publicFetch("/repos/" + CFG.org + "/" + group.discussionsRepo +
+        "/discussions?category_id=" + cat.id +
+        "&per_page=30&sort=updated&direction=desc")
+        .then(function (items) {
+          state.listItems = (items || []).map(normalizePublic);
+          state.listHasMore = false;
+          state.listCursor = null;
+          drawList();
+        }).catch(function (err) {
+          notice(err.message || "The conversations did not load. Try again.");
+          drawList();
+        });
+      return;
+    }
     gql(LIST_QUERY, {
       owner: CFG.org, name: group.discussionsRepo, categoryId: cat.id,
       first: 20, after: state.listCursor
@@ -1240,8 +1461,15 @@
     var toolbar = el("div", "pt-toolbar");
     var start = el("button", "btn btn-primary", "+ Start a conversation");
     start.type = "button";
-    start.addEventListener("click", function () { showNew(group, state.section); });
+    start.addEventListener("click", function () {
+      if (signedIn()) showNew(group, state.section);
+      else AUTH.startLogin();
+    });
     toolbar.appendChild(start);
+    if (!signedIn()) {
+      toolbar.appendChild(el("span", "pt-signin-note",
+        "Reading is open — sign in to post."));
+    }
     viewBox.appendChild(toolbar);
     var list = el("section", "pt-threadlist");
     list.setAttribute("aria-label", "Conversations");
@@ -1270,6 +1498,39 @@
     state.thread = null;
     clear();
     viewBox.appendChild(el("p", null, "Loading…"));
+    if (!signedIn()) {
+      /* Public read: the conversation and its replies over REST. */
+      var base = "/repos/" + CFG.org + "/" + group.discussionsRepo +
+        "/discussions/" + number;
+      Promise.all([
+        publicFetch(base),
+        publicFetch(base + "/comments?per_page=50")
+      ]).then(function (res) {
+        var t = normalizePublic(res[0]);
+        var comments = (res[1] || []).map(function (c) {
+          return {
+            id: c.id,
+            bodyHTML: c.body_html || "",
+            createdAt: c.created_at,
+            author: c.user ? { login: c.user.login, avatarUrl: c.user.avatar_url } : null
+          };
+        });
+        t.id = null;
+        t.comments = {
+          nodes: comments,
+          pageInfo: { hasNextPage: comments.length >= 50, endCursor: null }
+        };
+        state.thread = t;
+        drawThread();
+      }).catch(function (err) {
+        notice(err.message || "That conversation did not load. Try again.");
+        state.justPosted = false;
+        if (state.listCat) { state.view = "list"; drawList(); }
+        else if (state.group && state.group.sections && state.group.sections.length) { renderSections(state.forumTab); }
+        else { renderGroups(); }
+      });
+      return;
+    }
     gql(THREAD_QUERY, { owner: CFG.org, name: group.discussionsRepo, number: number })
       .then(function (data) {
         state.thread = data.repository.discussion;
@@ -1374,6 +1635,21 @@
       viewBox.appendChild(el("p", "comm-note", "Showing the first 50 replies."));
     }
     var card = el("section", "pt-composer");
+    if (!signedIn()) {
+      /* Reading is open; replying needs a sign-in. The button
+         brings the user back to this conversation after sign-in. */
+      card.appendChild(el("h4", null, "Write a reply"));
+      card.appendChild(el("p", "pt-signin-note",
+        "Sign in to reply — reading stays open to everyone."));
+      var joinBtn = el("button", "btn btn-primary", "Sign in with GitHub");
+      joinBtn.type = "button";
+      joinBtn.setAttribute("data-action", "login");
+      joinBtn.addEventListener("click", function () { AUTH.startLogin(); });
+      card.appendChild(joinBtn);
+      viewBox.appendChild(card);
+      updatePortalNav();
+      return;
+    }
     card.appendChild(el("h4", null, "Write a reply"));
     var form = el("div", "comm-replybox");
     var label = el("label", null, "Write a reply");
@@ -1578,8 +1854,34 @@
     renderAuth();
     if (portalGroup) renderPortalFrame(portalGroup, false);
     if (!signedIn()) {
-      if (portalGroup) renderPortalSignedOut(portalGroup);
-      else renderGroups();
+      /* Forums are public-readable; the member layer is gated
+         (wall.js). Signed out, a portal reads over the public
+         API and the hub lists the portals with real counts. */
+      if (portalGroup) {
+        bootstrapPublic(portalGroup).then(function () {
+          renderPortalFrame(portalGroup, true);
+          var num = deepLinkDiscussion();
+          if (num) showThread(portalGroup, num, "sections");
+          else showGroup(portalGroup);
+        }).catch(function (err) {
+          notice(err.message || "The conversations did not load. Try again.");
+          renderPortalSignedOut(portalGroup);
+        });
+      } else {
+        /* An old ?group= deep link on the hub goes to the group's
+           own portal page, conversation link preserved. */
+        var g = deepLinkGroup();
+        var grp = g ? (CFG.groups || []).filter(function (x) { return x.id === g; })[0] : null;
+        if (grp) {
+          var num2 = deepLinkDiscussion();
+          window.location.href = "/community/" + grp.id + "/" +
+            (num2 ? "?discussion=" + num2 : "");
+          return;
+        }
+        renderGroups();
+        bootstrapPublicAll().then(function () { renderGroups(); })
+          .catch(function () { /* cards already stand without counts */ });
+      }
       return;
     }
     bootstrapAll().then(function () {
@@ -1653,6 +1955,9 @@
 
   if (AUTH) AUTH.onAuthChange(function () {
     state.rooms = {};
+    state.portalCounts = {};
+    state.portalPools = {};
+    state.portalLoading = {};
     renderAll();
   });
   renderAll();

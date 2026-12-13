@@ -9,9 +9,12 @@
  *
  * Own wall: /wall/ (signed in) — with a "Write something" box.
  * Someone else's wall: /wall/?u=<username> — their posts, tracks
- * and releases. Signed-out visitors see the public blocks and a
- * sign-in prompt where a sign-in is needed (conversations, releases
- * and the year in blocks all need a token to read).
+ * and releases. The wall is the member layer — the inside of
+ * FIN-DSP — so signed-out visitors get a sign-in screen instead
+ * of content: no profile, no feed, no people lists, and no
+ * content calls until signed in. (The forums are the public
+ * face and stay readable signed out — community.js.) Signing in
+ * from the gate returns to the page that was asked for.
  *
  * The social layer (Dec 13, 2026): the composer posts to your own
  * wall by default — a personal post is a discussion in the wall
@@ -2651,13 +2654,43 @@
     if (feedContainer) renderFeedInto(feedContainer);
   }
 
+  /* The gate: signed out, the wall is a sign-in screen and
+     nothing else — no member content in the page, and boot()
+     makes no content calls until signed in. */
+  function renderGate() {
+    app.textContent = "";
+    feedContainer = null;
+    var gate = el("section", "wl-card wl-gate");
+    var pad = el("div", "wl-card-pad");
+    pad.appendChild(el("div", "wl-gate-kick", "FIN-DSP · Inside"));
+    pad.appendChild(el("h1", "wl-wall-h", "Members inside"));
+    pad.appendChild(el("p", "wl-lede",
+      "This is the inside of FIN-DSP. Sign in with GitHub to come in."));
+    pad.appendChild(el("p", "wl-note",
+      "Your wall, other members' walls, and who follows who live in here. " +
+      "One GitHub account is all it takes — no new account, no new password."));
+    var btn = el("button", "btn btn-primary", "Sign in with GitHub");
+    btn.type = "button";
+    btn.setAttribute("data-action", "login");
+    btn.addEventListener("click", function () { AUTH.startLogin(); });
+    pad.appendChild(btn);
+    var out = el("p", "wl-note wl-gate-out");
+    out.appendChild(document.createTextNode("Just looking? The forums are open to read — "));
+    out.appendChild(link("/community/", "browse the portals"));
+    out.appendChild(document.createTextNode("."));
+    pad.appendChild(out);
+    gate.appendChild(pad);
+    app.appendChild(gate);
+  }
+
   function render() {
     resolveUsername();
     stopPlayback();
+    if (!AUTH.signedIn()) { renderGate(); return; }
     app.textContent = "";
     feedContainer = null;
 
-    /* Signed out, no one to show. */
+    /* Signed in but no username resolved (should not happen). */
     if (!state.username) {
       var featured = renderFeaturedCard();
       if (featured) app.appendChild(featured);
@@ -2740,6 +2773,8 @@
   function boot() {
     resolveUsername();
     render();
+    /* Signed out: gate only. No content calls until signed in. */
+    if (!AUTH.signedIn()) return;
     loadFeatured().then(function () { render(); });
     if (!state.username) return;
     loadPublic().then(function () { render(); return loadSignedIn(); }).then(function () { render(); }).catch(function (err) {

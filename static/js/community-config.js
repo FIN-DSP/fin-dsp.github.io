@@ -42,6 +42,12 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
   /* Where sign-in lands: your own wall. */
   landing: "/wall/",
 
+  /* Portal hero artwork: one master per app, graded to every site
+     theme (216 variants), served from the media repo — never the
+     site repo. File name is <group id>-<theme>.webp; the portal
+     swaps the variant when the theme switches. */
+  portalHeroBase: "https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/portal-heroes/",
+
   /* The wall. Personal wall posts live as discussions in their own
    * repo (fin-dsp-discussions-wall), in the category named below —
    * looked up by exact name at runtime, never by a hard-coded ID.

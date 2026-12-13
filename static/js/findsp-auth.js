@@ -33,9 +33,11 @@
  *     the user out in place and rejects with an "expired" error
  *   FIN_DSP_AUTH.gql(query, variables) — GraphQL with the token
  *
- * When sign-in finishes, the browser goes straight to the user's own
- * wall (config `landing`, default /wall/). Signing out leaves the user
- * on the page they were on.
+ * When sign-in finishes, the browser goes back to the page that
+ * asked for it (the wall gate, a composer prompt — deep links
+ * preserved), or straight to the user's own wall (config `landing`,
+ * default /wall/) when sign-in started anywhere else. Signing out
+ * leaves the user on the page they were on.
  *
  * Plain language on purpose: the people using this are tracker
  * musicians, not GitHub users. GitHub words never appear in anything
@@ -49,6 +51,7 @@
   var USER_KEY = "findsp-community-user";
   var VERIFIER_KEY = "findsp-pkce-verifier";
   var STATE_KEY = "findsp-pkce-state";
+  var RETURN_KEY = "findsp-signin-return";
   var GRAPHQL_URL = "https://api.github.com/graphql";
   var AUTHORIZE_URL = "https://github.com/login/oauth/authorize";
   var USER_URL = "https://api.github.com/user";
@@ -172,7 +175,14 @@
     });
   }
 
-  function startLogin() {
+  /* startLogin(returnTo): where to land after sign-in. The gate and
+     the composer prompts pass the page the user asked for (deep
+     links included — /wall/?u=…, /community/renoise/?discussion=…),
+     so signing in brings them back to it. With no argument, an
+     inside page (wall / community) preserves itself the same way;
+     anywhere else keeps the standing behavior — land on your wall.
+     Only same-site paths are ever stored. */
+  function startLogin(returnTo) {
     if (!CFG.clientId) {
       showPanelNote("Sign-in isn't set up on this page yet. Try again later.");
       renderHeader();
@@ -188,6 +198,15 @@
     try {
       window.sessionStorage.setItem(VERIFIER_KEY, verifier);
       window.sessionStorage.setItem(STATE_KEY, state);
+      var dest = returnTo;
+      if (!dest && /^\/(wall|community)\//.test(window.location.pathname)) {
+        dest = window.location.pathname + window.location.search;
+      }
+      if (dest && dest.charAt(0) === "/" && dest.charAt(1) !== "/") {
+        window.sessionStorage.setItem(RETURN_KEY, dest);
+      } else {
+        window.sessionStorage.removeItem(RETURN_KEY);
+      }
     } catch (e) {
       showPanelNote("This browser won't keep the sign-in step open. Try again.");
       renderHeader();
@@ -292,8 +311,15 @@
         } catch (e) { /* storage unavailable: stay signed in for this page only */ }
         renderHeader();
         notify();
-        /* Land on your own wall. */
-        window.location.href = LANDING;
+        /* Land back on the page that asked for sign-in (the gate and
+           the composer prompts store it), else on your own wall. */
+        var dest = null;
+        try {
+          dest = window.sessionStorage.getItem(RETURN_KEY);
+          window.sessionStorage.removeItem(RETURN_KEY);
+        } catch (e) { /* ignore */ }
+        window.location.href =
+          (dest && dest.charAt(0) === "/" && dest.charAt(1) !== "/") ? dest : LANDING;
       })
       .catch(function () {
         token = null;

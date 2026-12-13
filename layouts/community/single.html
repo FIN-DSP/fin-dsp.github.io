@@ -81,26 +81,42 @@
 .portal-wrap .btn { margin-top: 0; }
 
 /* Hero band + breadcrumbs */
+/* Per-app brand accents: each portal its own identity inside the
+   shared layout — hero kick + rule, module squares, active
+   markers, category chips. --pt-brand works on theme surfaces,
+   --pt-brand-bright on the dark hero artwork. */
+.portal-wrap { --pt-brand: var(--line); --pt-brand-bright: var(--heading); }
+.pt-app-renoise { --pt-brand: #c96a08; --pt-brand-bright: #ffa63d; }
+.pt-app-openmpt { --pt-brand: #2f7fd0; --pt-brand-bright: #6fc3ff; }
+.pt-app-milkytracker { --pt-brand: #c93a96; --pt-brand-bright: #ff7ad9; }
+.portal-wrap .pt-mod-h::before { background: var(--pt-brand); }
+.portal-wrap .pt-mod-h.pt-alt::before { background: var(--pt-brand); opacity: .55; }
+.portal-wrap .pt-mod-h.pt-alt2::before { background: var(--pt-brand); opacity: .8; }
+.portal-wrap .pt-navlist li.on a, .portal-wrap .pt-navlist li.on button { box-shadow: inset 2px 0 0 var(--pt-brand); }
+.portal-wrap .pt-portal-row.active { box-shadow: inset 2px 0 0 var(--pt-brand); }
+.portal-wrap .pt-cat { color: var(--pt-brand); border-color: var(--pt-brand); }
+/* Hero: the app's own artwork, graded to the theme, full-bleed
+   cover (never letterboxed), title over a left scrim. The band is
+   dark in every theme, like the masthead. */
 .pt-hero { position: relative; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 4px;
-  background: linear-gradient(90deg, var(--blue-wash) 0%, var(--surface) 72%); }
-.pt-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
-  background: repeating-linear-gradient(90deg, transparent 0 46px, var(--border-faint) 46px 47px),
-              repeating-linear-gradient(0deg, transparent 0 46px, var(--border-faint) 46px 47px); }
-.pt-hero-art { position: absolute; top: 0; right: 0; height: 100%;
-  width: min(64%, 780px); pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.pt-hero-in { position: relative; z-index: 1; padding: 22px; }
+  border-bottom: 2px solid var(--pt-brand);
+  background: #05070d; min-height: 196px; display: flex; align-items: center; }
+.pt-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(3,5,10,.88) 0%, rgba(3,5,10,.55) 42%, rgba(3,5,10,0) 72%); }
+.pt-hero-art { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 72% 50%; pointer-events: none; }
+.pt-hero-in { position: relative; z-index: 2; padding: 22px; }
 .pt-kick { font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: .22em;
-  text-transform: uppercase; color: var(--heading); }
+  text-transform: uppercase; color: var(--pt-brand-bright); }
 .pt-hero h1 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   margin: 6px 0 4px; font-family: "Orbitron", sans-serif; font-size: 28px; line-height: 1.15; letter-spacing: 1px;
-  font-weight: 700; color: var(--text); }
+  font-weight: 700; color: #f5f7fa; text-shadow: 0 1px 12px rgba(0,0,0,.55); }
 .pt-hero-logo { display: inline-flex; align-items: center; justify-content: center; flex: none;
   height: 46px; min-width: 46px; padding: 4px; box-sizing: border-box;
   background: #0d1117; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; }
 .pt-hero-logo img { display: block; height: 36px; width: auto; max-width: 110px; object-fit: contain; }
-.pt-hero p { margin: 0; color: var(--text-2); font-size: 14px; max-width: 560px; }
+.pt-hero p { margin: 0; color: rgba(240,246,255,.88); font-size: 14px; max-width: 560px;
+  text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .pt-crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 10px 2px 0; font-size: 13px; color: var(--muted); }
 .pt-crumbs b { color: var(--text); font-weight: 600; }
@@ -297,6 +313,9 @@
   .pt-center { order: 1; }
   .pt-left { order: 2; }
   .pt-right { order: 3; }
+  .pt-hero { min-height: 168px; }
+  .pt-hero::before { background: linear-gradient(90deg, rgba(3,5,10,.9) 0%, rgba(3,5,10,.62) 55%, rgba(3,5,10,.12) 100%); }
+  .pt-hero-art { object-position: 78% 50%; }
   .pt-hero h1 { font-size: 24px; }
   .pt-hero-in { padding: 16px; }
   .pt-nums { display: none; }
@@ -408,26 +427,42 @@
 .portal-wrap .btn { margin-top: 0; }
 
 /* Hero band + breadcrumbs */
+/* Per-app brand accents: each portal its own identity inside the
+   shared layout — hero kick + rule, module squares, active
+   markers, category chips. --pt-brand works on theme surfaces,
+   --pt-brand-bright on the dark hero artwork. */
+.portal-wrap { --pt-brand: var(--line); --pt-brand-bright: var(--heading); }
+.pt-app-renoise { --pt-brand: #c96a08; --pt-brand-bright: #ffa63d; }
+.pt-app-openmpt { --pt-brand: #2f7fd0; --pt-brand-bright: #6fc3ff; }
+.pt-app-milkytracker { --pt-brand: #c93a96; --pt-brand-bright: #ff7ad9; }
+.portal-wrap .pt-mod-h::before { background: var(--pt-brand); }
+.portal-wrap .pt-mod-h.pt-alt::before { background: var(--pt-brand); opacity: .55; }
+.portal-wrap .pt-mod-h.pt-alt2::before { background: var(--pt-brand); opacity: .8; }
+.portal-wrap .pt-navlist li.on a, .portal-wrap .pt-navlist li.on button { box-shadow: inset 2px 0 0 var(--pt-brand); }
+.portal-wrap .pt-portal-row.active { box-shadow: inset 2px 0 0 var(--pt-brand); }
+.portal-wrap .pt-cat { color: var(--pt-brand); border-color: var(--pt-brand); }
+/* Hero: the app's own artwork, graded to the theme, full-bleed
+   cover (never letterboxed), title over a left scrim. The band is
+   dark in every theme, like the masthead. */
 .pt-hero { position: relative; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 4px;
-  background: linear-gradient(90deg, var(--blue-wash) 0%, var(--surface) 72%); }
-.pt-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
-  background: repeating-linear-gradient(90deg, transparent 0 46px, var(--border-faint) 46px 47px),
-              repeating-linear-gradient(0deg, transparent 0 46px, var(--border-faint) 46px 47px); }
-.pt-hero-art { position: absolute; top: 0; right: 0; height: 100%;
-  width: min(64%, 780px); pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.pt-hero-in { position: relative; z-index: 1; padding: 22px; }
+  border-bottom: 2px solid var(--pt-brand);
+  background: #05070d; min-height: 196px; display: flex; align-items: center; }
+.pt-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(3,5,10,.88) 0%, rgba(3,5,10,.55) 42%, rgba(3,5,10,0) 72%); }
+.pt-hero-art { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 72% 50%; pointer-events: none; }
+.pt-hero-in { position: relative; z-index: 2; padding: 22px; }
 .pt-kick { font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: .22em;
-  text-transform: uppercase; color: var(--heading); }
+  text-transform: uppercase; color: var(--pt-brand-bright); }
 .pt-hero h1 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   margin: 6px 0 4px; font-family: "Orbitron", sans-serif; font-size: 28px; line-height: 1.15; letter-spacing: 1px;
-  font-weight: 700; color: var(--text); }
+  font-weight: 700; color: #f5f7fa; text-shadow: 0 1px 12px rgba(0,0,0,.55); }
 .pt-hero-logo { display: inline-flex; align-items: center; justify-content: center; flex: none;
   height: 46px; min-width: 46px; padding: 4px; box-sizing: border-box;
   background: #0d1117; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; }
 .pt-hero-logo img { display: block; height: 36px; width: auto; max-width: 110px; object-fit: contain; }
-.pt-hero p { margin: 0; color: var(--text-2); font-size: 14px; max-width: 560px; }
+.pt-hero p { margin: 0; color: rgba(240,246,255,.88); font-size: 14px; max-width: 560px;
+  text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .pt-crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 10px 2px 0; font-size: 13px; color: var(--muted); }
 .pt-crumbs b { color: var(--text); font-weight: 600; }
@@ -624,6 +659,9 @@
   .pt-center { order: 1; }
   .pt-left { order: 2; }
   .pt-right { order: 3; }
+  .pt-hero { min-height: 168px; }
+  .pt-hero::before { background: linear-gradient(90deg, rgba(3,5,10,.9) 0%, rgba(3,5,10,.62) 55%, rgba(3,5,10,.12) 100%); }
+  .pt-hero-art { object-position: 78% 50%; }
   .pt-hero h1 { font-size: 24px; }
   .pt-hero-in { padding: 16px; }
   .pt-nums { display: none; }
