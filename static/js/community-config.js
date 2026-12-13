@@ -135,7 +135,8 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
         { name: "MilkyTracker — Bug Report Archive", label: "Bug Report Archive", desc: "Archived bug reports." },
         { name: "MilkyTracker — Feature Requests", label: "Feature Requests", desc: "Please post your MilkyTracker feature requests here." },
         { name: "MilkyTracker — Feature Request Archive", label: "Feature Request Archive", desc: "Archived feature requests." },
-        { name: "MilkyTracker — MilkyPlay", label: "MilkyPlay", desc: "Talk about the MilkyPlay MOD player application — bugs and comments welcome." }
+        { name: "MilkyTracker — MilkyPlay", label: "MilkyPlay", desc: "Talk about the MilkyPlay MOD player application — bugs and comments welcome." },
+        { name: "Milky Tracker Dev", label: "Milky Tracker Dev", desc: "Extending MilkyTracker — per-channel DSP, Csound integration, new features, development." }
       ]
     }
     /* Next group — copy one of the blocks above and change id / name /
