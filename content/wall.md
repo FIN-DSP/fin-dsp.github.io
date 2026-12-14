@@ -90,7 +90,15 @@ noindex: true
 .wl-embed-act:hover { border-color: var(--line); text-decoration: none; }
 .wl-embed-act:disabled { opacity: .6; cursor: default; }
 .wl-embed-note { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-.wl-link-card { display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 12px; border: 1px solid var(--border-soft); background: var(--blue-wash); color: var(--text); text-decoration: none; }
+.wl-link-card { display: block; margin-top: 10px; border: 1px solid var(--border-soft); background: var(--blue-wash); color: var(--text); text-decoration: none; overflow: hidden; }
+.wl-link-thumb { display: block; background: var(--surface); }
+.wl-link-thumb[hidden] { display: none; }
+.wl-link-thumb-img { display: block; width: 100%; aspect-ratio: 1.91 / 1; max-height: 280px; object-fit: cover; }
+.wl-link-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; }
+.wl-link-site { display: block; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); overflow-wrap: anywhere; }
+.wl-link-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.45; color: var(--text-2); margin-top: 3px; overflow-wrap: anywhere; }
+.wl-link-desc[hidden], .wl-link-meta[hidden] { display: none; }
+.wl-link-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
 .wl-link-card:hover { text-decoration: none; border-color: var(--line); }
 .wl-link-fav { flex: none; width: 36px; height: 36px; object-fit: contain; background: var(--surface); border: 1px solid var(--border-soft); padding: 5px; box-sizing: border-box; }
 .wl-link-main { flex: 1; min-width: 0; }

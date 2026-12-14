@@ -784,30 +784,279 @@
     return words.charAt(0).toUpperCase() + words.slice(1);
   }
 
-  /* Off-site news/site link card: favicon, a title read from the
-     URL (no off-site fetch — CORS and privacy), domain + path,
-     opens in a new tab. */
+  /* Rich off-site link card (Dec 14: "we need URLs to preview
+     too"): banner image, site name, real title and description,
+     in the composer preview and the feed alike — same card both
+     places. It renders instantly from the URL alone, then
+     enriches when scrolled near:
+       - github.com: the GitHub API with the signed-in token, so
+         a member's private project previews for members who can
+         see it and stays a plain card for everyone else. Banner
+         is GitHub's own share image, owner avatar as fallback.
+       - wikipedia.org: the public summary API.
+       - anything else: a public unfurl lookup (title /
+         description / share image). Only the posted URL is sent,
+         never the token or anything about the member.
+     Every failure keeps the plain card — a preview never breaks
+     a post. Text goes in as textContent, images only over
+     https, results cached for the session. */
+  var linkPreviewCache = window.__findspLinkPreviewCache ||
+    (window.__findspLinkPreviewCache = {});
+  var linkPreviewObserver = null;
+
+  function previewFallbackTitle(u) {
+    var host = u.hostname.replace(/^www\./, "");
+    var parts = u.pathname.split("/").filter(Boolean);
+    if (host === "github.com" && parts.length >= 2) {
+      return parts[0] + "/" + parts[1].replace(/\.git$/, "");
+    }
+    if (host === "github.com" && parts.length === 1) return parts[0];
+    return humanizePath(u);
+  }
+  function cleanPreviewText(s, max) {
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    if (s.length > (max || 300)) s = s.slice(0, (max || 300) - 1).trim() + "…";
+    return s;
+  }
+  function httpsOnly(s) {
+    try {
+      var p = new URL(String(s || ""));
+      return p.protocol === "https:" ? p.href : null;
+    } catch (e) { return null; }
+  }
+  function cachedPreview(href) {
+    if (linkPreviewCache[href]) return linkPreviewCache[href];
+    try {
+      var raw = window.sessionStorage.getItem("findsp-link-preview:" + href);
+      if (raw) {
+        var hit = JSON.parse(raw);
+        if (hit && Date.now() - hit.at < 12 * 60 * 60 * 1000) {
+          linkPreviewCache[href] = Promise.resolve(hit.data);
+          return linkPreviewCache[href];
+        }
+      }
+    } catch (e) { /* private mode etc. — memory cache still works */ }
+    return null;
+  }
+  function storePreview(href, data) {
+    if (!data || data.private) return; /* private stays in memory only */
+    try {
+      window.sessionStorage.setItem("findsp-link-preview:" + href,
+        JSON.stringify({ at: Date.now(), data: data }));
+    } catch (e) { /* full/blocked storage is fine */ }
+  }
+
+  function githubPreview(u) {
+    var parts = u.pathname.split("/").filter(Boolean).map(function (p) {
+      try { return decodeURIComponent(p); } catch (e) { return p; }
+    });
+    var reserved = { settings: 1, login: 1, explore: 1, topics: 1, search: 1,
+      notifications: 1, marketplace: 1, orgs: 1, features: 1, pricing: 1,
+      join: 1, new: 1, codespaces: 1, sponsors: 1, trending: 1 };
+    if (!parts.length || reserved[parts[0].toLowerCase()]) return null;
+    var owner = parts[0];
+    if (parts.length === 1) {
+      return rest("/users/" + encodeURIComponent(owner)).then(function (d) {
+        return {
+          site: "GitHub",
+          title: d.name ? d.name + " (" + d.login + ")" : d.login,
+          desc: cleanPreviewText(d.bio),
+          image: httpsOnly(d.avatar_url),
+          meta: [d.type === "Organization" ? "Organization" : "Member",
+            d.location || "",
+            d.followers ? d.followers + " followers" : ""].filter(Boolean).join(" · ")
+        };
+      });
+    }
+    var repo = parts[1].replace(/\.git$/, "");
+    var og = "https://opengraph.githubassets.com/1/" +
+      encodeURIComponent(owner) + "/" + encodeURIComponent(repo);
+    var issueNo = (parts[2] === "issues" || parts[2] === "pull") &&
+      /^\d+$/.test(parts[3] || "") ? parts[3] : null;
+    if (issueNo) {
+      return rest("/repos/" + encodeURIComponent(owner) + "/" +
+        encodeURIComponent(repo) + "/issues/" + issueNo).then(function (d) {
+        return {
+          site: "GitHub · " + owner + "/" + repo,
+          title: cleanPreviewText(d.title, 160),
+          desc: cleanPreviewText(String(d.body || "").replace(/[#>*`_[\]()]/g, " ")),
+          image: og,
+          imageFallback: d.user && httpsOnly(d.user.avatar_url),
+          meta: [(parts[2] === "pull" ? "Pull request" : "Issue") + " #" + issueNo,
+            d.state || "", d.user ? "@" + d.user.login : ""].filter(Boolean).join(" · ")
+        };
+      });
+    }
+    return rest("/repos/" + encodeURIComponent(owner) + "/" +
+      encodeURIComponent(repo)).then(function (d) {
+      var where = "";
+      if (parts[2] === "tree" || parts[2] === "blob") {
+        where = parts.slice(3).join("/");
+        if (parts[2] === "tree" && (where === "main" || where === "master")) where = "";
+      } else if (parts[2] === "releases" && parts[3] === "tag") {
+        where = "Release " + parts.slice(4).join("/");
+      } else if (parts.length > 2) {
+        where = parts.slice(2).join("/");
+      }
+      return {
+        site: "GitHub",
+        title: d.full_name + (where ? " — " + where : ""),
+        desc: cleanPreviewText(d.description ||
+          (d.topics && d.topics.length ? d.topics.join(" · ") : "")),
+        image: og,
+        imageFallback: d.owner && httpsOnly(d.owner.avatar_url),
+        meta: [d.language || "",
+          d.stargazers_count ? "★ " + d.stargazers_count : "",
+          d.forks_count ? d.forks_count + " forks" : "",
+          d.private ? "Private — members with access only" : ""]
+          .filter(Boolean).join(" · "),
+        private: !!d.private
+      };
+    });
+  }
+
+  function fetchPreviewData(linkObj) {
+    var u = linkObj.url;
+    var host = u.hostname.replace(/^www\./, "");
+    var work = null;
+    if (host === "github.com") {
+      work = githubPreview(u);
+    } else if (/\.wikipedia\.org$/.test(host) && u.pathname.indexOf("/wiki/") === 0) {
+      work = fetch("https://" + u.hostname + "/api/rest_v1/page/summary/" +
+        u.pathname.slice(6), { headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error("wiki"); return r.json(); })
+        .then(function (d) {
+          return {
+            site: "Wikipedia",
+            title: cleanPreviewText(d.title, 160),
+            desc: cleanPreviewText(d.description ? d.description + " — " + (d.extract || "") : d.extract),
+            image: d.thumbnail && httpsOnly(d.thumbnail.source)
+          };
+        });
+    }
+    if (!work) {
+      /* Generic unfurl: public share-card data for the URL. */
+      work = fetch("https://api.microlink.io?url=" +
+        encodeURIComponent(linkObj.href))
+        .then(function (r) { if (!r.ok) throw new Error("unfurl"); return r.json(); })
+        .then(function (d) {
+          var m = (d && d.data) || {};
+          if (!m.title && !m.description && !m.image) throw new Error("empty");
+          return {
+            site: cleanPreviewText(m.publisher || host, 60),
+            title: cleanPreviewText(m.title, 160),
+            desc: cleanPreviewText(m.description),
+            image: m.image && httpsOnly(m.image.url),
+            logo: m.logo && httpsOnly(m.logo.url)
+          };
+        });
+    }
+    return work.then(function (data) {
+      storePreview(linkObj.href, data);
+      return data;
+    });
+  }
+
+  function enrichLinkCard(card, linkObj, ui) {
+    var pending = cachedPreview(linkObj.href);
+    if (!pending) {
+      pending = fetchPreviewData(linkObj).catch(function () { return null; });
+      linkPreviewCache[linkObj.href] = pending;
+    }
+    pending.then(function (data) {
+      if (!data) return;
+      if (data.site) ui.site.textContent = data.site;
+      if (data.title && !ui.labelled) ui.title.textContent = data.title;
+      if (data.desc) { ui.desc.textContent = data.desc; ui.desc.hidden = false; }
+      if (data.meta) { ui.meta.textContent = data.meta; ui.meta.hidden = false; }
+      if (data.logo) ui.fav.src = data.logo;
+      var imgUrl = data.image && httpsOnly(data.image);
+      if (imgUrl) {
+        var img = el("img", "wl-link-thumb-img");
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("load", function () { ui.thumb.hidden = false; });
+        img.addEventListener("error", function () {
+          var fb = data.imageFallback && httpsOnly(data.imageFallback);
+          if (fb && img.src !== fb) { img.src = fb; return; }
+          ui.thumb.hidden = true;
+          img.remove();
+        });
+        img.src = imgUrl;
+        ui.thumb.appendChild(img);
+      }
+    });
+  }
+
   function linkCard(linkObj) {
     var u = linkObj.url;
     var card = link(linkObj.href, null, true);
     card.className = "wl-link-card";
     card.title = linkObj.href;
+    var thumb = el("span", "wl-link-thumb");
+    thumb.hidden = true;
+    card.appendChild(thumb);
+    var row = el("span", "wl-link-row");
     var fav = el("img", "wl-link-fav");
     fav.src = "https://icons.duckduckgo.com/ip3/" + u.hostname + ".ico";
     fav.alt = "";
     fav.loading = "lazy";
+    fav.referrerPolicy = "no-referrer";
     fav.addEventListener("error", function () { fav.remove(); });
-    card.appendChild(fav);
+    row.appendChild(fav);
     var main = el("span", "wl-link-main");
-    main.appendChild(el("span", "wl-link-title",
-      linkObj.label && linkObj.label !== linkObj.href ? linkObj.label : humanizePath(u)));
-    main.appendChild(el("span", "wl-link-url",
-      u.hostname.replace(/^www\./, "") + (u.pathname !== "/" ? u.pathname : "")));
-    card.appendChild(main);
-    card.appendChild(el("span", "wl-link-open", "Open ↗"));
+    var site = el("span", "wl-link-site", u.hostname.replace(/^www\./, ""));
+    var labelled = !!(linkObj.label && linkObj.label !== linkObj.href);
+    var title = el("span", "wl-link-title",
+      labelled ? linkObj.label : previewFallbackTitle(u));
+    var desc = el("span", "wl-link-desc");
+    desc.hidden = true;
+    var meta = el("span", "wl-link-meta");
+    meta.hidden = true;
+    var urlLine = el("span", "wl-link-url",
+      u.hostname.replace(/^www\./, "") + (u.pathname !== "/" ? u.pathname : ""));
+    main.appendChild(site);
+    main.appendChild(title);
+    main.appendChild(desc);
+    main.appendChild(meta);
+    main.appendChild(urlLine);
+    row.appendChild(main);
+    row.appendChild(el("span", "wl-link-open", "Open ↗"));
+    card.appendChild(row);
+    /* Enrich when the card is about to be seen — a feed full of
+       cards must not fire a lookup for every one up front. The
+       composer preview is on screen, so it enriches at once. */
+    var ui = { site: site, title: title, desc: desc, meta: meta,
+      fav: fav, thumb: thumb, labelled: labelled };
+    if ("IntersectionObserver" in window) {
+      if (!linkPreviewObserver) {
+        linkPreviewObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            linkPreviewObserver.unobserve(en.target);
+            var job = en.target.__findspPreviewJob;
+            if (job) { delete en.target.__findspPreviewJob; job(); }
+          });
+        }, { rootMargin: "400px" });
+      }
+      card.__findspPreviewJob = function () { enrichLinkCard(card, linkObj, ui); };
+      /* Observe once attached; cards are built detached. */
+      setTimeout(function () {
+        if (card.isConnected && card.__findspPreviewJob) {
+          linkPreviewObserver.observe(card);
+        } else if (card.__findspPreviewJob) {
+          var job = card.__findspPreviewJob;
+          delete card.__findspPreviewJob;
+          job();
+        }
+      }, 0);
+    } else {
+      enrichLinkCard(card, linkObj, ui);
+    }
     return card;
   }
-
   function linkEmbedCard(linkObj, opts) {
     var cls = classifyLink(linkObj);
     if (!cls) return null;
