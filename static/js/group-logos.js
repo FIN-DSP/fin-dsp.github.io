@@ -17,6 +17,9 @@
   "use strict";
 
   var BASE = "https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/tracker-logos/";
+  /* Composition + DAW groups (Dec 14, 2026): square 256x256 logos in
+   * their own media-repo pool, same chip rendering as the trackers. */
+  var GROUP = "https://ctp-magazine.github.io/ctp-magazine-images/images/fin-dsp/group-logos/";
 
   var LOGOS = {
     renoise: BASE + "renoise-square.png",
@@ -33,7 +36,22 @@
     plynth: BASE + "plynth.svg",
     bambootracker: BASE + "bambootracker.png",
     fasttrackerii: BASE + "fasttracker2.png",
-    protracker: BASE + "protracker.png"
+    protracker: BASE + "protracker.png",
+    psycle: GROUP + "psycle.png",
+    buzz: GROUP + "buzz.png",
+    bespokesynth: GROUP + "bespokesynth.png",
+    vcvrack: GROUP + "vcvrack.png",
+    ableton: GROUP + "ableton.png",
+    ardour: GROUP + "ardour.png",
+    bitwig: GROUP + "bitwig.png",
+    cubase: GROUP + "cubase.png",
+    flstudio: GROUP + "flstudio.png",
+    logic: GROUP + "logic.png",
+    protools: GROUP + "protools.png",
+    reason: GROUP + "reason.png",
+    reaper: GROUP + "reaper.png",
+    studioone: GROUP + "studioone.png",
+    tracktion: GROUP + "tracktion.png"
   };
 
   function logoURL(id) { return LOGOS[id] || null; }
