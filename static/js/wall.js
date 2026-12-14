@@ -865,12 +865,25 @@
       img.addEventListener("error", function () { img.remove(); });
       top.appendChild(img);
     }
+    /* View buttons right under the avatar: GitHub (their account
+       there) and FIN-DSP (their member profile here). Own wall also
+       gets Edit profile. */
+    var viewRow = el("div", "wl-view-row");
+    var gh = link("https://github.com/" + p.login, "View on GitHub", true);
+    gh.className = "wl-gh-link";
+    viewRow.appendChild(gh);
+    var fin = link("/member/" + encodeURIComponent(p.login) + "/", "View on FIN-DSP");
+    fin.className = "wl-gh-link wl-fin-link";
+    viewRow.appendChild(fin);
+    if (state.own) {
+      var editP = link("/member/" + encodeURIComponent(p.login) + "/#edit", "Edit profile");
+      editP.className = "wl-gh-link";
+      viewRow.appendChild(editP);
+    }
+    top.appendChild(viewRow);
     top.appendChild(el("h2", null, esc(p.name || p.login)));
     top.appendChild(el("span", "wl-handle", "@" + p.login));
     if (p.bio) top.appendChild(el("p", "wl-bio", esc(p.bio)));
-    var gh = link("https://github.com/" + p.login, "View on GitHub", true);
-    gh.className = "wl-gh-link";
-    top.appendChild(gh);
     /* Someone else's wall: Follow / Following, right in the profile.
        Needs the follow permission; an old token gets the quiet
        sign-in-again hint, never a broken button. */

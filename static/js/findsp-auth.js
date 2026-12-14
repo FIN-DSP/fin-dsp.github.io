@@ -314,7 +314,7 @@
     var whereState = storeSet(STATE_KEY, state, STEP_TTL);
     storeSet(STATE_KEY + "-at", String(Date.now()), STEP_TTL);
     var dest = (typeof returnTo === "string") ? returnTo : null;
-    if (!dest && /^\/(wall|community)\//.test(window.location.pathname)) {
+    if (!dest && /^\/(wall|community|member)\//.test(window.location.pathname)) {
       dest = window.location.pathname + window.location.search;
     }
     if (dest && dest.charAt(0) === "/" && dest.charAt(1) !== "/") {
@@ -334,11 +334,12 @@
         client_id: CFG.clientId,
         redirect_uri: REDIRECT_URI,
         /* public_repo: post conversations, upload attachments.
-           notifications: the masthead bell. user:follow: Follow
-           buttons on the wall. Sessions signed in before these were
+           notifications: the masthead bell. user: Follow buttons
+           and profile editing on the member page (PATCH /user;
+           includes user:follow). Sessions signed in before these were
            added keep working — the bell and Follow buttons show a
            quiet "sign in again" hint until the next sign-in. */
-        scope: "public_repo notifications user:follow",
+        scope: "public_repo notifications user",
         code_challenge: challenge,
         code_challenge_method: "S256",
         state: state

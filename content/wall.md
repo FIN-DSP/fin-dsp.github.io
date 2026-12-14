@@ -34,6 +34,9 @@ noindex: true
 .wl-profile-top h2 { font-size: 18px; margin: 8px 0 1px; }
 .wl-handle { font-family: "Share Tech Mono", monospace; font-size: 12px; color: var(--muted); }
 .wl-bio { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 8px 0 0; }
+.wl-view-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.wl-view-row .wl-gh-link { margin-top: 0; }
+.wl-fin-link { color: var(--heading); border-color: var(--line); }
 .wl-gh-link { display: inline-block; margin-top: 10px; font-family: "Share Tech Mono", monospace; font-size: 11px; border: 1px solid var(--border-soft); padding: 6px 10px; border-radius: 999px; color: var(--muted); text-decoration: none; }
 .wl-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-soft); text-align: center; }
 .wl-stats-4 { grid-template-columns: repeat(4, 1fr); }

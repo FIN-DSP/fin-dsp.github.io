@@ -44,6 +44,9 @@
 <script src="/js/section-icons.js?v={{ md5 (readFile "static/js/section-icons.js") }}" defer></script>
 <script src="/js/community.js?v={{ md5 (readFile "static/js/community.js") }}" defer></script>
 {{ end }}
+{{ if eq .RelPermalink "/member/" }}
+<script src="/js/member.js?v={{ md5 (readFile "static/js/member.js") }}" defer></script>
+{{ end }}
 {{ if eq .RelPermalink "/wall/" }}
 <script src="/js/project-view.js?v={{ md5 (readFile "static/js/project-view.js") }}" defer></script>
 <script src="/js/group-logos.js?v={{ md5 (readFile "static/js/group-logos.js") }}" defer></script>

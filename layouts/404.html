@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="member-page" id="notFoundWrap">
+{{ partial "member-app.html" . }}
+</div>
+<script>
+/* GitHub Pages is static: /member/<login>/ has no file, so Pages
+   serves this 404 template with the pretty URL intact. Member URLs
+   render the profile app (member.js reads the login from the path);
+   anything else is a plain not-found. */
+(function () {
+  if (/^\/member\/[A-Za-z0-9][A-Za-z0-9-]*\/?$/.test(window.location.pathname)) return;
+  window.__FIN_DSP_NOT_FOUND = true;
+  var app = document.getElementById("memberApp");
+  if (app) app.innerHTML = "<section class='wl-card mb-gate'><div class='mb-pad'>" +
+    "<p class='mb-kick'>FIN-DSP</p><h2 class='mb-h'>Page not found</h2>" +
+    "<p class='mb-lede'>That page does not exist. Member profiles live at " +
+    "fin-dsp.github.io/member/username.</p>" +
+    "<p><a href='/'>Back to FIN-DSP</a> · <a href='/community/'>Community</a> · " +
+    "<a href='/discovery.html'>Discovery</a></p></div></section>";
+})();
+</script>
+<script src="/js/member.js?v={{ md5 (readFile "static/js/member.js") }}" defer></script>
+{{ end }}
