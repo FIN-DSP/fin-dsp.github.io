@@ -42,6 +42,7 @@ layout: "portal"
 <li><a href="https://sonicstate.com/news/2026/03/13/precyne-v2-released-/" target="_blank" rel="noopener">SonicState — Precyne V2 Released</a> — launch coverage. (SonicState publishes no working RSS feed; this is a direct article link.)</li>
 </ul>
 <div class="portal-links">
+<a href="/community/precyne/">Precyne portal</a>
 <a href="https://www.decyne4.com/" target="_blank" rel="noopener">Official site — Decyne4 / Precyne</a>
 <a href="/trackers/">← Back to Trackers</a>
 </div>

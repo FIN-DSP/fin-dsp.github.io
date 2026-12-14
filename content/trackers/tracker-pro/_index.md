@@ -44,6 +44,7 @@ layout: "portal"
 <li><a href="https://www.iosmusician.com/posts/2026-11-05-tracker-pro-12-universal-piano-roll-vintage-synths" target="_blank" rel="noopener">iOS Musician — Tracker Pro 1.2</a> — independent coverage of the universal update. (iOS Musician publishes no RSS feed; this is a direct article link.)</li>
 </ul>
 <div class="portal-links">
+<a href="/community/trackerpro/">Tracker Pro portal</a>
 <a href="https://www.dubspot.com/tracker-pro" target="_blank" rel="noopener">Official site — Dubspot Tracker Pro</a>
 <a href="https://www.dubspot.com/tracker-pro/guide" target="_blank" rel="noopener">Official guide</a>
 <a href="/trackers/">← Back to Trackers</a>

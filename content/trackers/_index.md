@@ -113,7 +113,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p>Dubspot's tracker, sampler and synth app. A touch-first 16-track grid with a vintage-minded sampler, built-in synths, AUv3 hosting, song arrangement and WAV export — now universal across iPhone, iPad and native Mac, with an optional piano roll alongside the tracker grid.</p>
 <p class="trk-ver"><b>Versions:</b> 1.0 (Sep 2026) · 1.1 (Oct 2026) · 1.2 (Nov 2026, universal)</p>
 <p class="trk-ver"><b>Formats:</b> tracker patterns; AUv3 hosting; WAV export.</p>
-<p class="trk-links"><a href="https://www.iosmusician.com/posts/2026-11-05-tracker-pro-12-universal-piano-roll-vintage-synths" target="_blank" rel="noopener">News</a><a href="/trackers/tracker-pro/">Tracker Pro portal →</a></p>
+<p class="trk-links"><a href="https://www.iosmusician.com/posts/2026-11-05-tracker-pro-12-universal-piano-roll-vintage-synths" target="_blank" rel="noopener">News</a><a href="/trackers/tracker-pro/">Tracker Pro summary</a><a href="/community/trackerpro/">Tracker Pro portal →</a></p>
 </div>
 </details>
 <details class="trk">
@@ -122,7 +122,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p>A DAW with a tracker workflow — timeline arrangement and clip launching alongside the pattern grid, built for producers who use both hardware and software. The tracker idea, grown into a full DAW.</p>
 <p class="trk-ver"><b>Versions:</b> 2.0 (Mar 2026, current)</p>
 <p class="trk-ver"><b>Formats:</b> tracker patterns with linear arrangement; MIDI and audio.</p>
-<p class="trk-links"><a href="https://www.decyne4.com/" target="_blank" rel="noopener">Official site</a><a href="/trackers/precyne/">Precyne portal →</a></p>
+<p class="trk-links"><a href="https://www.decyne4.com/" target="_blank" rel="noopener">Official site</a><a href="/trackers/precyne/">Precyne summary</a><a href="/community/precyne/">Precyne portal →</a></p>
 </div>
 </details>
 <details class="trk">
@@ -141,7 +141,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p class="trk-ver"><b>Versions:</b> public beta (Jun 2026); free at full release under the PolyForm Shield License.</p>
 <p class="trk-ver"><b>Formats:</b> imports .xm and .mod; renders WAV, FLAC, OGG.</p>
 <p class="trk-ver"><b>DAW:</b> VST3 plugin (WiseTrax) — the tracker itself is the plugin.</p>
-<p class="trk-links"><a href="https://bedroomproducersblog.com/2026/06/27/wisetracker/" target="_blank" rel="noopener">News / download</a><a href="/trackers/wisetracker/">WiseTracker portal →</a></p>
+<p class="trk-links"><a href="https://bedroomproducersblog.com/2026/06/27/wisetracker/" target="_blank" rel="noopener">News / download</a><a href="/trackers/wisetracker/">WiseTracker summary</a><a href="/community/wisetracker/">WiseTracker portal →</a></p>
 </div>
 </details>
 <details class="trk">

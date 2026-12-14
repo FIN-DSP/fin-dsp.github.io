@@ -42,6 +42,7 @@ layout: "portal"
 <li><a href="https://wisetracker.netlify.app/" target="_blank" rel="noopener">Official site — wisetracker.netlify.app</a> — downloads and release notes (no feed).</li>
 </ul>
 <div class="portal-links">
+<a href="/community/wisetracker/">WiseTracker portal</a>
 <a href="https://wisetracker.netlify.app/" target="_blank" rel="noopener">Official site — WiseTracker</a>
 <a href="https://bedroomproducersblog.com/2026/06/27/wisetracker/" target="_blank" rel="noopener">News / download — Bedroom Producers Blog</a>
 <a href="/trackers/">← Back to Trackers</a>

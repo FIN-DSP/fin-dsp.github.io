@@ -205,6 +205,57 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
         { name: "WaveTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in WaveTracker please post a detailed description here." },
         { name: "WaveTracker — Feature Requests", label: "Feature Requests", desc: "Please post your WaveTracker feature requests here." }
       ]
+    },
+    {
+      id: "trackerpro",
+      name: "Tracker Pro",
+      tagline: "2026–present · Dubspot's touch-first tracker for iPhone, iPad and Mac",
+      portal: "/trackers/tracker-pro/",
+      attachmentsRepo: "fin-dsp-attachments-trackerpro",
+      discussionsRepo: "fin-dsp-discussions-trackerpro",
+      heroArt: "grid",
+      sections: [
+        { name: "Tracker Pro — News", label: "News", desc: "News about Tracker Pro — releases and development updates." },
+        { name: "Tracker Pro — Support", label: "Support", desc: "Support forum for Tracker Pro — setup, workflow and exports." },
+        { name: "Tracker Pro — Community", label: "Community", desc: "Anything else you might want to discuss with the Tracker Pro community." },
+        { name: "Tracker Pro — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Tracker Pro — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Tracker Pro please post a detailed description here." },
+        { name: "Tracker Pro — Feature Requests", label: "Feature Requests", desc: "Please post your Tracker Pro feature requests here." }
+      ]
+    },
+    {
+      id: "precyne",
+      name: "Precyne",
+      tagline: "2026–present · a tracker DAW with timeline and clips",
+      portal: "/trackers/precyne/",
+      attachmentsRepo: "fin-dsp-attachments-precyne",
+      discussionsRepo: "fin-dsp-discussions-precyne",
+      heroArt: "grid",
+      sections: [
+        { name: "Precyne — News", label: "News", desc: "News about Precyne — releases and development updates." },
+        { name: "Precyne — Support", label: "Support", desc: "Support forum for Precyne — setup, workflow and exports." },
+        { name: "Precyne — Community", label: "Community", desc: "Anything else you might want to discuss with the Precyne community." },
+        { name: "Precyne — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Precyne — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Precyne please post a detailed description here." },
+        { name: "Precyne — Feature Requests", label: "Feature Requests", desc: "Please post your Precyne feature requests here." }
+      ]
+    },
+    {
+      id: "wisetracker",
+      name: "WiseTracker",
+      tagline: "2026–present · free tracker built with AI — runs as a VST3 inside any DAW",
+      portal: "/trackers/wisetracker/",
+      attachmentsRepo: "fin-dsp-attachments-wisetracker",
+      discussionsRepo: "fin-dsp-discussions-wisetracker",
+      heroArt: "grid",
+      sections: [
+        { name: "WiseTracker — News", label: "News", desc: "News about WiseTracker — releases and development updates." },
+        { name: "WiseTracker — Support", label: "Support", desc: "Support forum for WiseTracker — setup, workflow and exports." },
+        { name: "WiseTracker — Community", label: "Community", desc: "Anything else you might want to discuss with the WiseTracker community." },
+        { name: "WiseTracker — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "WiseTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in WiseTracker please post a detailed description here." },
+        { name: "WiseTracker — Feature Requests", label: "Feature Requests", desc: "Please post your WiseTracker feature requests here." }
+      ]
     }
     /* Next group — copy one of the blocks above and change id / name /
        tagline / portal / attachmentsRepo / discussionsRepo / sections,

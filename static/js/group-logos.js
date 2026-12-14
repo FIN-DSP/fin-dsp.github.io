@@ -24,7 +24,10 @@
     milkytracker: BASE + "milkytracker.png",
     sunvox: BASE + "sunvox-square.png",
     furnace: BASE + "furnace.png",
-    wavetracker: BASE + "wavetracker.png"
+    wavetracker: BASE + "wavetracker.png",
+    trackerpro: BASE + "tracker-pro.svg",
+    precyne: BASE + "precyne.png",
+    wisetracker: BASE + "wisetracker.svg"
   };
 
   function logoURL(id) { return LOGOS[id] || null; }
