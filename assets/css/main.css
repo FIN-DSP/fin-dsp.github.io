@@ -1719,6 +1719,22 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       @media (max-width: 700px) {
         #activeList.grid-view { grid-template-columns: 1fr; }
       }
+      /* ---------- Active Projects: Groups & Portals, grouped by type
+         under Composition / DAWs / Trackers delineators (same heads
+         as My Groups on the wall). The List/Grid toggle above drives
+         these cards too. ---------- */
+      .group-family-head { display: flex; align-items: center; gap: 8px; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); background: var(--blue-wash); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 7px 13px; margin-top: 22px; }
+      .group-family-head:first-child { margin-top: 0; }
+      .group-family-count { margin-left: auto; font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: 0; color: var(--muted); }
+      .group-family-desc { font-size: 13.5px; color: var(--text-2); margin: 8px 0 2px; }
+      #groupList .group-card h3 { display: flex; align-items: center; gap: 8px; }
+      #groupList.grid-view .group-family-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+      #groupList.grid-view .article-card { padding: 10px; border: 1px solid var(--border-faint); }
+      #groupList.grid-view .article-card:first-child { padding-top: 10px; }
+      #groupList.grid-view .article-card:last-child { border-bottom: 1px solid var(--border-faint); padding-bottom: 10px; }
+      @media (max-width: 700px) {
+        #groupList.grid-view .group-family-cards { grid-template-columns: 1fr; }
+      }
       .art-search input {
         width: 100%; padding: 8px 10px; font: inherit; font-size: 14px; min-height: 38px;
         background: var(--page); color: var(--text); border: 1px solid var(--border-soft);
