@@ -14,6 +14,7 @@ url: "/legal.html"
             <p><b>Images:</b> software screenshots come from the projects themselves — each project's own repository or the developer's own source — and are credited to that project. Syndicated news items carry a public-domain image where one fits the story; where none fits, the source's own image may be shown instead, stored in this repo and credited to the source. Nothing is hotlinked.</p>
             <p><b>Takedown:</b> to request removal of a project listing, a news item, or an image, contact the FIN-DSP org on GitHub (github.com/FIN-DSP). Items are removed within 24&ndash;48 hours.</p>
             <p><b>Privacy:</b> this site sets no tracking cookies; theme and width choices are stored only in your own browser.</p>
+            <p><b>Messages:</b> private messages are end-to-end encrypted in your browser; FIN-DSP stores only ciphertext and cannot read message content. Metadata (who messaged whom, and when) is visible to the server. If you lose your device keys and have no passphrase backup, old messages cannot be recovered.</p>
             <p><b>Listing:</b> developers contact the FIN-DSP org to get a project listed; every project is checked before it is added.</p>
             <p><b>Site code:</b> MIT License.</p>
           </div>

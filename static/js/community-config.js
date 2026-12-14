@@ -23,6 +23,9 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
   /* The Worker endpoint that swaps the sign-in code for a token. */
   authWorker: "https://findsp-auth.ctpenergy.workers.dev/exchange",
 
+  /* E2E messaging Worker (ciphertext only, D1-backed). */
+  msgWorker: "https://findsp-msg.ctpenergy.workers.dev",
+
   /* Where the conversations live. One discussions repo per app, each
    * outside the main pages: GitHub caps a repo at 25 discussion
    * categories, so one shared repo cannot hold every app's sections.

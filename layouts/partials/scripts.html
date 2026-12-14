@@ -13,6 +13,8 @@
 <script src="/js/community-config.js?v={{ md5 (readFile "static/js/community-config.js") }}" defer></script>
 <script src="/js/findsp-auth.js?v={{ md5 (readFile "static/js/findsp-auth.js") }}" defer></script>
 <script src="/js/findsp-bell.js?v={{ md5 (readFile "static/js/findsp-bell.js") }}" defer></script>
+<script src="/js/findsp-crypto.js?v={{ md5 (readFile "static/js/findsp-crypto.js") }}" defer></script>
+<script src="/js/findsp-inbox.js?v={{ md5 (readFile "static/js/findsp-inbox.js") }}" defer></script>
 {{ if or .IsHome (eq .RelPermalink "/discovery.html") }}
 <script src="/js/project-view.js?v={{ md5 (readFile "static/js/project-view.js") }}" defer></script>
 <script src="/js/projects.js?v={{ md5 (readFile "static/js/projects.js") }}" defer></script>

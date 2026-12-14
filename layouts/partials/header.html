@@ -5,6 +5,7 @@
         <div class="tag">Music industry news and audio software discovery.</div>
       </div>
       <div class="head-right signin-area">
+        <span id="findspMsg"></span>
         <span id="findspBell"></span>
         <div id="findspAuth"><a class="signin-btn" href="/wall/">Sign in with GitHub</a></div>
         <a class="join-btn" href="https://github.com/signup" target="_blank" rel="noopener">Join</a>
@@ -40,6 +41,8 @@
            surface variables, like .auth-code. The badge is red with
            white text in every theme — it reads on dark and light
            mastheads alike. */
+        #findspMsg { position: relative; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        #findspMsg:empty { margin-right: 0; }
         #findspBell { position: relative; display: inline-block; vertical-align: middle; margin-right: 8px; }
         #findspBell:empty { margin-right: 0; }
         .bell-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: none; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; color: #f5f7fa; cursor: pointer; }
