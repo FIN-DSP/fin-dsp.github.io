@@ -40,8 +40,8 @@
  * recent commits, releases, contributors) — the centre swaps,
  * the rails stay, and nothing kicks the reader to github.com;
  * "Open on GitHub" is a small secondary link only.
- * There are no direct messages — GitHub has no messaging to build on, and
- * the wall does not fake it.
+ * Direct messages are the encrypted FIN-DSP inbox (findsp-inbox.js),
+ * opened from the masthead, the Inbox module, or the bottom-right dock.
  *
  * The feed (Dec 13, 2026 expansion): filter chips — All / Tracks /
  * Releases / Discussions / Discover. All merges group conversations,
@@ -1885,6 +1885,7 @@
         ? existing + "\n\n" + quote
         : "\n\n" + quote;
       composerDraft.body = body.value;
+      if (composerRefs.updatePreview) composerRefs.updatePreview();
       composerRefs.section.scrollIntoView({ behavior: "smooth", block: "center" });
       body.focus();
       try { body.setSelectionRange(0, 0); } catch (e) { /* ignore */ }
@@ -2092,12 +2093,51 @@
     var body = el("textarea", "wl-input wl-f-body");
     body.rows = 4;
     body.value = composerDraft.body;
-    body.addEventListener("input", function () {
-      composerDraft.body = body.value;
-    });
     bodyWrap.appendChild(body);
     pad.appendChild(bodyWrap);
     attachMentionAutocomplete(body, bodyWrap);
+
+    /* Live link preview: paste or type a link (YouTube, Vimeo,
+       SoundCloud, a news/site page…) and the card it will carry in
+       the feed pulls in right here, before posting — same cards
+       the feed renders (linkCards). Rebuilt only when the set of
+       links actually changes, so typing around a link never
+       reloads a player, and a video stays a click-to-play facade
+       until pressed. */
+    var preview = el("div", "wl-link-preview");
+    preview.setAttribute("aria-live", "polite");
+    preview.hidden = true;
+    pad.appendChild(preview);
+    var previewSig = null;
+    var previewTimer = null;
+    function updatePreview() {
+      var links = extractLinks(body.value).filter(function (l) {
+        return !!classifyLink(l);
+      }).slice(0, 3);
+      var sig = links.map(function (l) { return l.href; }).join("\n");
+      if (sig === previewSig) return;
+      previewSig = sig;
+      preview.textContent = "";
+      if (!links.length) { preview.hidden = true; return; }
+      preview.appendChild(el("p", "wl-link-preview-head",
+        "Link preview — this is how it will show in the feed"));
+      linkCards(body.value, 3).forEach(function (card) {
+        preview.appendChild(card);
+      });
+      preview.hidden = false;
+    }
+    function queuePreview() {
+      if (previewTimer) clearTimeout(previewTimer);
+      previewTimer = setTimeout(updatePreview, 250);
+    }
+    body.addEventListener("input", function () {
+      composerDraft.body = body.value;
+      queuePreview();
+    });
+    body.addEventListener("paste", function () {
+      /* Paste lands after this event; preview the pulled link. */
+      setTimeout(updatePreview, 0);
+    });
 
     /* Attach a file / Add a track — optional, one file per post.
        Both go through the same upload: the file goes first to the
@@ -2359,7 +2399,9 @@
     }
 
     setMode(composerMode);
-    composerRefs = { section: wrap, body: body, title: title, setMode: setMode };
+    updatePreview();
+    composerRefs = { section: wrap, body: body, title: title, setMode: setMode,
+      updatePreview: updatePreview };
     wrap.appendChild(pad);
     return wrap;
   }

@@ -96,13 +96,34 @@ var css=document.createElement("style");css.textContent=
 "#findspMsg .msg-people button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:0;color:var(--text);font:inherit;font-size:13px;padding:7px 10px;cursor:pointer;text-align:left}"+
 "#findspMsg .msg-people button:hover{background:var(--input-bg)}"+
 "#findspMsg .msg-people .msg-av{width:24px;height:24px}"+
-"@media (max-width:640px){#findspMsg .msg-head{flex-wrap:wrap}#findspMsg .msg-list{width:100%;border-right:0}"+
+"#findspMsg .msg-panel{position:fixed;right:16px;bottom:66px;top:auto;z-index:90;width:min(780px,calc(100vw - 32px));height:min(660px,calc(100vh - 96px));box-shadow:0 12px 40px rgba(0,0,0,.5)}"+
+"#findspImDock{position:fixed;right:16px;bottom:16px;z-index:91;display:inline-flex;align-items:center;gap:8px;background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--border-soft);border-radius:999px;padding:11px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.45)}"+
+"#findspImDock:hover{filter:brightness(1.08)}"+
+"#findspImDock .bell-badge{position:static}"+
+"#findspImDock[hidden]{display:none}"+
+"@media (max-width:640px){#findspMsg .msg-panel{right:8px;bottom:62px;width:calc(100vw - 16px);height:min(660px,calc(100vh - 82px))}#findspImDock{right:8px;bottom:8px;padding:10px 14px}#findspMsg .msg-head{flex-wrap:wrap}#findspMsg .msg-list{width:100%;border-right:0}"+
 "#findspMsg .msg-conv{display:none}#findspMsg .msg-panel.show-conv .msg-list{display:none}"+
 "#findspMsg .msg-panel.show-conv .msg-conv{display:flex}#findspMsg .msg-back{display:inline}}";
 document.head.appendChild(css);
 
+/* Bottom-right IM dock (Facebook/LinkedIn style): always there
+   while signed in, unread badge on it, opens the same encrypted
+   message wall as the masthead envelope and the wall Inbox
+   module. The panel itself docks bottom-right above it. */
+var dock=document.getElementById("findspImDock");
+if(!dock){dock=el("button");dock.id="findspImDock";dock.type="button";
+  dock.title="Messages — end-to-end encrypted";
+  dock.setAttribute("aria-label","Messages");
+  dock.onclick=function(){state.open=!state.open;render();};
+  document.body.appendChild(dock);}
+function renderDock(){
+  dock.hidden=!AUTH.signedIn();
+  dock.textContent="";
+  dock.appendChild(document.createTextNode("💬 Messaging"));
+  if(state.unread)dock.appendChild(el("span","bell-badge",state.unread>99?"99+":String(state.unread)));
+  dock.setAttribute("aria-expanded",state.open?"true":"false");}
 function renderBtn(){var panel=mount.querySelector(".msg-panel");
-  mount.innerHTML="";if(!AUTH.signedIn())return;
+  mount.innerHTML="";renderDock();if(!AUTH.signedIn())return;
   var b=el("button","bell-btn","✉");b.title="Messages";b.setAttribute("aria-label","Messages");
   if(state.unread){var bd=el("span","bell-badge",state.unread>99?"99+":String(state.unread));b.appendChild(bd);}
   b.onclick=function(){state.open=!state.open;render();};

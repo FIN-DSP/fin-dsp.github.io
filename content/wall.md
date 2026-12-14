@@ -145,16 +145,23 @@ noindex: true
 /* Wall mode: body first, title optional below it, group pickers hidden.
    Group mode: pickers, then title, then body — exactly as before. */
 .wl-mode-wall .wl-body-wrap { order: 3; }
-.wl-mode-wall .wl-f-title { order: 4; }
+.wl-mode-wall .wl-link-preview { order: 4; }
+.wl-mode-wall .wl-f-title { order: 5; }
 .wl-mode-wall .wl-grouppick, .wl-mode-wall .wl-f-secsel { display: none; }
 .wl-mode-group .wl-grouppick { order: 3; }
 .wl-mode-group .wl-f-secsel { order: 4; }
 .wl-mode-group .wl-f-title { order: 5; }
 .wl-mode-group .wl-body-wrap { order: 6; }
-.wl-attach-row { order: 7; }
-.wl-attach-note { order: 8; }
+.wl-mode-group .wl-link-preview { order: 7; }
+.wl-attach-row { order: 8; }
+.wl-attach-note { order: 9; }
 .wl-attach-note:empty { display: none; }
-.wl-post-row { order: 9; display: flex; gap: 8px; flex-wrap: wrap; }
+.wl-post-row { order: 10; display: flex; gap: 8px; flex-wrap: wrap; }
+/* live link preview under the composer body */
+.wl-link-preview { margin: 0 0 10px; }
+.wl-link-preview[hidden] { display: none; }
+.wl-link-preview-head { font-family: "Share Tech Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; }
+.wl-link-preview .wl-embed:first-of-type, .wl-link-preview .wl-link-card:first-of-type { margin-top: 0; }
 .wl-body-wrap { position: relative; }
 .wl-body-wrap .wl-input { margin-bottom: 10px; }
 /* @mention autocomplete under the composer / reply box */
