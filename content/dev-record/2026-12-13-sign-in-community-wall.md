@@ -27,3 +27,4 @@ summary: "Sign-in live and landing on My Wall; per-app forums and portals, socia
 - Library at 2,143 tracks after 30 verified classics pulled in.
 - Open-source community code synced to FIN-DSP/fin-dsp-community and ctp-eos/fin-dsp-community: generic portal code only, no site navigation, headers or identifiers.
 - Structure decision: only conventional computer trackers in tracker groups; compositional environments (Psycle, Buzz, BespokeSynth, SunVox) and hardware trackers get their own sections.
+- Comments on the audio software pages: giscus comment sections added under every tracker summary page and every tracker portal, backed by GitHub Discussions in FIN-DSP/fin-dsp-comments, lazy-loaded, with a scheduled moderation sweep for rude or spam comments.

@@ -708,6 +708,7 @@
       <div id="portalRight"></div>
     </aside>
   </div>
+  {{ if ne .RelPermalink "/community/" }}{{ partial "comments.html" . }}{{ end }}
 </div>
 {{ end }}
 {{ end }}
