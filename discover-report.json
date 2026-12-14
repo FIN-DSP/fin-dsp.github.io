@@ -1,112 +1,112 @@
 {
-  "generated_at": "2026-12-12",
+  "generated_at": "2026-12-14",
   "window_days": 30,
-  "since": "2026-11-12",
+  "since": "2026-11-14",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 62
+      "total": 172
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 364
+      "total": 510
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 426
+      "total": 456
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 732
+      "total": 747
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 303
+      "total": 322
     },
     {
       "topic": "audio-engine",
       "status": 200,
-      "count": 18,
-      "total": 18
+      "count": 20,
+      "total": 85
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 657
+      "total": 653
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 175
+      "total": 177
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 64
+      "total": 56
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 240
+      "total": 233
     }
   ],
-  "candidates": 198,
-  "added": 32,
+  "candidates": 200,
+  "added": 35,
   "added_names": [
-    "EchoVaultHQ/echovault-engine",
-    "FIN-DSP/fin-dsp-mods",
-    "FIN-DSP/fin-dsp-skins",
-    "FIN-DSP/fin-dsp-presets",
-    "FIN-DSP/fin-dsp-presets-milk",
-    "Michi71/Donald_SH1010",
-    "Wiraddapa/ableton-live-vejalor-music-studio",
-    "miskibin/awesome-free-vst",
-    "innermost47/grm-studio",
-    "djgene01/ChipTuneStudio",
-    "OpticLoopRecapture/cableguys-shaperbox-3-vst",
-    "giutr909/LOUDNA",
-    "LineSheriffCatalog/Kilohearts-Phase-Plant",
-    "deckcast/core",
-    "patrickiel/prism-spiral",
-    "lozedotjb/LozeBridge",
-    "singularitycmplx/zaagbaker",
-    "patrickiel/box4",
-    "lichess12345/EasyAudio",
-    "eternalyouthy/serum-finder",
-    "miraclesupernova/afterglow-juce",
-    "Michi71/Kong_M100",
-    "Michi71/Donald_D500",
-    "perc-17/eq",
-    "rkkeepstrack/innate",
-    "Tayhirro/fl-native-bridge",
-    "doctorsolberg/better-smc-mixer",
-    "dantaipan/sidwire",
-    "EVDA-Nitori/Touhou-MIDI-Collection-Reissued",
-    "dskmusic/infinitum-by-dsk",
-    "LukeHarrison1990/mend",
-    "claeslanng/flow-fmx-host"
+    "sanchezjatin/denise-audio-perfect-plate-x",
+    "Ritunet200/softube-summit-audio-tla-100a",
+    "nunesveronika132/baby-audio-comeback-kid",
+    "kulk4362/initial-audio-sektor-2",
+    "ramonhall8/unfiltered-audio-fault",
+    "zhenbane/plogue-aria-engine",
+    "mooncommitsky/unfiltered-audio-silo",
+    "melissateam05/spitfire-audio-aperture",
+    "udaymitchell06/spitfire-audio-hans-zimmer-strings",
+    "tiglate/ManagedAlsa",
+    "FIN-DSP/fin-dsp-community",
+    "FIN-DSP/fin-dsp-attachments-renoise",
+    "FIN-DSP/fin-dsp-attachments-general",
+    "FIN-DSP/fin-dsp-attachments-openmpt",
+    "FIN-DSP/fin-dsp-attachments-milkytracker",
+    "FIN-DSP/fin-dsp-discussions-openmpt",
+    "FIN-DSP/fin-dsp-discussions-milkytracker",
+    "FIN-DSP/fin-dsp-discussions-renoise",
+    "FIN-DSP/fin-dsp-discussions-wall",
+    "FIN-DSP/fin-dsp-discussions-sunvox",
+    "FIN-DSP/fin-dsp-attachments-sunvox",
+    "FIN-DSP/fin-dsp-discussions-furnace",
+    "FIN-DSP/fin-dsp-attachments-furnace",
+    "FIN-DSP/fin-dsp-discussions-wavetracker",
+    "FIN-DSP/fin-dsp-attachments-wavetracker",
+    "FIN-DSP/PlayerPRO",
+    "SniperOfTDM/ArbitalStar",
+    "dubeynishant434-s18/fl-studio-daw",
+    "patrickiel/echodock",
+    "synthkit/synthkit",
+    "dataforte-audio/mohair",
+    "dataforte-audio/fullbore",
+    "dataforte-audio/coral-ensemble",
+    "FIN-DSP/fin-dsp",
+    "davydegravy/teachie-beachie-fm1"
   ],
   "skipped": {
-    "already known": 153,
-    "no audio keyword in name/description": 8,
-    "commercial software repack": 1,
-    "archived/disabled/private": 1,
-    "seen before: rejected: no audio keyword in name/description": 1,
-    "tracker topic, not a music tracker": 6
+    "no audio keyword in name/description": 2,
+    "already known": 178,
+    "tracker topic, not a music tracker": 2
   },
   "rate_limited": false,
   "rate_limit_note": ""

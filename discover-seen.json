@@ -159,6 +159,74 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "FIN-DSP/PlayerPRO": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-furnace": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-general": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-milkytracker": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-openmpt": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-renoise": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-sunvox": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-wavetracker": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-community": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-furnace": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-milkytracker": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-openmpt": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-renoise": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-sunvox": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-wall": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-wavetracker": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp-mods": {
     "date": "2026-12-12",
     "decision": "added"
@@ -298,6 +366,10 @@
   "KhensuLabs/khensu-mixing": {
     "date": "2026-12-02",
     "decision": "added"
+  },
+  "KidiXDev/rmc-toolkit": {
+    "date": "2026-12-14",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "KylianV13/marvel-rivals-ue5-external-bounding-box-vebelan": {
     "date": "2026-11-25",
@@ -471,6 +543,10 @@
     "date": "2026-11-28",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "Ritunet200/softube-summit-audio-tla-100a": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "RonovaMain/Aethel": {
     "date": "2026-11-27",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -493,6 +569,10 @@
   },
   "Siryu6/openrig-fx": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "SniperOfTDM/ArbitalStar": {
+    "date": "2026-12-14",
     "decision": "added"
   },
   "Soft-hill86/kilohearts-slice-eq": {
@@ -775,8 +855,20 @@
     "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "dataforte-audio/coral-ensemble": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "dataforte-audio/eclectic-mistress": {
     "date": "2026-12-03",
+    "decision": "added"
+  },
+  "dataforte-audio/fullbore": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
+  "dataforte-audio/mohair": {
+    "date": "2026-12-14",
     "decision": "added"
   },
   "dataforte-audio/overbrew": {
@@ -793,6 +885,10 @@
   },
   "davidcristianpetrea/thebetterspot": {
     "date": "2026-11-28",
+    "decision": "added"
+  },
+  "davydegravy/teachie-beachie-fm1": {
+    "date": "2026-12-14",
     "decision": "added"
   },
   "deamonSLINKY/PERF-1": {
@@ -847,12 +943,20 @@
     "date": "2026-11-30",
     "decision": "added"
   },
+  "dubeynishant434-s18/fl-studio-daw": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "dylan-sam/piano-practice-companion": {
     "date": "2026-11-29",
     "decision": "added"
   },
   "ea2eoe-cmd/OmniSDR": {
     "date": "2026-11-25",
+    "decision": "rejected: no audio keyword in name/description"
+  },
+  "east-deep/unicorn-engine": {
+    "date": "2026-12-14",
     "decision": "rejected: no audio keyword in name/description"
   },
   "elpendor/flipparina": {
@@ -1127,6 +1231,10 @@
     "date": "2026-12-02",
     "decision": "added"
   },
+  "kulk4362/initial-audio-sektor-2": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "kunitoki/retrace": {
     "date": "2026-11-25",
     "decision": "added"
@@ -1199,6 +1307,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "melissateam05/spitfire-audio-aperture": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "michaelchagnon/reaper-remote-deck": {
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
@@ -1226,6 +1338,10 @@
   "mongio/stromboli-fm2": {
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "mooncommitsky/unfiltered-audio-silo": {
+    "date": "2026-12-14",
+    "decision": "added"
   },
   "mrchandrayee/six-details-one-tracker": {
     "date": "2026-12-05",
@@ -1283,6 +1399,10 @@
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "nunesveronika132/baby-audio-comeback-kid": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "nurkert/OpenDJDecks": {
     "date": "2026-11-29",
     "decision": "rejected: no audio keyword in name/description"
@@ -1321,6 +1441,10 @@
   },
   "patrickiel/box4": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "patrickiel/echodock": {
+    "date": "2026-12-14",
     "decision": "added"
   },
   "patrickiel/prism-spiral": {
@@ -1365,6 +1489,10 @@
   },
   "ramigb/ramiwebdaw": {
     "date": "2026-11-30",
+    "decision": "added"
+  },
+  "ramonhall8/unfiltered-audio-fault": {
+    "date": "2026-12-14",
     "decision": "added"
   },
   "ramseyarnaoot/lethe-noise": {
@@ -1413,6 +1541,10 @@
   },
   "sahin-alexis/kilohearts-multipass": {
     "date": "2026-11-29",
+    "decision": "added"
+  },
+  "sanchezjatin/denise-audio-perfect-plate-x": {
+    "date": "2026-12-14",
     "decision": "added"
   },
   "scizerss/keylight-piano": {
@@ -1483,6 +1615,14 @@
     "date": "2026-12-02",
     "decision": "added"
   },
+  "syedoxe/DXT": {
+    "date": "2026-12-14",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "synthkit/synthkit": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "taktwerk-labs/taktwerk-core": {
     "date": "2026-11-28",
     "decision": "added"
@@ -1506,6 +1646,10 @@
   "thiagopatzdorf/funil-aberto": {
     "date": "2026-11-19",
     "decision": "rejected: sales-funnel tracker, not a music tracker"
+  },
+  "tiglate/ManagedAlsa": {
+    "date": "2026-12-14",
+    "decision": "added"
   },
   "tobokegao/ToboImager": {
     "date": "2026-11-19",
@@ -1551,6 +1695,10 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "udaymitchell06/spitfire-audio-hans-zimmer-strings": {
+    "date": "2026-12-14",
+    "decision": "added"
+  },
   "uilianks/chirp": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1558,6 +1706,10 @@
   "vraheja463/kilohearts-slice-eq": {
     "date": "2026-12-05",
     "decision": "added"
+  },
+  "welltyped-pl/iceVM": {
+    "date": "2026-12-14",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "whatthebaud/vara-by-ear": {
     "date": "2026-12-02",
@@ -1609,6 +1761,10 @@
   },
   "yuuhipro/PiezoPlay": {
     "date": "2026-11-29",
+    "decision": "added"
+  },
+  "zhenbane/plogue-aria-engine": {
+    "date": "2026-12-14",
     "decision": "added"
   }
 }
