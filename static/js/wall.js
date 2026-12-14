@@ -590,6 +590,360 @@
       .trim();
   }
 
+  /* ---------------- parsed links, embeds, link cards ----------------
+     Wall bodies are plain text/markdown from GitHub discussions.
+     Links in them are parsed here — markdown links, bare URLs and
+     bare domains (linkedin.com/in/… with no scheme) — and rendered
+     as clickable links in the text, plus a card under the post:
+     YouTube/Vimeo/Dailymotion play in the wall (click-to-play
+     facade, nothing loads from the provider until the click),
+     SoundCloud/Spotify embed players, direct video/audio/image
+     files play/show inline, and any other off-site page (news,
+     sites) gets a link card. Everything is built with DOM nodes
+     and textContent — post text never becomes HTML. */
+  var LINK_RE = /!?\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)\]"'<>]+)|(\b(?:www\.)?(?:[a-z0-9-]+\.)+(?:com|org|net|io|dev|co|tv|me|info|news|site|app|xyz|gg|fm|band|music|audio|gov|edu|uk|de|jp|ca|au|fr|it|nl|se|no|fi|dk|es|pt|pl|ru|br|in|cc|ly|to|be|at|ch|nz|za|mx|ar|cl|pe|ve|kr|tw|hk|sg|my|id|th|vn|ph)(?::\d+)?(?:\/[^\s)\]"'<>]*)?)/gi;
+
+  function cleanUrlTail(u) {
+    /* Sentence punctuation stuck to a bare URL is not part of it. */
+    var prev;
+    do {
+      prev = u;
+      u = u.replace(/[.,;:!?]+$/, "");
+      if (/\)$/.test(u) && (u.split("(").length <= u.split(")").length)) u = u.slice(0, -1);
+      if (/\]$/.test(u) && u.indexOf("[") === -1) u = u.slice(0, -1);
+    } while (u !== prev);
+    return u;
+  }
+  function normalizeUrl(raw) {
+    var u = cleanUrlTail(String(raw || "").trim());
+    if (!u) return null;
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+    try {
+      var parsed = new URL(u);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      return parsed;
+    } catch (e) { return null; }
+  }
+  function isAttachmentUrl(u) {
+    return /fin-dsp-attachments-/.test(u) ||
+      /^https:\/\/raw\.githubusercontent\.com\/FIN-DSP\//i.test(u);
+  }
+
+  /* Every distinct link in a body, in order, attachment links left
+     out (track/image cards already show those). */
+  function extractLinks(body) {
+    var out = [], seen = {};
+    var re = new RegExp(LINK_RE.source, "gi");
+    var m;
+    var text = String(body || "");
+    while ((m = re.exec(text)) !== null) {
+      /* An email address is not a bare-domain link. */
+      if (m[4] && m.index > 0 && text.charAt(m.index - 1) === "@") continue;
+      var raw = m[2] || m[3] || m[4] || "";
+      var parsed = normalizeUrl(raw);
+      if (!parsed) continue;
+      var href = parsed.href;
+      if (isAttachmentUrl(href) || seen[href]) continue;
+      seen[href] = true;
+      out.push({ url: parsed, href: href, label: m[1] || "" });
+    }
+    return out;
+  }
+
+  function youtubeId(u) {
+    var host = u.hostname.replace(/^(www\.|m\.)/, "");
+    var id = null;
+    if (host === "youtu.be") id = u.pathname.split("/")[1];
+    else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      if (u.pathname === "/watch") id = u.searchParams.get("v");
+      else {
+        var m = u.pathname.match(/^\/(?:shorts|live|embed|v)\/([^/?#]+)/);
+        if (m) id = m[1];
+      }
+    }
+    return id && /^[A-Za-z0-9_-]{6,20}$/.test(id) ? id : null;
+  }
+  function vimeoId(u) {
+    var host = u.hostname.replace(/^www\./, "");
+    if (host !== "vimeo.com" && host !== "player.vimeo.com") return null;
+    var m = u.pathname.match(/\/(?:video\/)?(\d{5,})/);
+    return m ? m[1] : null;
+  }
+
+  /* Classify one link for its card. Returns null for links that
+     stay text-only (our own pages). */
+  function classifyLink(linkObj) {
+    var u = linkObj.url;
+    var host = u.hostname.replace(/^www\./, "");
+    if (host === "fin-dsp.github.io") return null;
+    var yt = youtubeId(u);
+    if (yt) return { kind: "youtube", id: yt, name: "YouTube" };
+    var vm = vimeoId(u);
+    if (vm) return { kind: "vimeo", id: vm, name: "Vimeo" };
+    if (host === "dailymotion.com" || host === "dai.ly") {
+      var dm = u.pathname.match(/\/(?:video\/)?([a-z0-9]{5,})/i);
+      if (dm) return { kind: "dailymotion", id: dm[1], name: "Dailymotion" };
+    }
+    if (host === "soundcloud.com" && u.pathname.split("/").filter(Boolean).length >= 2) {
+      return { kind: "soundcloud", name: "SoundCloud" };
+    }
+    if (host === "open.spotify.com") {
+      var sp = u.pathname.match(/^\/(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/);
+      if (sp) return { kind: "spotify", id: sp[1] + "/" + sp[2], name: "Spotify" };
+    }
+    var ext = extOf(u.pathname);
+    if (["mp4", "webm", "mov", "m4v"].indexOf(ext) !== -1) return { kind: "video", name: "Video" };
+    if (["mp3", "wav", "ogg", "oga", "flac", "m4a", "aac"].indexOf(ext) !== -1) return { kind: "audio", name: "Audio" };
+    if (IMAGE_EXTS.indexOf(ext) !== -1) return { kind: "image", name: "Image" };
+    return { kind: "link", name: host };
+  }
+
+  function embedIframe(src, title) {
+    var f = document.createElement("iframe");
+    f.src = src;
+    f.title = title;
+    f.loading = "lazy";
+    f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    f.setAttribute("allowfullscreen", "");
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    return f;
+  }
+
+  /* Click-to-play facade: thumbnail (YouTube) or plain dark panel,
+     provider iframe only after the click — the wall loads nothing
+     from YouTube/Vimeo/Dailymotion until someone presses play. */
+  function facadeCard(linkObj, cls, embedSrc, thumb) {
+    var wrap = el("div", "wl-embed");
+    var frame = el("div", "wl-embed-frame");
+    var btn = el("button", "wl-embed-facade");
+    btn.type = "button";
+    btn.title = "Play here — " + linkObj.href;
+    btn.setAttribute("aria-label", "Play " + cls.name + " video here");
+    if (thumb) {
+      var img = el("img");
+      img.src = thumb;
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", function () { img.remove(); });
+      btn.appendChild(img);
+    }
+    btn.appendChild(el("span", "wl-embed-play", "▶"));
+    btn.appendChild(el("span", "wl-embed-src", cls.name + " · " + linkObj.url.hostname.replace(/^www\./, "")));
+    btn.addEventListener("click", function () {
+      frame.textContent = "";
+      frame.appendChild(embedIframe(embedSrc, cls.name + " player"));
+    });
+    frame.appendChild(btn);
+    wrap.appendChild(frame);
+    return wrap;
+  }
+
+  function humanizePath(u) {
+    var parts = u.pathname.split("/").filter(Boolean);
+    if (!parts.length) return u.hostname.replace(/^www\./, "");
+    var last = parts[parts.length - 1];
+    try { last = decodeURIComponent(last); } catch (e) { /* keep raw */ }
+    var words = last.replace(/\.[a-z0-9]+$/i, "").replace(/[-_+]+/g, " ").trim();
+    if (words.length < 3) words = parts.join(" / ").replace(/[-_+]+/g, " ");
+    return words.charAt(0).toUpperCase() + words.slice(1);
+  }
+
+  /* Off-site news/site link card: favicon, a title read from the
+     URL (no off-site fetch — CORS and privacy), domain + path,
+     opens in a new tab. */
+  function linkCard(linkObj) {
+    var u = linkObj.url;
+    var card = link(linkObj.href, null, true);
+    card.className = "wl-link-card";
+    card.title = linkObj.href;
+    var fav = el("img", "wl-link-fav");
+    fav.src = "https://icons.duckduckgo.com/ip3/" + u.hostname + ".ico";
+    fav.alt = "";
+    fav.loading = "lazy";
+    fav.addEventListener("error", function () { fav.remove(); });
+    card.appendChild(fav);
+    var main = el("span", "wl-link-main");
+    main.appendChild(el("span", "wl-link-title",
+      linkObj.label && linkObj.label !== linkObj.href ? linkObj.label : humanizePath(u)));
+    main.appendChild(el("span", "wl-link-url",
+      u.hostname.replace(/^www\./, "") + (u.pathname !== "/" ? u.pathname : "")));
+    card.appendChild(main);
+    card.appendChild(el("span", "wl-link-open", "Open ↗"));
+    return card;
+  }
+
+  function linkEmbedCard(linkObj) {
+    var cls = classifyLink(linkObj);
+    if (!cls) return null;
+    if (cls.kind === "youtube") {
+      return facadeCard(linkObj, cls,
+        "https://www.youtube-nocookie.com/embed/" + cls.id + "?autoplay=1&rel=0",
+        "https://i.ytimg.com/vi/" + cls.id + "/hqdefault.jpg");
+    }
+    if (cls.kind === "vimeo") {
+      return facadeCard(linkObj, cls,
+        "https://player.vimeo.com/video/" + cls.id + "?autoplay=1", null);
+    }
+    if (cls.kind === "dailymotion") {
+      return facadeCard(linkObj, cls,
+        "https://www.dailymotion.com/embed/video/" + cls.id + "?autoplay=1", null);
+    }
+    if (cls.kind === "soundcloud" || cls.kind === "spotify") {
+      var wrap = el("div", "wl-embed");
+      var frame = el("div", "wl-embed-frame wl-embed-tall");
+      frame.appendChild(embedIframe(
+        cls.kind === "soundcloud"
+          ? "https://w.soundcloud.com/player/?url=" + encodeURIComponent(linkObj.href) + "&auto_play=false&show_comments=false"
+          : "https://open.spotify.com/embed/" + cls.id,
+        cls.name + " player"));
+      wrap.appendChild(frame);
+      return wrap;
+    }
+    if (cls.kind === "video") {
+      var vwrap = el("div", "wl-embed");
+      var vframe = el("div", "wl-embed-frame");
+      var video = document.createElement("video");
+      video.src = linkObj.href;
+      video.controls = true;
+      video.preload = "metadata";
+      video.playsInline = true;
+      vframe.appendChild(video);
+      vwrap.appendChild(vframe);
+      return vwrap;
+    }
+    if (cls.kind === "audio") {
+      var awrap = el("div", "wl-embed");
+      var aframe = el("div", "wl-embed-frame wl-embed-audio");
+      var audio = document.createElement("audio");
+      audio.src = linkObj.href;
+      audio.controls = true;
+      audio.preload = "metadata";
+      aframe.appendChild(audio);
+      awrap.appendChild(aframe);
+      return awrap;
+    }
+    if (cls.kind === "image") {
+      var iwrap = el("div", "wl-embed wl-embed-img");
+      var ia = link(linkObj.href, null, true);
+      ia.title = "Open the full image";
+      var iimg = el("img");
+      iimg.src = linkObj.href;
+      iimg.alt = linkObj.label || "";
+      iimg.loading = "lazy";
+      iimg.addEventListener("error", function () { iwrap.remove(); });
+      ia.appendChild(iimg);
+      iwrap.appendChild(ia);
+      return iwrap;
+    }
+    return linkCard(linkObj);
+  }
+
+  /* Cards for a body's links: media embeds first in body order,
+     capped so one post cannot flood the feed. */
+  function linkCards(body, max) {
+    var links = extractLinks(body);
+    var cards = [];
+    for (var i = 0; i < links.length && cards.length < (max || 3); i++) {
+      var card = linkEmbedCard(links[i]);
+      if (card) cards.push(card);
+    }
+    return cards;
+  }
+
+  /* Linkified text: markdown links keep their label, bare URLs and
+     bare domains become links, @mentions link to walls. Built from
+     text nodes only. `budget` caps visible characters (feed
+     excerpt); pass 0 for full text (comments). */
+  function linkifyInto(parent, text, budget) {
+    var re = new RegExp(LINK_RE.source, "gi");
+    var last = 0, used = 0, m, done = false;
+    function addText(t) {
+      if (done || !t) return;
+      /* @mentions inside plain text */
+      var parts = t.split(/(@[A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))/g);
+      parts.forEach(function (part) {
+        if (done || !part) return;
+        if (budget && used + part.length > budget) {
+          part = part.slice(0, Math.max(0, budget - used)).replace(/\s+\S*$/, "") + "…";
+          done = true;
+        }
+        used += part.length;
+        if (/^@[A-Za-z0-9]/.test(part) && part.length > 1) {
+          var a = link("/wall/?u=" + encodeURIComponent(part.slice(1)), part);
+          a.className = "wl-body-link";
+          parent.appendChild(a);
+        } else {
+          parent.appendChild(document.createTextNode(part));
+        }
+      });
+    }
+    while (!done && (m = re.exec(text)) !== null) {
+      if (m[4] && m.index > 0 && text.charAt(m.index - 1) === "@") continue;
+      addText(text.slice(last, m.index));
+      var raw = m[2] || m[3] || m[4] || "";
+      var label = m[1] || cleanUrlTail(raw);
+      var parsed = normalizeUrl(raw);
+      last = m.index + m[0].length;
+      if (!parsed || isAttachmentUrl(parsed.href)) {
+        if (m[1] && !isAttachmentUrl(raw)) addText(m[1]);
+        continue;
+      }
+      if (budget && used + label.length > budget && used > 0) {
+        addText("…");
+        done = true;
+        break;
+      }
+      used += label.length;
+      var a = link(parsed.href, label, parsed.hostname !== location.hostname);
+      a.className = "wl-body-link";
+      parent.appendChild(a);
+      /* Trailing punctuation trimmed off the URL stays as text. */
+      var tail = raw.slice(cleanUrlTail(raw).length);
+      if (tail && !m[2]) addText(tail);
+    }
+    if (!done) addText(text.slice(last));
+    return parent;
+  }
+
+  /* Rich post body for the feed card: title line dropped (the card
+     title already says it), attachment markdown removed (cards
+     show those), paragraphs preserved, links clickable. */
+  function postBodyNode(d) {
+    var body = String(d.body || "");
+    if (!body.trim()) return null;
+    var lines = body.split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].trim()) {
+        if (d.title && stripMdLine(lines[i]) === String(d.title).trim()) lines.splice(i, 1);
+        break;
+      }
+    }
+    body = lines.join("\n")
+      .replace(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g, function (m, url) {
+        return isAttachmentUrl(url) ? "" : m;
+      })
+      .replace(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, function (m, label, url) {
+        return isAttachmentUrl(url) ? "" : m;
+      })
+      .replace(/^>\s?/gm, "")
+      .replace(/^#{1,6}\s+/gm, "")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/__([^_]+)__/g, "$1")
+      .trim();
+    if (!body) return null;
+    var box = el("div", "wl-post-body-rich");
+    var paras = body.split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean);
+    var budget = 340;
+    paras.forEach(function (para) {
+      if (budget <= 0) return;
+      var p = el("p", "wl-post-body");
+      linkifyInto(p, para.replace(/\n/g, " "), budget);
+      budget -= p.textContent.length;
+      if (p.textContent.trim()) box.appendChild(p);
+    });
+    return box.childNodes.length ? box : null;
+  }
+
   /* Discussions need a title; a wall post with none takes its first
      meaningful line. */
   function deriveTitle(body) {
@@ -875,17 +1229,6 @@
     var gh = link("https://github.com/" + p.login, "View on GitHub", true);
     gh.className = "wl-gh-link";
     viewRow.appendChild(gh);
-    /* Inbox under the profile (LinkedIn/Facebook style) — opens the
-       same encrypted message wall as the masthead envelope, which
-       stays at the top too. Own wall only. */
-    if (state.own && AUTH.signedIn()) {
-      var inboxBtn = el("button", "wl-gh-link wl-inbox-btn", "✉ Inbox");
-      inboxBtn.type = "button";
-      inboxBtn.addEventListener("click", function () {
-        if (window.FIN_DSP_MSG) window.FIN_DSP_MSG.open();
-      });
-      viewRow.appendChild(inboxBtn);
-    }
     if (state.own) {
       var editP = link("/member/" + encodeURIComponent(p.login) + "/#edit", "Edit profile");
       editP.className = "wl-gh-link";
@@ -1096,6 +1439,42 @@
       return Promise.resolve(false);
     }
     return setFollow(login, !isFollowing(login), btn);
+  }
+
+  /* Inbox module: under the profile card, above My Groups
+     (LinkedIn/Facebook style). Opens the same encrypted message
+     wall as the masthead envelope, which stays at the top too.
+     Own wall only. */
+  function renderInboxCard() {
+    if (!state.own || !AUTH.signedIn()) return null;
+    var card = el("section", "wl-card wl-inbox-card");
+    var btn = el("button", "wl-inbox-module");
+    btn.type = "button";
+    btn.title = "Open your encrypted inbox";
+    btn.appendChild(el("span", "wl-inbox-icon", "✉"));
+    var main = el("span", "wl-inbox-main");
+    main.appendChild(el("span", "wl-inbox-title", "Inbox"));
+    main.appendChild(el("span", "wl-inbox-sub", "Encrypted messages"));
+    btn.appendChild(main);
+    var badge = el("span", "wl-inbox-badge", "");
+    badge.hidden = true;
+    btn.appendChild(badge);
+    function paintBadge() {
+      var n = window.FIN_DSP_MSG && window.FIN_DSP_MSG.unread
+        ? window.FIN_DSP_MSG.unread() : 0;
+      badge.textContent = n > 99 ? "99+" : String(n);
+      badge.hidden = !n;
+    }
+    paintBadge();
+    var timer = setInterval(function () {
+      if (!badge.isConnected) { clearInterval(timer); return; }
+      paintBadge();
+    }, 15000);
+    btn.addEventListener("click", function () {
+      if (window.FIN_DSP_MSG) window.FIN_DSP_MSG.open();
+    });
+    card.appendChild(btn);
+    return card;
   }
 
   function renderGroupsCard() {
@@ -2136,8 +2515,8 @@
     var title = el("h4", "wl-post-title");
     title.appendChild(link(postHref(d), d.title));
     item.appendChild(title);
-    var excerpt = bodyExcerpt(d);
-    if (excerpt) item.appendChild(el("p", "wl-post-body", excerpt));
+    var richBody = postBodyNode(d);
+    if (richBody) item.appendChild(richBody);
     var image = imageOf(d);
     if (image) {
       var imgLink = link(image.url, null, true);
@@ -2153,6 +2532,9 @@
     }
     var track = trackOf(d);
     if (track) item.appendChild(trackCard(d, track));
+    /* Parsed links: YouTube/Vimeo/media play here, off-site
+       news/site links get a card. */
+    linkCards(d.body, 3).forEach(function (card) { item.appendChild(card); });
     if (d.group) {
       item.appendChild(el("p", "wl-meta", sectionLabel(d)));
     }
@@ -2267,8 +2649,12 @@
       main.appendChild(head);
       String(c.body || "").split(/\n{2,}/).forEach(function (para) {
         var t = para.trim();
-        if (t) main.appendChild(el("p", "wl-comment-body", t));
+        if (!t) return;
+        var cp = el("p", "wl-comment-body");
+        linkifyInto(cp, t, 0);
+        main.appendChild(cp);
       });
+      linkCards(c.body, 1).forEach(function (card) { main.appendChild(card); });
       row.appendChild(main);
       return row;
     }
@@ -3684,6 +4070,8 @@
     /* Left: who this is, their groups, their work. */
     var left = el("div", "wl-col wl-left");
     left.appendChild(renderProfileCard());
+    var inboxCard = renderInboxCard();
+    if (inboxCard) left.appendChild(inboxCard);
     left.appendChild(renderGroupsCard());
     left.appendChild(renderWorkCard());
     grid.appendChild(left);

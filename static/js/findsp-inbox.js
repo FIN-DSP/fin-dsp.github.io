@@ -519,7 +519,7 @@ setInterval(function(){
   if(state.threadId&&!state.composing&&document.activeElement!==ta)
     loadThread(state.threadId,false);
 },4000);
-window.FIN_DSP_MSG={open:function(){state.open=true;render();},
+window.FIN_DSP_MSG={unread:function(){return state.unread||0;},open:function(){state.open=true;render();},
   composeTo:function(login){state.open=true;state.composing=true;render();
     setTimeout(function(){var f=mount.querySelector(".msg-field");if(f&&login)f.value=login;},50);}};
 })();

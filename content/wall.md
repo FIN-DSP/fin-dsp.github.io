@@ -28,9 +28,9 @@ noindex: true
 .wl-lede { color: var(--text-2); margin: 0; font-size: 14px; line-height: 1.55; }
 .wl-credit { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
 /* profile */
-.wl-cover { height: 56px; background: var(--blue-wash); border-bottom: 1px solid var(--border-soft); }
-.wl-profile-top { padding: 0 16px 14px; margin-top: -22px; }
-.wl-av-lg { width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--surface); display: block; }
+.wl-cover { height: 84px; background: var(--blue-wash); border-bottom: 1px solid var(--border-soft); }
+.wl-profile-top { padding: 0 16px 14px; margin-top: -52px; }
+.wl-av-lg { width: 104px; height: 104px; border-radius: 50%; border: 3px solid var(--surface); display: block; }
 .wl-profile-top h2 { font-size: 18px; margin: 8px 0 1px; }
 .wl-handle { font-family: "Share Tech Mono", monospace; font-size: 12px; color: var(--muted); }
 .wl-bio { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 8px 0 0; }
@@ -61,6 +61,38 @@ noindex: true
 .wl-featured-name { font-size: 19px; margin: 2px 0 2px; overflow-wrap: anywhere; }
 .wl-featured-desc { font-size: 14px; color: var(--text-2); line-height: 1.55; margin: 8px 0 0; }
 .wl-featured-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* inbox module: under the profile, above My Groups (LinkedIn/Facebook
+   style); the masthead envelope stays at the top too */
+.wl-inbox-card { padding: 0; }
+.wl-inbox-module { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; background: transparent; border: 0; padding: 14px 16px; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
+.wl-inbox-module:hover { background: var(--blue-wash); }
+.wl-inbox-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface); color: var(--heading); font-size: 18px; display: inline-flex; align-items: center; justify-content: center; }
+.wl-inbox-main { flex: 1; min-width: 0; }
+.wl-inbox-title { display: block; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--heading); }
+.wl-inbox-sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+.wl-inbox-badge { flex: none; min-width: 22px; height: 22px; padding: 0 7px; box-sizing: border-box; border-radius: 999px; background: #d92d20; color: #ffffff; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
+.wl-inbox-badge[hidden] { display: none; }
+/* parsed links + embeds in post/comment bodies */
+.wl-body-link { color: var(--link); overflow-wrap: anywhere; }
+.wl-embed { margin-top: 10px; border: 1px solid var(--border-soft); background: var(--surface); }
+.wl-embed-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.wl-embed-frame iframe, .wl-embed-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.wl-embed-audio { aspect-ratio: auto; background: var(--blue-wash); padding: 12px; }
+.wl-embed-audio audio { width: 100%; display: block; }
+.wl-embed-tall { aspect-ratio: 4 / 3; }
+.wl-embed-facade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: #000; color: #fff; font: inherit; }
+.wl-embed-facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.wl-embed-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.72); border: 2px solid #fff; color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; padding-left: 4px; box-sizing: border-box; }
+.wl-embed-src { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.82)); color: #fff; font-size: 13px; font-weight: 700; text-align: left; overflow-wrap: anywhere; }
+.wl-link-card { display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 12px; border: 1px solid var(--border-soft); background: var(--blue-wash); color: var(--text); text-decoration: none; }
+.wl-link-card:hover { text-decoration: none; border-color: var(--line); }
+.wl-link-fav { flex: none; width: 36px; height: 36px; object-fit: contain; background: var(--surface); border: 1px solid var(--border-soft); padding: 5px; box-sizing: border-box; }
+.wl-link-main { flex: 1; min-width: 0; }
+.wl-link-title { display: block; font-weight: 700; font-size: 14.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.wl-link-url { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.wl-link-open { flex: none; font-family: "Share Tech Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--heading); }
+.wl-embed-img img { display: block; width: 100%; max-height: 420px; object-fit: cover; }
 /* feed posts */
 .wl-feed { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .wl-post { padding: 12px 16px; border-top: 1px solid var(--border-faint); }
