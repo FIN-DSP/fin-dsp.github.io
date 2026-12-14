@@ -33,7 +33,14 @@
   /* Group families, kept separate wherever groups are listed:
      Trackers / Composition / DAWs (config `families`). A group with
      no family counts as a tracker, so old configs still render. */
-  var FAMILIES = CFG.families || [{ id: "trackers", label: "Trackers", kick: "Tracker Portals" }];
+  /* Owner order everywhere groups are listed: Composition, DAWs,
+     Trackers — same as the wall My Groups module and group picker. */
+  var FAMILY_ORDER = ["composition", "daws", "trackers"];
+  var FAMILIES = (CFG.families || [{ id: "trackers", label: "Trackers", kick: "Tracker Portals" }])
+    .slice().sort(function (a, b) {
+      var ia = FAMILY_ORDER.indexOf(a.id), ib = FAMILY_ORDER.indexOf(b.id);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
   function familyOf(group) { return (group && group.family) || "trackers"; }
   function familyMeta(group) {
     var id = familyOf(group);

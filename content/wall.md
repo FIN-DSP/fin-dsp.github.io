@@ -209,6 +209,10 @@ noindex: true
 .wl-composer .wl-grouppick-opt:first-child { border-top: 0; }
 .wl-composer .wl-grouppick-opt:hover, .wl-composer .wl-grouppick-opt:focus { background: var(--blue-wash); outline: none; }
 .wl-composer .wl-grouppick-opt[aria-selected="true"] { font-weight: 700; }
+.wl-composer .wl-grouppick-list { max-height: min(60vh, 480px); overflow-y: auto; }
+.wl-composer .wl-grouppick-head { display: flex; align-items: center; gap: 8px; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); background: var(--blue-wash); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 7px 10px; }
+.wl-composer .wl-grouppick-count { margin-left: auto; font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: 0; color: var(--muted); }
+.wl-inbox-btn { cursor: pointer; font: inherit; background: transparent; }
 /* feed sections */
 .wl-act { padding: 10px 16px; border-top: 1px solid var(--border-faint); font-size: 14px; line-height: 1.5; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }
 .wl-act:first-of-type { border-top: 0; }

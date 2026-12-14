@@ -9,7 +9,7 @@ var mount=document.getElementById("findspMsg"); if(!mount||!AUTH||!CRYPTO)return
 var MAX_FILE=10*1024*1024, CHUNK=262144;
 var state={open:false,unread:0,tab:"all",threads:[],hasMore:false,nextBefore:null,
   threadId:null,threadWho:"",participants:[],messages:[],msgHasMore:false,msgBefore:null,
-  pending:[],drafts:{},search:"",archived:false,muted:false,subject:""};
+  pending:[],drafts:{},search:"",archived:false,muted:false,subject:"",typing:[],online:false};
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;}
 function api(path,opts){opts=opts||{};opts.headers=Object.assign({"Content-Type":"application/json",Authorization:"Bearer "+AUTH.getToken()},opts.headers||{});
   return fetch(API+path,opts).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||"Something went wrong.");return j;});});}
@@ -30,7 +30,10 @@ function b64chunk(buf){var b=new Uint8Array(buf),s="",i;for(i=0;i<b.length;i+=32
 function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
 
 var css=document.createElement("style");css.textContent=
-"#findspMsg .msg-panel{width:min(780px,96vw);height:min(660px,84vh);display:flex;flex-direction:column;color:var(--text)}"+
+"#findspMsg .msg-panel{width:min(780px,96vw);height:min(660px,84vh);display:flex;flex-direction:column;background:var(--surface);color:var(--text);text-shadow:none}"+
+"#findspMsg .msg-panel input::placeholder,#findspMsg .msg-panel textarea::placeholder{color:var(--muted);opacity:1}"+
+"#findspMsg .msg-del{background:none;border:0;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;padding:2px 4px;text-decoration:underline}"+
+"#findspMsg .msg-typing{font-size:12px;color:var(--muted);padding:4px 14px;font-style:italic}"+
 "#findspMsg .msg-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border-soft)}"+
 "#findspMsg .msg-head .sp{flex:1}"+
 "#findspMsg .msg-x{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;line-height:1}"+
@@ -42,7 +45,7 @@ var css=document.createElement("style");css.textContent=
 "#findspMsg .msg-search{margin:8px 10px;padding:7px 10px;font:inherit;font-size:13px;background:var(--input-bg);color:var(--text);border:1px solid var(--border-soft);border-radius:4px}"+
 "#findspMsg .msg-rows{flex:1;overflow-y:auto;min-height:0}"+
 "#findspMsg .msg-row{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border-faint);padding:10px 12px;color:var(--text);cursor:pointer;font:inherit;box-sizing:border-box}"+
-"#findspMsg .msg-row:hover,#findspMsg .msg-row.on{background:var(--blue-wash)}"+
+"#findspMsg .msg-row:hover,#findspMsg .msg-row.on{background:var(--input-bg)}"+
 "#findspMsg .msg-av{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;border:1px solid var(--border-soft)}"+
 "#findspMsg .msg-row-main{flex:1;min-width:0}"+
 "#findspMsg .msg-row-top{display:flex;justify-content:space-between;gap:8px}"+
@@ -60,13 +63,13 @@ var css=document.createElement("style");css.textContent=
 "#findspMsg .msg-menu{position:relative}"+
 "#findspMsg .msg-menu-box{position:absolute;right:0;top:calc(100% + 4px);z-index:5;background:var(--surface);border:1px solid var(--border-soft);box-shadow:0 8px 30px rgba(0,0,0,.45);min-width:170px;padding:4px 0}"+
 "#findspMsg .msg-menu-box button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer}"+
-"#findspMsg .msg-menu-box button:hover{background:var(--blue-wash)}"+
+"#findspMsg .msg-menu-box button:hover{background:var(--input-bg)}"+
 "#findspMsg .msg-history{flex:1;overflow-y:auto;padding:12px 14px;min-height:0}"+
 "#findspMsg .msg-day{text-align:center;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px}"+
 "#findspMsg .msg-line{display:flex;gap:8px;margin:0 0 10px;align-items:flex-end}"+
 "#findspMsg .msg-line.me{flex-direction:row-reverse}"+
 "#findspMsg .msg-line .msg-av{width:28px;height:28px}"+
-"#findspMsg .msg-bubble{max-width:78%;background:var(--blue-wash);border:1px solid var(--border-faint);border-radius:12px;padding:8px 12px;overflow-wrap:anywhere}"+
+"#findspMsg .msg-bubble{max-width:78%;background:var(--surface);color:var(--text);border:1px solid var(--border-faint);border-radius:12px;padding:8px 12px;overflow-wrap:anywhere}"+
 "#findspMsg .msg-line.me .msg-bubble{background:var(--btn-bg);color:var(--btn-text)}"+
 "#findspMsg .msg-meta{font-size:11px;color:var(--muted);margin-bottom:3px}"+
 "#findspMsg .msg-line.me .msg-meta{color:inherit;opacity:.75}"+
@@ -91,7 +94,7 @@ var css=document.createElement("style");css.textContent=
 "#findspMsg .msg-field{width:100%;font:inherit;font-size:13.5px;margin-bottom:8px;padding:8px 10px;box-sizing:border-box;background:var(--input-bg);color:var(--text);border:1px solid var(--border-soft);border-radius:6px}"+
 "#findspMsg .msg-people{border:1px solid var(--border-soft);margin:-4px 0 8px}"+
 "#findspMsg .msg-people button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:0;color:var(--text);font:inherit;font-size:13px;padding:7px 10px;cursor:pointer;text-align:left}"+
-"#findspMsg .msg-people button:hover{background:var(--blue-wash)}"+
+"#findspMsg .msg-people button:hover{background:var(--input-bg)}"+
 "#findspMsg .msg-people .msg-av{width:24px;height:24px}"+
 "@media (max-width:640px){#findspMsg .msg-head{flex-wrap:wrap}#findspMsg .msg-list{width:100%;border-right:0}"+
 "#findspMsg .msg-conv{display:none}#findspMsg .msg-panel.show-conv .msg-list{display:none}"+
@@ -203,7 +206,9 @@ function convPane(){
   if(other){var av=el("img","msg-av");av.alt="";av.src=other.avatar_url||"";head.appendChild(av);}
   var titles=el("div");titles.style.flex="1";titles.style.minWidth="0";
   titles.appendChild(el("div","msg-conv-title",state.threadWho));
-  titles.appendChild(el("div","msg-conv-sub",(state.subject?state.subject+" · ":"")+"🔒 End-to-end encrypted"));
+  titles.appendChild(el("div","msg-conv-sub",(state.subject?state.subject+" · ":"")+
+    (state.typing.length?state.typing.map(function(u){return "@"+u;}).join(", ")+" typing…":
+     (state.online?"● Online now · ":"")+"🔒 End-to-end encrypted")));
   head.appendChild(titles);
   head.appendChild(menuBox());
   pane.appendChild(head);
@@ -223,6 +228,10 @@ function menuBox(){
     item(state.archived?"Unarchive":"Archive",function(){
       api("/archive",{method:"POST",body:JSON.stringify({thread_id:state.threadId,archived:!state.archived})})
         .then(function(){state.threadId=null;render();});});
+    item("Delete conversation for me",function(){
+      if(confirm("Delete this conversation for you? It stays for everyone else, and comes back if they write again."))
+        api("/thread/delete",{method:"POST",body:JSON.stringify({thread_id:state.threadId})})
+          .then(function(){state.threadId=null;render();});});
     item(state.muted?"Unmute":"Mute",function(){
       api("/archive",{method:"POST",body:JSON.stringify({thread_id:state.threadId,muted:!state.muted})})
         .then(function(){state.muted=!state.muted;});});
@@ -253,6 +262,9 @@ async function loadThread(id,older){
   try{
     var data=await api("/thread/"+id+(older&&state.msgBefore?"?before="+state.msgBefore:""));
     state.participants=data.participants;state.archived=data.archived;state.muted=data.muted;
+    state.typing=data.typing||[];
+    var meLogin=(AUTH.getUser()||{}).login;
+    state.online=data.participants.some(function(u){return u.login!==meLogin&&u.last_seen&&Date.now()-u.last_seen<120000;});
     state.msgHasMore=data.has_more;state.msgBefore=data.next_before;
     var msgs=older?data.messages.concat(state.messages):data.messages;
     state.messages=msgs;
@@ -292,6 +304,26 @@ function drawHistory(hist){
       if(m.payload.body)bubble.appendChild(el("div","msg-text",m.payload.body));
       (m.payload.attachments||[]).forEach(function(a){bubble.appendChild(attachmentEl(a));});
     }else bubble.appendChild(el("div","msg-text","🔒 …"));
+    if(!m.deleted){
+      var delRow=el("div");
+      var delMe=el("button","msg-del","Delete for me");
+      delMe.onclick=function(){
+        if(confirm("Delete this message for you? Everyone else keeps it."))
+          api("/message/delete",{method:"POST",body:JSON.stringify({message_id:m.id,scope:"me"})})
+            .then(function(){loadThread(state.threadId,false);loadInbox(true);})
+            .catch(function(e){alert(e.message);});};
+      delRow.appendChild(delMe);
+      if(mine){
+        var delAll=el("button","msg-del","Delete for everyone");
+        delAll.onclick=function(){
+          if(confirm("Delete this message for everyone? This removes it from the conversation for all participants."))
+            api("/message/delete",{method:"POST",body:JSON.stringify({message_id:m.id,scope:"everyone"})})
+              .then(function(){loadThread(state.threadId,false);loadInbox(true);})
+              .catch(function(e){alert(e.message);});};
+        delRow.appendChild(delAll);
+      }
+      bubble.appendChild(delRow);
+    }
     line.appendChild(bubble);hist.appendChild(line);
   });
   if(!state.messages.length)hist.appendChild(el("p","msg-note","Loading history…"));
@@ -340,7 +372,10 @@ function composer(onSend){
   attach.onclick=function(){file.click();};
   var ta=el("textarea","msg-ta");ta.placeholder="Write a message…  (Enter to send)";
   ta.value=state.draftText||"";
-  ta.oninput=function(){state.draftText=ta.value;};
+  var lastTyping=0;
+  ta.oninput=function(){state.draftText=ta.value;
+    if(state.threadId&&Date.now()-lastTyping>3000){lastTyping=Date.now();
+      api("/typing",{method:"POST",body:JSON.stringify({thread_id:state.threadId})}).catch(function(){});}};
   var send=el("button","msg-send","Send");
   row.appendChild(attach);row.appendChild(ta);row.appendChild(send);row.appendChild(file);
   wrap.appendChild(row);
@@ -472,6 +507,18 @@ function composePane(){
 }
 AUTH.onAuthChange(function(){render();poll();});
 render();poll();setInterval(poll,120000);
+/* Chat/IM: while the message wall is open it stays live — new
+   messages, typing and presence refresh every few seconds without
+   closing the panel. Skips a tick while you are mid-typing in the
+   reply box so the composer is never rebuilt under your fingers;
+   drafts survive regardless. */
+setInterval(function(){
+  if(!state.open||document.hidden||!AUTH.signedIn())return;
+  var ta=mount.querySelector(".msg-ta");
+  loadInbox(true);
+  if(state.threadId&&!state.composing&&document.activeElement!==ta)
+    loadThread(state.threadId,false);
+},4000);
 window.FIN_DSP_MSG={open:function(){state.open=true;render();},
   composeTo:function(login){state.open=true;state.composing=true;render();
     setTimeout(function(){var f=mount.querySelector(".msg-field");if(f&&login)f.value=login;},50);}};

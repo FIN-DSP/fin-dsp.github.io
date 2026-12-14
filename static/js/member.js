@@ -135,7 +135,15 @@
     gh.className = "mb-pill";
     var fin = link("/wall/?u=" + encodeURIComponent(p.login), "View on FIN-DSP");
     fin.className = "mb-pill mb-pill-fin";
-    row.appendChild(gh); row.appendChild(fin);
+    row.appendChild(fin); row.appendChild(gh);
+    if (isOwn()) {
+      var inboxBtn = el("button", "mb-pill mb-inbox-btn", "✉ Inbox");
+      inboxBtn.type = "button";
+      inboxBtn.addEventListener("click", function () {
+        if (window.FIN_DSP_MSG) window.FIN_DSP_MSG.open();
+      });
+      row.appendChild(inboxBtn);
+    }
     top.appendChild(row);
     top.appendChild(el("h2", "mb-name", p.name || p.login));
     top.appendChild(el("span", "mb-handle", "@" + p.login));

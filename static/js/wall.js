@@ -869,12 +869,23 @@
        there) and FIN-DSP (their member profile here). Own wall also
        gets Edit profile. */
     var viewRow = el("div", "wl-view-row");
-    var gh = link("https://github.com/" + p.login, "View on GitHub", true);
-    gh.className = "wl-gh-link";
-    viewRow.appendChild(gh);
     var fin = link("/member/" + encodeURIComponent(p.login) + "/", "View on FIN-DSP");
     fin.className = "wl-gh-link wl-fin-link";
     viewRow.appendChild(fin);
+    var gh = link("https://github.com/" + p.login, "View on GitHub", true);
+    gh.className = "wl-gh-link";
+    viewRow.appendChild(gh);
+    /* Inbox under the profile (LinkedIn/Facebook style) — opens the
+       same encrypted message wall as the masthead envelope, which
+       stays at the top too. Own wall only. */
+    if (state.own && AUTH.signedIn()) {
+      var inboxBtn = el("button", "wl-gh-link wl-inbox-btn", "✉ Inbox");
+      inboxBtn.type = "button";
+      inboxBtn.addEventListener("click", function () {
+        if (window.FIN_DSP_MSG) window.FIN_DSP_MSG.open();
+      });
+      viewRow.appendChild(inboxBtn);
+    }
     if (state.own) {
       var editP = link("/member/" + encodeURIComponent(p.login) + "/#edit", "Edit profile");
       editP.className = "wl-gh-link";
@@ -1342,7 +1353,32 @@
     list.setAttribute("aria-label", "Groups");
     list.hidden = true;
     var opts = [];
+    /* Sorted and delineated exactly like the My Groups module on
+       the left: Composition, then DAWs, then Trackers, each under
+       its own head with a count — never one flat list. */
+    var familyOrder = ["composition", "daws", "trackers"];
+    var familyLabels = {};
+    (CFG.families || []).forEach(function (fam) {
+      familyLabels[fam.id] = fam.label;
+      if (familyOrder.indexOf(fam.id) === -1) familyOrder.push(fam.id);
+    });
     groups.forEach(function (g) {
+      var fid = g.family || "trackers";
+      if (familyOrder.indexOf(fid) === -1) familyOrder.push(fid);
+    });
+    var orderedGroups = [];
+    familyOrder.forEach(function (fid) {
+      var inFamily = groups.filter(function (g) {
+        return (g.family || "trackers") === fid;
+      });
+      if (!inFamily.length) return;
+      var head = el("div", "wl-grouppick-head", familyLabels[fid] || fid);
+      head.setAttribute("role", "presentation");
+      head.appendChild(el("span", "wl-grouppick-count", String(inFamily.length)));
+      list.appendChild(head);
+      inFamily.forEach(function (g) { orderedGroups.push(g); });
+    });
+    orderedGroups.forEach(function (g) {
       var opt = el("button", "wl-grouppick-opt");
       opt.type = "button";
       opt.setAttribute("role", "option");
@@ -1624,10 +1660,20 @@
     var pickOpt = el("option", null, "Pick a group…");
     pickOpt.value = "";
     sel.appendChild(pickOpt);
-    groups.forEach(function (g) {
-      var o = el("option", null, g.name);
-      o.value = g.id;
-      sel.appendChild(o);
+    ["composition", "daws", "trackers"].forEach(function (fid) {
+      var inFamily = groups.filter(function (g) {
+        return (g.family || "trackers") === fid;
+      });
+      if (!inFamily.length) return;
+      var fam = (CFG.families || []).filter(function (f) { return f.id === fid; })[0];
+      var og = el("optgroup");
+      og.label = fam ? fam.label : fid;
+      inFamily.forEach(function (g) {
+        var o = el("option", null, g.name);
+        o.value = g.id;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
     });
     /* The section picker shows ONLY the sections of the group picked
        above — Renoise sections appear only when Renoise is the chosen
