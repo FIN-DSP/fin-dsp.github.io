@@ -19,5 +19,9 @@
     "<a href='/discovery.html'>Discovery</a></p></div></section>";
 })();
 </script>
-<script src="/js/member.js?v={{ md5 (readFile "static/js/member.js") }}" defer></script>
+{{/* member.js loads from partials/scripts.html, AFTER findsp-auth.js:
+     defer scripts run in document order, and loading it here (in the
+     main block, before the footer scripts) ran it with no auth, so
+     profile fetches went out unauthenticated and rate-limited —
+     "Profile did not load" on the pretty URL, Dec 14, 2026. */}}
 {{ end }}

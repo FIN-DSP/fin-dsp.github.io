@@ -42,6 +42,14 @@
     return fetch("https://api.github.com" + path, {
       method: opts.method || "GET", headers: headers,
       body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      /* A stale token 401s even public reads; retry those bare. */
+      if (r.status === 401 && headers["Authorization"] &&
+          (!opts.method || opts.method === "GET")) {
+        return fetch("https://api.github.com" + path,
+          { headers: { "Accept": "application/vnd.github+json" } });
+      }
+      return r;
     });
   }
   function isOwn() {
@@ -94,6 +102,12 @@
       pad.appendChild(el("p", "mb-lede", err.message === "notfound"
         ? "That username does not exist. Check the link and try again."
         : "Something went wrong loading this profile. Try again in a moment."));
+      if (err.message !== "notfound") {
+        var retry = el("button", "btn btn-primary", "Try again");
+        retry.type = "button";
+        retry.addEventListener("click", render);
+        pad.appendChild(retry);
+      }
       card.appendChild(pad);
       root.appendChild(card);
     });
