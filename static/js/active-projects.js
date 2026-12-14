@@ -2,6 +2,16 @@
    (origin === 'FIN-DSP'), rendered as showcase cards. */
 (function () {
   var listEl = document.getElementById('activeList');
+  var listViewBtn = document.getElementById('activeListView');
+  var gridViewBtn = document.getElementById('activeGridView');
+  function setView(grid) {
+    if (listEl) listEl.classList.toggle('grid-view', grid);
+    if (listViewBtn) listViewBtn.classList.toggle('is-active', !grid);
+    if (gridViewBtn) gridViewBtn.classList.toggle('is-active', grid);
+  }
+  if (listViewBtn) listViewBtn.addEventListener('click', function () { setView(false); });
+  if (gridViewBtn) gridViewBtn.addEventListener('click', function () { setView(true); });
+  setView(true);
   fetch('projects.json')
     .then(function (r) { if (!r.ok) throw new Error('projects'); return r.json(); })
     .then(function (data) {
