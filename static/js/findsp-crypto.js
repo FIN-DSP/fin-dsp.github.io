@@ -89,6 +89,18 @@ async function restoreBackup(backup,passphrase){
   var d={deviceId:data.deviceId,privateKey:priv,publicKeyB64:data.publicKeyB64,backupJwk:data.jwk};
   await idbPut("device",d); return d;
 }
-window.FIN_DSP_CRYPTO={getDevice:getDevice,encryptPayload:encryptPayload,decryptPayload:decryptPayload,
+
+async function encryptFile(buf){ /* ArrayBuffer -> ciphertext + key/iv for payload */
+  var key=await subtle.generateKey({name:"AES-GCM",length:256},true,["encrypt","decrypt"]);
+  var raw=await subtle.exportKey("raw",key);
+  var iv=window.crypto.getRandomValues(new Uint8Array(12));
+  var ct=await subtle.encrypt({name:"AES-GCM",iv:iv},key,buf);
+  return{ciphertext:ct,keyB64:b64(raw),ivB64:b64(iv.buffer)};
+}
+async function decryptFile(ctBuf,keyB64,ivB64){
+  var key=await subtle.importKey("raw",unb64(keyB64),{name:"AES-GCM"},false,["decrypt"]);
+  return subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(unb64(ivB64))},key,ctBuf);
+}
+window.FIN_DSP_CRYPTO={encryptFile:encryptFile,decryptFile:decryptFile,getDevice:getDevice,encryptPayload:encryptPayload,decryptPayload:decryptPayload,
   safetyNumber:safetyNumber,makeBackup:makeBackup,restoreBackup:restoreBackup};
 })();
