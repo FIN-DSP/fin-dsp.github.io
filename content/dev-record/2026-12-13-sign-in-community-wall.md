@@ -24,7 +24,5 @@ summary: "Sign-in live and landing on My Wall; per-app forums and portals, socia
 - Discovery built into the site wrapper: project detail, README, commits, contributors and downloadable releases without leaving FIN-DSP. Discovery at 351 projects; GitHub card images given a dark treatment in every theme.
 - Sign-in bug fixed: masthead button handler passed the click event as the return destination; storage fallback chain added.
 - Library at 2,143 tracks after 30 verified classics pulled in.
-- Migration contingency: private FIN-DSP/fin-dsp-migration repo with architecture map, Cloudflare Pages runbook, backend replacement plan and export scripts.
 - Open-source community code synced to FIN-DSP/fin-dsp-community and ctp-eos/fin-dsp-community: generic portal code only, no site navigation, headers or identifiers.
-- Messaging and mail designed, not built: end-to-end encrypted, client-side keys, ciphertext-only server.
 - Structure decision: only conventional computer trackers in tracker groups; compositional environments (Psycle, Buzz, BespokeSynth, SunVox) and hardware trackers get their own sections.
