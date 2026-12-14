@@ -85,6 +85,11 @@ noindex: true
 .wl-embed-facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
 .wl-embed-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.72); border: 2px solid #fff; color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; padding-left: 4px; box-sizing: border-box; }
 .wl-embed-src { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.82)); color: #fff; font-size: 13px; font-weight: 700; text-align: left; overflow-wrap: anywhere; }
+.wl-embed-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 8px 10px; background: var(--surface); }
+.wl-embed-act { border: 1px solid var(--border-soft); background: var(--blue-wash); color: var(--text); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.wl-embed-act:hover { border-color: var(--line); text-decoration: none; }
+.wl-embed-act:disabled { opacity: .6; cursor: default; }
+.wl-embed-note { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .wl-link-card { display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 12px; border: 1px solid var(--border-soft); background: var(--blue-wash); color: var(--text); text-decoration: none; }
 .wl-link-card:hover { text-decoration: none; border-color: var(--line); }
 .wl-link-fav { flex: none; width: 36px; height: 36px; object-fit: contain; background: var(--surface); border: 1px solid var(--border-soft); padding: 5px; box-sizing: border-box; }

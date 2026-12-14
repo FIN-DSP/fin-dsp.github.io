@@ -710,31 +710,81 @@
   }
 
   /* Click-to-play facade: thumbnail (YouTube) or plain dark panel,
-     provider iframe only after the click — the wall loads nothing
-     from YouTube/Vimeo/Dailymotion until someone presses play. */
-  function facadeCard(linkObj, cls, embedSrc, thumb) {
+     provider iframe only after an explicit play click — the wall
+     loads nothing from YouTube/Vimeo/Dailymotion until then.
+
+     Session-safe (Dec 14 bot wall): a cross-site embed has no
+     YouTube session — youtube-nocookie never does, and browsers
+     partition/block third-party cookies — so YouTube can answer
+     the iframe with "Sign in to confirm you're not a bot" even
+     for a signed-in member. There is no session we can store
+     here to fix that; the session lives on youtube.com. So:
+     - composer preview NEVER loads the iframe: thumbnail facade
+       only, click opens the video on YouTube in a new tab;
+     - in the feed, play-here uses www.youtube.com/embed (the
+       only embed host that can see a session where the browser
+       allows it) and an always-visible "Open on YouTube" action
+       sits under the frame, so a bot wall is never a dead end. */
+  function facadeCard(linkObj, cls, embedSrc, thumb, opts) {
+    opts = opts || {};
+    var preview = !!opts.preview;
+    var watchHref = opts.watchHref || linkObj.href;
     var wrap = el("div", "wl-embed");
     var frame = el("div", "wl-embed-frame");
     var btn = el("button", "wl-embed-facade");
     btn.type = "button";
-    btn.title = "Play here — " + linkObj.href;
-    btn.setAttribute("aria-label", "Play " + cls.name + " video here");
+    btn.title = preview
+      ? "Open on " + cls.name + " — " + watchHref
+      : "Play here — " + linkObj.href;
+    btn.setAttribute("aria-label", preview
+      ? "Open " + cls.name + " video on " + cls.name
+      : "Play " + cls.name + " video here");
     if (thumb) {
       var img = el("img");
       img.src = thumb;
       img.alt = "";
       img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
       img.addEventListener("error", function () { img.remove(); });
       btn.appendChild(img);
     }
     btn.appendChild(el("span", "wl-embed-play", "▶"));
     btn.appendChild(el("span", "wl-embed-src", cls.name + " · " + linkObj.url.hostname.replace(/^www\./, "")));
-    btn.addEventListener("click", function () {
+    var playBtn = null;
+    function playHere() {
       frame.textContent = "";
       frame.appendChild(embedIframe(embedSrc, cls.name + " player"));
+      if (playBtn) { playBtn.disabled = true; playBtn.textContent = "▶ Playing here"; }
+    }
+    btn.addEventListener("click", function () {
+      if (preview) {
+        window.open(watchHref, "_blank", "noopener");
+        return;
+      }
+      playHere();
     });
     frame.appendChild(btn);
     wrap.appendChild(frame);
+    /* Session-safe actions under the frame, always visible. */
+    var actions = el("div", "wl-embed-actions");
+    if (preview) {
+      actions.appendChild(el("span", "wl-embed-note",
+        "Thumbnail preview — it plays in the feed after posting."));
+    } else {
+      playBtn = el("button", "wl-embed-act", "▶ Play here");
+      playBtn.type = "button";
+      playBtn.addEventListener("click", playHere);
+      actions.appendChild(playBtn);
+    }
+    var open = link(watchHref, "Open on " + cls.name + " ↗", true);
+    open.className = "wl-embed-act";
+    actions.appendChild(open);
+    if (!preview && cls.kind === "youtube") {
+      actions.appendChild(el("span", "wl-embed-note",
+        "If YouTube asks you to sign in here, open it there — your session lives on YouTube, not in this embed."));
+    }
+    wrap.appendChild(actions);
     return wrap;
   }
 
@@ -772,21 +822,23 @@
     return card;
   }
 
-  function linkEmbedCard(linkObj) {
+  function linkEmbedCard(linkObj, opts) {
     var cls = classifyLink(linkObj);
     if (!cls) return null;
     if (cls.kind === "youtube") {
       return facadeCard(linkObj, cls,
-        "https://www.youtube-nocookie.com/embed/" + cls.id + "?autoplay=1&rel=0",
-        "https://i.ytimg.com/vi/" + cls.id + "/hqdefault.jpg");
+        "https://www.youtube.com/embed/" + cls.id + "?autoplay=1&rel=0&playsinline=1",
+        "https://i.ytimg.com/vi/" + cls.id + "/hqdefault.jpg",
+        { preview: !!(opts && opts.preview),
+          watchHref: "https://www.youtube.com/watch?v=" + cls.id });
     }
     if (cls.kind === "vimeo") {
       return facadeCard(linkObj, cls,
-        "https://player.vimeo.com/video/" + cls.id + "?autoplay=1", null);
+        "https://player.vimeo.com/video/" + cls.id + "?autoplay=1", null, opts);
     }
     if (cls.kind === "dailymotion") {
       return facadeCard(linkObj, cls,
-        "https://www.dailymotion.com/embed/video/" + cls.id + "?autoplay=1", null);
+        "https://www.dailymotion.com/embed/video/" + cls.id + "?autoplay=1", null, opts);
     }
     if (cls.kind === "soundcloud" || cls.kind === "spotify") {
       var wrap = el("div", "wl-embed");
@@ -840,11 +892,11 @@
 
   /* Cards for a body's links: media embeds first in body order,
      capped so one post cannot flood the feed. */
-  function linkCards(body, max) {
+  function linkCards(body, max, opts) {
     var links = extractLinks(body);
     var cards = [];
     for (var i = 0; i < links.length && cards.length < (max || 3); i++) {
-      var card = linkEmbedCard(links[i]);
+      var card = linkEmbedCard(links[i], opts);
       if (card) cards.push(card);
     }
     return cards;
@@ -2121,7 +2173,10 @@
       if (!links.length) { preview.hidden = true; return; }
       preview.appendChild(el("p", "wl-link-preview-head",
         "Link preview — this is how it will show in the feed"));
-      linkCards(body.value, 3).forEach(function (card) {
+      /* Preview is thumbnail-only: no provider iframe loads here,
+         so YouTube's sign-in/bot wall can never appear in the
+         composer (the embed has no YouTube session). */
+      linkCards(body.value, 3, { preview: true }).forEach(function (card) {
         preview.appendChild(card);
       });
       preview.hidden = false;
