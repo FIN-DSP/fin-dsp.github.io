@@ -19,7 +19,16 @@
     .then(function (r) { if (!r.ok) throw new Error('projects'); return r.json(); })
     .then(function (data) {
       var arr = Array.isArray(data) ? data : (data.projects || []);
-      var own = arr.filter(function (a) { return (a.origin || '') === 'FIN-DSP'; });
+      /* Active code projects only: FIN-DSP's own repos, minus the
+         support infrastructure — discussion/attachment/comment
+         repos and the org .github repo are not code projects. */
+      var own = arr.filter(function (a) {
+        if ((a.origin || '') !== 'FIN-DSP') return false;
+        var name = (a.name || a.repo || '').split('/').pop();
+        return name !== '.github' &&
+          !/^fin-dsp-(discussions|attachments)-/.test(name) &&
+          name !== 'fin-dsp-comments';
+      });
       listEl.innerHTML = '';
       if (!own.length) {
         var p = document.createElement('p');
