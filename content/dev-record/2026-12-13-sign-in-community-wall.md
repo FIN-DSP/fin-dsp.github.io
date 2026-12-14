@@ -7,6 +7,7 @@ summary: "Sign-in live and landing on My Wall; per-app forums and portals, socia
 - Sign-in fixed end to end: GitHub auth-code flow with PKCE, token exchange through a Cloudflare Worker. Sign in sits top-right on every page and lands on My Wall. No new account, no new password.
 - Community hub live at /community/. Each app has its own space, structured per app: Renoise at /community/renoise/ with 16 sections, OpenMPT at /community/openmpt/ with 13, MilkyTracker at /community/milkytracker/ with 9. GitHub caps a repo at 25 discussion categories, so each app has its own discussions repo and its own attachments repo, outside the main site repo.
 - Forum sections mirror each app's own community boards. Renoise adds a Themes section for uploading themes.
+- Comments included for some of the audio software: per-app comment and discussion sections live in the Renoise, OpenMPT, MilkyTracker, SunVox, Furnace and WaveTracker portals, public-readable signed out, sign-in to post.
 - Composer on the wall and in the forums: square logo then app name group picker, section picker shows only the picked app's sections, file attachments upload to the app's offsite attachments repo and the post carries the link. A new post lands visibly in its forum section.
 - Section cards labeled with the app logo and a square icon for what the category is about. Similar categories use the same icon across apps.
 - My Wall live: profile, My Groups, composer, conversations merged across the app repos, activity, work, contributions calendar.
