@@ -256,6 +256,108 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
         { name: "WiseTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in WiseTracker please post a detailed description here." },
         { name: "WiseTracker — Feature Requests", label: "Feature Requests", desc: "Please post your WiseTracker feature requests here." }
       ]
+    },
+    {
+      id: "moosetracker",
+      name: "Moose Tracker",
+      tagline: "2026–present · the AI-driven tracker — your AI writes, Moose plays",
+      portal: "/trackers/moose-tracker/",
+      attachmentsRepo: "fin-dsp-attachments-moosetracker",
+      discussionsRepo: "fin-dsp-discussions-moosetracker",
+      heroArt: "grid",
+      sections: [
+        { name: "Moose Tracker — News", label: "News", desc: "News about Moose Tracker — releases and development updates." },
+        { name: "Moose Tracker — Support", label: "Support", desc: "Support forum for Moose Tracker — setup, workflow and exports." },
+        { name: "Moose Tracker — Community", label: "Community", desc: "Anything else you might want to discuss with the Moose Tracker community." },
+        { name: "Moose Tracker — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Moose Tracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Moose Tracker please post a detailed description here." },
+        { name: "Moose Tracker — Feature Requests", label: "Feature Requests", desc: "Please post your Moose Tracker feature requests here." }
+      ]
+    },
+    {
+      id: "pockettracker",
+      name: "PocketTracker",
+      tagline: "2025–present · free open-source tracker for small screens",
+      portal: "/trackers/pockettracker/",
+      attachmentsRepo: "fin-dsp-attachments-pockettracker",
+      discussionsRepo: "fin-dsp-discussions-pockettracker",
+      heroArt: "grid",
+      sections: [
+        { name: "PocketTracker — News", label: "News", desc: "News about PocketTracker — releases and development updates." },
+        { name: "PocketTracker — Support", label: "Support", desc: "Support forum for PocketTracker — setup, workflow and exports." },
+        { name: "PocketTracker — Community", label: "Community", desc: "Anything else you might want to discuss with the PocketTracker community." },
+        { name: "PocketTracker — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "PocketTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in PocketTracker please post a detailed description here." },
+        { name: "PocketTracker — Feature Requests", label: "Feature Requests", desc: "Please post your PocketTracker feature requests here." }
+      ]
+    },
+    {
+      id: "plynth",
+      name: "plynth",
+      tagline: "2026–present · a gamepad-controlled tracker for Steam Deck",
+      portal: "/trackers/plynth/",
+      attachmentsRepo: "fin-dsp-attachments-plynth",
+      discussionsRepo: "fin-dsp-discussions-plynth",
+      heroArt: "grid",
+      sections: [
+        { name: "plynth — News", label: "News", desc: "News about plynth — releases and development updates." },
+        { name: "plynth — Support", label: "Support", desc: "Support forum for plynth — setup, workflow and exports." },
+        { name: "plynth — Community", label: "Community", desc: "Anything else you might want to discuss with the plynth community." },
+        { name: "plynth — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "plynth — Bug Reports", label: "Bug Reports", desc: "If you found something odd in plynth please post a detailed description here." },
+        { name: "plynth — Feature Requests", label: "Feature Requests", desc: "Please post your plynth feature requests here." }
+      ]
+    },
+    {
+      id: "bambootracker",
+      name: "BambooTracker",
+      tagline: "FM tracking for the Yamaha YM2608",
+      portal: "/trackers/bambootracker/",
+      attachmentsRepo: "fin-dsp-attachments-bambootracker",
+      discussionsRepo: "fin-dsp-discussions-bambootracker",
+      heroArt: "grid",
+      sections: [
+        { name: "BambooTracker — News", label: "News", desc: "News about BambooTracker — releases and development updates." },
+        { name: "BambooTracker — Support", label: "Support", desc: "Support forum for BambooTracker — setup, workflow and exports." },
+        { name: "BambooTracker — Community", label: "Community", desc: "Anything else you might want to discuss with the BambooTracker community." },
+        { name: "BambooTracker — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "BambooTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in BambooTracker please post a detailed description here." },
+        { name: "BambooTracker — Feature Requests", label: "Feature Requests", desc: "Please post your BambooTracker feature requests here." }
+      ]
+    },
+    {
+      id: "fasttrackerii",
+      name: "FastTracker II",
+      tagline: "1993–1998 · the undisputed king of DOS — 32 channels, XM format",
+      portal: "/trackers/fasttracker-ii/",
+      attachmentsRepo: "fin-dsp-attachments-fasttrackerii",
+      discussionsRepo: "fin-dsp-discussions-fasttrackerii",
+      heroArt: "grid",
+      sections: [
+        { name: "FastTracker II — News", label: "News", desc: "News about FastTracker II — releases and development updates." },
+        { name: "FastTracker II — Support", label: "Support", desc: "Support forum for FastTracker II — setup, workflow and exports." },
+        { name: "FastTracker II — Community", label: "Community", desc: "Anything else you might want to discuss with the FastTracker II community." },
+        { name: "FastTracker II — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "FastTracker II — Bug Reports", label: "Bug Reports", desc: "If you found something odd in FastTracker II please post a detailed description here." },
+        { name: "FastTracker II — Feature Requests", label: "Feature Requests", desc: "Please post your FastTracker II feature requests here." }
+      ]
+    },
+    {
+      id: "protracker",
+      name: "ProTracker",
+      tagline: "1990–1998 · the Amiga standard — the MOD format, fixed and finished",
+      portal: "/trackers/protracker/",
+      attachmentsRepo: "fin-dsp-attachments-protracker",
+      discussionsRepo: "fin-dsp-discussions-protracker",
+      heroArt: "grid",
+      sections: [
+        { name: "ProTracker — News", label: "News", desc: "News about ProTracker — releases and development updates." },
+        { name: "ProTracker — Support", label: "Support", desc: "Support forum for ProTracker — setup, workflow and exports." },
+        { name: "ProTracker — Community", label: "Community", desc: "Anything else you might want to discuss with the ProTracker community." },
+        { name: "ProTracker — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "ProTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in ProTracker please post a detailed description here." },
+        { name: "ProTracker — Feature Requests", label: "Feature Requests", desc: "Please post your ProTracker feature requests here." }
+      ]
     }
     /* Next group — copy one of the blocks above and change id / name /
        tagline / portal / attachmentsRepo / discussionsRepo / sections,

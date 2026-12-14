@@ -41,6 +41,7 @@ layout: "portal"
 <li><a href="https://www.producthunt.com/products/moose-tracker" target="_blank" rel="noopener">Moose Tracker on Product Hunt</a> — community listing and launch discussion. (No feed; check the page.)</li>
 </ul>
 <div class="portal-links">
+<a href="/community/moosetracker/">Moose Tracker portal</a>
 <a href="https://moosetracker.app/" target="_blank" rel="noopener">Official site — moosetracker.app</a>
 <a href="/trackers/">← Back to Trackers</a>
 </div>

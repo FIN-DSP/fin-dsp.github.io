@@ -43,6 +43,7 @@ layout: "portal"
 <li><a href="https://conanizer.github.io/pockettracker/" target="_blank" rel="noopener">PocketTracker homepage</a> — project page (no feed).</li>
 </ul>
 <div class="portal-links">
+<a href="/community/pockettracker/">PocketTracker portal</a>
 <a href="https://github.com/conanizer/pockettracker" target="_blank" rel="noopener">Official site — PocketTracker on GitHub</a>
 <a href="https://f-droid.org/packages/com.conanizer.pockettracker/" target="_blank" rel="noopener">PocketTracker on F-Droid</a>
 <a href="/trackers/">← Back to Trackers</a>

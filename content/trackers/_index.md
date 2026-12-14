@@ -150,7 +150,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p>A tracker with an MCP server: an AI assistant (Claude, ChatGPT, Grok) writes songs as notes, and Moose Tracker plays them, measures the mix and hands back finished audio and a project you can open and edit in the browser. Imports MIDI, MOD, XM, S3M and IT.</p>
 <p class="trk-ver"><b>Versions:</b> current (2026); browser-based, no sign-in.</p>
 <p class="trk-ver"><b>Formats:</b> .mtk projects; imports MIDI, .mod, .xm, .s3m, .it; exports WAV, Ogg, stems, MIDI.</p>
-<p class="trk-links"><a href="https://moosetracker.app/" target="_blank" rel="noopener">Official site</a><a href="/trackers/moose-tracker/">Moose Tracker portal →</a></p>
+<p class="trk-links"><a href="https://moosetracker.app/" target="_blank" rel="noopener">Official site</a><a href="/trackers/moose-tracker/">Moose Tracker summary</a><a href="/community/moosetracker/">Moose Tracker portal →</a></p>
 </div>
 </details>
 <details class="trk">
@@ -159,7 +159,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p>A free, open-source music tracker for small screens — retro handhelds, smartphones and desktop. Five instrument types (sampler, SoundFont, FM synth, macrosynth, external MIDI), built with AI assistance. Carries on the spirit of LSDJ and LittleGPTracker.</p>
 <p class="trk-ver"><b>Versions:</b> 0.9.9.5 public beta (2026)</p>
 <p class="trk-ver"><b>Formats:</b> tracker patterns; WAV, MP3, FLAC, OGG, SF2/SF3 samples.</p>
-<p class="trk-links"><a href="https://github.com/conanizer/pockettracker" target="_blank" rel="noopener">Official site</a><a href="/trackers/pockettracker/">PocketTracker portal →</a></p>
+<p class="trk-links"><a href="https://github.com/conanizer/pockettracker" target="_blank" rel="noopener">Official site</a><a href="/trackers/pockettracker/">PocketTracker summary</a><a href="/community/pockettracker/">PocketTracker portal →</a></p>
 </div>
 </details>
 <details class="trk">
@@ -168,7 +168,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p>A music tracker for the Steam Deck, controlled with its gamepad. 24 synth engines, 16 tracks, three effect lanes per row — a portable synth workstation in the handheld tracker lineage.</p>
 <p class="trk-ver"><b>Versions:</b> 1.0 (Nov 2026)</p>
 <p class="trk-ver"><b>Formats:</b> tracker patterns; Serum-compatible wavetables.</p>
-<p class="trk-links"><a href="https://www.synthtopia.com/content/2026/11/30/plynth-steam-deck-music-tracker/" target="_blank" rel="noopener">News</a><a href="/trackers/plynth/">plynth portal →</a></p>
+<p class="trk-links"><a href="https://www.synthtopia.com/content/2026/11/30/plynth-steam-deck-music-tracker/" target="_blank" rel="noopener">News</a><a href="/trackers/plynth/">plynth summary</a><a href="/community/plynth/">plynth portal →</a></p>
 </div>
 </details>
 <details class="trk">
@@ -176,7 +176,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <div class="trk-body">
 <p>An FM tracker for the Yamaha YM2608 (OPNA) chip in NEC's PC-8801 and PC-9801 machines and its relatives. Full FM instrument editor alongside the tracker; exports to the formats those machines and their emulators play.</p>
 <p class="trk-ver"><b>Formats:</b> .btm native; Yamaha YM2608.</p>
-<p class="trk-links"><a href="https://github.com/BambooTracker/BambooTracker" target="_blank" rel="noopener">Official site</a><a href="/trackers/bambootracker/">BambooTracker portal →</a></p>
+<p class="trk-links"><a href="https://github.com/BambooTracker/BambooTracker" target="_blank" rel="noopener">Official site</a><a href="/trackers/bambootracker/">BambooTracker summary</a><a href="/community/bambootracker/">BambooTracker portal →</a></p>
 </div>
 </details>
 <div class="trk-group">Tier 4 — the DOS legends</div>
@@ -196,7 +196,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p class="trk-ver"><b>Versions:</b> 1.01 (Jan 1993) · 2.00 (Nov 1994) · 2.03 (1994) · 2.04 (1995) · 2.05 (1996) · 2.06 (1996) · 2.08 (1997) · 2.09 (1998, unofficial) · 2.10c (2019, 8bitbubsy revival)</p>
 <p class="trk-ver"><b>Formats:</b> .xm native; .mod, .s3m, .stm.</p>
 <p class="trk-ver"><b>DAW:</b> full MIDI support.</p>
-<p class="trk-links"><a href="https://github.com/8bitbubsy/ft2-clone" target="_blank" rel="noopener">FT2 clone (8bitbubsy)</a><a href="/trackers/fasttracker-ii/">FastTracker II portal →</a></p>
+<p class="trk-links"><a href="https://github.com/8bitbubsy/ft2-clone" target="_blank" rel="noopener">FT2 clone (8bitbubsy)</a><a href="/trackers/fasttracker-ii/">FastTracker II summary</a><a href="/community/fasttrackerii/">FastTracker II portal →</a></p>
 </div>
 </details>
 <details class="trk">
@@ -206,7 +206,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <p class="trk-ver"><b>Versions:</b> 0.89 beta (May 1990) · 1.0A (Aug 1990) · 1.1A (Dec 1990) · 1.2 (1991) · 2.0 (1991) · 2.1A–2.3A (1992–1993) · 2.3D (1994) · 3.00–3.15 (1993) · 3.30–3.62 (1996–98) · 4.0 beta (1997) · 2.3e revival (2019, 8bitbubsy)</p>
 <p class="trk-ver"><b>Formats:</b> .mod native.</p>
 <p class="trk-ver"><b>DAW:</b> MIDI in (2.2A).</p>
-<p class="trk-links"><a href="https://github.com/8bitbubsy/pt2-clone" target="_blank" rel="noopener">PT2 clone (8bitbubsy)</a><a href="/trackers/protracker/">ProTracker portal →</a></p>
+<p class="trk-links"><a href="https://github.com/8bitbubsy/pt2-clone" target="_blank" rel="noopener">PT2 clone (8bitbubsy)</a><a href="/trackers/protracker/">ProTracker summary</a><a href="/community/protracker/">ProTracker portal →</a></p>
 </div>
 </details>
 <details class="trk">

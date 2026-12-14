@@ -43,6 +43,7 @@ layout: "portal"
 <h2>News / RSS</h2>
 <p>The original FastTracker II has no live feed — development ended in 1998. The living continuation is the 8bitbubsy ft2-clone, whose releases are published at <a href="https://github.com/8bitbubsy/ft2-clone/releases.atom" target="_blank" rel="noopener">github.com/8bitbubsy/ft2-clone/releases.atom</a> (verified live; latest v2.30, 30 November 2026). For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>
 <div class="portal-links">
+<a href="/community/fasttrackerii/">FastTracker II portal</a>
 <a href="https://github.com/8bitbubsy/ft2-clone" target="_blank" rel="noopener">FT2 clone (8bitbubsy)</a>
 <a href="/trackers/">← Back to Trackers</a>
 </div>

@@ -46,6 +46,7 @@ layout: "portal"
 <li><a href="https://github.com/BambooTracker/BambooTracker/releases.atom" target="_blank" rel="noopener">BambooTracker releases on GitHub (Atom feed)</a> — every release, including 0.6.5 (8 Mar 2025).</li>
 </ul>
 <div class="portal-links">
+<a href="/community/bambootracker/">BambooTracker portal</a>
 <a href="https://github.com/BambooTracker/BambooTracker" target="_blank" rel="noopener">Official site — BambooTracker on GitHub</a>
 <a href="/trackers/">← Back to Trackers</a>
 </div>

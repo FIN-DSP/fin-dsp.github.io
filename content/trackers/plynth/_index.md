@@ -42,6 +42,7 @@ layout: "portal"
 <li><a href="https://plynth.fm/changelog/" target="_blank" rel="noopener">plynth changelog</a> — what changed in each version, on the official site (no feed).</li>
 </ul>
 <div class="portal-links">
+<a href="/community/plynth/">plynth portal</a>
 <a href="https://plynth.fm/" target="_blank" rel="noopener">Official site — plynth.fm</a>
 <a href="https://www.synthtopia.com/content/2026/11/30/plynth-steam-deck-music-tracker/" target="_blank" rel="noopener">News — Synthtopia</a>
 <a href="/trackers/">← Back to Trackers</a>

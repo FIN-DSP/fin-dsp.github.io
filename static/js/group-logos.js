@@ -27,7 +27,13 @@
     wavetracker: BASE + "wavetracker.png",
     trackerpro: BASE + "tracker-pro.svg",
     precyne: BASE + "precyne.png",
-    wisetracker: BASE + "wisetracker.svg"
+    wisetracker: BASE + "wisetracker.svg",
+    moosetracker: BASE + "moose-tracker.svg",
+    pockettracker: BASE + "pockettracker.png",
+    plynth: BASE + "plynth.svg",
+    bambootracker: BASE + "bambootracker.png",
+    fasttrackerii: BASE + "fasttracker2.png",
+    protracker: BASE + "protracker.png"
   };
 
   function logoURL(id) { return LOGOS[id] || null; }
