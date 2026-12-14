@@ -42,8 +42,12 @@ noindex: true
 .wl-stats span { font-size: 10.5px; color: var(--muted); font-family: "Share Tech Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
 /* groups */
 .wl-groups { border-top: 1px solid var(--border-soft); }
+/* Delineator per group family under My Groups: Composition / DAWs / Trackers. */
+.wl-group-family-head { display: flex; align-items: center; gap: 8px; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); background: var(--blue-wash); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 7px 16px; }
+.wl-group-family-head:first-child { border-top: 0; }
+.wl-group-family-count { margin-left: auto; font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: 0; color: var(--muted); }
 .wl-group-row { display: block; padding: 11px 16px; border-top: 1px solid var(--border-faint); color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none; }
-.wl-group-row:first-child { border-top: 0; }
+.wl-group-row:first-child, .wl-group-family-head + .wl-group-row { border-top: 0; }
 .wl-group-row:hover { background: var(--blue-wash); text-decoration: none; }
 .wl-group-row small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 1px; }
 .wl-group-head { display: flex; align-items: center; gap: 8px; }

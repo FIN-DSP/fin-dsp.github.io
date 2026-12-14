@@ -1080,7 +1080,22 @@
     pad.appendChild(el("h4", null, "My Groups"));
     card.appendChild(pad);
     var list = el("div", "wl-groups");
+    /* Grouped by type under My Groups, with a delineator head per
+       family — Composition, then DAWs, then Trackers (owner's
+       order, Dec 14, 2026). Never one flat list. A group with no
+       family counts as a tracker; an unknown family still gets its
+       own delineator after the three known ones. */
+    var familyOrder = ["composition", "daws", "trackers"];
+    var familyLabels = {};
+    (CFG.families || []).forEach(function (fam) {
+      familyLabels[fam.id] = fam.label;
+      if (familyOrder.indexOf(fam.id) === -1) familyOrder.push(fam.id);
+    });
     (CFG.groups || []).forEach(function (group) {
+      var fid = group.family || "trackers";
+      if (familyOrder.indexOf(fid) === -1) familyOrder.push(fid);
+    });
+    function groupRow(group) {
       /* Square logo first, app name beside it — and the row is a real
          site link to the group's own page: /community/<id>/ */
       var row = link("/community/" + group.id + "/", null);
@@ -1096,7 +1111,21 @@
       var small = el("small", null, group.tagline || "Open the group to talk here");
       row.appendChild(small);
       row.addEventListener("click", function () { stampGroupSeen(group.id); });
-      list.appendChild(row);
+      return row;
+    }
+    familyOrder.forEach(function (fid) {
+      var inFamily = (CFG.groups || []).filter(function (group) {
+        return (group.family || "trackers") === fid;
+      });
+      if (!inFamily.length) return;
+      var delineator = el("div", "wl-group-family-head",
+        familyLabels[fid] || fid);
+      delineator.appendChild(el("span", "wl-group-family-count",
+        String(inFamily.length)));
+      list.appendChild(delineator);
+      inFamily.forEach(function (group) {
+        list.appendChild(groupRow(group));
+      });
     });
     if (!(CFG.groups || []).length) {
       list.appendChild(el("p", "wl-empty", "No groups yet — the first one opens soon."));
