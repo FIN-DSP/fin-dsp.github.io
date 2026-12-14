@@ -29,6 +29,19 @@
   "use strict";
 
   var CFG = window.FIN_DSP_COMMUNITY_CONFIG || {};
+
+  /* Group families, kept separate wherever groups are listed:
+     Trackers / Composition / DAWs (config `families`). A group with
+     no family counts as a tracker, so old configs still render. */
+  var FAMILIES = CFG.families || [{ id: "trackers", label: "Trackers", kick: "Tracker Portals" }];
+  function familyOf(group) { return (group && group.family) || "trackers"; }
+  function familyMeta(group) {
+    var id = familyOf(group);
+    return FAMILIES.filter(function (f) { return f.id === id; })[0] || FAMILIES[0];
+  }
+  function groupsInFamily(id) {
+    return (CFG.groups || []).filter(function (g) { return familyOf(g) === id; });
+  }
   var AUTH = window.FIN_DSP_AUTH;
 
   var app = document.getElementById("communityApp");
@@ -803,7 +816,7 @@
     var hero = el("section", "pt-hero");
     hero.appendChild(heroArt(group));
     var inner = el("div", "pt-hero-in");
-    inner.appendChild(el("div", "pt-kick", "FIN-DSP Tracker Portals"));
+    inner.appendChild(el("div", "pt-kick", "FIN-DSP " + (familyMeta(group).kick || "Portals")));
     var h1 = el("h1");
     var L = window.FIN_DSP_GROUP_LOGOS;
     var url = L && L.url(group.id);
@@ -835,9 +848,13 @@
     portalLeft.textContent = "";
     /* Tracker Portals: every app, square logo then name, this app
        highlighted. Real links to each group's own page. */
-    var portals = portalModule("Tracker Portals", (CFG.groups || []).length, "pt-alt2");
+    var portals = portalModule("FIN-DSP Portals", (CFG.groups || []).length, "pt-alt2");
     var pBody = el("div", "pt-mod-b flush");
-    (CFG.groups || []).forEach(function (g) {
+    FAMILIES.forEach(function (fam) {
+      var famGroups = groupsInFamily(fam.id);
+      if (!famGroups.length) return;
+      pBody.appendChild(el("div", "pt-family-head", fam.label));
+      famGroups.forEach(function (g) {
       var row = link("/community/" + g.id + "/", null);
       row.className = "pt-portal-row" + (g.id === group.id ? " active" : "");
       var chip = groupLogoChip(g.id, g.name);
@@ -854,6 +871,7 @@
         row.appendChild(el("span", "pt-tag live", "Live"));
       }
       pBody.appendChild(row);
+      });
     });
     portals.appendChild(pBody);
     portalLeft.appendChild(portals);
@@ -909,7 +927,7 @@
       "Every post lives in GitHub Discussions — GitHub is the engine and the database.",
       "This page is just a friendlier face on it. Nothing to install, no second account.",
       "Reading is open to everyone. Sign in with GitHub to post — no new account, no new password, and your posts carry your name.",
-      "The same face fits every tracker — each app has its own portal, kept separate."
+      "The same face fits every app — Trackers, Composition and DAWs each keep their own portals, kept separate."
     ].forEach(function (t) {
       var li = el("li");
       li.appendChild(el("span", null, t));
@@ -1222,8 +1240,13 @@
     clear();
     state.view = "groups";
     viewBox.appendChild(el("h2", "comm-h", "Pick a group"));
-    viewBox.appendChild(el("p", "comm-lede", "Each app has its own space. Open one to see what's being talked about."));
-    (CFG.groups || []).forEach(function (group) {
+    viewBox.appendChild(el("p", "comm-lede", "Trackers, Composition environments and DAWs — kept separate. Each app has its own space; open one to see what's being talked about."));
+    FAMILIES.forEach(function (fam) {
+      var famGroups = groupsInFamily(fam.id);
+      if (!famGroups.length) return;
+      viewBox.appendChild(el("h2", "comm-h comm-family-head", fam.label));
+      if (fam.desc) viewBox.appendChild(el("p", "comm-lede", fam.desc));
+      famGroups.forEach(function (group) {
       var card = el("section", "comm-group");
       /* Logo on the left, group name right beside it, same row — the
          cards are this page's group picker, and the card head is a
@@ -1249,6 +1272,7 @@
         card.appendChild(open);
       }
       viewBox.appendChild(card);
+      });
     });
     if (!(CFG.groups || []).length) {
       viewBox.appendChild(el("p", null, "No groups yet — the first one opens soon."));

@@ -65,10 +65,21 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
    * match the category name exactly (the app looks it up by name);
    * `label` is the short name shown in the forum. The group's clean
    * site link is /community/<id>/ — one-word lowercase ids. */
+  /* Group families — kept separate everywhere groups are listed:
+   * Trackers (conventional computer trackers, tier order),
+   * Composition (compositional environments — Psycle, Buzz,
+   * BespokeSynth, VCV Rack, SunVox), DAWs (alphabetical). */
+  families: [
+    { id: "trackers", label: "Trackers", kick: "Tracker Portals", desc: "Conventional computer trackers, in tier order — patterns, samples and modules." },
+    { id: "composition", label: "Composition", kick: "Composition Portals", desc: "Compositional environments — modular machines you wire together to compose." },
+    { id: "daws", label: "DAWs", kick: "DAW Portals", desc: "Digital audio workstations, alphabetical — recording, production and mixing." }
+  ],
+
   groups: [
     {
       id: "renoise",
       name: "Renoise",
+      family: "trackers",
       tagline: "2002–present · the top tracker in the industry today",
       portal: "/trackers/renoise/",
       /* Attached files for this group go ONLY to this offsite repo. */
@@ -97,6 +108,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "openmpt",
       name: "OpenMPT",
+      family: "trackers",
       tagline: "1997–present · the broadest traditional tracker — MOD, XM, IT, S3M and VST",
       portal: "/trackers/openmpt/",
       /* Attached files for this group go ONLY to this offsite repo. */
@@ -121,6 +133,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "milkytracker",
       name: "MilkyTracker",
+      family: "trackers",
       tagline: "2005–present · FastTracker II, rebuilt for every platform",
       portal: "/trackers/milkytracker/",
       /* Attached files for this group go ONLY to this offsite repo. */
@@ -142,6 +155,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "sunvox",
       name: "SunVox",
+      family: "composition",
       tagline: "2008–present · modular synth + tracker, on almost anything",
       portal: "/trackers/sunvox/",
       /* Attached files for this group go ONLY to this offsite repo. */
@@ -167,6 +181,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "furnace",
       name: "Furnace",
+      family: "trackers",
       tagline: "2021–present · one tracker, dozens of sound chips",
       portal: "/trackers/furnace/",
       /* Attached files for this group go ONLY to this offsite repo. */
@@ -188,6 +203,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "wavetracker",
       name: "WaveTracker",
+      family: "trackers",
       tagline: "2024–present · free open-source wavetable tracker",
       portal: "/trackers/wavetracker/",
       /* Attached files for this group go ONLY to this offsite repo. */
@@ -209,6 +225,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "trackerpro",
       name: "Tracker Pro",
+      family: "trackers",
       tagline: "2026–present · Dubspot's touch-first tracker for iPhone, iPad and Mac",
       portal: "/trackers/tracker-pro/",
       attachmentsRepo: "fin-dsp-attachments-trackerpro",
@@ -226,6 +243,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "precyne",
       name: "Precyne",
+      family: "trackers",
       tagline: "2026–present · a tracker DAW with timeline and clips",
       portal: "/trackers/precyne/",
       attachmentsRepo: "fin-dsp-attachments-precyne",
@@ -243,6 +261,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "wisetracker",
       name: "WiseTracker",
+      family: "trackers",
       tagline: "2026–present · free tracker built with AI — runs as a VST3 inside any DAW",
       portal: "/trackers/wisetracker/",
       attachmentsRepo: "fin-dsp-attachments-wisetracker",
@@ -260,6 +279,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "moosetracker",
       name: "Moose Tracker",
+      family: "trackers",
       tagline: "2026–present · the AI-driven tracker — your AI writes, Moose plays",
       portal: "/trackers/moose-tracker/",
       attachmentsRepo: "fin-dsp-attachments-moosetracker",
@@ -277,6 +297,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "pockettracker",
       name: "PocketTracker",
+      family: "trackers",
       tagline: "2025–present · free open-source tracker for small screens",
       portal: "/trackers/pockettracker/",
       attachmentsRepo: "fin-dsp-attachments-pockettracker",
@@ -294,6 +315,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "plynth",
       name: "plynth",
+      family: "trackers",
       tagline: "2026–present · a gamepad-controlled tracker for Steam Deck",
       portal: "/trackers/plynth/",
       attachmentsRepo: "fin-dsp-attachments-plynth",
@@ -311,6 +333,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "bambootracker",
       name: "BambooTracker",
+      family: "trackers",
       tagline: "FM tracking for the Yamaha YM2608",
       portal: "/trackers/bambootracker/",
       attachmentsRepo: "fin-dsp-attachments-bambootracker",
@@ -328,6 +351,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "fasttrackerii",
       name: "FastTracker II",
+      family: "trackers",
       tagline: "1993–1998 · the undisputed king of DOS — 32 channels, XM format",
       portal: "/trackers/fasttracker-ii/",
       attachmentsRepo: "fin-dsp-attachments-fasttrackerii",
@@ -345,6 +369,7 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
     {
       id: "protracker",
       name: "ProTracker",
+      family: "trackers",
       tagline: "1990–1998 · the Amiga standard — the MOD format, fixed and finished",
       portal: "/trackers/protracker/",
       attachmentsRepo: "fin-dsp-attachments-protracker",
@@ -358,10 +383,265 @@ window.FIN_DSP_COMMUNITY_CONFIG = {
         { name: "ProTracker — Bug Reports", label: "Bug Reports", desc: "If you found something odd in ProTracker please post a detailed description here." },
         { name: "ProTracker — Feature Requests", label: "Feature Requests", desc: "Please post your ProTracker feature requests here." }
       ]
+    },
+    {
+      id: "psycle",
+      name: "Psycle",
+      family: "composition",
+      tagline: "modular composition environment — machines, patterns and plugins",
+      attachmentsRepo: "fin-dsp-attachments-psycle",
+      discussionsRepo: "fin-dsp-discussions-psycle",
+      heroArt: "grid",
+      sections: [
+        { name: "Psycle — News", label: "News", desc: "News about Psycle — releases and development updates." },
+        { name: "Psycle — Support", label: "Support", desc: "Support forum for Psycle — setup, workflow and exports." },
+        { name: "Psycle — Community", label: "Community", desc: "Anything else you might want to discuss with the Psycle community." },
+        { name: "Psycle — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Psycle — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Psycle please post a detailed description here." },
+        { name: "Psycle — Feature Requests", label: "Feature Requests", desc: "Please post your Psycle feature requests here." }
+      ]
+    },
+    {
+      id: "buzz",
+      name: "Jeskola Buzz",
+      family: "composition",
+      tagline: "modular composition environment — machines wired into songs",
+      attachmentsRepo: "fin-dsp-attachments-buzz",
+      discussionsRepo: "fin-dsp-discussions-buzz",
+      heroArt: "grid",
+      sections: [
+        { name: "Jeskola Buzz — News", label: "News", desc: "News about Jeskola Buzz — releases and development updates." },
+        { name: "Jeskola Buzz — Support", label: "Support", desc: "Support forum for Jeskola Buzz — setup, workflow and exports." },
+        { name: "Jeskola Buzz — Community", label: "Community", desc: "Anything else you might want to discuss with the Jeskola Buzz community." },
+        { name: "Jeskola Buzz — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Jeskola Buzz — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Jeskola Buzz please post a detailed description here." },
+        { name: "Jeskola Buzz — Feature Requests", label: "Feature Requests", desc: "Please post your Jeskola Buzz feature requests here." }
+      ]
+    },
+    {
+      id: "bespokesynth",
+      name: "BespokeSynth",
+      family: "composition",
+      tagline: "modular composition environment — build your own instrument",
+      attachmentsRepo: "fin-dsp-attachments-bespokesynth",
+      discussionsRepo: "fin-dsp-discussions-bespokesynth",
+      heroArt: "grid",
+      sections: [
+        { name: "BespokeSynth — News", label: "News", desc: "News about BespokeSynth — releases and development updates." },
+        { name: "BespokeSynth — Support", label: "Support", desc: "Support forum for BespokeSynth — setup, workflow and exports." },
+        { name: "BespokeSynth — Community", label: "Community", desc: "Anything else you might want to discuss with the BespokeSynth community." },
+        { name: "BespokeSynth — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "BespokeSynth — Bug Reports", label: "Bug Reports", desc: "If you found something odd in BespokeSynth please post a detailed description here." },
+        { name: "BespokeSynth — Feature Requests", label: "Feature Requests", desc: "Please post your BespokeSynth feature requests here." }
+      ]
+    },
+    {
+      id: "vcvrack",
+      name: "VCV Rack",
+      family: "composition",
+      tagline: "modular composition environment — virtual Eurorack, patch anything",
+      attachmentsRepo: "fin-dsp-attachments-vcvrack",
+      discussionsRepo: "fin-dsp-discussions-vcvrack",
+      heroArt: "grid",
+      sections: [
+        { name: "VCV Rack — News", label: "News", desc: "News about VCV Rack — releases and development updates." },
+        { name: "VCV Rack — Support", label: "Support", desc: "Support forum for VCV Rack — setup, workflow and exports." },
+        { name: "VCV Rack — Community", label: "Community", desc: "Anything else you might want to discuss with the VCV Rack community." },
+        { name: "VCV Rack — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "VCV Rack — Bug Reports", label: "Bug Reports", desc: "If you found something odd in VCV Rack please post a detailed description here." },
+        { name: "VCV Rack — Feature Requests", label: "Feature Requests", desc: "Please post your VCV Rack feature requests here." }
+      ]
+    },
+    {
+      id: "ableton",
+      name: "Ableton Live",
+      family: "daws",
+      tagline: "DAW · session and arrangement, the live-performance standard",
+      attachmentsRepo: "fin-dsp-attachments-ableton",
+      discussionsRepo: "fin-dsp-discussions-ableton",
+      heroArt: "grid",
+      sections: [
+        { name: "Ableton Live — News", label: "News", desc: "News about Ableton Live — releases and development updates." },
+        { name: "Ableton Live — Support", label: "Support", desc: "Support forum for Ableton Live — setup, workflow and exports." },
+        { name: "Ableton Live — Community", label: "Community", desc: "Anything else you might want to discuss with the Ableton Live community." },
+        { name: "Ableton Live — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Ableton Live — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Ableton Live please post a detailed description here." },
+        { name: "Ableton Live — Feature Requests", label: "Feature Requests", desc: "Please post your Ableton Live feature requests here." }
+      ]
+    },
+    {
+      id: "ardour",
+      name: "Ardour",
+      family: "daws",
+      tagline: "DAW · free open-source recording and mixing",
+      attachmentsRepo: "fin-dsp-attachments-ardour",
+      discussionsRepo: "fin-dsp-discussions-ardour",
+      heroArt: "grid",
+      sections: [
+        { name: "Ardour — News", label: "News", desc: "News about Ardour — releases and development updates." },
+        { name: "Ardour — Support", label: "Support", desc: "Support forum for Ardour — setup, workflow and exports." },
+        { name: "Ardour — Community", label: "Community", desc: "Anything else you might want to discuss with the Ardour community." },
+        { name: "Ardour — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Ardour — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Ardour please post a detailed description here." },
+        { name: "Ardour — Feature Requests", label: "Feature Requests", desc: "Please post your Ardour feature requests here." }
+      ]
+    },
+    {
+      id: "bitwig",
+      name: "Bitwig Studio",
+      family: "daws",
+      tagline: "DAW · modular DAW with the Grid",
+      attachmentsRepo: "fin-dsp-attachments-bitwig",
+      discussionsRepo: "fin-dsp-discussions-bitwig",
+      heroArt: "grid",
+      sections: [
+        { name: "Bitwig Studio — News", label: "News", desc: "News about Bitwig Studio — releases and development updates." },
+        { name: "Bitwig Studio — Support", label: "Support", desc: "Support forum for Bitwig Studio — setup, workflow and exports." },
+        { name: "Bitwig Studio — Community", label: "Community", desc: "Anything else you might want to discuss with the Bitwig Studio community." },
+        { name: "Bitwig Studio — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Bitwig Studio — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Bitwig Studio please post a detailed description here." },
+        { name: "Bitwig Studio — Feature Requests", label: "Feature Requests", desc: "Please post your Bitwig Studio feature requests here." }
+      ]
+    },
+    {
+      id: "cubase",
+      name: "Cubase",
+      family: "daws",
+      tagline: "DAW · Steinberg's recording and production standard",
+      attachmentsRepo: "fin-dsp-attachments-cubase",
+      discussionsRepo: "fin-dsp-discussions-cubase",
+      heroArt: "grid",
+      sections: [
+        { name: "Cubase — News", label: "News", desc: "News about Cubase — releases and development updates." },
+        { name: "Cubase — Support", label: "Support", desc: "Support forum for Cubase — setup, workflow and exports." },
+        { name: "Cubase — Community", label: "Community", desc: "Anything else you might want to discuss with the Cubase community." },
+        { name: "Cubase — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Cubase — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Cubase please post a detailed description here." },
+        { name: "Cubase — Feature Requests", label: "Feature Requests", desc: "Please post your Cubase feature requests here." }
+      ]
+    },
+    {
+      id: "flstudio",
+      name: "FL Studio",
+      family: "daws",
+      tagline: "DAW · pattern-based production, piano roll first",
+      attachmentsRepo: "fin-dsp-attachments-flstudio",
+      discussionsRepo: "fin-dsp-discussions-flstudio",
+      heroArt: "grid",
+      sections: [
+        { name: "FL Studio — News", label: "News", desc: "News about FL Studio — releases and development updates." },
+        { name: "FL Studio — Support", label: "Support", desc: "Support forum for FL Studio — setup, workflow and exports." },
+        { name: "FL Studio — Community", label: "Community", desc: "Anything else you might want to discuss with the FL Studio community." },
+        { name: "FL Studio — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "FL Studio — Bug Reports", label: "Bug Reports", desc: "If you found something odd in FL Studio please post a detailed description here." },
+        { name: "FL Studio — Feature Requests", label: "Feature Requests", desc: "Please post your FL Studio feature requests here." }
+      ]
+    },
+    {
+      id: "logic",
+      name: "Logic Pro",
+      family: "daws",
+      tagline: "DAW · Apple's recording and production suite",
+      attachmentsRepo: "fin-dsp-attachments-logic",
+      discussionsRepo: "fin-dsp-discussions-logic",
+      heroArt: "grid",
+      sections: [
+        { name: "Logic Pro — News", label: "News", desc: "News about Logic Pro — releases and development updates." },
+        { name: "Logic Pro — Support", label: "Support", desc: "Support forum for Logic Pro — setup, workflow and exports." },
+        { name: "Logic Pro — Community", label: "Community", desc: "Anything else you might want to discuss with the Logic Pro community." },
+        { name: "Logic Pro — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Logic Pro — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Logic Pro please post a detailed description here." },
+        { name: "Logic Pro — Feature Requests", label: "Feature Requests", desc: "Please post your Logic Pro feature requests here." }
+      ]
+    },
+    {
+      id: "protools",
+      name: "Pro Tools",
+      family: "daws",
+      tagline: "DAW · the studio recording and mixing standard",
+      attachmentsRepo: "fin-dsp-attachments-protools",
+      discussionsRepo: "fin-dsp-discussions-protools",
+      heroArt: "grid",
+      sections: [
+        { name: "Pro Tools — News", label: "News", desc: "News about Pro Tools — releases and development updates." },
+        { name: "Pro Tools — Support", label: "Support", desc: "Support forum for Pro Tools — setup, workflow and exports." },
+        { name: "Pro Tools — Community", label: "Community", desc: "Anything else you might want to discuss with the Pro Tools community." },
+        { name: "Pro Tools — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Pro Tools — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Pro Tools please post a detailed description here." },
+        { name: "Pro Tools — Feature Requests", label: "Feature Requests", desc: "Please post your Pro Tools feature requests here." }
+      ]
+    },
+    {
+      id: "reason",
+      name: "Reason",
+      family: "daws",
+      tagline: "DAW · the rack — synths, samplers and effects you patch",
+      attachmentsRepo: "fin-dsp-attachments-reason",
+      discussionsRepo: "fin-dsp-discussions-reason",
+      heroArt: "grid",
+      sections: [
+        { name: "Reason — News", label: "News", desc: "News about Reason — releases and development updates." },
+        { name: "Reason — Support", label: "Support", desc: "Support forum for Reason — setup, workflow and exports." },
+        { name: "Reason — Community", label: "Community", desc: "Anything else you might want to discuss with the Reason community." },
+        { name: "Reason — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Reason — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Reason please post a detailed description here." },
+        { name: "Reason — Feature Requests", label: "Feature Requests", desc: "Please post your Reason feature requests here." }
+      ]
+    },
+    {
+      id: "reaper",
+      name: "REAPER",
+      family: "daws",
+      tagline: "DAW · fast, deep, endlessly customisable",
+      attachmentsRepo: "fin-dsp-attachments-reaper",
+      discussionsRepo: "fin-dsp-discussions-reaper",
+      heroArt: "grid",
+      sections: [
+        { name: "REAPER — News", label: "News", desc: "News about REAPER — releases and development updates." },
+        { name: "REAPER — Support", label: "Support", desc: "Support forum for REAPER — setup, workflow and exports." },
+        { name: "REAPER — Community", label: "Community", desc: "Anything else you might want to discuss with the REAPER community." },
+        { name: "REAPER — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "REAPER — Bug Reports", label: "Bug Reports", desc: "If you found something odd in REAPER please post a detailed description here." },
+        { name: "REAPER — Feature Requests", label: "Feature Requests", desc: "Please post your REAPER feature requests here." }
+      ]
+    },
+    {
+      id: "studioone",
+      name: "Studio One",
+      family: "daws",
+      tagline: "DAW · PreSonus recording, production and mastering",
+      attachmentsRepo: "fin-dsp-attachments-studioone",
+      discussionsRepo: "fin-dsp-discussions-studioone",
+      heroArt: "grid",
+      sections: [
+        { name: "Studio One — News", label: "News", desc: "News about Studio One — releases and development updates." },
+        { name: "Studio One — Support", label: "Support", desc: "Support forum for Studio One — setup, workflow and exports." },
+        { name: "Studio One — Community", label: "Community", desc: "Anything else you might want to discuss with the Studio One community." },
+        { name: "Studio One — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Studio One — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Studio One please post a detailed description here." },
+        { name: "Studio One — Feature Requests", label: "Feature Requests", desc: "Please post your Studio One feature requests here." }
+      ]
+    },
+    {
+      id: "tracktion",
+      name: "Tracktion Waveform Free",
+      family: "daws",
+      tagline: "DAW · free full-featured recording and production",
+      attachmentsRepo: "fin-dsp-attachments-tracktion",
+      discussionsRepo: "fin-dsp-discussions-tracktion",
+      heroArt: "grid",
+      sections: [
+        { name: "Tracktion Waveform Free — News", label: "News", desc: "News about Tracktion Waveform Free — releases and development updates." },
+        { name: "Tracktion Waveform Free — Support", label: "Support", desc: "Support forum for Tracktion Waveform Free — setup, workflow and exports." },
+        { name: "Tracktion Waveform Free — Community", label: "Community", desc: "Anything else you might want to discuss with the Tracktion Waveform Free community." },
+        { name: "Tracktion Waveform Free — Tracks & Songs", label: "Tracks & Songs", desc: "Want to share your songs? Post about your creations here." },
+        { name: "Tracktion Waveform Free — Bug Reports", label: "Bug Reports", desc: "If you found something odd in Tracktion Waveform Free please post a detailed description here." },
+        { name: "Tracktion Waveform Free — Feature Requests", label: "Feature Requests", desc: "Please post your Tracktion Waveform Free feature requests here." }
+      ]
     }
     /* Next group — copy one of the blocks above and change id / name /
        tagline / portal / attachmentsRepo / discussionsRepo / sections,
-       and add its clean link page (content/community-<id>.md). Keep
-       the groups array in tier order. */
+       and add its clean link page (content/community-<id>.md). Keep trackers in tier order, DAWs alphabetical;
+       every group carries its family (trackers/composition/daws). */
   ]
 };
