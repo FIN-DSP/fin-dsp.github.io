@@ -379,6 +379,12 @@
       renderHeader();
       return;
     }
+    /* One exchange per code: a re-run of this script (pjax, back
+       button, refresh mid-exchange) must not burn the single-use
+       code a second time and overwrite a success with a failure. */
+    var spentKey = "findsp-code-spent";
+    if (storeGet(spentKey) === code) return;
+    storeSet(spentKey, code, STEP_TTL);
     fetch(EXCHANGE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -389,13 +395,28 @@
       })
     }).then(function (resp) {
       return resp.json().then(function (body) {
-        if (!resp.ok || !body.access_token) throw new Error("exchange");
+        if (!resp.ok || !body.access_token) {
+          var err = new Error("exchange");
+          err.ghError = (body && body.error) || ("http_" + resp.status);
+          throw err;
+        }
         return body.access_token;
       });
     }).then(function (newToken) {
       finishLogin(newToken);
-    }).catch(function () {
-      showPanelNote("GitHub approved the sign-in, but the token didn't come back. Try signing in again.");
+    }).catch(function (err) {
+      /* Say what actually failed (Dec 15, 2026: a generic "token
+         didn't come back" hid the cause). A TypeError means the
+         browser never reached the exchange (Shields / tracking
+         protection blocking workers.dev); a GitHub error code means
+         GitHub refused the code — expired/reused codes are the
+         usual case and a fresh sign-in fixes them. */
+      if (err && err.ghError) {
+        showPanelNote("GitHub approved the sign-in, but refused the final step (" +
+          err.ghError + "). Sign in again — a fresh approval fixes an expired code.");
+      } else {
+        showPanelNote("GitHub approved the sign-in, but this browser blocked the final step. Allow site data / lower Shields for fin-dsp.github.io and sign in again.");
+      }
       renderHeader();
     });
   }
@@ -407,6 +428,7 @@
       url.searchParams.delete("state");
       url.searchParams.delete("error");
       url.searchParams.delete("error_description");
+      url.searchParams.delete("iss");
       window.history.replaceState(null, "", url.toString());
     } catch (e) { /* ignore */ }
   }
