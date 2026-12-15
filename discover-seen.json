@@ -3,6 +3,18 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "60cycle/box4": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "60cycle/prism-spiral": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "60cycle/redbean": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "AIIO2/AIIO2-Audio-Stabilizer": {
     "date": "2026-11-27",
     "decision": "added"
@@ -99,6 +111,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "Cloudforge49/dmg-audio-limitless": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "ColdSimens78/l2t-copilot": {
     "date": "2026-11-25",
     "decision": "added"
@@ -117,6 +133,10 @@
   },
   "Darcy-1024/svelte-music-panel": {
     "date": "2026-12-05",
+    "decision": "added"
+  },
+  "Derekpatel/soundtoys-tremolator": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "Dhanapal-T/marvel-rivals-ue5-external-bounding-box-cebalen": {
@@ -167,6 +187,42 @@
     "date": "2026-12-14",
     "decision": "added"
   },
+  "FIN-DSP/fin-dsp-attachments-ableton": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-ardour": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-bambootracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-bespokesynth": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-bitwig": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-buzz": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-cubase": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-fasttrackerii": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-flstudio": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp-attachments-furnace": {
     "date": "2026-12-14",
     "decision": "added"
@@ -175,48 +231,204 @@
     "date": "2026-12-14",
     "decision": "added"
   },
+  "FIN-DSP/fin-dsp-attachments-logic": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp-attachments-milkytracker": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-moosetracker": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-attachments-openmpt": {
     "date": "2026-12-14",
     "decision": "added"
   },
+  "FIN-DSP/fin-dsp-attachments-plynth": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-pockettracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-precyne": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-protools": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-protracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-psycle": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-reaper": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-reason": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp-attachments-renoise": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-studioone": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-attachments-sunvox": {
     "date": "2026-12-14",
     "decision": "added"
   },
+  "FIN-DSP/fin-dsp-attachments-trackerpro": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-tracktion": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-vcvrack": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp-attachments-wavetracker": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-attachments-wisetracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-comments": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-community": {
     "date": "2026-12-14",
     "decision": "added"
   },
+  "FIN-DSP/fin-dsp-discussions-ableton": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-ardour": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-bambootracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-bespokesynth": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-bitwig": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-buzz": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-cubase": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-fasttrackerii": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-flstudio": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp-discussions-furnace": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-logic": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-discussions-milkytracker": {
     "date": "2026-12-14",
     "decision": "added"
   },
+  "FIN-DSP/fin-dsp-discussions-moosetracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp-discussions-openmpt": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-plynth": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-pockettracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-precyne": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-protools": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-protracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-psycle": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-reaper": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-reason": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-discussions-renoise": {
     "date": "2026-12-14",
     "decision": "added"
   },
+  "FIN-DSP/fin-dsp-discussions-studioone": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "FIN-DSP/fin-dsp-discussions-sunvox": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-trackerpro": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-tracktion": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-vcvrack": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-discussions-wall": {
@@ -225,6 +437,10 @@
   },
   "FIN-DSP/fin-dsp-discussions-wavetracker": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "FIN-DSP/fin-dsp-discussions-wisetracker": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "FIN-DSP/fin-dsp-mods": {
@@ -379,12 +595,24 @@
     "date": "2026-11-25",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "Lakebirdwest8184/redgiant-vfx-spot-clone-tracker": {
+    "date": "2026-12-15",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "LcNcMode/sysop-zero": {
     "date": "2026-12-01",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "Light-code1985/fuse-audio-labs-vcs-1": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "LineSheriffCatalog/Kilohearts-Phase-Plant": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "Lucas-popov/sonic-academy-ana-2": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "Lucisferre666/Morvoth-N-Amp": {
@@ -397,6 +625,10 @@
   },
   "LukeHarrison1990/mend": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "M4slan/heavyocity-novo-modern-strings": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "MDMAchine/hs-link": {
@@ -415,12 +647,20 @@
     "date": "2026-12-03",
     "decision": "added"
   },
+  "MakarovFarai/toontrack-ezguitar": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "Mapelisin/Harmonia": {
     "date": "2026-11-25",
     "decision": "added"
   },
   "MarcGoudy/guru-600": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "Marcusdas39/steinberg-padshop-2": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "MaymiPR/Chan-Sampler": {
@@ -475,6 +715,14 @@
     "date": "2026-12-04",
     "decision": "added"
   },
+  "Now4k4003/tal-filter-2": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "OZDEMIRKATHERINE/foundry-ocula": {
+    "date": "2026-12-15",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "OpticLoopRecapture/cableguys-shaperbox-3-vst": {
     "date": "2026-12-12",
     "decision": "added"
@@ -487,6 +735,14 @@
     "date": "2026-12-04",
     "decision": "added"
   },
+  "Paulasanchez571/spitfire-audio-eric-whitacre-choir": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "Paulghosh5583/impact-soundworks-koto-nation": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "PeepChain/PeepChain": {
     "date": "2026-11-28",
     "decision": "added"
@@ -494,6 +750,14 @@
   "PeltOctopusIntroduce/project-zomboid-skill-tracker": {
     "date": "2026-12-12",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "Peng-sharma/steinberg-backbone-2": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "Petrov-victoria/tal-mod": {
+    "date": "2026-12-15",
+    "decision": "added"
   },
   "PixelAxolotl/PluginRack": {
     "date": "2026-11-19",
@@ -505,6 +769,10 @@
   },
   "PolarPatch/Arctic-scream-FM-1": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "Pr4kashlabs/tal-j-8": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "ProjectFlowmar/project5pi-midi-for-claude": {
@@ -531,6 +799,14 @@
     "date": "2026-11-29",
     "decision": "added"
   },
+  "Quiet-east-branch/unfiltered-audio-indent-2": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "RUBY-SOLOVIEV/spitfire-audio-labs": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "Ravomi/OpenDolby": {
     "date": "2026-11-19",
     "decision": "added"
@@ -543,13 +819,25 @@
     "date": "2026-11-28",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "Repostudiodev22/izotope-breaktweaker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "Ritunet200/softube-summit-audio-tla-100a": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "Riverideowl/fuse-audio-labs-vpre-376": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "RonovaMain/Aethel": {
     "date": "2026-11-27",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "RossThanh/tracktion-novum": {
+    "date": "2026-12-15",
+    "decision": "added"
   },
   "Sadykhzadeh/goby": {
     "date": "2026-11-19",
@@ -558,6 +846,10 @@
   "SailmakerSave/portwatch-vi-toolkit": {
     "date": "2026-12-04",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "Sandeepruiz1986/dmitry-sches-diversion": {
+    "date": "2026-12-15",
+    "decision": "added"
   },
   "Saya50775/ghostty-terminal-multiplexer": {
     "date": "2026-11-28",
@@ -569,6 +861,10 @@
   },
   "Siryu6/openrig-fx": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "SmallOldRed2004/steinberg-halion-7": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "SniperOfTDM/ArbitalStar": {
@@ -585,6 +881,18 @@
   },
   "Spike848/BACKQUALIZER": {
     "date": "2026-12-02",
+    "decision": "added"
+  },
+  "Ssokol0v04/rob-papen-rp-amod": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "StudioFast5/steinberg-retrologue-2": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "Sync-works74/denise-audio-split-eq": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "SysWidget/SysWidget": {
@@ -614,6 +922,10 @@
   "Theavinash02/bookmyshowtracker": {
     "date": "2026-11-19",
     "decision": "rejected: ticket tracker, not a music tracker"
+  },
+  "Timothyprice81/fuse-audio-labs-vqp-69-ii": {
+    "date": "2026-12-15",
+    "decision": "added"
   },
   "Tincho1286/SignalLab-PC": {
     "date": "2026-11-19",
@@ -707,6 +1019,10 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "aminatabarbosa4/dmg-audio-equilibrium": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "ansh2222949/Neon-song": {
     "date": "2026-11-19",
     "decision": "added"
@@ -723,12 +1039,20 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "arthursystems1998/dmg-audio-trackcomp": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "askitcommv-bit/rustguitar": {
     "date": "2026-12-05",
     "decision": "added"
   },
   "audivane/dsp": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "avci103/keysight-genesys": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "azure-fossil-maker/serum-2-desktop": {
@@ -739,9 +1063,17 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "barbarasimmons/cherry-audio-voltage-modular": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "barshasantak/back-pack": {
     "date": "2026-11-27",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "bilaledwards60/nugen-audio-mastercheck": {
+    "date": "2026-12-15",
+    "decision": "added"
   },
   "binaryhotfix/gullfoss-master-pro-vst": {
     "date": "2026-12-02",
@@ -781,6 +1113,10 @@
   },
   "c-kick/hnl-vsts": {
     "date": "2026-11-27",
+    "decision": "added"
+  },
+  "cachefoxcool/vcv-rack": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "canbmaj7/openstand": {
@@ -839,6 +1175,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "cyrcule/ResonantGand": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "cyrillsemenov/headless-plugin-host": {
     "date": "2026-11-19",
     "decision": "added"
@@ -849,6 +1189,10 @@
   },
   "dantaipan/sidwire": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "dataforte-audio/caterwaul": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "dataforte-audio/cheeky-ape": {
@@ -878,6 +1222,10 @@
   "dataforte-audio/paulsshoe": {
     "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "dataforte-audio/pickup-weaver": {
+    "date": "2026-12-15",
+    "decision": "added"
   },
   "dataforte-audio/unfazed": {
     "date": "2026-12-03",
@@ -1011,6 +1359,10 @@
     "date": "2026-12-05",
     "decision": "added"
   },
+  "fangpetrov/smaart": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "fazilirak/Music": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1033,6 +1385,14 @@
   },
   "foley91286/neural-dsp-archetype-nolly-x-pro-vst": {
     "date": "2026-12-01",
+    "decision": "added"
+  },
+  "foxsolutions479/isadora": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "fredconte-code/dwgs-8000": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "fuad1502/samble": {
@@ -1187,6 +1547,10 @@
     "date": "2026-12-05",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "jtjk/stem-tracker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "juju35/ha-tracker-card": {
     "date": "2026-12-02",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -1251,6 +1615,14 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "liangdouglas4432/vir2-electri6ity": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "liangworks/fuse-audio-labs-vcl-515": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "lichess12345/EasyAudio": {
     "date": "2026-12-12",
     "decision": "added"
@@ -1307,8 +1679,16 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "mehmetbarbosa/cinesamples-hollywoodwinds": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "melissateam05/spitfire-audio-aperture": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "melissatiwari/garritan-cfx-concert-grand": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "michaelchagnon/reaper-remote-deck": {
@@ -1343,6 +1723,14 @@
     "date": "2026-12-14",
     "decision": "added"
   },
+  "morales815/madrona-labs-virta": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "morganting23/steinberg-nuendo-14": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "mrchandrayee/six-details-one-tracker": {
     "date": "2026-12-05",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -1371,8 +1759,16 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "naledibansal544/blackmagic-davinci-resolve-studio-19": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "negg0s/aether-dsp": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "net-team07/softube-tsar-1-reverb": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "nickmerich/i-am-choir-first-choir-skill": {
@@ -1393,6 +1789,10 @@
   },
   "nokogoat/ponzik": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "northapiflux/u-he-tyrelln6": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "nqddy/iceVM": {
@@ -1451,6 +1851,10 @@
     "date": "2026-12-12",
     "decision": "added"
   },
+  "pattersontariq/vilabs-ravenscroft-275": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "pcdlin/FMVibe": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1475,6 +1879,10 @@
     "date": "2026-11-30",
     "decision": "added"
   },
+  "pixellabs554/novation-components": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "profikid/fm1-break-choppah": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
@@ -1483,8 +1891,24 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "pwood752/arturia-pigments-6": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "querybestcool/tal-noisemaker": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "rachelbhatt/spitfire-audio-appassionata-strings": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "rain-loud-1985/izotope-iris-2": {
     "date": "2026-11-29",
+    "decision": "added"
+  },
+  "rajivsolutions/impact-soundworks-shreddage-3-stratus": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "ramigb/ramiwebdaw": {
@@ -1499,6 +1923,14 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "ravi-yildiz/baby-audio-atoms": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "ravibennett966/tracktion-biotek-2": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "rekhamartinez/oeksound-soothe-2-live": {
     "date": "2026-11-29",
     "decision": "added"
@@ -1507,8 +1939,16 @@
     "date": "2026-12-02",
     "decision": "added"
   },
+  "repofastsky/klevgrand-tomofon": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "retrohog/Aureon": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "reynoldsyaw1991/softube-weiss-eq1": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "rivasme/feed-the-fam-tracker": {
@@ -1535,12 +1975,24 @@
     "date": "2026-12-03",
     "decision": "added"
   },
+  "romerogabriel6/klevgrand-knorr-bass": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "ruby-gomes/waves-greg-wells-pianocentric": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "sAkirawTendo0/ableton-live-tanoron-music-studio": {
     "date": "2026-11-27",
     "decision": "added"
   },
   "sahin-alexis/kilohearts-multipass": {
     "date": "2026-11-29",
+    "decision": "added"
+  },
+  "sameerozdemir/u-he-triple-cheese": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "sanchezjatin/denise-audio-perfect-plate-x": {
@@ -1583,6 +2035,14 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "slowmoonforge6/redgiant-vfx-king-pin-tracker": {
+    "date": "2026-12-15",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "slowowldark35/image-line-ogun": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "smashburger-dev/synthexis": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1595,12 +2055,40 @@
     "date": "2026-12-01",
     "decision": "added"
   },
+  "snow-soft-82/spitfire-audio-bbcso-core": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "snowworks35/steinberg-dorico-pro-5": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "soft-lab-works/dassault-abaqus-explicit-2024": {
+    "date": "2026-12-15",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "soorough/linkdrop": {
     "date": "2026-12-05",
     "decision": "added"
   },
+  "sophia-zhang103/tal-sampler": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "sophiapro20/plogue-aria-engine": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
   "sorrelfox/reverblabr": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "southstudio02/spitfire-audio-studio-brass": {
+    "date": "2026-12-15",
+    "decision": "added"
+  },
+  "starcool40/arturia-rev-plate-140": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "stdevMac/orb-audio": {
@@ -1625,6 +2113,10 @@
   },
   "taktwerk-labs/taktwerk-core": {
     "date": "2026-11-28",
+    "decision": "added"
+  },
+  "team-app49/waves-maserati-vx-1": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "tehguitarist/YREV57": {
@@ -1653,6 +2145,10 @@
   },
   "tobokegao/ToboImager": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "torres-alan-8693/plogue-sforzando": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "transit-audio/transit": {
@@ -1701,6 +2197,10 @@
   },
   "uilianks/chirp": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "va3bpf/Open705": {
+    "date": "2026-12-15",
     "decision": "added"
   },
   "vraheja463/kilohearts-slice-eq": {
