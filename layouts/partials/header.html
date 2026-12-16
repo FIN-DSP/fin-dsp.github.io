@@ -177,11 +177,15 @@
             background: var(--blue-wash); border-bottom: 1px solid var(--line);
             padding: 8px 12px;
           }
+          /* Column flow: items read DOWN the left column then down the
+             right, in exact left-menu order (Signal Flow, Founder Blog,
+             Categories...) instead of zig-zagging across rows. */
           .mainmenu-panel ul {
             list-style: none; margin: 0; padding: 6px 0;
             display: grid; grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(10, auto); grid-auto-flow: column;
           }
-          .mainmenu-panel li:nth-child(odd) { border-right: 1px solid var(--border-faint); }
+          .mainmenu-panel li:nth-child(-n+10) { border-right: 1px solid var(--border-faint); }
           /* Item text is the nav face/case (Rajdhani uppercase), kept
              larger than the nav bar for readability. */
           .mainmenu-panel a {
@@ -196,8 +200,11 @@
           }
           @media (max-width: 720px) {
             .mainmenu-panel { width: 320px; }
-            .mainmenu-panel ul { grid-template-columns: 1fr; }
-            .mainmenu-panel li:nth-child(odd) { border-right: 0; }
+            .mainmenu-panel ul {
+              grid-template-columns: 1fr; grid-template-rows: none;
+              grid-auto-flow: row;
+            }
+            .mainmenu-panel li:nth-child(-n+10) { border-right: 0; }
             .mainmenu-panel a { font-size: 17px; padding: 12px 16px; }
           }
         </style>
