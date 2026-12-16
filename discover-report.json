@@ -7,108 +7,96 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 222
+      "total": 309
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 552
+      "total": 648
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 465
+      "total": 461
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 772
+      "total": 799
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 339
+      "total": 338
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 108
+      "total": 86
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 661
+      "total": 685
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 197
+      "total": 205
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 53
+      "total": 55
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 233
+      "total": 237
     }
   ],
   "candidates": 200,
-  "added": 38,
+  "added": 26,
   "added_names": [
-    "FIN-DSP/fin-dsp-research",
-    "qiao/openpiano",
-    "shirleyd4327/east-west-hollywood-orchestra-opus",
-    "ozkananand75/east-west-hollywood-percussion-gold",
-    "romerojoyce39/8dio-hybrid-tools",
-    "Nikolayworks668/impact-soundworks-shreddage-3-abyss",
-    "loudcraftfire2004/klevgrand-digiphaser",
-    "Petersonandrea7/cinesamples-cineperc",
-    "rogers4329/native-instruments-driver-vst",
-    "OpenCraftLogic/east-west-stormdrum-3",
-    "Nasserv1999/softube-tube-tech-smps-2b",
-    "studio-wind-gr3y/aescripts-plexus-3",
-    "lightwoodstack38/blackmagic-fairlight-console-19",
-    "MaheshRibeiro65/audiobro-modern-scoring-strings",
-    "pamelakusuma02/native-instruments-prism",
-    "Nodesystems9/image-line-harmless",
-    "patchplus95/klevgrand-pipa",
-    "Teixeira264/arturia-dx7-v",
-    "stanislav-stevens50/rob-papen-blue-3",
-    "Tusharshah58/8dio-century-strings",
-    "thembab1999/heavyocity-mosaic-keys",
-    "stephani3d/presonus-studio-one-7",
-    "trung-wilson/dmitry-sches-thorn",
-    "trivedinatalie/spitfire-audio-ola",
-    "priyajindal02/denise-audio-dragon-fire-2",
-    "Owl-rock2006/unfiltered-audio-lion",
-    "smalldataclient/impact-soundworks-super-audio-cart",
-    "StepanovRonald1992/fuse-audio-labs-brit-2203",
-    "Martins-timur2001/spitfire-audio-abbey-road-two",
-    "sariquang390/baby-audio-tiatt",
-    "Ricardolab01/denise-audio-the-king",
-    "Halimasoft/fabfilter-timeless-3",
-    "slowlongsand1999/surge-xt",
-    "Firecommithawk07/vensim",
-    "Pengmarcus08/merging-pyramix",
-    "bettydutta/universal-audio-luna",
-    "bkara2005/nugen-audio-isl",
-    "hanjudith/dmg-audio-compassion"
+    "FIN-DSP/blog",
+    "Kowalczykgalih5307/audiobro-la-modern-strings",
+    "liangtian455/garritan-gofriller-solo-cello",
+    "Lebedev2005/waves-l2-ultramaximizer",
+    "Sundeepslow/softube-weiss-maximizer",
+    "studiohillhawk05/klevgrand-faffner",
+    "quietshellbit89/waves-infected-mushroom-pusher",
+    "KilicThanh/redgiant-pluraleyes-4",
+    "sergioverma35/heavyocity-forzo",
+    "mayabui/tal-bassline-101",
+    "obinna932/tracktion-outersect",
+    "madhavho07/devious-machines-pitch-monster",
+    "stacksnowblue/madrona-labs-kaivo",
+    "kwamed55/audiobro-genesis-choir",
+    "kyleplus28/spitfire-audio-polaris",
+    "Star-sand-bear/fuse-audio-labs-flywheel",
+    "Moralesdylan2001/baby-audio-magic-dice",
+    "quiet-cli55/spitfire-audio-bbcso-discover",
+    "FengDias2003/goodhertz-canopener-studio",
+    "antonstudio7446/eventide-sp2016-reverb",
+    "dmitrygroup/madrona-labs-aalto",
+    "arif-huang/nugen-audio-halo-upmix",
+    "carolynmedia21/nugen-audio-vislm",
+    "Cli-code-fire/nugen-audio-seq-s",
+    "60cycle/echodock",
+    "gwaggott/midiriff"
   ],
   "skipped": {
-    "already known": 161,
-    "no audio keyword in name/description": 1,
+    "already known": 172,
+    "no audio keyword in name/description": 2,
     "seen before: rejected: no audio keyword in name/description": 1
   },
   "rate_limited": false,
