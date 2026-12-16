@@ -219,7 +219,7 @@
             <li><a href="/syndication.html">Syndication</a></li>
             <li><a href="/signal-flow/">Signal Flow</a></li>
             <li><a href="/blog/">Founder Blog</a></li>
-            <li><a href="/blog/editor.html">✎ Write Blog</a></li>
+            <li class="founder-only" style="display:none"><a href="/blog/editor.html">✎ Write Blog</a></li>
             <li><a href="/#categories">Categories</a></li>
             <li><a href="/#submit">Submit a Project</a></li>
             <li><a href="/#featured">Featured FIN-DSP Project</a></li>
@@ -348,3 +348,26 @@
         </div>
       </div>
     </nav>
+
+    <script>
+    /* Write Blog is Resofactor-only: hidden for everyone else.
+       Revealed only after the signed-in GitHub login verifies as his. */
+    (function(){
+      var ALLOW={resofactor:1,ctpix:1};
+      function reveal(){document.querySelectorAll('.founder-only').forEach(function(n){n.style.display='';n.classList.remove('founder-only')})}
+      function check(){
+        try{if(ALLOW[String(sessionStorage.getItem('founder-editor-unlocked')||'').toLowerCase()]){reveal();return}}catch(e){}
+        var A=window.FIN_DSP_AUTH;
+        if(!A||!A.signedIn())return;
+        fetch('https://api.github.com/user',{headers:{'Authorization':'Bearer '+A.getToken(),'Accept':'application/vnd.github+json'}})
+          .then(function(r){return r.ok?r.json():null})
+          .then(function(me){if(me&&me.login&&ALLOW[String(me.login).toLowerCase()])reveal()})
+          .catch(function(){});
+      }
+      var tries=0;
+      (function wait(){
+        if(window.FIN_DSP_AUTH){check();FIN_DSP_AUTH.onAuthChange(check);return}
+        if(++tries<40)setTimeout(wait,250);
+      })();
+    })();
+    </script>
