@@ -140,10 +140,10 @@
       <div class="nav-links">
       <div class="mainmenu-dd">
         <style>
-          /* Main Menu dropdown (Dec 16, 2026): the left-column Main Menu,
-             reachable from the nav bar on every page — home and the
-             user area (wall) alike, where the left column is the
-             profile instead. Panel text is deliberately large/clear. */
+          /* Home dropdown (Dec 16, 2026): drops from HOME in the top
+             nav — no separate Main Menu item. Panel is the left-column
+             Main Menu, reachable on every page, user area included.
+             Panel text is deliberately large/clear. */
           .mainmenu-dd { position: relative; display: inline-flex; }
           .mainmenu-btn {
             background: none; border: 0; border-right: 1px solid rgba(255,255,255,.16);
@@ -178,7 +178,7 @@
             .mainmenu-panel a { font-size: 17px; padding: 12px 16px; }
           }
         </style>
-        <button type="button" class="mainmenu-btn" id="mainMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenuPanel">Main Menu <span aria-hidden="true">▾</span></button>
+        <button type="button" class="mainmenu-btn" id="mainMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenuPanel">Home <span aria-hidden="true">▾</span></button>
         <div class="mainmenu-panel" id="mainMenuPanel" role="menu" aria-label="Main Menu">
           <ul>
             <li><a href="/">Home</a></li>
@@ -224,7 +224,6 @@
         })();
         </script>
       </div>
-      <a href="/">Home</a>
       <a href="/discovery.html">Discovery</a>
       <a href="/syndication.html">Syndication</a>
       <a href="/music-search.html">Music</a>
