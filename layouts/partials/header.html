@@ -143,43 +143,67 @@
           /* Home dropdown (Dec 16, 2026): drops from HOME in the top
              nav — no separate Main Menu item. Panel is the left-column
              Main Menu, reachable on every page, user area included.
+             Panel is styled as a site module (.module / .module-title /
+             .menu in main.css) on theme variables only, so it follows
+             every theme, light ones included — no hardcoded colours.
              Panel text is deliberately large/clear. */
           .mainmenu-dd { position: relative; display: inline-flex; }
+          /* Button text matches .topnav a in main.css exactly, so HOME
+             sits in the nav bar like every other nav item. */
           .mainmenu-btn {
             background: none; border: 0; border-right: 1px solid rgba(255,255,255,.16);
-            font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px;
+            font-family: "Rajdhani", sans-serif; font-weight: 600; font-size: 14px;
             letter-spacing: 1.5px; text-transform: uppercase; color: #f5f7fa;
-            padding: 10px 10px; min-height: 40px; cursor: pointer; white-space: nowrap;
-            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 6px; min-height: 40px; cursor: pointer; white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 4px;
           }
-          .mainmenu-btn:hover, .mainmenu-btn[aria-expanded="true"] { color: #ffffff; background: rgba(255,255,255,.14); }
+          .mainmenu-btn:hover { color: #ffffff; background: rgba(255,255,255,.14); }
+          .mainmenu-btn[aria-expanded="true"] {
+            color: #ffffff; background: rgba(255,255,255,.14);
+            box-shadow: inset 0 -2px 0 var(--line);
+          }
           .mainmenu-panel {
             position: absolute; left: 0; top: 100%; z-index: 90;
             width: 540px; max-width: 94vw; max-height: 82vh; overflow-y: auto;
-            background: #12141a; border: 1px solid rgba(255,255,255,.28);
-            box-shadow: 0 12px 34px rgba(0,0,0,.55); padding: 6px 0;
+            background: var(--surface); border: 1px solid var(--border-soft);
+            border-top: 2px solid var(--line);
+            box-shadow: 0 12px 34px rgba(0,0,0,.55); padding: 0;
             display: none;
           }
           .mainmenu-dd.open .mainmenu-panel { display: block; }
+          .mainmenu-panel .mainmenu-title {
+            font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px;
+            letter-spacing: 2px; text-transform: uppercase; color: var(--heading);
+            background: var(--blue-wash); border-bottom: 1px solid var(--line);
+            padding: 8px 12px;
+          }
           .mainmenu-panel ul {
-            list-style: none; margin: 0; padding: 0;
+            list-style: none; margin: 0; padding: 6px 0;
             display: grid; grid-template-columns: 1fr 1fr;
           }
+          .mainmenu-panel li:nth-child(odd) { border-right: 1px solid var(--border-faint); }
+          /* Item text is the nav face/case (Rajdhani uppercase), kept
+             larger than the nav bar for readability. */
           .mainmenu-panel a {
-            display: block; font-family: inherit; font-weight: 600; font-size: 16.5px;
-            letter-spacing: .2px; text-transform: none; color: #f5f7fa;
+            display: block; font-family: "Rajdhani", sans-serif; font-weight: 600;
+            font-size: 16.5px; letter-spacing: 1.2px; text-transform: uppercase;
+            color: var(--text-2);
             padding: 11px 16px; min-height: 0; border-right: 0;
-            border-bottom: 1px solid rgba(255,255,255,.08); white-space: normal;
+            border-bottom: 1px solid var(--border-faint); white-space: normal;
           }
-          .mainmenu-panel a:hover { color: #ffffff; background: rgba(255,255,255,.14); text-decoration: none; }
+          .mainmenu-panel a:hover {
+            color: var(--link-hover); background: var(--blue-wash); text-decoration: none;
+          }
           @media (max-width: 720px) {
             .mainmenu-panel { width: 320px; }
             .mainmenu-panel ul { grid-template-columns: 1fr; }
+            .mainmenu-panel li:nth-child(odd) { border-right: 0; }
             .mainmenu-panel a { font-size: 17px; padding: 12px 16px; }
           }
         </style>
         <button type="button" class="mainmenu-btn" id="mainMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenuPanel">Home <span aria-hidden="true">▾</span></button>
         <div class="mainmenu-panel" id="mainMenuPanel" role="menu" aria-label="Main Menu">
+          <div class="mainmenu-title">Main Menu</div>
           <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/community/">Community</a></li>
