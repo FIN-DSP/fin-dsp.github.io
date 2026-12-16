@@ -19,7 +19,14 @@
     .then(function (r) { if (!r.ok) throw new Error('projects'); return r.json(); })
     .then(function (data) {
       var arr = Array.isArray(data) ? data : (data.projects || data.items || []);
-      if (!arr.length) return;
+      /* Support-infrastructure repos are never projects (owner order
+         Dec 16, 2026) — attachments/discussions/comments/.github out. */
+      arr = arr.filter(function (p) {
+        var n = (p.name || (p.repo || '').split('/').pop() || '');
+        return !/^fin-dsp-(attachments|discussions)-/.test(n) &&
+          n !== 'fin-dsp-comments' && n !== '.github';
+      });
+            if (!arr.length) return;
       if (countEl) countEl.textContent = arr.length + ' projects in the current edition';
       if (!box) return;
       var titleLink = box.querySelector('.f-text h3 a');

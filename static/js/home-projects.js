@@ -222,7 +222,13 @@
     .then(function (r) { if (!r.ok) throw new Error('projects'); return r.json(); })
     .then(function (data) {
       var arr = Array.isArray(data) ? data : (data.projects || data.items || []);
-      all = arr.slice().sort(function (a, b) {
+      /* Infra repos are not projects — never listed. */
+      arr = arr.filter(function (p) {
+        var n = (p.name || (p.repo || '').split('/').pop() || '');
+        return !/^fin-dsp-(attachments|discussions)-/.test(n) &&
+          n !== 'fin-dsp-comments' && n !== '.github';
+      });
+            all = arr.slice().sort(function (a, b) {
         var da = new Date(field(a, ['date', 'published', 'pubDate', 'updated']) || 0).getTime() || 0;
         var db = new Date(field(b, ['date', 'published', 'pubDate', 'updated']) || 0).getTime() || 0;
         return db - da;

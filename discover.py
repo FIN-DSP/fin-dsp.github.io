@@ -58,6 +58,18 @@ TOPICS = [
 ]
 ORG = "FIN-DSP"
 
+# FIN-DSP support-infrastructure repos are NOT projects: attachment and
+# discussion repos (fin-dsp-attachments-*, fin-dsp-discussions-*), the
+# comments repo and the org .github repo must never enter projects.json
+# (owner order Dec 16, 2026: "attachments do NOT go there" — one was
+# picked as Featured FIN-DSP Project).
+INFRA_REPO = re.compile(r"^fin-dsp-(attachments|discussions)-")
+
+
+def is_infra_repo(name):
+    name = (name or "").split("/")[-1]
+    return bool(INFRA_REPO.match(name)) or name in ("fin-dsp-comments", ".github")
+
 # Audio-software keywords — at least one must appear in the repo's topics,
 # name or description for it to count as audio software.
 AUDIO_KEYWORDS = [
@@ -488,6 +500,12 @@ def main():
     sleep_s = 2 if token else 7
 
     projects = load_json(PROJECTS_JSON, [])
+    # Purge any support-infrastructure repos that entered before the
+    # exclusion existed, so they leave every listing for good.
+    purged = [p for p in projects if is_infra_repo(p.get("name") or p.get("repo"))]
+    if purged:
+        projects = [p for p in projects if not is_infra_repo(p.get("name") or p.get("repo"))]
+        print("Purged %d infra repo(s) from projects.json" % len(purged))
     seen = load_json(SEEN_JSON, {})
     known_names = set()
     known_urls = set()
@@ -588,6 +606,8 @@ def main():
                     # is not a project — never list it in the feed.
                     if (repo.get("name") or "").endswith(".github.io"):
                         continue
+                    if is_infra_repo(repo.get("name")):
+                        continue
                     desc = (repo.get("description") or "").strip()
                     if not desc or repo.get("fork"):
                         continue
@@ -626,7 +646,7 @@ def main():
         print("No changes made in this run — try again after the reset, or set GITHUB_TOKEN.")
 
     # Merge: newest first by created date, then write back.
-    if new_items:
+    if new_items or purged:
         new_items.sort(key=lambda i: i["date"], reverse=True)
         merged = new_items + projects
         merged.sort(key=lambda i: i.get("date", ""), reverse=True)

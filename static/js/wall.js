@@ -4325,6 +4325,12 @@
       return resp.json();
     }).then(function (data) {
       var arr = Array.isArray(data) ? data : (data.projects || data.items || []);
+      /* Infra repos never featured — same rule as featured.js. */
+      arr = arr.filter(function (p) {
+        var n = (p.name || (p.repo || '').split('/').pop() || '');
+        return !/^fin-dsp-(attachments|discussions)-/.test(n) &&
+          n !== 'fin-dsp-comments' && n !== '.github';
+      });
       if (!arr.length) throw new Error("empty");
       var days = Math.floor(Date.now() / 86400000);
       var p = arr[days % arr.length];
