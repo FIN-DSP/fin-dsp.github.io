@@ -10,8 +10,15 @@
 - [Music](music.md)
 - [Sounds](sounds.md)
 - [Projects](projects.md)
+- [Trackers](trackers.md)
 - [Mod Player](mod-player.md)
 - [About](about.md)
+
+# Community
+
+- [Sign in](sign-in.md)
+- [Community and groups](community.md)
+- [Wall, profiles and messaging](wall.md)
 
 # The player
 

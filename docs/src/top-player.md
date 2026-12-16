@@ -37,3 +37,5 @@ On narrow screens (phones) the preset name and the "Visuals:" label are hidden s
 ## Where the full player lives
 
 The full player is on the [Mod Player](mod-player.md) page: the library tree, the playlist, favorites, the big visualizer pane, and the skins picker. The top bar is the same player, shrunk to one line — play, pause, and next work from anywhere, and the track you started on the Mod Player page keeps playing while you read the rest of the site.
+
+![Persistent player visuals](images/visual-player.png)

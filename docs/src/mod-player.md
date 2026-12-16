@@ -46,3 +46,5 @@ A slim player bar sits at the top of every page on the site, under the masthead.
 ## Drop your own modules
 
 You can also play your own tracker files: drop a .MOD, .S3M, .XM, or .IT file onto the player and it plays in your browser. Nothing is uploaded — the file stays on your machine.
+
+![Mod Player visual pane](images/mod-player.png)
