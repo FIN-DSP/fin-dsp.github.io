@@ -2,6 +2,27 @@
 
 FIN-DSP has two visuals, both driven by the track that is playing. They live in the top player bar (see [The top player bar](top-player.md)) and in the big visualizer pane on the [Mod Player](mod-player.md) page. Click the top bar to cycle **Off → Visualizer → Analyzer**.
 
+## Walkthrough
+
+1. **Start a track.** Press play (▶) in the top player bar. The visuals are driven by the track that is playing, so nothing moves until music is playing.
+2. **Turn the visuals on.** Click the top player bar (not a button) to cycle **Off → Visualizer → Analyzer → Off**. The green label at the right of the bar tells you which mode you are in — in the screenshot below it reads **Visuals: Visualizer**, and the MilkDrop preset fills the strip above the bar. The preset name sits in the middle of the bar, with ⏮ / RND / ⏭, SEARCH, ☆ and FAVS beside it.
+
+![The top player bar in Visualizer mode: a MilkDrop preset above the bar, preset controls and the Visuals: Visualizer label in the bar](images/visuals-top-visualizer.png)
+
+3. **Change the picture.** ⏮ and ⏭ step to the previous/next preset, **RND** jumps to a random one, **SEARCH** finds a preset by name, **☆** saves the current preset as a favorite, and **FAVS** steps through favorites only.
+4. **Click the bar again for the Analyzer.** The preset is replaced by the 64 spectrum bars, and the label reads **Visuals: Analyzer**. Low notes are on the left, high notes on the right.
+
+![The top player bar in Analyzer mode: 64 coloured spectrum bars above the bar, Visuals: Analyzer label at the right](images/visuals-analyzer.png)
+
+5. **Click once more to turn the visuals off** and get the slim bar back. Your choice is remembered on your next visit.
+6. **For the big picture, open the Mod Player page** (MOD PLAYER in the top menu). The same preset plays in the large visualizer pane there:
+
+![The Mod Player page: the visualizer pane with a MilkDrop preset, preset controls underneath](images/visuals-mod-player.png)
+
+7. **Use the controls under the pane** to pick the engine (Butterchurn or projectM), step presets with **Prev preset / Next preset / Random**, search the 15,033-preset library by name, turn on **Shuffle presets**, change the skin and scale, or go **Fullscreen**:
+
+![Mod Player preset controls: engine picker, Prev preset, Next preset, Random, preset search, Shuffle, Skin, Scale and Fullscreen](images/visuals-preset-controls.png)
+
 ## Visualizer — MilkDrop-style presets
 
 The Visualizer plays animated MilkDrop-style visuals behind the music, using the butterchurn engine. The picture reacts to the sound: it is driven by the audio itself, not a canned animation.
