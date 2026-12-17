@@ -9,7 +9,7 @@
 
 
         <!-- Custom HTML head -->
-
+        
         <meta name="description" content="Site manual for FIN-DSP, the audio research and music-technology division of CTP-EOS Linux: what each section of the site is and how to use it.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
@@ -48,13 +48,115 @@
           <div class="tag">Music industry news and audio software discovery.</div>
         </div>
         <div class="head-right signin-area">
-          <a class="signin-btn" href="#">Sign in</a>
-          <a class="join-btn" href="#">Join</a>
+          <!-- FIN-DSP login backend (Dec 17, 2026): same auth mount as
+               the main site header. /js/community-config.js +
+               /js/findsp-auth.js (loaded at the foot) render this area:
+               Sign in with GitHub logged out; avatar, name, My Wall
+               and Sign out logged in. The docs know the same login
+               session as every other FIN-DSP page (same origin). -->
+          <div id="findspAuth"><a class="signin-btn" href="/wall/">Sign in with GitHub</a></div>
+          <a class="join-btn" href="https://github.com/signup" target="_blank" rel="noopener">Join</a>
+          <div class="signin-note">Sign in with GitHub — no new account, no new password.</div>
         </div>
       </header>
       <nav class="topnav" aria-label="Main navigation">
         <div class="nav-links">
-          <a href="/">Home</a>
+          <!-- Home dropdown on the docs too, ONLY when a user is
+               logged in (Dec 17, 2026) — same rule as every FIN-DSP
+               page. Both states render: plain Home visible by
+               default (logged out), dropdown hidden until
+               FIN_DSP_AUTH verifies sign-in; the inline script swaps
+               them and follows auth changes without a reload. -->
+          <a href="/" id="homePlainLink">Home</a>
+          <div class="mainmenu-dd" hidden>
+            <button type="button" class="mainmenu-btn" id="mainMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenuPanel">Home <span aria-hidden="true">▾</span></button>
+            <div class="mainmenu-panel" id="mainMenuPanel" role="menu" aria-label="Main Menu">
+              <div class="mainmenu-title">Main Menu</div>
+              <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/community/">Community</a></li>
+                <li><a href="/discovery.html">GitHub Discovery</a></li>
+                <li><a href="/ai-daw.html">AI DAW</a></li>
+                <li><a href="/syndication.html">Syndication</a></li>
+                <li><a href="/signal-flow/">Signal Flow</a></li>
+                <li><a href="/blog/">Founder Blog</a></li>
+                <li class="founder-only" style="display:none"><a href="/blog/editor.html">✎ Write Blog</a></li>
+                <li><a href="/#categories">Categories</a></li>
+                <li><a href="/#submit">Submit a Project</a></li>
+                <li><a href="/#featured">Featured FIN-DSP Project</a></li>
+                <li><a href="/about.html">About FIN-DSP</a></li>
+                <li><a href="/music-search.html">Music Search &amp; Preview</a></li>
+                <li><a href="/freesound.html">Freesound Search &amp; Preview</a></li>
+                <li><a href="/active-projects.html">Active Projects</a></li>
+                <li><a href="/research.html">Research</a></li>
+                <li><a href="/trackers/">Trackers</a></li>
+                <li><a href="/mod-player.html">Mod Player</a></li>
+                <li><a href="/#tags">Tags</a></li>
+                <li><a href="/dev-record/">Dev Record</a></li>
+              </ul>
+            </div>
+            <script>
+            (function(){
+              var dd=document.querySelector('.ctp-site-chrome .mainmenu-dd');
+              var btn=document.getElementById('mainMenuBtn');
+              if(!dd||!btn) return;
+              function setOpen(open){
+                dd.classList.toggle('open',open);
+                btn.setAttribute('aria-expanded',open?'true':'false');
+              }
+              btn.addEventListener('click',function(e){
+                e.stopPropagation();
+                setOpen(!dd.classList.contains('open'));
+              });
+              document.addEventListener('click',function(e){
+                if(dd.classList.contains('open')&&!dd.contains(e.target)) setOpen(false);
+              });
+              document.addEventListener('keydown',function(e){
+                if(e.key==='Escape'&&dd.classList.contains('open')){ setOpen(false); btn.focus(); }
+              });
+              /* Logged-in only: dropdown (with arrow) while signed
+                 in, plain Home otherwise. findsp-auth.js is
+                 deferred, so poll for it briefly, then follow
+                 every auth change live. */
+              var plain=document.getElementById('homePlainLink');
+              function applyAuth(){
+                var A=window.FIN_DSP_AUTH;
+                var loggedIn=!!(A&&A.signedIn());
+                dd.hidden=!loggedIn;
+                if(plain) plain.hidden=loggedIn;
+                if(!loggedIn) setOpen(false);
+              }
+              applyAuth();
+              var tries=0;
+              (function waitAuth(){
+                if(window.FIN_DSP_AUTH){
+                  applyAuth();
+                  FIN_DSP_AUTH.onAuthChange(applyAuth);
+                  return;
+                }
+                if(++tries<40) setTimeout(waitAuth,250);
+              })();
+              /* Write Blog is Resofactor-only, same gate as the
+                 main site header. */
+              var ALLOW={resofactor:1,ctpix:1};
+              function reveal(){document.querySelectorAll('.founder-only').forEach(function(n){n.style.display='';n.classList.remove('founder-only')})}
+              function check(){
+                try{if(ALLOW[String(sessionStorage.getItem('founder-editor-unlocked')||'').toLowerCase()]){reveal();return}}catch(e){}
+                var A=window.FIN_DSP_AUTH;
+                if(!A||!A.signedIn())return;
+                fetch('https://api.github.com/user',{headers:{'Authorization':'Bearer '+A.getToken(),'Accept':'application/vnd.github+json'}})
+                  .then(function(r){return r.ok?r.json():null})
+                  .then(function(me){if(me&&me.login&&ALLOW[String(me.login).toLowerCase()])reveal()})
+                  .catch(function(){});
+              }
+              var tries2=0;
+              (function wait2(){
+                if(window.FIN_DSP_AUTH){check();FIN_DSP_AUTH.onAuthChange(check);return}
+                if(++tries2<40)setTimeout(wait2,250);
+              })();
+            })();
+            </script>
+          </div>
           <a href="/discovery.html">Discovery</a>
           <a href="/syndication.html">Syndication</a>
           <a href="/music-search.html">Music</a>
@@ -206,7 +308,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Using the site</li><li class="chapter-item expanded "><a href="home.html"><strong aria-hidden="true">1.</strong> Home</a></li><li class="chapter-item expanded "><a href="discovery.html"><strong aria-hidden="true">2.</strong> Discovery</a></li><li class="chapter-item expanded "><a href="syndication.html"><strong aria-hidden="true">3.</strong> Syndication</a></li><li class="chapter-item expanded "><a href="music.html"><strong aria-hidden="true">4.</strong> Music</a></li><li class="chapter-item expanded "><a href="sounds.html"><strong aria-hidden="true">5.</strong> Sounds</a></li><li class="chapter-item expanded "><a href="projects.html"><strong aria-hidden="true">6.</strong> Projects</a></li><li class="chapter-item expanded "><a href="mod-player.html"><strong aria-hidden="true">7.</strong> Mod Player</a></li><li class="chapter-item expanded "><a href="about.html"><strong aria-hidden="true">8.</strong> About</a></li><li class="chapter-item expanded affix "><li class="part-title">The player</li><li class="chapter-item expanded "><a href="top-player.html"><strong aria-hidden="true">9.</strong> The top player bar</a></li><li class="chapter-item expanded "><a href="visuals.html"><strong aria-hidden="true">10.</strong> The visuals</a></li><li class="chapter-item expanded "><a href="not-a-net-station.html"><strong aria-hidden="true">11.</strong> Why FIN-DSP is not a net station</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="themes.html"><strong aria-hidden="true">12.</strong> Themes and page width</a></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Using the site</li><li class="chapter-item expanded "><a href="home.html"><strong aria-hidden="true">1.</strong> Home</a></li><li class="chapter-item expanded "><a href="discovery.html"><strong aria-hidden="true">2.</strong> Discovery</a></li><li class="chapter-item expanded "><a href="syndication.html"><strong aria-hidden="true">3.</strong> Syndication</a></li><li class="chapter-item expanded "><a href="music.html"><strong aria-hidden="true">4.</strong> Music</a></li><li class="chapter-item expanded "><a href="sounds.html"><strong aria-hidden="true">5.</strong> Sounds</a></li><li class="chapter-item expanded "><a href="projects.html" class="active"><strong aria-hidden="true">6.</strong> Projects</a></li><li class="chapter-item expanded "><a href="trackers.html"><strong aria-hidden="true">7.</strong> Trackers</a></li><li class="chapter-item expanded "><a href="mod-player.html"><strong aria-hidden="true">8.</strong> Mod Player</a></li><li class="chapter-item expanded "><a href="about.html"><strong aria-hidden="true">9.</strong> About</a></li><li class="chapter-item expanded affix "><li class="part-title">Community</li><li class="chapter-item expanded "><a href="sign-in.html"><strong aria-hidden="true">10.</strong> Sign in</a></li><li class="chapter-item expanded "><a href="community.html"><strong aria-hidden="true">11.</strong> Community and groups</a></li><li class="chapter-item expanded "><a href="wall.html"><strong aria-hidden="true">12.</strong> Wall, profiles and messaging</a></li><li class="chapter-item expanded affix "><li class="part-title">The player</li><li class="chapter-item expanded "><a href="top-player.html"><strong aria-hidden="true">13.</strong> The top player bar</a></li><li class="chapter-item expanded "><a href="visuals.html"><strong aria-hidden="true">14.</strong> The visuals</a></li><li class="chapter-item expanded "><a href="not-a-net-station.html"><strong aria-hidden="true">15.</strong> Why FIN-DSP is not a net station</a></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="themes.html"><strong aria-hidden="true">16.</strong> Themes and page width</a></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -237,7 +339,7 @@
 
         <div id="page-wrapper" class="page-wrapper">
             <div class="page">
-                <div id="menu-bar-hover-placeholder"></div>
+                                <div id="menu-bar-hover-placeholder"></div>
                 <div id="menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
                         <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
@@ -308,7 +410,7 @@
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="mod-player.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="trackers.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -322,7 +424,7 @@
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next prefetch" href="mod-player.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="trackers.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>
@@ -355,6 +457,12 @@
              playing when you move between the manual and the rest of the
              site, and they make the manual itself a pjax page (no full
              load when you arrive here or leave). -->
+        <!-- FIN-DSP login backend: config first, then the shared
+             sign-in (same scripts, same session as the main site).
+             findsp-auth.js renders #findspAuth in the masthead and
+             exposes FIN_DSP_AUTH, which the Home dropdown gates on. -->
+        <script src="/js/community-config.js" defer></script>
+        <script src="/js/findsp-auth.js" defer></script>
         <script src="/js/mod-engine.js" defer></script>
         <script src="/js/mod-pjax.js" defer></script>
     </div>

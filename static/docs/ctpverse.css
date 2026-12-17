@@ -191,6 +191,53 @@ body {
 .ctp-site-chrome .topnav a { font-family: "Rajdhani", sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #f5f7fa; padding: 10px 10px; min-height: 40px; display: inline-flex; align-items: center; border-right: 1px solid rgba(255,255,255,.16); white-space: nowrap; }
 .ctp-site-chrome .topnav a:hover { color: #ffffff; background: rgba(255,255,255,.14); text-decoration: none; }
 .ctp-site-chrome .topnav a[aria-current="page"] { background: rgba(255,255,255,.14); color: #ffffff; }
+/* Home dropdown + login backend on the docs (Dec 17, 2026).
+   Same rule as every FIN-DSP page: dropdown with arrow ONLY while
+   logged in, plain Home logged out. Panel text matches THIS nav
+   bar exactly: Rajdhani 600, 16px, 1.5px letter-spacing (15px
+   under 720px, where the nav links are 15px). No scroll, autofit:
+   whole menu at once, no label wraps. Theme variables only. */
+.ctp-site-chrome .topnav { position: relative; z-index: 90; }
+.ctp-site-chrome .mainmenu-dd { position: relative; display: inline-flex; }
+.ctp-site-chrome .mainmenu-dd[hidden], .ctp-site-chrome #homePlainLink[hidden] { display: none !important; }
+.ctp-site-chrome .mainmenu-btn { background: none; border: 0; border-right: 1px solid rgba(255,255,255,.16); font-family: "Rajdhani", sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #f5f7fa; padding: 10px 10px; min-height: 40px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.ctp-site-chrome .mainmenu-btn:hover { color: #ffffff; background: rgba(255,255,255,.14); }
+.ctp-site-chrome .mainmenu-btn[aria-expanded="true"] { color: #ffffff; background: rgba(255,255,255,.14); box-shadow: inset 0 -2px 0 var(--line); }
+.ctp-site-chrome .mainmenu-panel { position: absolute; left: 0; top: 100%; z-index: 90; width: min(680px, 94vw); overflow: visible; background: var(--surface); border: 1px solid var(--border-soft); border-top: 2px solid var(--line); box-shadow: 0 12px 34px rgba(0,0,0,.55); padding: 0; display: none; text-align: left; }
+.ctp-site-chrome .mainmenu-dd.open .mainmenu-panel { display: block; }
+.ctp-site-chrome .mainmenu-panel .mainmenu-title { font-family: "Rajdhani", sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--heading); background: var(--blue-wash); border-bottom: 1px solid var(--line); padding: 6px 12px; line-height: 1.2; }
+.ctp-site-chrome .mainmenu-panel ul { list-style: none; margin: 0; padding: 4px 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(10, auto); grid-auto-flow: column; }
+.ctp-site-chrome .mainmenu-panel li:nth-child(-n+10) { border-right: 1px solid var(--border-faint); }
+.ctp-site-chrome .mainmenu-panel a { display: block; font-family: "Rajdhani", sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-2); padding: 7px 16px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--border-faint); white-space: nowrap; }
+.ctp-site-chrome .mainmenu-panel a:hover { color: var(--link-hover); background: var(--blue-wash); text-decoration: none; }
+@media (max-height: 820px) {
+  .ctp-site-chrome .mainmenu-panel a { padding: 5px 16px; }
+  .ctp-site-chrome .mainmenu-panel .mainmenu-title { padding: 5px 12px; }
+}
+@media (max-width: 720px) {
+  .ctp-site-chrome .mainmenu-btn { font-size: 15px; padding: 10px 8px; }
+  .ctp-site-chrome .mainmenu-panel { width: 94vw; }
+  .ctp-site-chrome .mainmenu-panel a { font-size: 15px; letter-spacing: .6px; padding: 8px 10px; white-space: normal; }
+  .ctp-site-chrome .mainmenu-panel .mainmenu-title { font-size: 15px; }
+}
+/* Masthead auth, rendered by /js/findsp-auth.js into #findspAuth:
+   avatar + name + My Wall + Sign out logged in. Fixed near-white
+   like the main site masthead auth (dark masthead in most themes). */
+.ctp-site-chrome #findspAuth { position: relative; display: inline-block; }
+.ctp-site-chrome #findspAuth .signin-btn { cursor: pointer; font-family: "Rajdhani", sans-serif; }
+.ctp-site-chrome .auth-me { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.ctp-site-chrome .auth-avatar { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.38); display: block; }
+.ctp-site-chrome .auth-name { font-weight: bold; font-size: 12.5px; color: var(--text); }
+.ctp-site-chrome .auth-wall { font-size: 12.5px; font-weight: bold; color: var(--text); text-decoration: none; }
+.ctp-site-chrome .auth-wall:hover { text-decoration: underline; }
+.ctp-site-chrome .auth-signout { background: none; border: 1px solid var(--border-soft); color: var(--text); border-radius: 4px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.ctp-site-chrome .auth-note { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+.ctp-site-chrome .auth-code { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 320px; max-width: 86vw; text-align: left; background: var(--surface); border: 1px solid var(--border-soft); padding: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.ctp-site-chrome .auth-code-label { font-family: "Share Tech Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px; }
+.ctp-site-chrome .auth-code-value { font-family: "Share Tech Mono", monospace; font-size: 26px; font-weight: 700; letter-spacing: 3px; color: var(--heading); margin: 0 0 10px; }
+.ctp-site-chrome .auth-code p { color: var(--text-2); margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+.ctp-site-chrome .auth-wait { font-size: 13px; color: var(--muted); }
+.ctp-site-chrome .auth-cancel { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border-soft); border-radius: 4px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; }
 .ctp-site-chrome .nav-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; padding: 6px 10px 6px 0; flex-wrap: nowrap; flex: none; }
 .ctp-site-chrome .head-right { margin-left: auto; text-align: right; }
 .ctp-site-chrome .head-right .signin-btn, .ctp-site-chrome .head-right .join-btn { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); background: var(--btn-bg); border: 1px solid var(--border-soft); padding: 6px 12px; margin-left: 6px; display: inline-block; }
