@@ -169,9 +169,13 @@
             color: #ffffff; background: rgba(255,255,255,.14);
             box-shadow: inset 0 -2px 0 var(--line);
           }
+          /* No scroll, autofit (Dec 17, 2026): the whole menu shows
+             at once — no max-height, no overflow scrollbar. Wide
+             enough that no label wraps to a second line, rows tight
+             enough that all 10 rows fit under the nav on a laptop. */
           .mainmenu-panel {
             position: absolute; left: 0; top: 100%; z-index: 90;
-            width: 540px; max-width: 94vw; max-height: 82vh; overflow-y: auto;
+            width: min(680px, 94vw); overflow: visible;
             background: var(--surface); border: 1px solid var(--border-soft);
             border-top: 2px solid var(--line);
             box-shadow: 0 12px 34px rgba(0,0,0,.55); padding: 0;
@@ -182,13 +186,13 @@
             font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px;
             letter-spacing: 2px; text-transform: uppercase; color: var(--heading);
             background: var(--blue-wash); border-bottom: 1px solid var(--line);
-            padding: 8px 12px;
+            padding: 6px 12px; line-height: 1.2;
           }
           /* Column flow: items read DOWN the left column then down the
              right, in exact left-menu order (Signal Flow, Founder Blog,
              Categories...) instead of zig-zagging across rows. */
           .mainmenu-panel ul {
-            list-style: none; margin: 0; padding: 6px 0;
+            list-style: none; margin: 0; padding: 4px 0;
             display: grid; grid-template-columns: 1fr 1fr;
             grid-template-rows: repeat(10, auto); grid-auto-flow: column;
           }
@@ -197,22 +201,28 @@
              larger than the nav bar for readability. */
           .mainmenu-panel a {
             display: block; font-family: "Rajdhani", sans-serif; font-weight: 600;
-            font-size: 16.5px; letter-spacing: 1.2px; text-transform: uppercase;
+            font-size: 16.5px; line-height: 1.2; letter-spacing: 1.2px; text-transform: uppercase;
             color: var(--text-2);
-            padding: 11px 16px; min-height: 0; border-right: 0;
-            border-bottom: 1px solid var(--border-faint); white-space: normal;
+            padding: 7px 16px; min-height: 0; border-right: 0;
+            border-bottom: 1px solid var(--border-faint); white-space: nowrap;
+          }
+          /* Short laptop screens: tighten rows further so the full
+             menu still fits with no scroll. */
+          @media (max-height: 820px) {
+            .mainmenu-panel a { font-size: 15.5px; padding: 5px 16px; }
+            .mainmenu-panel .mainmenu-title { padding: 5px 12px; }
           }
           .mainmenu-panel a:hover {
             color: var(--link-hover); background: var(--blue-wash); text-decoration: none;
           }
+          /* Mobile keeps BOTH columns (10 rows, not 20) so the whole
+             menu fits on screen with no scroll there either. */
           @media (max-width: 720px) {
-            .mainmenu-panel { width: 320px; }
-            .mainmenu-panel ul {
-              grid-template-columns: 1fr; grid-template-rows: none;
-              grid-auto-flow: row;
+            .mainmenu-panel { width: 94vw; }
+            .mainmenu-panel a {
+              font-size: 14px; letter-spacing: .6px; padding: 8px 10px;
+              white-space: normal;
             }
-            .mainmenu-panel li:nth-child(-n+10) { border-right: 0; }
-            .mainmenu-panel a { font-size: 17px; padding: 12px 16px; }
           }
         </style>
         <button type="button" class="mainmenu-btn" id="mainMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenuPanel">Home <span aria-hidden="true">▾</span></button>
