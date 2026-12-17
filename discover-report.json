@@ -1,103 +1,111 @@
 {
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-17",
   "window_days": 30,
-  "since": "2026-11-16",
+  "since": "2026-11-17",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 309
+      "total": 360
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 648
+      "total": 661
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 461
+      "total": 477
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 799
+      "total": 791
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 338
+      "total": 354
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 86
+      "total": 75
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 685
+      "total": 684
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 205
+      "total": 196
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 55
+      "total": 52
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 237
+      "total": 235
     }
   ],
   "candidates": 200,
-  "added": 26,
+  "added": 33,
   "added_names": [
-    "FIN-DSP/blog",
-    "Kowalczykgalih5307/audiobro-la-modern-strings",
-    "liangtian455/garritan-gofriller-solo-cello",
-    "Lebedev2005/waves-l2-ultramaximizer",
-    "Sundeepslow/softube-weiss-maximizer",
-    "studiohillhawk05/klevgrand-faffner",
-    "quietshellbit89/waves-infected-mushroom-pusher",
-    "KilicThanh/redgiant-pluraleyes-4",
-    "sergioverma35/heavyocity-forzo",
-    "mayabui/tal-bassline-101",
-    "obinna932/tracktion-outersect",
-    "madhavho07/devious-machines-pitch-monster",
-    "stacksnowblue/madrona-labs-kaivo",
-    "kwamed55/audiobro-genesis-choir",
-    "kyleplus28/spitfire-audio-polaris",
-    "Star-sand-bear/fuse-audio-labs-flywheel",
-    "Moralesdylan2001/baby-audio-magic-dice",
-    "quiet-cli55/spitfire-audio-bbcso-discover",
-    "FengDias2003/goodhertz-canopener-studio",
-    "antonstudio7446/eventide-sp2016-reverb",
-    "dmitrygroup/madrona-labs-aalto",
-    "arif-huang/nugen-audio-halo-upmix",
-    "carolynmedia21/nugen-audio-vislm",
-    "Cli-code-fire/nugen-audio-seq-s",
-    "60cycle/echodock",
-    "gwaggott/midiriff"
+    "Sophiadong1993/cinesamples-cinestrings",
+    "redolddebug/waves-cla-drums",
+    "TanviCastillo/klevgrand-gaffel",
+    "pankajsanchez81/garritan-stradivari-solo-violin",
+    "ramto04/audiothing-outer-space",
+    "lakebitrock/audiothing-dialect",
+    "SiddharthStudio255/arturia-vox-continental-v",
+    "studioeastpatch/arturia-analog-lab-pro",
+    "perryirina/klevgrand-squaad",
+    "shell-media478/steinberg-groove-agent-6",
+    "sandlakenode/audiothing-dials",
+    "Loricetin07/baby-audio-pitch-drift",
+    "sundeepcool16/kilohearts-phase-plant-2",
+    "sunildias6660/heavyocity-mosaic-voices",
+    "nasserbailey/antares-sybil",
+    "thompsonemily2000/audiobro-la-scoring-strings-3",
+    "Shenge7355/impact-soundworks-shreddage-drums",
+    "moonlinkold/spitfire-audio-abbey-road-one",
+    "marthacox05/xln-audio-rc-20-retro-color",
+    "kirannovikov/unfiltered-audio-dent-2",
+    "taofedorov231/audio-imperia-decimator",
+    "Sea-high-owl/audio-imperia-areia",
+    "redsnow587/arturia-filter-mini",
+    "owens-denise/audio-imperia-nucleus",
+    "ning-trivedi/audio-imperia-jaeger",
+    "grigorydesai328/goodhertz-wow-control",
+    "RaymondPatel70/syntheyes",
+    "Boristuran/nugen-audio-monofilter",
+    "abigaildigital01/fabfilter-pro-ds",
+    "apirock951/steinberg-spectralayers",
+    "fedorov-rekha/magix-samplitude-pro-x",
+    "bilal-studio-2001/ardour",
+    "dataforte-audio/tinderbox"
   ],
   "skipped": {
-    "already known": 172,
-    "no audio keyword in name/description": 2,
-    "seen before: rejected: no audio keyword in name/description": 1
+    "already known": 159,
+    "no audio keyword in name/description": 6,
+    "seen before: rejected: no audio keyword in name/description": 1,
+    "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
