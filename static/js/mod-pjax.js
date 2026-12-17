@@ -77,50 +77,10 @@
     return { shell: shell, nodes: kids.slice(start + 1, end) };
   }
 
-  /* The HOME dropdown is ONLY part of the social network inside
-     (wall, community, member — Dec 17, 2026); outside pages get a
-     plain Home link. The header/nav persists across pjax swaps, so
-     without this sync, arriving on the wall from an outside page
-     kept the plain Home (dropdown "gone"), and leaving the inside
-     kept the dropdown outside. Swap just the Home element when the
-     fetched page's state differs; same state keeps the existing
-     element and its listeners untouched. */
-  function syncHomeNav(doc) {
-    var curLinks = document.querySelector('.topnav .nav-links');
-    var newLinks = doc.querySelector('.topnav .nav-links');
-    if (!curLinks || !newLinks) return;
-    var curDd = curLinks.querySelector('.mainmenu-dd');
-    var newDd = newLinks.querySelector('.mainmenu-dd');
-    if (!!curDd === !!newDd) return;
-    var curHome = curDd || curLinks.querySelector('a[href="/"]');
-    var newHome = newDd || newLinks.querySelector('a[href="/"]');
-    if (!curHome || !newHome) return;
-    var imported = document.importNode(newHome, true);
-    curHome.replaceWith(imported);
-    if (newDd) {
-      /* An imported inline script does not execute — re-create it so
-         the dropdown button binds (click toggle, outside-click and
-         Escape close, exactly as on a full load). */
-      var old = imported.querySelector('script');
-      if (old) {
-        var s = document.createElement('script');
-        s.textContent = old.textContent;
-        old.replaceWith(s);
-      }
-      /* Write Blog is founder-only and revealed by a header script
-         that ran on the original full load — re-apply that reveal
-         for the swapped-in menu. */
-      try {
-        var u = String(sessionStorage.getItem('founder-editor-unlocked') || '').toLowerCase();
-        if (u === 'resofactor' || u === 'ctpix') {
-          imported.querySelectorAll('.founder-only').forEach(function (n) {
-            n.style.display = '';
-            n.classList.remove('founder-only');
-          });
-        }
-      } catch (e) {}
-    }
-  }
+  /* HOME dropdown: present in the nav on every page, shown only
+     while logged in (header inline script + FIN_DSP_AUTH). The nav
+     persists across pjax swaps and auth state does not change on
+     navigation, so no Home-element sync is needed here. */
 
   var currentFetch = null;
   /* Pathname of the page currently rendered. A popstate that only
@@ -166,7 +126,6 @@
           });
         }
         if (doc.title) document.title = doc.title;
-        syncHomeNav(doc);
         renderedPath = abs.pathname;
         if (replace) {
           try { history.replaceState({ pjax: true }, '', abs.href); } catch (e) {}
