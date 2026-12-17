@@ -25,6 +25,9 @@
 {{ if and (not .IsHome) (ne .RelPermalink "/legal.html") }}
 <script src="/js/findsp-radio.js?v={{ md5 (readFile "static/js/findsp-radio.js") }}" defer></script>
 {{ end }}
+{{ if and (hasPrefix .RelPermalink "/syndication/") (hasSuffix .RelPermalink ".html") }}
+<script src="/js/fit-pager.js?v={{ md5 (readFile "static/js/fit-pager.js") }}" defer></script>
+{{ end }}
 {{ if eq .RelPermalink "/active-projects.html" }}
 <script src="/js/active-projects.js?v={{ md5 (readFile "static/js/active-projects.js") }}" defer></script>
 {{ end }}

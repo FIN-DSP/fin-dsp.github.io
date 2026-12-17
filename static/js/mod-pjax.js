@@ -22,7 +22,7 @@
   var RERUN = [
     'hero.js', 'sites-rotator.js', 'featured.js', 'ctp-music.js',
     'project-view.js', 'projects.js', 'home-projects.js', 'findsp-radio.js',
-    'active-projects.js', 'freesound.js', 'music-search.js',
+    'active-projects.js', 'freesound.js', 'music-search.js', 'fit-pager.js',
     'mod-player.js', 'jszip.min.js', 'winamp-skin.js',
     /* The community app boots from the swapped-in markup and reads
        the group from the path (/community/<id>/), so it must re-run

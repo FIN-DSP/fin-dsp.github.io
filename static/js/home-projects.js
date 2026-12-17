@@ -26,13 +26,16 @@
     scheduleFit();
   }
   /* Auto page size — the list fills the gap in the center column.
-     The bottom of the RIGHT column is the stop point: the list
-     grows until the center column reaches it, and never pushes
-     below it. Measure the tallest rendered item, work out how
-     many whole rows fit in the gap (rounded DOWN, so it never
-     overshoots), and grow PAGE by that many rows (clamped).
-     Recomputed on resize and on view change. It only ever
-     grows — it never shrinks the list back down. */
+     The bottom of the RIGHT column is the stop point: the centre
+     column must NEVER run past it (Resofactor, Dec 17, 2026).
+     The list grows until the centre column reaches that bottom
+     and SHRINKS by whole rows when it already runs past it —
+     the old grow-only version could sit overshot forever.
+     Rows are rounded so it never overshoots. Recomputed on
+     resize, view change, page change and search. Below the
+     three-column breakpoint the columns stack and there is no
+     side-by-side bottom to respect, so the default page size
+     applies. */
   function colH(cls) {
     var el = document.querySelector('.col-' + cls);
     return el ? el.offsetHeight : 0;
@@ -63,25 +66,40 @@
     }
     return maxItemH();
   }
+  function sideBySide() {
+    var center = document.querySelector('.col-center');
+    var right = document.querySelector('.col-right');
+    if (!center || !right) return false;
+    return right.getBoundingClientRect().left >
+      center.getBoundingClientRect().left + 10;
+  }
   function computePageSize() {
     var kids = listEl.children;
     if (!kids || !kids.length) return PAGE;
+    if (!sideBySide()) return 10;
     var h = rowPitch();
     if (!h) return PAGE;
     var perRow = itemsPerRow();
     var stopH = colH('right');
     var deficit = stopH - colH('center');
-    if (deficit <= 0) return PAGE;
-    var rows = Math.floor(deficit / h);
-    if (rows <= 0) return PAGE;
-    var size = PAGE + rows * perRow;
-    if (size < PAGE_MIN) size = PAGE_MIN;
+    var size;
+    if (deficit >= 0) {
+      var rows = Math.floor(deficit / h);
+      if (rows <= 0) return PAGE;
+      size = PAGE + rows * perRow;
+    } else {
+      /* Already past the right column's bottom — take whole
+         rows back off until the centre column is above it. */
+      var overRows = Math.ceil(-deficit / h);
+      size = PAGE - overRows * perRow;
+    }
+    if (size < perRow) size = perRow;
     if (size > PAGE_MAX) size = PAGE_MAX;
     return size;
   }
   var fitTimer = null;
   function fitAndRender() {
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 8; i++) {
       var size = computePageSize();
       if (size === PAGE) break;
       PAGE = size;
@@ -93,11 +111,31 @@
     fitTimer = setTimeout(fitAndRender, 200);
   }
   window.addEventListener('resize', scheduleFit);
+  window.addEventListener('load', scheduleFit);
+  setTimeout(scheduleFit, 1200);
+  var fitMo = null;
+  if (window.MutationObserver) {
+    fitMo = new MutationObserver(scheduleFit);
+    fitMo.observe(document.documentElement,
+      { attributes: true, attributeFilter: ['data-theme', 'data-width'] });
+  }
+  var fitRo = null;
+  var rightCol = document.querySelector('.col-right');
+  if (window.ResizeObserver && rightCol) {
+    fitRo = new ResizeObserver(scheduleFit);
+    fitRo.observe(rightCol);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleFit);
+  }
   /* pjax teardown: drop the window resize listener and any pending
      fit, so a swap away does not re-render a detached project list. */
   if (window.__findspTeardowns) window.__findspTeardowns.push(function () {
     window.removeEventListener('resize', scheduleFit);
+    window.removeEventListener('load', scheduleFit);
     if (fitTimer) { clearTimeout(fitTimer); fitTimer = null; }
+    if (fitMo) fitMo.disconnect();
+    if (fitRo) fitRo.disconnect();
   });
   if (listViewBtn) listViewBtn.addEventListener('click', function () { setView(false); });
   if (gridViewBtn) gridViewBtn.addEventListener('click', function () { setView(true); });
@@ -211,24 +249,19 @@
   function goToPage(n) {
     page = n;
     render();
+    scheduleFit();
     var mod = document.getElementById('latest');
     if (mod && mod.scrollIntoView) mod.scrollIntoView({ block: 'start' });
   }
   if (prevBtn) prevBtn.addEventListener('click', function () { if (page > 1) goToPage(page - 1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { goToPage(page + 1); });
-  if (searchEl) searchEl.addEventListener('input', function () { page = 1; render(); });
+  if (searchEl) searchEl.addEventListener('input', function () { page = 1; render(); scheduleFit(); });
 
   fetch('projects.json')
     .then(function (r) { if (!r.ok) throw new Error('projects'); return r.json(); })
     .then(function (data) {
       var arr = Array.isArray(data) ? data : (data.projects || data.items || []);
-      /* Infra repos are not projects — never listed. */
-      arr = arr.filter(function (p) {
-        var n = (p.name || (p.repo || '').split('/').pop() || '');
-        return !/^fin-dsp-(attachments|discussions)-/.test(n) &&
-          n !== 'fin-dsp-comments' && n !== '.github';
-      });
-            all = arr.slice().sort(function (a, b) {
+      all = arr.slice().sort(function (a, b) {
         var da = new Date(field(a, ['date', 'published', 'pubDate', 'updated']) || 0).getTime() || 0;
         var db = new Date(field(b, ['date', 'published', 'pubDate', 'updated']) || 0).getTime() || 0;
         return db - da;

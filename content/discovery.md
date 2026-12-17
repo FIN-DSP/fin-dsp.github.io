@@ -24,7 +24,9 @@ GitHub Discovery is the GitHub projects feed — the audio software projects FIN
       <p class="art-note">Loading the latest projects…</p>
     </div>
     <div class="art-actions">
-      <button type="button" class="btn" id="projMore" style="display:none;">Show more</button>
+      <button type="button" class="btn" id="projPrev" disabled>&larr; Previous</button>
+      <span class="art-page" id="projPage"></span>
+      <button type="button" class="btn" id="projNext" disabled>Next &rarr;</button>
     </div>
   </div>
 </section>

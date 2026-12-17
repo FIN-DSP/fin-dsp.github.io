@@ -11,6 +11,7 @@
       {{ .Content }}
       {{ with $data }}
       <p class="art-note">{{ len .items }} latest items from {{ len .feeds }} sources in this area. Excerpt + link only — read the full story at the source.</p>
+      <div id="syndList">
       {{ range .items }}
       {{ $item := . }}
       {{/* Local-page slug — MUST match scripts/generate_syndication_pages.py
@@ -29,6 +30,12 @@
         <a class="a-more" href="{{ .link }}" target="_blank" rel="noopener">Read more at {{ .source }}</a>
       </article>
       {{ end }}
+      </div>
+      <div class="art-actions">
+        <button type="button" class="btn" id="syndPrev" disabled>&larr; Previous</button>
+        <span class="art-page" id="syndPage"></span>
+        <button type="button" class="btn" id="syndNext" disabled>Next &rarr;</button>
+      </div>
       {{ end }}
     </div>
   </section>

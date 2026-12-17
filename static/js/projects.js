@@ -1,21 +1,34 @@
 /* Latest Projects — reads projects.json at runtime, renders cards newest
-   first, 40 at a time, with a name search over the loaded cards.
+   first, one page at a time, with a name search over the loaded cards.
+   The centre column must NEVER run past the bottom of the right
+   column (Resofactor, Dec 17, 2026): each page is filled row by
+   row and stops before the row that would push the centre column
+   below the right column's bottom, measured live. Previous/Next
+   walk the pages — the old "Show more" only ever grew the page
+   further past the right column. Below the three-column
+   breakpoint the columns stack, so a plain 12-per-page pager
+   applies instead.
    Cards open the project inside FIN-DSP (project-view.js, shared
    with the wall): on Discovery the detail swaps in over the list
    (?project=owner/name, Back restores list, filters and scroll);
    from the homepage the card links to that Discovery deep link.
    Nothing kicks the reader to github.com. */
 (function () {
-  var PAGE = 40;
+  var MOBILE_PAGE = 12;
   var listEl = document.getElementById('projectList');
-  var moreBtn = document.getElementById('projMore');
+  var prevBtn = document.getElementById('projPrev');
+  var nextBtn = document.getElementById('projNext');
+  var pageEl = document.getElementById('projPage');
   var searchEl = document.getElementById('projSearch');
   var countEl = document.getElementById('statusProjectCount');
   var catMenu = document.getElementById('catMenu');
   var tagCloud = document.getElementById('tagCloud');
   var catLine = document.getElementById('projCatLine');
   var all = [];
-  var shown = 0;
+  var startIdx = 0;
+  var history = [];
+  var onPage = 0;
+  function resetPage() { startIdx = 0; history = []; }
   /* Active category filter ('' = all categories). Each project carries
      a `category`, so a category returns exactly its own projects. */
   var activeCategory = '';
@@ -29,6 +42,7 @@
     if (listEl) listEl.classList.toggle('grid-view', grid);
     if (listViewBtn) listViewBtn.classList.toggle('is-active', !grid);
     if (gridViewBtn) gridViewBtn.classList.toggle('is-active', grid);
+    if (all.length) render();
   }
   if (listViewBtn) listViewBtn.addEventListener('click', function () { setView(false); });
   if (gridViewBtn) gridViewBtn.addEventListener('click', function () { setView(true); });
@@ -60,9 +74,28 @@
     }
     return items;
   }
+  function sideBySide() {
+    var center = document.querySelector('.col-center');
+    var right = document.querySelector('.col-right');
+    if (!center || !right) return false;
+    /* Three-column layout only (main.css stacks the right column
+       full-width at <=1080px). */
+    return right.getBoundingClientRect().left >
+      center.getBoundingClientRect().left + 10;
+  }
+  function pastRightBottom() {
+    var center = document.querySelector('.col-center');
+    var right = document.querySelector('.col-right');
+    if (!center || !right) return false;
+    return center.getBoundingClientRect().bottom >
+      right.getBoundingClientRect().bottom + 1;
+  }
   function render() {
     var items = filtered();
-    var slice = items.slice(0, shown);
+    if (startIdx >= items.length && items.length) {
+      startIdx = history.length ? history[history.length - 1] : 0;
+    }
+    if (startIdx < 0) startIdx = 0;
     listEl.innerHTML = '';
     if (catLine) {
       var scope = activeOrigin ? ' (' + activeOrigin + ' only)' : '';
@@ -77,8 +110,11 @@
         ? (activeCategory ? 'No projects in ' + activeCategory + ' yet — check back soon.' : 'No projects match that search.')
         : 'No projects yet — check back soon.';
       listEl.appendChild(p);
+      onPage = 0;
+      updatePager(items.length);
+      return;
     }
-    slice.forEach(function (a) {
+    function buildCard(a) {
       var url = field(a, ['url', 'link']);
       var full = field(a, ['repo', 'full_name', 'source']) ||
         (window.FIN_DSP_PROJECT
@@ -135,7 +171,13 @@
         iimg.loading = 'lazy';
         var icred = field(a, ['image_credit']);
         if (icred) iimg.title = 'Screenshot: ' + icred;
-        iimg.onerror = function(){ ilink.style.display = 'none'; };
+        iimg.onerror = function(){
+          ilink.style.display = 'none';
+          /* A hidden thumb shrinks the card after the page was
+             fitted — re-fit so the page still fills to the right
+             column's bottom (capped, see scheduleImageFit). */
+          scheduleImageFit();
+        };
         ilink.appendChild(iimg);
         card.appendChild(ilink);
       }
@@ -168,12 +210,67 @@
         more.textContent = 'View the project';
         card.appendChild(more);
       }
-      listEl.appendChild(card);
-    });
-    moreBtn.style.display = items.length > shown ? '' : 'none';
+      return card;
+    }
+    /* Fill the page row by row, stopping before the row that
+       would run the centre column past the right column's
+       bottom. The pager below the list is always in the layout,
+       so its height is already counted in the measurement. */
+    var grid = listEl.classList.contains('grid-view');
+    var perRow = grid && window.innerWidth > 700 ? 2 : 1;
+    var enforce = sideBySide();
+    var max = enforce ? items.length - startIdx
+                      : Math.min(MOBILE_PAGE, items.length - startIdx);
+    var count = 0;
+    while (count < max) {
+      var row = [];
+      var rowCount = Math.min(perRow, max - count);
+      for (var r = 0; r < rowCount; r++) {
+        var cardEl = buildCard(items[startIdx + count + r]);
+        row.push(cardEl);
+        listEl.appendChild(cardEl);
+      }
+      count += rowCount;
+      if (enforce && pastRightBottom()) {
+        if (count > rowCount) {
+          row.forEach(function (el) { listEl.removeChild(el); });
+          count -= rowCount;
+        }
+        break;
+      }
+    }
+    onPage = count;
+    updatePager(items.length);
   }
-  moreBtn.addEventListener('click', function () { shown += PAGE; render(); });
-  searchEl.addEventListener('input', function () { clearSearchTagHighlight(); shown = PAGE; render(); });
+  function updatePager(total) {
+    if (prevBtn) prevBtn.disabled = !history.length;
+    if (nextBtn) nextBtn.disabled = !total || startIdx + onPage >= total;
+    if (pageEl) {
+      pageEl.textContent = total
+        ? 'Page ' + (history.length + 1) + ' · ' +
+          (startIdx + 1) + '–' + (startIdx + onPage) + ' of ' + total
+        : '';
+    }
+  }
+  function scrollToLatest() {
+    var mod = document.getElementById('latest');
+    if (mod && mod.scrollIntoView) mod.scrollIntoView({ block: 'start' });
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function () {
+    if (!history.length) return;
+    startIdx = history.pop();
+    render();
+    scrollToLatest();
+  });
+  if (nextBtn) nextBtn.addEventListener('click', function () {
+    var total = filtered().length;
+    if (!onPage || startIdx + onPage >= total) return;
+    history.push(startIdx);
+    startIdx += onPage;
+    render();
+    scrollToLatest();
+  });
+  searchEl.addEventListener('input', function () { clearSearchTagHighlight(); resetPage(); render(); });
   /* Category filter — clicking a category shows only that category's
      projects (from the already-loaded projects.json; no new fetch). */
   function syncCatHighlight() {
@@ -200,7 +297,7 @@
       activeCategory = a.getAttribute('data-category') || '';
       syncCatHighlight();
       clearSearchTagHighlight();
-      shown = PAGE;
+      resetPage();
       render();
     });
   }
@@ -223,7 +320,7 @@
       } else {
         return;
       }
-      shown = PAGE;
+      resetPage();
       render();
     });
   }
@@ -240,7 +337,7 @@
       for (var i = 0; i < links.length; i++) {
         links[i].classList.toggle('is-active', links[i] === a);
       }
-      shown = PAGE;
+      resetPage();
       render();
     });
   }
@@ -375,22 +472,67 @@
     if (deepFull) openDetail(deepFull, false);
   }
 
+  /* Re-fit the page when anything that changes column heights
+     lands: resize, late hero image/fonts (load), the radio
+     station list and Featured card filling in, theme/width
+     switches. Same start index — the page simply holds as many
+     rows as fit under the new heights. */
+  var fitTimer = null;
+  var autoRefits = 0;
+  function scheduleFit() {
+    autoRefits = 0;
+    if (!all.length || detailState) return;
+    if (fitTimer) clearTimeout(fitTimer);
+    fitTimer = setTimeout(render, 200);
+  }
+  /* Image-error re-fits are capped: a re-render recreates the
+     broken images, which error again, and an uncapped loop
+     would re-render forever on a page of dead image links. */
+  function scheduleImageFit() {
+    if (!all.length || detailState || autoRefits >= 3) return;
+    autoRefits++;
+    if (fitTimer) clearTimeout(fitTimer);
+    fitTimer = setTimeout(render, 200);
+  }
+  window.addEventListener('resize', scheduleFit);
+  window.addEventListener('load', scheduleFit);
+  setTimeout(scheduleFit, 1200);
+  var fitMo = null;
+  if (window.MutationObserver) {
+    fitMo = new MutationObserver(scheduleFit);
+    fitMo.observe(document.documentElement,
+      { attributes: true, attributeFilter: ['data-theme', 'data-width'] });
+  }
+  /* The right column itself grows after first paint (radio
+     station list, Featured card, late images) — when its bottom
+     moves, the page must re-fit or it stops short / runs past. */
+  var fitRo = null;
+  var rightCol = document.querySelector('.col-right');
+  if (window.ResizeObserver && rightCol) {
+    fitRo = new ResizeObserver(scheduleFit);
+    fitRo.observe(rightCol);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleFit);
+  }
+  if (window.__findspTeardowns) window.__findspTeardowns.push(function () {
+    window.removeEventListener('resize', scheduleFit);
+    window.removeEventListener('load', scheduleFit);
+    if (fitTimer) { clearTimeout(fitTimer); fitTimer = null; }
+    if (fitMo) fitMo.disconnect();
+    if (fitRo) fitRo.disconnect();
+  });
+
   fetch('projects.json')
     .then(function (r) { if (!r.ok) throw new Error('projects'); return r.json(); })
     .then(function (data) {
       var arr = Array.isArray(data) ? data : (data.projects || data.items || []);
-      /* Infra repos are not projects — never listed. */
-      arr = arr.filter(function (p) {
-        var n = (p.name || (p.repo || '').split('/').pop() || '');
-        return !/^fin-dsp-(attachments|discussions)-/.test(n) &&
-          n !== 'fin-dsp-comments' && n !== '.github';
-      });
-            all = arr.slice().sort(function (a, b) {
+      all = arr.slice().sort(function (a, b) {
         var da = new Date(field(a, ['date', 'published', 'pubDate', 'updated']) || 0).getTime() || 0;
         var db = new Date(field(b, ['date', 'published', 'pubDate', 'updated']) || 0).getTime() || 0;
         return db - da;
       });
-      shown = PAGE;
+      resetPage();
       if (countEl) countEl.textContent = all.length + ' projects in the current edition';
       if (listEl) render();
     })
