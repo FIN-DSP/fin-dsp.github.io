@@ -138,11 +138,18 @@
 
 <nav class="topnav" aria-label="Main navigation">
       <div class="nav-links">
+      {{/* Home dropdown is ONLY part of the social network inside
+           (Dec 17, 2026): wall, community portals/forums and member
+           profiles. Every outside page (home, Discovery, Research,
+           trackers summaries, blog...) gets a plain Home link. */}}
+      {{- $insideSocial := or (hasPrefix .RelPermalink "/wall/") (hasPrefix .RelPermalink "/community/") (hasPrefix .RelPermalink "/member/") }}
+      {{- if $insideSocial }}
       <div class="mainmenu-dd">
         <style>
           /* Home dropdown (Dec 16, 2026): drops from HOME in the top
              nav — no separate Main Menu item. Panel is the left-column
-             Main Menu, reachable on every page, user area included.
+             Main Menu, inside the social network only (wall,
+             community, member) — outside pages get plain Home.
              Panel is styled as a site module (.module / .module-title /
              .menu in main.css) on theme variables only, so it follows
              every theme, light ones included — no hardcoded colours.
@@ -256,6 +263,9 @@
         })();
         </script>
       </div>
+      {{- else }}
+      <a href="/">Home</a>
+      {{- end }}
       <a href="/discovery.html">Discovery</a>
       <a href="/syndication.html">Syndication</a>
       <a href="/music-search.html">Music</a>
