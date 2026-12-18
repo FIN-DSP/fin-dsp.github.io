@@ -7,98 +7,117 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 337
+      "total": 338
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 624
+      "total": 631
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 519
+      "total": 529
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 820
+      "total": 840
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 394
+      "total": 400
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 75
+      "total": 76
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 725
+      "total": 742
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 198
+      "total": 197
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 51
+      "total": 53
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 234
+      "total": 238
     }
   ],
   "candidates": 200,
-  "added": 27,
+  "added": 45,
   "added_names": [
-    "DurtyFree/awesome-gta6-multiplayer-modding",
-    "vishals7889/xln-audio-ds-10-drum-shaper",
-    "Saurabhdesign6/ardour-8",
-    "FosterHarold/tracktion-retromod",
-    "fadiegorov1/tracktion-f-em",
-    "Okihu71/tracktion-waveform-13-free",
-    "arkadyteam/tracktion-hyperion",
-    "Elizabethn52/tracktion-dawesome-novum",
-    "tc3lik/tracktion-biotek-3",
-    "patelhong/tracktion-waveform-13-pro",
-    "AnilCarter/tracktion-collective",
-    "seagitbyte1990/steinberg-spectralayers-pro-11",
-    "okan1989/softube-bass-amp-room",
-    "valeryz1998/waves-cla-epic",
-    "kusumajoaquin/8dio-adagio-violins",
-    "Light-good2006/devious-machines-texture",
-    "manuel-app-4171/devious-machines-multiplier",
-    "kowalskibenjamin/devious-machines-infiltrator-2",
-    "Realdesign2004/waves-vitamin-sonic-enhancer",
-    "santiagorastogi2008/audiothing-vinyl-strip",
-    "Taylor-janet-2007/audiothing-wall-of-sound",
-    "SandTech1994/impact-soundworks-pacific-ethereal",
-    "Richsmir66/arturia-chorus-dimension-d",
-    "client-hub-north27/magix-sound-forge-pro",
-    "dataforte-audio/polyfold",
-    "whitedragonman/faider",
-    "nzimas/amalthea"
+    "Bayusite284/8dio-lacrimosa-choirs",
+    "sarika-app/audio-imperia-nucleus-lite",
+    "Deepcorehawk/bitwig-studio-5-3",
+    "prpetrov5435/vienna-symphonic-library-vienna-ensemble-pro-7",
+    "mishrarashid2000/sgo-mistika-boutique",
+    "Tendai30/arturia-minifreak-v",
+    "Leafbranchcore1991/native-instruments-supercharger-gt",
+    "Birdwolfopen/cinesamples-cinewinds-core",
+    "blackdesign58/presonus-studio-one-7-artist",
+    "Devstudio223/eastwest-pianos-platinum",
+    "wijayaana05/heavyocity-scoring-guitars-2",
+    "irfansystems/mixcraft-10-recording-studio",
+    "PramodChavez6/soundiron-emotional-piano",
+    "Joshi-polina/arturia-efx-motions",
+    "goodgroup22/modartt-pianoteq-8-stage",
+    "SyncDeploySea/toontrack-rock-foundry-sdx",
+    "AmiraKapoor07/orchestral-tools-tallinn",
+    "adriana-rivera/orchestral-tools-sineplayer",
+    "emekac1/cinesamples-musio",
+    "songjerry1994/orchestral-tools-metropolis-ark-2",
+    "Limaramon/reason-studios-reason",
+    "Poojatarasov40/arturia-augmented-brass",
+    "thakursunil290/arturia-analog-lab-v",
+    "dev-soft-8/arturia-augmented-woodwinds",
+    "mergesun2005/arturia-efx-fragments",
+    "Gitni50/steinberg-groove-agent-5",
+    "Themba-sanchez/arturia-augmented-grand-piano",
+    "Peoliveira5720/arturia-v-collection-11",
+    "New-tree07/arturia-efx-refract",
+    "commithillproxy/arturia-augmented-voices",
+    "big-leaf-merge/steinberg-absolute-6",
+    "shaneozkan/steinberg-wavelab-elements-12",
+    "studiowebwood/arturia-microfreak-v",
+    "faststackquery76/mixcraft-10-pro-studio",
+    "Abigailo484/reason-studios-monotone",
+    "wallace-betty05/8dio-majestica",
+    "JianWijaya/heavyocity-gravity-pack-2",
+    "Labgr0up/presonus-studio-one-7-prime",
+    "borisbailey2004/bitwig-producer",
+    "kenneth-bhatt/audio-imperia-chorus",
+    "stephanieworks/toontrack-grand-piano-ezx",
+    "dungtorres/native-instruments-maschine-mk3",
+    "Vishal-scott-663/pianoteq-hohner-collection",
+    "dominusbelial/Tumblefly",
+    "innermost47/grm-monolith"
   ],
   "skipped": {
-    "already known": 167,
     "no audio keyword in name/description": 5,
-    "seen before: rejected: no audio keyword in name/description": 1
+    "already known": 147,
+    "seen before: rejected: no audio keyword in name/description": 2,
+    "not a software project (sample pack / list / config)": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
