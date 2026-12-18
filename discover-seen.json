@@ -55,6 +55,10 @@
     "date": "2026-11-25",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "AnilCarter/tracktion-collective": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "Apolotary/controlanything": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
@@ -167,12 +171,20 @@
     "date": "2026-12-01",
     "decision": "added"
   },
+  "DurtyFree/awesome-gta6-multiplayer-modding": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "EVDA-Nitori/Touhou-MIDI-Collection-Reissued": {
     "date": "2026-12-12",
     "decision": "added"
   },
   "EchoVaultHQ/echovault-engine": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "Elizabethn52/tracktion-dawesome-novum": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "EnterOutside/uad-plugin-filter": {
@@ -515,6 +527,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "FosterHarold/tracktion-retromod": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "GNUbase/GNUbase": {
     "date": "2026-11-19",
     "decision": "added"
@@ -562,6 +578,10 @@
   "HimC29/apextracker": {
     "date": "2026-12-12",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "Hubab10/chamsys-magicq": {
+    "date": "2026-12-18",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "IAMSB-0/VBAudioDSPDropoutFix": {
     "date": "2026-11-19",
@@ -657,6 +677,10 @@
   },
   "Light-code1985/fuse-audio-labs-vcs-1": {
     "date": "2026-12-15",
+    "decision": "added"
+  },
+  "Light-good2006/devious-machines-texture": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "LineSheriffCatalog/Kilohearts-Phase-Plant": {
@@ -803,6 +827,10 @@
     "date": "2026-12-15",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "Okihu71/tracktion-waveform-13-free": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "OpenCraftLogic/east-west-stormdrum-3": {
     "date": "2026-12-16",
     "decision": "added"
@@ -911,6 +939,10 @@
     "date": "2026-12-17",
     "decision": "added"
   },
+  "Realdesign2004/waves-vitamin-sonic-enhancer": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "RenasDemirbas/SoundBit": {
     "date": "2026-11-19",
     "decision": "added"
@@ -925,6 +957,10 @@
   },
   "Ricardolab01/denise-audio-the-king": {
     "date": "2026-12-16",
+    "decision": "added"
+  },
+  "Richsmir66/arturia-chorus-dimension-d": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "Ritunet200/softube-summit-audio-tla-100a": {
@@ -951,8 +987,16 @@
     "date": "2026-12-04",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "SandTech1994/impact-soundworks-pacific-ethereal": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "Sandeepruiz1986/dmitry-sches-diversion": {
     "date": "2026-12-15",
+    "decision": "added"
+  },
+  "Saurabhdesign6/ardour-8": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "Saya50775/ghostty-terminal-multiplexer": {
@@ -1045,6 +1089,10 @@
   },
   "Tayhirro/fl-native-bridge": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "Taylor-janet-2007/audiothing-wall-of-sound": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "Teixeira264/arturia-dx7-v": {
@@ -1195,6 +1243,10 @@
     "date": "2026-12-16",
     "decision": "added"
   },
+  "arkadyteam/tracktion-hyperion": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "arslanandrew/baby-audio-parallel-aggressor": {
     "date": "2026-11-25",
     "decision": "added"
@@ -1339,6 +1391,10 @@
     "date": "2026-12-01",
     "decision": "added"
   },
+  "client-hub-north27/magix-sound-forge-pro": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "codewithahsann/daw-synth-fl-studio-2026-producer-noraron": {
     "date": "2026-11-25",
     "decision": "added"
@@ -1407,6 +1463,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "dataforte-audio/polyfold": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "dataforte-audio/tinderbox": {
     "date": "2026-12-17",
     "decision": "added"
@@ -1418,6 +1478,10 @@
   "davidcristianpetrea/thebetterspot": {
     "date": "2026-11-28",
     "decision": "added"
+  },
+  "davidmorales1987/uad-pultec-passive-eq": {
+    "date": "2026-12-18",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "davydegravy/teachie-beachie-fm1": {
     "date": "2026-12-14",
@@ -1545,6 +1609,10 @@
   },
   "ewceniza9009/soundgig": {
     "date": "2026-12-05",
+    "decision": "added"
+  },
+  "fadiegorov1/tracktion-f-em": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "fangpetrov/smaart": {
@@ -1807,6 +1875,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "kowalskibenjamin/devious-machines-infiltrator-2": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "kulbiq/agogica-composer": {
     "date": "2026-12-02",
     "decision": "added"
@@ -1817,6 +1889,10 @@
   },
   "kunitoki/retrace": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "kusumajoaquin/8dio-adagio-violins": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "kwamed55/audiobro-genesis-choir": {
@@ -1917,6 +1993,14 @@
   },
   "maisondiyae-sudo/Heins-True-Diyae-Pro": {
     "date": "2026-11-27",
+    "decision": "added"
+  },
+  "mamoore07/orchestral-tools-time-micro": {
+    "date": "2026-12-18",
+    "decision": "rejected: no audio keyword in name/description"
+  },
+  "manuel-app-4171/devious-machines-multiplier": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "mark-renker/sbf325-emulation": {
@@ -2083,12 +2167,20 @@
     "date": "2026-11-19",
     "decision": "rejected: game companion tracker, not a music tracker"
   },
+  "nzimas/amalthea": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "obinna932/tracktion-outersect": {
     "date": "2026-12-16",
     "decision": "added"
   },
   "odoare/StairwellToHeaven": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "okan1989/softube-bass-amp-room": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "omar00050/sukrify": {
@@ -2133,6 +2225,10 @@
   },
   "patchplus95/klevgrand-pipa": {
     "date": "2026-12-16",
+    "decision": "added"
+  },
+  "patelhong/tracktion-waveform-13-pro": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "patrickiel/box4": {
@@ -2319,6 +2415,10 @@
     "date": "2026-12-16",
     "decision": "added"
   },
+  "ronald-roy/heavyocity-master-sessions-ensemble-strings": {
+    "date": "2026-12-18",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "ruby-gomes/waves-greg-wells-pianocentric": {
     "date": "2026-12-15",
     "decision": "added"
@@ -2347,6 +2447,10 @@
     "date": "2026-12-17",
     "decision": "added"
   },
+  "santiagorastogi2008/audiothing-vinyl-strip": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "sariquang390/baby-audio-tiatt": {
     "date": "2026-12-16",
     "decision": "added"
@@ -2354,6 +2458,10 @@
   "scizerss/keylight-piano": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "seagitbyte1990/steinberg-spectralayers-pro-11": {
+    "date": "2026-12-18",
+    "decision": "added"
   },
   "seandrethegiant/FlipKit64": {
     "date": "2026-11-19",
@@ -2370,6 +2478,10 @@
   "shell-media478/steinberg-groove-agent-6": {
     "date": "2026-12-17",
     "decision": "added"
+  },
+  "shengbrooks/softube-vintage-amp-room": {
+    "date": "2026-12-18",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "shirleyd4327/east-west-hollywood-orchestra-opus": {
     "date": "2026-12-16",
@@ -2527,6 +2639,10 @@
     "date": "2026-12-17",
     "decision": "added"
   },
+  "tc3lik/tracktion-biotek-3": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "team-app49/waves-maserati-vx-1": {
     "date": "2026-12-15",
     "decision": "added"
@@ -2631,6 +2747,14 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "valeryz1998/waves-cla-epic": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
+  "vishals7889/xln-audio-ds-10-drum-shaper": {
+    "date": "2026-12-18",
+    "decision": "added"
+  },
   "vraheja463/kilohearts-slice-eq": {
     "date": "2026-12-05",
     "decision": "added"
@@ -2641,6 +2765,10 @@
   },
   "whatthebaud/vara-by-ear": {
     "date": "2026-12-02",
+    "decision": "added"
+  },
+  "whitedragonman/faider": {
+    "date": "2026-12-18",
     "decision": "added"
   },
   "wiktor-jozwiak/haze": {

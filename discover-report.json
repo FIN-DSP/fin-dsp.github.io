@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-17",
+  "generated_at": "2026-12-18",
   "window_days": 30,
-  "since": "2026-11-17",
+  "since": "2026-11-18",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 360
+      "total": 337
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 661
+      "total": 624
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 477
+      "total": 519
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 791
+      "total": 820
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 354
+      "total": 394
     },
     {
       "topic": "audio-engine",
@@ -43,69 +43,62 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 684
+      "total": 725
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 196
+      "total": 198
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 52
+      "total": 51
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 235
+      "total": 234
     }
   ],
   "candidates": 200,
-  "added": 33,
+  "added": 27,
   "added_names": [
-    "Sophiadong1993/cinesamples-cinestrings",
-    "redolddebug/waves-cla-drums",
-    "TanviCastillo/klevgrand-gaffel",
-    "pankajsanchez81/garritan-stradivari-solo-violin",
-    "ramto04/audiothing-outer-space",
-    "lakebitrock/audiothing-dialect",
-    "SiddharthStudio255/arturia-vox-continental-v",
-    "studioeastpatch/arturia-analog-lab-pro",
-    "perryirina/klevgrand-squaad",
-    "shell-media478/steinberg-groove-agent-6",
-    "sandlakenode/audiothing-dials",
-    "Loricetin07/baby-audio-pitch-drift",
-    "sundeepcool16/kilohearts-phase-plant-2",
-    "sunildias6660/heavyocity-mosaic-voices",
-    "nasserbailey/antares-sybil",
-    "thompsonemily2000/audiobro-la-scoring-strings-3",
-    "Shenge7355/impact-soundworks-shreddage-drums",
-    "moonlinkold/spitfire-audio-abbey-road-one",
-    "marthacox05/xln-audio-rc-20-retro-color",
-    "kirannovikov/unfiltered-audio-dent-2",
-    "taofedorov231/audio-imperia-decimator",
-    "Sea-high-owl/audio-imperia-areia",
-    "redsnow587/arturia-filter-mini",
-    "owens-denise/audio-imperia-nucleus",
-    "ning-trivedi/audio-imperia-jaeger",
-    "grigorydesai328/goodhertz-wow-control",
-    "RaymondPatel70/syntheyes",
-    "Boristuran/nugen-audio-monofilter",
-    "abigaildigital01/fabfilter-pro-ds",
-    "apirock951/steinberg-spectralayers",
-    "fedorov-rekha/magix-samplitude-pro-x",
-    "bilal-studio-2001/ardour",
-    "dataforte-audio/tinderbox"
+    "DurtyFree/awesome-gta6-multiplayer-modding",
+    "vishals7889/xln-audio-ds-10-drum-shaper",
+    "Saurabhdesign6/ardour-8",
+    "FosterHarold/tracktion-retromod",
+    "fadiegorov1/tracktion-f-em",
+    "Okihu71/tracktion-waveform-13-free",
+    "arkadyteam/tracktion-hyperion",
+    "Elizabethn52/tracktion-dawesome-novum",
+    "tc3lik/tracktion-biotek-3",
+    "patelhong/tracktion-waveform-13-pro",
+    "AnilCarter/tracktion-collective",
+    "seagitbyte1990/steinberg-spectralayers-pro-11",
+    "okan1989/softube-bass-amp-room",
+    "valeryz1998/waves-cla-epic",
+    "kusumajoaquin/8dio-adagio-violins",
+    "Light-good2006/devious-machines-texture",
+    "manuel-app-4171/devious-machines-multiplier",
+    "kowalskibenjamin/devious-machines-infiltrator-2",
+    "Realdesign2004/waves-vitamin-sonic-enhancer",
+    "santiagorastogi2008/audiothing-vinyl-strip",
+    "Taylor-janet-2007/audiothing-wall-of-sound",
+    "SandTech1994/impact-soundworks-pacific-ethereal",
+    "Richsmir66/arturia-chorus-dimension-d",
+    "client-hub-north27/magix-sound-forge-pro",
+    "dataforte-audio/polyfold",
+    "whitedragonman/faider",
+    "nzimas/amalthea"
   ],
   "skipped": {
-    "already known": 159,
-    "no audio keyword in name/description": 6,
-    "seen before: rejected: no audio keyword in name/description": 1,
-    "tracker topic, not a music tracker": 1
+    "already known": 167,
+    "no audio keyword in name/description": 5,
+    "seen before: rejected: no audio keyword in name/description": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
