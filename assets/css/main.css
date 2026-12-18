@@ -1931,3 +1931,29 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 .wl-repo-desc { font-size: 13px; color: var(--text-2); line-height: 1.5; margin: 4px 0 0; }
 .pv-detail { margin: 0 0 14px; }
 #projectDetail { min-width: 0; }
+
+/* FIN-DSP Official — modules in development (Dec 18, 2026). Theme vars only. */
+.off-badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--on-blue);background:var(--blue);padding:3px 7px}
+.off-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.off-card{background:var(--surface);border:1px solid var(--border-soft);text-decoration:none;color:var(--text);display:block;overflow:hidden}
+.off-card:hover{border-color:var(--line);text-decoration:none}
+.off-card img{width:100%;height:200px;object-fit:contain;object-position:center;display:block;background:#000}
+.off-card-pad{display:block;padding:9px 10px}
+.off-card-pad b{color:var(--heading);letter-spacing:.5px}
+.off-card-sub{display:block;color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin:3px 0 7px}
+.off-detail{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:16px;align-items:start}
+.off-detail>img{width:100%;display:block;border:1px solid var(--border-soft);background:#000}
+.off-sub{color:var(--heading);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.off-spec{line-height:1.7;color:var(--text-2)}
+.off-spec b{color:var(--heading)}
+.off-banner{display:block;text-decoration:none;color:inherit}
+.off-banner:hover{text-decoration:none}
+.off-faces{display:flex;height:90px;overflow:hidden;background:#000}
+.off-faces img{flex:1;min-width:0;width:25%;height:90px;object-fit:cover;object-position:top center;display:block}
+.off-pad{display:block;padding:10px 12px 12px}
+.off-kicker{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.off-name{display:block;font-weight:800;font-size:16px;color:var(--heading);margin-top:4px;line-height:1.3}
+.off-desc{display:block;font-size:13px;color:var(--text-2);margin-top:3px;line-height:1.4}
+.off-pad .off-badge{margin-top:8px}
+.off-btn{display:block;text-align:center;background:var(--blue);color:var(--on-blue);font-weight:700;letter-spacing:1px;padding:11px}
+@media(max-width:720px){.off-detail{grid-template-columns:1fr}.off-detail>img{max-width:320px}}

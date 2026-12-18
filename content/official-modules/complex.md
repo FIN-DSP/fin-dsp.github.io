@@ -1,0 +1,22 @@
+---
+title: "COMPLEX — FIN-DSP Official"
+description: "COMPLEX (40HP) — FIN-DSP module in development. COMPLEX VCO."
+url: "/official/complex/"
+---
+
+<section class="module" aria-label="COMPLEX">
+<div class="module-title">FIN-DSP Official · COMPLEX · 40HP</div>
+<div class="module-body">
+<p><a href="/official/">← FIN-DSP Official · Modules in development</a></p>
+<p><span class="off-badge">In development</span></p>
+<div class="off-detail">
+<img src="/assets/official/complex.jpg" alt="COMPLEX module face">
+<div>
+<p class="off-sub">COMPLEX VCO</p>
+<p>Complex oscillator: two morphing oscillators with FM, wavefolding and ring modulation. West-coast timbres from clean sines to metallic clang.</p>
+<p class="off-spec"><b>Controls:</b> TUNE A, SHAPE A, TUNE B, SHAPE B, FM, FOLD, RING, LEVEL<br><b>In:</b> PITCH, FM CV, SYNC<br><b>Out:</b> OSC A, OSC B, MIX, FOLD</p>
+<p>FIN-DSP module in development. Not a release listing — no price, no ship date.</p>
+</div>
+</div>
+</div>
+</section>
