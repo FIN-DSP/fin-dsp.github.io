@@ -8,7 +8,12 @@ url: "/official/"
 <div class="module-title">FIN-DSP Official</div>
 <div class="module-body">
 <p><b>Modules in development only.</b> 43 FIN-DSP modules, 1HP–60HP, each with its own page. Other FIN-DSP projects will be listed here when they are releasing — not before. Nothing on this page is a shipped-product or price listing.</p>
-<div class="off-grid">
+<div class="art-search">
+<label for="offSearch">Search modules</label>
+<input type="search" id="offSearch" placeholder="Name, type or HP — e.g. reverb, 20hp…" aria-label="Search FIN-DSP Official modules" autocomplete="off" style="font-size:16px;min-height:44px;">
+</div>
+<p class="art-note" id="offCount" aria-live="polite">Showing all 43 modules</p>
+<div class="off-grid" id="offGrid">
 <a class="off-card" href="/official/mix1/"><img src="/assets/official/mix1.jpg" alt="MIX-1 module face" loading="lazy"><span class="off-card-pad"><b>MIX-1</b> · 1HP<span class="off-card-sub">1HP MIXER</span><span class="off-badge">In development</span></span></a>
 <a class="off-card" href="/official/mult1/"><img src="/assets/official/mult1.jpg" alt="MULT-1 module face" loading="lazy"><span class="off-card-pad"><b>MULT-1</b> · 1HP<span class="off-card-sub">1HP MULT</span><span class="off-badge">In development</span></span></a>
 <a class="off-card" href="/official/mix4/"><img src="/assets/official/mix4.jpg" alt="MIX-4 module face" loading="lazy"><span class="off-card-pad"><b>MIX-4</b> · 10HP<span class="off-card-sub">4 IN MIXER</span><span class="off-badge">In development</span></span></a>
@@ -53,5 +58,30 @@ url: "/official/"
 <a class="off-card" href="/official/alpha/"><img src="/assets/official/alpha.jpg" alt="ALPHA module face" loading="lazy"><span class="off-card-pad"><b>ALPHA</b> · 20HP<span class="off-card-sub">PWM SAW OSCILLATOR</span><span class="off-badge">In development</span></span></a>
 <a class="off-card" href="/official/alphaeg/"><img src="/assets/official/alphaeg.jpg" alt="ALPHA JUNO EG module face" loading="lazy"><span class="off-card-pad"><b>ALPHA JUNO EG</b> · 30HP<span class="off-card-sub">BREAKPOINT ENVELOPE</span><span class="off-badge">In development</span></span></a>
 </div>
+<p class="art-note" id="offNone" hidden>No modules match that search. <a href="/official/" id="offClear">Clear search — show all 43</a></p>
 </div>
 </section>
+<script>
+(function(){
+var input=document.getElementById('offSearch'),grid=document.getElementById('offGrid'),
+count=document.getElementById('offCount'),none=document.getElementById('offNone');
+if(!input||!grid)return;
+var cards=[].slice.call(grid.querySelectorAll('.off-card'));
+function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ');}
+cards.forEach(function(c){c._hay=norm(c.textContent+' '+(c.getAttribute('href')||''));});
+function run(){
+var q=norm(input.value).trim(),terms=q?q.split(/\s+/):[],shown=0;
+cards.forEach(function(c){
+var ok=terms.every(function(t){return c._hay.indexOf(t)>-1;});
+c.style.display=ok?'':'none';if(ok)shown++;
+});
+count.textContent=q?('Showing '+shown+' of '+cards.length+' modules'):'Showing all '+cards.length+' modules';
+none.hidden=shown!==0;
+try{var u=new URL(window.location.href);if(q)u.searchParams.set('q',input.value.trim());else u.searchParams.delete('q');history.replaceState(null,'',u);}catch(e){}
+}
+input.addEventListener('input',run);
+input.addEventListener('search',run);
+document.getElementById('offClear').addEventListener('click',function(e){e.preventDefault();input.value='';run();input.focus();});
+try{var q0=new URLSearchParams(window.location.search).get('q');if(q0){input.value=q0;run();}}catch(e){}
+})();
+</script>
