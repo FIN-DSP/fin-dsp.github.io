@@ -12,7 +12,12 @@ url: "/official/"
 <label for="offSearch">Search modules</label>
 <input type="search" id="offSearch" placeholder="Name, type or HP — e.g. reverb, 20hp…" aria-label="Search FIN-DSP Official modules" autocomplete="off" style="font-size:16px;min-height:44px;">
 </div>
+<div class="off-viewbar">
 <p class="art-note" id="offCount" aria-live="polite">Showing all 43 modules</p>
+<div class="off-viewtoggle" role="group" aria-label="Module view">
+<button type="button" id="offViewGrid" aria-pressed="true">▦ Grid</button><button type="button" id="offViewList" aria-pressed="false">☰ List</button>
+</div>
+</div>
 <div class="off-grid" id="offGrid">
 <a class="off-card" href="/official/mix1/"><img src="/assets/official/mix1.jpg" alt="MIX-1 module face" loading="lazy"><span class="off-card-pad"><b>MIX-1</b> · 1HP<span class="off-card-sub">1HP MIXER</span><span class="off-badge">In development</span></span></a>
 <a class="off-card" href="/official/mult1/"><img src="/assets/official/mult1.jpg" alt="MULT-1 module face" loading="lazy"><span class="off-card-pad"><b>MULT-1</b> · 1HP<span class="off-card-sub">1HP MULT</span><span class="off-badge">In development</span></span></a>
@@ -79,6 +84,20 @@ count.textContent=q?('Showing '+shown+' of '+cards.length+' modules'):'Showing a
 none.hidden=shown!==0;
 try{var u=new URL(window.location.href);if(q)u.searchParams.set('q',input.value.trim());else u.searchParams.delete('q');history.replaceState(null,'',u);}catch(e){}
 }
+var btnGrid=document.getElementById('offViewGrid'),btnList=document.getElementById('offViewList');
+function setView(v,save){
+var list=v==='list';
+grid.classList.toggle('off-list',list);
+if(btnGrid)btnGrid.setAttribute('aria-pressed',list?'false':'true');
+if(btnList)btnList.setAttribute('aria-pressed',list?'true':'false');
+if(save){try{localStorage.setItem('findsp-official-view',list?'list':'grid');}catch(e){}
+try{var u=new URL(window.location.href);if(list)u.searchParams.set('view','list');else u.searchParams.delete('view');history.replaceState(null,'',u);}catch(e){}}
+}
+if(btnGrid)btnGrid.addEventListener('click',function(){setView('grid',true);});
+if(btnList)btnList.addEventListener('click',function(){setView('list',true);});
+try{var v0=new URLSearchParams(window.location.search).get('view');
+if(!v0)v0=localStorage.getItem('findsp-official-view');
+if(v0==='list')setView('list',false);}catch(e){}
 input.addEventListener('input',run);
 input.addEventListener('search',run);
 document.getElementById('offClear').addEventListener('click',function(e){e.preventDefault();input.value='';run();input.focus();});
