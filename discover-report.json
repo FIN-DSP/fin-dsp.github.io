@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-18",
+  "generated_at": "2026-12-19",
   "window_days": 30,
-  "since": "2026-11-18",
+  "since": "2026-11-19",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 338
+      "total": 334
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 631
+      "total": 629
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 529
+      "total": 523
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 840
+      "total": 827
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 400
+      "total": 394
     },
     {
       "topic": "audio-engine",
@@ -43,13 +43,13 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 742
+      "total": 729
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 197
+      "total": 184
     },
     {
       "topic": "lv2",
@@ -61,63 +61,33 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 238
+      "total": 233
     }
   ],
   "candidates": 200,
-  "added": 45,
+  "added": 16,
   "added_names": [
-    "Bayusite284/8dio-lacrimosa-choirs",
-    "sarika-app/audio-imperia-nucleus-lite",
-    "Deepcorehawk/bitwig-studio-5-3",
-    "prpetrov5435/vienna-symphonic-library-vienna-ensemble-pro-7",
-    "mishrarashid2000/sgo-mistika-boutique",
-    "Tendai30/arturia-minifreak-v",
-    "Leafbranchcore1991/native-instruments-supercharger-gt",
-    "Birdwolfopen/cinesamples-cinewinds-core",
-    "blackdesign58/presonus-studio-one-7-artist",
-    "Devstudio223/eastwest-pianos-platinum",
-    "wijayaana05/heavyocity-scoring-guitars-2",
-    "irfansystems/mixcraft-10-recording-studio",
-    "PramodChavez6/soundiron-emotional-piano",
-    "Joshi-polina/arturia-efx-motions",
-    "goodgroup22/modartt-pianoteq-8-stage",
-    "SyncDeploySea/toontrack-rock-foundry-sdx",
-    "AmiraKapoor07/orchestral-tools-tallinn",
-    "adriana-rivera/orchestral-tools-sineplayer",
-    "emekac1/cinesamples-musio",
-    "songjerry1994/orchestral-tools-metropolis-ark-2",
-    "Limaramon/reason-studios-reason",
-    "Poojatarasov40/arturia-augmented-brass",
-    "thakursunil290/arturia-analog-lab-v",
-    "dev-soft-8/arturia-augmented-woodwinds",
-    "mergesun2005/arturia-efx-fragments",
-    "Gitni50/steinberg-groove-agent-5",
-    "Themba-sanchez/arturia-augmented-grand-piano",
-    "Peoliveira5720/arturia-v-collection-11",
-    "New-tree07/arturia-efx-refract",
-    "commithillproxy/arturia-augmented-voices",
-    "big-leaf-merge/steinberg-absolute-6",
-    "shaneozkan/steinberg-wavelab-elements-12",
-    "studiowebwood/arturia-microfreak-v",
-    "faststackquery76/mixcraft-10-pro-studio",
-    "Abigailo484/reason-studios-monotone",
-    "wallace-betty05/8dio-majestica",
-    "JianWijaya/heavyocity-gravity-pack-2",
-    "Labgr0up/presonus-studio-one-7-prime",
-    "borisbailey2004/bitwig-producer",
-    "kenneth-bhatt/audio-imperia-chorus",
-    "stephanieworks/toontrack-grand-piano-ezx",
-    "dungtorres/native-instruments-maschine-mk3",
-    "Vishal-scott-663/pianoteq-hohner-collection",
-    "dominusbelial/Tumblefly",
-    "innermost47/grm-monolith"
+    "Butlergerald04/eastwest-ministry-of-rock-2",
+    "vargasbhavesh838/eastwest-fab-four",
+    "WindLabs66/vienna-symphonic-library-vienna-instruments-pro",
+    "Wojcik-na591/cinesamples-cinebrass-core",
+    "CarlRoberts19/soundiron-venus-symphonic-women-s-choir",
+    "OwlDevSnow2008/native-instruments-maschine-standalone",
+    "RadhaHu/magix-samplitude-pro-x8-suite",
+    "vandanaivanov/native-instruments-molekular",
+    "NelsonRaymond285/reloop-djay-pro",
+    "ksenia1993/beatsource-dj",
+    "JoseSethi23/heavyocity-forzo-modern-brass",
+    "Owlstackpatch/audiomodern-riffer-3",
+    "vishaldigital1990/presonus-progression-4",
+    "Turner2005/steinberg-cubase-14-pro",
+    "Kyle5357/pianoteq-grotrian-concert-royal",
+    "dataforte-audio/bluesfuse-preamp"
   ],
   "skipped": {
-    "no audio keyword in name/description": 5,
-    "already known": 147,
-    "seen before: rejected: no audio keyword in name/description": 2,
-    "not a software project (sample pack / list / config)": 1
+    "already known": 181,
+    "no audio keyword in name/description": 1,
+    "tracker topic, not a music tracker": 2
   },
   "rate_limited": false,
   "rate_limit_note": ""

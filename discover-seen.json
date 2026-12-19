@@ -127,6 +127,14 @@
     "date": "2026-12-01",
     "decision": "added"
   },
+  "Butlergerald04/eastwest-ministry-of-rock-2": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
+  "CarlRoberts19/soundiron-venus-symphonic-women-s-choir": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
   "Carmenn2008/8dio-hybrid-tools-series": {
     "date": "2026-12-18",
     "decision": "rejected: no audio keyword in name/description"
@@ -667,6 +675,10 @@
     "date": "2026-12-02",
     "decision": "added"
   },
+  "JoseSethi23/heavyocity-forzo-modern-brass": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
   "Joshi-polina/arturia-efx-motions": {
     "date": "2026-12-18",
     "decision": "added"
@@ -693,6 +705,10 @@
   },
   "Kowalczykgalih5307/audiobro-la-modern-strings": {
     "date": "2026-12-16",
+    "decision": "added"
+  },
+  "Kyle5357/pianoteq-grotrian-concert-royal": {
+    "date": "2026-12-19",
     "decision": "added"
   },
   "KylianV13/marvel-rivals-ue5-external-bounding-box-vebelan": {
@@ -859,6 +875,10 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "NelsonRaymond285/reloop-djay-pro": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
   "NeutronManagerTempo/crypto-portfolio-tracker": {
     "date": "2026-12-05",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -901,6 +921,14 @@
   },
   "Owl-rock2006/unfiltered-audio-lion": {
     "date": "2026-12-16",
+    "decision": "added"
+  },
+  "OwlDevSnow2008/native-instruments-maschine-standalone": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
+  "Owlstackpatch/audiomodern-riffer-3": {
+    "date": "2026-12-19",
     "decision": "added"
   },
   "Panic-Signals/Deckard": {
@@ -1001,6 +1029,10 @@
   },
   "RUBY-SOLOVIEV/spitfire-audio-labs": {
     "date": "2026-12-15",
+    "decision": "added"
+  },
+  "RadhaHu/magix-samplitude-pro-x8-suite": {
+    "date": "2026-12-19",
     "decision": "added"
   },
   "Ravomi/OpenDolby": {
@@ -1215,6 +1247,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "Turner2005/steinberg-cubase-14-pro": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
   "Tusharshah58/8dio-century-strings": {
     "date": "2026-12-16",
     "decision": "added"
@@ -1239,6 +1275,10 @@
     "date": "2026-12-03",
     "decision": "added"
   },
+  "WindLabs66/vienna-symphonic-library-vienna-instruments-pro": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
   "WindServiceIdentify/ableton-production-bench": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
@@ -1249,6 +1289,10 @@
   },
   "Wirtexxx/plugin-sorter": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "Wojcik-na591/cinesamples-cinebrass-core": {
+    "date": "2026-12-19",
     "decision": "added"
   },
   "XOCA67/izotope-ozone-11-advanced": {
@@ -1423,6 +1467,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "bnhussein/marvel-rivals-ue5-external-bounding-box-basalor": {
+    "date": "2026-12-19",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "bonnet66/serum-2-xfer-vst3-preset-suite": {
     "date": "2026-11-25",
     "decision": "rejected: commercial software repack"
@@ -1535,8 +1583,16 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "daleelrest-rgb/battlefield-6-external-2d-minimap-radar-nokalin": {
+    "date": "2026-12-19",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "dantaipan/sidwire": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "dataforte-audio/bluesfuse-preamp": {
+    "date": "2026-12-19",
     "decision": "added"
   },
   "dataforte-audio/caterwaul": {
@@ -1674,6 +1730,10 @@
   "dylan-sam/piano-practice-companion": {
     "date": "2026-11-29",
     "decision": "added"
+  },
+  "dylanmittal/8dio-agitato-legato": {
+    "date": "2026-12-19",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "ea2eoe-cmd/OmniSDR": {
     "date": "2026-11-25",
@@ -2029,6 +2089,10 @@
   },
   "kowalskibenjamin/devious-machines-infiltrator-2": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "ksenia1993/beatsource-dj": {
+    "date": "2026-12-19",
     "decision": "added"
   },
   "kulbiq/agogica-composer": {
@@ -2945,6 +3009,18 @@
   },
   "valeryz1998/waves-cla-epic": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "vandanaivanov/native-instruments-molekular": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
+  "vargasbhavesh838/eastwest-fab-four": {
+    "date": "2026-12-19",
+    "decision": "added"
+  },
+  "vishaldigital1990/presonus-progression-4": {
+    "date": "2026-12-19",
     "decision": "added"
   },
   "vishals7889/xln-audio-ds-10-drum-shaper": {
