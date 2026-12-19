@@ -4,8 +4,16 @@ description: "FIN-DSP Press Room: boilerplate, founder, featured releases, brand
 url: "/press-room/"
 ---
 
+<section class="module" aria-label="FIN-DSP Press Room">
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP PRESS ROOM</div>
+<div class="module-body" style="padding:0;">
+<figure style="margin:0;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/press-room-hero-800.jpg"><img src="/assets/hero/press-room-hero.jpg" srcset="/assets/hero/press-room-hero-800.jpg 800w, /assets/hero/press-room-hero.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP Press Room — Music Technology" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+</div>
+</section>
 <section class="module" aria-label="Press Room">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">PRESS ROOM</div>
+<div class="module-title">Press Room</div>
 <div class="module-body">
 <p>For journalists, podcasters, reviewers and event organisers covering FIN-DSP — what it is, what is live, the artwork you may use, and how to reach us. Everything on this page may be quoted and linked.</p>
 <p><b>Press contact:</b> <a href="mailto:findsp.audio@gmail.com">findsp.audio@gmail.com</a></p>
