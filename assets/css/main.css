@@ -1935,6 +1935,12 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 /* FIN-DSP Official — modules in development (Dec 18, 2026). Theme vars only. */
 .off-badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--on-blue);background:var(--blue);padding:3px 7px}
 .off-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+/* Official cap (Dec 19, 2026): grid/list NEVER goes below the right
+   column's bottom, no matter how many products — official.js sets
+   max-height to (right-column bottom - grid top) on desktop and the
+   grid/list scrolls internally inside that cap. */
+.off-grid.off-capped{overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-gutter:stable}
+.off-grid.off-capped:focus{outline:2px solid var(--line);outline-offset:2px}
 .off-card{background:var(--surface);border:1px solid var(--border-soft);text-decoration:none;color:var(--text);display:block;overflow:hidden}
 .off-card:hover{border-color:var(--line);text-decoration:none}
 .off-card img{width:100%;height:200px;object-fit:contain;object-position:center;display:block;background:#000}
