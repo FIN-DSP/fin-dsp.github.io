@@ -31,7 +31,8 @@
        The wall is the same shape (boots from #wallApp in the swapped
        markup), so wall.js re-runs too — without it, clicking My Wall
        from another page swapped in a wall that never booted. */
-    'group-logos.js', 'section-icons.js', 'community.js', 'wall.js'
+    'group-logos.js', 'section-icons.js', 'community.js', 'wall.js',
+    'official.js'
   ];
   function baseName(src) {
     return (src || '').split('/').pop().split('?')[0];
