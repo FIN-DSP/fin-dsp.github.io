@@ -7,31 +7,31 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 334
+      "total": 336
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 629
+      "total": 636
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 523
+      "total": 531
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 827
+      "total": 849
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 394
+      "total": 401
     },
     {
       "topic": "audio-engine",
@@ -43,13 +43,13 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 729
+      "total": 743
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 184
+      "total": 186
     },
     {
       "topic": "lv2",
@@ -61,33 +61,26 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 233
+      "total": 238
     }
   ],
   "candidates": 200,
-  "added": 16,
+  "added": 10,
   "added_names": [
-    "Butlergerald04/eastwest-ministry-of-rock-2",
-    "vargasbhavesh838/eastwest-fab-four",
-    "WindLabs66/vienna-symphonic-library-vienna-instruments-pro",
-    "Wojcik-na591/cinesamples-cinebrass-core",
-    "CarlRoberts19/soundiron-venus-symphonic-women-s-choir",
-    "OwlDevSnow2008/native-instruments-maschine-standalone",
-    "RadhaHu/magix-samplitude-pro-x8-suite",
-    "vandanaivanov/native-instruments-molekular",
-    "NelsonRaymond285/reloop-djay-pro",
-    "ksenia1993/beatsource-dj",
-    "JoseSethi23/heavyocity-forzo-modern-brass",
-    "Owlstackpatch/audiomodern-riffer-3",
-    "vishaldigital1990/presonus-progression-4",
-    "Turner2005/steinberg-cubase-14-pro",
-    "Kyle5357/pianoteq-grotrian-concert-royal",
-    "dataforte-audio/bluesfuse-preamp"
+    "Crafthub261/output-analog-brass-and-winds",
+    "shan-sanchez/eastwest-voices-of-soul",
+    "frankw8231/magix-sound-forge-pro-18-suite",
+    "bitteamlake/impact-soundworks-ventus-winds",
+    "Christinegunes/magix-spectralayers-pro-11",
+    "Dogangopal1992/fxpansion-bfd3",
+    "slow-app07/presonus-notion-7",
+    "jenkinsyong4/steinberg-cubase-14-elements",
+    "gunesmohamed/heavyocity-symphonic-destruction",
+    "dataforte-audio/why-cry"
   ],
   "skipped": {
-    "already known": 181,
-    "no audio keyword in name/description": 1,
-    "tracker topic, not a music tracker": 2
+    "already known": 189,
+    "no audio keyword in name/description": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
