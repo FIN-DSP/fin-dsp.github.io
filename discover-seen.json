@@ -1939,6 +1939,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "hillrepowest/bandlab-membership": {
+    "date": "2026-12-20",
+    "decision": "added"
+  },
   "hudakrrr/Toneical": {
     "date": "2026-11-19",
     "decision": "added"
@@ -2591,6 +2595,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "rafael-media/cinesamples-abbey-road-orchestra": {
+    "date": "2026-12-20",
+    "decision": "added"
+  },
   "rain-loud-1985/izotope-iris-2": {
     "date": "2026-11-29",
     "decision": "added"
@@ -2735,6 +2743,10 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "sdkbranchteam/algoriddim-djay-pro-ai-windows": {
+    "date": "2026-12-20",
+    "decision": "added"
+  },
   "seagitbyte1990/steinberg-spectralayers-pro-11": {
     "date": "2026-12-18",
     "decision": "added"
@@ -2774,6 +2786,10 @@
   "shukrialiart-boop/reaper-daw": {
     "date": "2026-11-19",
     "decision": "rejected: commercial software repack (REAPER installer)"
+  },
+  "sinedied/zoon": {
+    "date": "2026-12-20",
+    "decision": "added"
   },
   "singularitycmplx/zaagbaker": {
     "date": "2026-12-12",

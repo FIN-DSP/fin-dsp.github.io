@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-19",
+  "generated_at": "2026-12-20",
   "window_days": 30,
-  "since": "2026-11-19",
+  "since": "2026-11-20",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 336
+      "total": 332
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 636
+      "total": 626
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 531
+      "total": 526
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 849
+      "total": 853
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 401
+      "total": 403
     },
     {
       "topic": "audio-engine",
@@ -43,13 +43,13 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 743
+      "total": 745
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 186
+      "total": 184
     },
     {
       "topic": "lv2",
@@ -61,26 +61,19 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 238
+      "total": 233
     }
   ],
   "candidates": 200,
-  "added": 10,
+  "added": 4,
   "added_names": [
-    "Crafthub261/output-analog-brass-and-winds",
-    "shan-sanchez/eastwest-voices-of-soul",
-    "frankw8231/magix-sound-forge-pro-18-suite",
-    "bitteamlake/impact-soundworks-ventus-winds",
-    "Christinegunes/magix-spectralayers-pro-11",
-    "Dogangopal1992/fxpansion-bfd3",
-    "slow-app07/presonus-notion-7",
-    "jenkinsyong4/steinberg-cubase-14-elements",
-    "gunesmohamed/heavyocity-symphonic-destruction",
-    "dataforte-audio/why-cry"
+    "sdkbranchteam/algoriddim-djay-pro-ai-windows",
+    "rafael-media/cinesamples-abbey-road-orchestra",
+    "hillrepowest/bandlab-membership",
+    "sinedied/zoon"
   ],
   "skipped": {
-    "already known": 189,
-    "no audio keyword in name/description": 1
+    "already known": 196
   },
   "rate_limited": false,
   "rate_limit_note": ""
