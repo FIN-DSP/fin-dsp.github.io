@@ -7,49 +7,49 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 332
+      "total": 333
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 626
+      "total": 636
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 526
+      "total": 534
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 853
+      "total": 900
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 403
+      "total": 406
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 76
+      "total": 81
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 745
+      "total": 762
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 184
+      "total": 187
     },
     {
       "topic": "lv2",
@@ -61,19 +61,14 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 233
+      "total": 242
     }
   ],
   "candidates": 200,
-  "added": 4,
-  "added_names": [
-    "sdkbranchteam/algoriddim-djay-pro-ai-windows",
-    "rafael-media/cinesamples-abbey-road-orchestra",
-    "hillrepowest/bandlab-membership",
-    "sinedied/zoon"
-  ],
+  "added": 0,
+  "added_names": [],
   "skipped": {
-    "already known": 196
+    "already known": 200
   },
   "rate_limited": false,
   "rate_limit_note": ""
