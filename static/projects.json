@@ -1,5 +1,21 @@
 [
   {
+    "name": "torqwave",
+    "title": "torqwave",
+    "full_name": "cantkow/torqwave",
+    "description": "Torqwave: a free, open-source audio editor and DAW in one for macOS, Windows, Linux, and iPadOS 17+ (source build). Spectral editing and repair, multitrack, Pattern Editor, 4 instruments, 3D spatial / ADM BWF, video, UCS Sound Library, and optional local AI. Zero telemetry.",
+    "excerpt": "Torqwave: a free, open-source audio editor and DAW in one for macOS, Windows, Linux, and iPadOS 17+ (source build). Spectral editing and repair, multitrack, Pattern Editor, 4 instruments, 3D spatial / ADM BWF, video, UCS Sound Library, and optional local AI. Zero telemetry.",
+    "url": "https://github.com/cantkow/torqwave",
+    "repo": "cantkow/torqwave",
+    "source": "cantkow/torqwave",
+    "date": "2026-12-18",
+    "category": "DAWs",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/cantkow/torqwave/main/docs/screenshots/ipad-multitrack.png",
+    "image_credit": "cantkow/torqwave \u00b7 README image",
+    "feed": "cantkow/torqwave"
+  },
+  {
     "name": "awesome-gta6-multiplayer-modding",
     "title": "awesome-gta6-multiplayer-modding",
     "full_name": "DurtyFree/awesome-gta6-multiplayer-modding",
@@ -46,6 +62,22 @@
     "image": "https://opengraph.githubassets.com/0e9fc1be6f9abcdcf271a94c25b28ae8c4acd9f4198c5fdb0d4fe0c87ff2ac2b/FIN-DSP/fin-dsp-research",
     "image_credit": "FIN-DSP/fin-dsp-research \u00b7 Open Graph image",
     "feed": "FIN-DSP"
+  },
+  {
+    "name": "xln-audio-life",
+    "title": "xln-audio-life",
+    "full_name": "albertof05/xln-audio-life",
+    "description": "For music producers, XLN Audio Life is the Windows app that records spontaneous takes and turns them into loop-based song ideas.",
+    "excerpt": "For music producers, XLN Audio Life is the Windows app that records spontaneous takes and turns them into loop-based song ideas.",
+    "url": "https://github.com/albertof05/xln-audio-life",
+    "repo": "albertof05/xln-audio-life",
+    "source": "albertof05/xln-audio-life",
+    "date": "2026-12-15",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1498424646/bad58875-59ae-452c-afcc-c0638d9ab28d",
+    "image_credit": "albertof05/xln-audio-life \u00b7 social preview",
+    "feed": "albertof05/xln-audio-life"
   },
   {
     "name": "algoriddim-djay-pro-ai-windows",

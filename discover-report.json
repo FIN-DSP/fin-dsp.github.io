@@ -13,62 +13,66 @@
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 633
+      "total": 646
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 532
+      "total": 554
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 884
+      "total": 908
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 395
+      "total": 400
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 80
+      "total": 83
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 755
+      "total": 780
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 181
+      "total": 185
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 53
+      "total": 54
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 244
+      "total": 251
     }
   ],
   "candidates": 200,
-  "added": 0,
-  "added_names": [],
+  "added": 2,
+  "added_names": [
+    "cantkow/torqwave",
+    "albertof05/xln-audio-life"
+  ],
   "skipped": {
-    "already known": 200
+    "already known": 197,
+    "no audio keyword in name/description": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
