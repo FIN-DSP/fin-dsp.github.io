@@ -1,55 +1,55 @@
 {
-  "generated_at": "2026-12-20",
+  "generated_at": "2026-12-21",
   "window_days": 30,
-  "since": "2026-11-20",
+  "since": "2026-11-21",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 333
+      "total": 331
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 636
+      "total": 633
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 534
+      "total": 532
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 900
+      "total": 884
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 406
+      "total": 395
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 81
+      "total": 80
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 762
+      "total": 755
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 187
+      "total": 181
     },
     {
       "topic": "lv2",
@@ -61,7 +61,7 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 242
+      "total": 244
     }
   ],
   "candidates": 200,
