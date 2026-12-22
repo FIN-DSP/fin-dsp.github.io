@@ -1,5 +1,5 @@
 ---
-image: "/assets/hero/hero-17-xray.jpg"
+image: "/assets/hero/hero-18-findsp-research.jpg"
 title: "Research"
 description: "FIN-DSP Research — synthesis, DSP, tracker formats, and music-technology research areas."
 url: "/research.html"
@@ -9,6 +9,7 @@ aliases: ["/research/"]
 <section class="module" id="research" aria-label="Research">
           <div class="module-title">Research</div>
           <div class="module-body">
+            <p><img src="/assets/hero/hero-18-findsp-research.jpg" srcset="/assets/hero/hero-18-findsp-research-800.jpg 800w, /assets/hero/hero-18-findsp-research.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP presents FIN-DSP Research — DSP paths crossfading along bezier transforms" width="1920" height="1080" style="max-width:100%;height:auto;" /></p>
             <p>FIN-DSP Research is where the open research areas behind the site are collected: how synthesizers make sound, how digital signal processing shapes it, and how tracker and module formats store music.</p>
             <p>FIN-DSP is a music development and discovery community built by musicians and engineers who publish what they learn. Research is published here because synthesis methods, filter behaviour, modulation design and instrument architecture improve faster in the open, where they can be read, cited, tested and argued with.</p>
             <p>What gets published, and when, is FIN-DSP's prerogative. A method is published when it is defined precisely enough to be built and measured: its operations named, its null condition stated, its behaviour described section by section with figures. Anything not yet published stays unpublished until it is ready to be shown.</p>
