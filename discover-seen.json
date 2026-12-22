@@ -1287,6 +1287,10 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "WItE-LynX/MOVEXA": {
+    "date": "2026-12-22",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "Welthulk/DrumMachine.jl": {
     "date": "2026-12-03",
     "decision": "added"
