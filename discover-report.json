@@ -1,78 +1,77 @@
 {
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-22",
   "window_days": 30,
-  "since": "2026-11-21",
+  "since": "2026-11-22",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 331
+      "total": 330
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 646
+      "total": 644
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 554
+      "total": 548
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 908
+      "total": 892
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 400
+      "total": 393
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 83
+      "total": 82
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 780
+      "total": 767
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 185
+      "total": 179
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 54
+      "total": 52
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 251
+      "total": 249
     }
   ],
   "candidates": 200,
   "added": 2,
   "added_names": [
-    "cantkow/torqwave",
-    "albertof05/xln-audio-life"
+    "dataforte-audio/understudy",
+    "chelovek-jpeg/goldsrc-dsp"
   ],
   "skipped": {
-    "already known": 197,
-    "no audio keyword in name/description": 1
+    "already known": 198
   },
   "rate_limited": false,
   "rate_limit_note": ""

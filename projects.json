@@ -5520,6 +5520,22 @@
     "feed": "Spike848/BACKQUALIZER"
   },
   {
+    "name": "understudy",
+    "title": "understudy",
+    "full_name": "dataforte-audio/understudy",
+    "description": "Understudy is an LV2/VST3/CLAP/JACK/AU emulation of the 1982 BOSS OC-2 Octave divider",
+    "excerpt": "Understudy is an LV2/VST3/CLAP/JACK/AU emulation of the 1982 BOSS OC-2 Octave divider",
+    "url": "https://github.com/dataforte-audio/understudy",
+    "repo": "dataforte-audio/understudy",
+    "source": "dataforte-audio/understudy",
+    "date": "2026-12-01",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/dataforte-audio/understudy/main/screenshot.png",
+    "image_credit": "dataforte-audio/understudy \u00b7 README image",
+    "feed": "dataforte-audio/understudy"
+  },
+  {
     "name": "why-cry",
     "title": "why-cry",
     "full_name": "dataforte-audio/why-cry",
@@ -6126,6 +6142,22 @@
     "image": "",
     "image_credit": "",
     "feed": "QueryNet/n-track-studio-10"
+  },
+  {
+    "name": "goldsrc-dsp",
+    "title": "goldsrc-dsp",
+    "full_name": "chelovek-jpeg/goldsrc-dsp",
+    "description": "Half-Life room_type (env_sound) reverb/delay as a VST3 effect",
+    "excerpt": "Half-Life room_type (env_sound) reverb/delay as a VST3 effect",
+    "url": "https://github.com/chelovek-jpeg/goldsrc-dsp",
+    "repo": "chelovek-jpeg/goldsrc-dsp",
+    "source": "chelovek-jpeg/goldsrc-dsp",
+    "date": "2026-11-27",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/chelovek-jpeg/goldsrc-dsp/main/scr1.png",
+    "image_credit": "chelovek-jpeg/goldsrc-dsp \u00b7 README image",
+    "feed": "chelovek-jpeg/goldsrc-dsp"
   },
   {
     "name": "innate",
