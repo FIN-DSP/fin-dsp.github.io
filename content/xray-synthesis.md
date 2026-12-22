@@ -12,15 +12,15 @@ Pre and post filter: Thickness parallel cutoffs, Tilt diagonal cutoff, Absorptio
 
 LFO: phase integration, asymmetric tilt, medium damping. Arpeggiator: chord slices, gate shear, velocity damping. Reverb: reflection density, early late shear, harmonic decay, spectral analysis.
 
-[Download PDF](/xray-synthesis/xray-synthesis-white-paper.pdf)
+[Download PDF" src="/xray-synthesis/xray-synthesis-white-paper.pdf)
 
-![Synthesis Volume](/xray-synthesis/xray-synthesis-volume.png)
-![Warping Not Bending](/xray-synthesis/xray-warping-not-bending.png)
-![Thickness](/xray-synthesis/thickness.png)
-![Tilt](/xray-synthesis/tilt.png)
-![Absorption](/xray-synthesis/absorption.png)
-![Filter Warp](/xray-synthesis/filter-warp.png)
-![LFO Warp](/xray-synthesis/lfo-warp.png)
-![Reverb Spectral](/xray-synthesis/reverb-spectral.png)
+<img style="max-width:100%;height:auto;display:block" alt="Synthesis Volume" src="/xray-synthesis/xray-synthesis-volume.png">
+<img style="max-width:100%;height:auto;display:block" alt="Warping Not Bending" src="/xray-synthesis/xray-warping-not-bending.png">
+<img style="max-width:100%;height:auto;display:block" alt="Thickness" src="/xray-synthesis/thickness.png">
+<img style="max-width:100%;height:auto;display:block" alt="Tilt" src="/xray-synthesis/tilt.png">
+<img style="max-width:100%;height:auto;display:block" alt="Absorption" src="/xray-synthesis/absorption.png">
+<img style="max-width:100%;height:auto;display:block" alt="Filter Warp" src="/xray-synthesis/filter-warp.png">
+<img style="max-width:100%;height:auto;display:block" alt="LFO Warp" src="/xray-synthesis/lfo-warp.png">
+<img style="max-width:100%;height:auto;display:block" alt="Reverb Spectral" src="/xray-synthesis/reverb-spectral.png">
 
 Copyright 2026 FIN-DSP. Legal sign-off December 22, 2026.
