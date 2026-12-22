@@ -2,18 +2,18 @@
 title: "X-Ray Synthesis"
 date: 2026-12-22
 ---
-FIN-DSP Research. Synthesis method only.
-
-Thickness integrates neighbouring slices. White single, cyan five, orange nine. Dense body, fundamental preserved.
-<img style="max-width:100%;height:auto;display:block" alt="Thickness" src="/xray-synthesis/thickness.png">
-Tilt shears diagonally. Phase against wave position, inharmonic sidebands.
-<img style="max-width:100%;height:auto;display:block" alt="Tilt" src="/xray-synthesis/tilt.png">
-Absorption damps harmonics. Upper partials first.
-<img style="max-width:100%;height:auto;display:block" alt="Absorption" src="/xray-synthesis/absorption.png">
-Filter warp pre/post. Parallel cutoffs, diagonal, Q damping.
-<img style="max-width:100%;height:auto;display:block" alt="Filter" src="/xray-synthesis/filter-warp.png">
-LFO warp phase integration asymmetric.
-<img style="max-width:100%;height:auto;display:block" alt="LFO" src="/xray-synthesis/lfo-warp.png">
-Reverb spectral decay.
-<img style="max-width:100%;height:auto;display:block" alt="Reverb" src="/xray-synthesis/reverb-spectral.png">
-[Download PDF](/xray-synthesis/xray-synthesis-white-paper.pdf)
+<style>img{max-width:100%!important;height:auto!important;display:block}body{overflow-x:hidden}</style>
+<p>FIN-DSP Research. Synthesis method only.</p>
+<p>Thickness integrates neighbouring slices, thin pure to thick dense, fundamental preserved.</p>
+<img alt="Thickness" src="/xray-synthesis/thickness.png">
+<p>Tilt shears diagonally, phase against wave position, inharmonic sidebands.</p>
+<img alt="Tilt" src="/xray-synthesis/tilt.png">
+<p>Absorption damps harmonic density, upper partials first.</p>
+<img alt="Absorption" src="/xray-synthesis/absorption.png">
+<p>Filter warp pre and post, parallel cutoffs, diagonal cutoff, Q damping.</p>
+<img alt="Filter" src="/xray-synthesis/filter-warp.png">
+<p>LFO warp phase integration, asymmetric cycle, medium damping.</p>
+<img alt="LFO" src="/xray-synthesis/lfo-warp.png">
+<p>Reverb spectral decay, reflection density, shear, harmonic damping.</p>
+<img alt="Reverb" src="/xray-synthesis/reverb-spectral.png">
+<p><a href="/xray-synthesis/xray-synthesis-white-paper.pdf">Download PDF</a></p>
