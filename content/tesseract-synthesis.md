@@ -1,4 +1,5 @@
 ---
+image: "/assets/hero/hero-16-tesseract.jpg"
 title: "Tesseract Synthesis"
 date: 2026-12-15
 ---

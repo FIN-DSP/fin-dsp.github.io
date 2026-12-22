@@ -7,6 +7,16 @@
 <link rel="icon" href="{{ "assets/branding/findsp-logo-200x200.jpg" | relURL }}" />
 <title>{{ if .IsHome }}FIN-DSP{{ else }}{{ .Title }} — FIN-DSP{{ end }}</title>
 <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}FIN-DSP — the project news portal for audio software developers. Open-source audio DSP, curated from GitHub, SourceForge, and the abandonware shelf. Commercial releases to come.{{ end }}" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="FIN-DSP" />
+<meta property="og:title" content="{{ if .IsHome }}FIN-DSP{{ else }}{{ .Title }} — FIN-DSP{{ end }}" />
+<meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}FIN-DSP — the project news portal for audio software developers.{{ end }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:image" content="{{ with .Params.image }}{{ . | absURL }}{{ else }}{{ "assets/hero/hero-17-xray.jpg" | absURL }}{{ end }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ if .IsHome }}FIN-DSP{{ else }}{{ .Title }} — FIN-DSP{{ end }}" />
+<meta name="twitter:description" content="{{ with .Params.description }}{{ . }}{{ else }}FIN-DSP — the project news portal for audio software developers.{{ end }}" />
+<meta name="twitter:image" content="{{ with .Params.image }}{{ . | absURL }}{{ else }}{{ "assets/hero/hero-17-xray.jpg" | absURL }}{{ end }}" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />

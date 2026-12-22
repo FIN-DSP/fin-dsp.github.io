@@ -1,4 +1,5 @@
 ---
+image: "/assets/hero/hero-17-xray.jpg"
 title: "X-Ray Synthesis"
 date: 2026-12-22
 ---

@@ -1,4 +1,5 @@
 ---
+image: "/assets/hero/hero-15-wave-distortion.jpg"
 title: "Wave Distortion Synthesis"
 date: 2026-12-15
 ---
