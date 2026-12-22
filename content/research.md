@@ -21,10 +21,11 @@ aliases: ["/research/"]
             </ul>
             <h3 style="font-size:16px; margin:14px 0 6px;">Papers</h3>
             <p>New articles and papers are published in the public <a href="https://github.com/FIN-DSP/fin-dsp-research" target="_blank" rel="noopener">FIN-DSP Research repository</a>, with visuals, and linked here.</p>
-            <p><strong><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/wave-distortion-synthesis-paper-dec15.md" target="_blank" rel="noopener">Wave Distortion Synthesis</a></strong> — two sweeping wavetables that phase-distort one another. Phase distortion is the X axis (horizontal), wavetable sweep is the Y axis (vertical), cross-modulated respective to one another: a four-axis modulator. Concept proposed by Resofactor, December 15, 2026.</p>
+            <p><strong><a href="/wave-distortion-synthesis/" target="_blank" rel="noopener">Wave Distortion Synthesis</a></strong> — two sweeping wavetables that phase-distort one another. Phase distortion is the X axis (horizontal), wavetable sweep is the Y axis (vertical), cross-modulated respective to one another: a four-axis modulator. Concept proposed by Resofactor, December 15, 2026.</p>
             <p><img src="/assets/research/wave-fig1-four-axes.png" alt="Wave Distortion Synthesis four axes diagram" style="max-width:100%; height:auto;" loading="lazy"></p>
-            <p><strong><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/tesseract-synthesis-paper-dec15.md" target="_blank" rel="noopener">Tesseract Synthesis</a></strong> — four-dimensional rotation as oscillator, filter and modulator: eight cell oscillators, sixteen vertex nodes, modulation sources and destinations assignable per face, vertex, edge or cell, inside and outside. Concept proposed by Resofactor, December 15, 2026.</p>
+            <p><strong><a href="/tesseract-synthesis/" target="_blank" rel="noopener">Tesseract Synthesis</a></strong> — four-dimensional rotation as oscillator, filter and modulator: eight cell oscillators, sixteen vertex nodes, modulation sources and destinations assignable per face, vertex, edge or cell, inside and outside. Concept proposed by Resofactor, December 15, 2026.</p>
             <p><img src="/assets/research/tess-fig2-rotation-sequence.png" alt="Tesseract Synthesis rotation sequence" style="max-width:100%; height:auto;" loading="lazy"></p>
+            <p><strong><a href="/xray-synthesis/">X-Ray Synthesis</a></strong> — geometric warping of the whole synthesis engine: Thickness integrates neighbouring slices, Tilt shears the cross-section plane diagonally, Absorption damps harmonic density. The same three operations apply to oscillator, filter, LFO, arpeggiator and reverb, and to other units and parts built on the same architecture. Concept proposed by Resofactor, December 22, 2026.</p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Compared with other synthesis technologies</h3>
             <ul>
               <li><strong>Phase distortion</strong> (Casio CZ/VZ) warps the phase of a simple waveform — Wave Distortion makes both sides sweeping wavetables that warp each other.</li>
@@ -32,7 +33,7 @@ aliases: ["/research/"]
               <li><strong>Vector synthesis</strong> crossfades sources in two dimensions — Tesseract Synthesis extends the field to four-dimensional rotation across eight cells.</li>
               <li><strong>FM, subtractive, waveshaping</strong> are compared in detail inside each paper.</li>
             </ul>
-            <p>Wave Distortion Synthesis and Tesseract Synthesis are FIN-DSP intellectual property concepts, first published in FIN-DSP Research on December 15, 2026. Cite as: Resofactor, FIN-DSP Research, December 15, 2026, with the paper title.</p>
+            <p>Wave Distortion Synthesis, Tesseract Synthesis and X-Ray Synthesis are FIN-DSP intellectual property concepts, first published in FIN-DSP Research on December 15 and December 22, 2026. Cite as: Resofactor, FIN-DSP Research, December 15, 2026, with the paper title.</p>
             <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
           </div>
         </section>

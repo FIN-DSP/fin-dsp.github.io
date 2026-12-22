@@ -637,3 +637,5 @@ without Resofactor's explicit order.*
   warped phase, making the pair a coupled dynamical system.
 - **Mip level:** a band-limited copy of a wavetable frame, selected
   by pitch and warp slope to prevent aliasing.
+
+<p><a href="/wave-distortion-synthesis/wave-distortion-synthesis-paper.pdf">Download the Wave Distortion Synthesis paper (PDF)</a></p>

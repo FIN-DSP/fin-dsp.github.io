@@ -707,3 +707,5 @@ without Resofactor's explicit order.*
   by pitch to prevent aliasing.
 - **TPT/ZDF filter:** topology-preserving transform filter, stable
   under audio-rate modulation, used for the Tesseract filter core.
+
+<p><a href="/tesseract-synthesis/tesseract-synthesis-paper.pdf">Download the Tesseract Synthesis paper (PDF)</a></p>
