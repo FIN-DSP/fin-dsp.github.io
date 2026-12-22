@@ -2,6 +2,7 @@
 title: "Research"
 description: "FIN-DSP Research — synthesis, DSP, tracker formats, and music-technology research areas."
 url: "/research.html"
+aliases: ["/research/"]
 ---
 
 <section class="module" id="research" aria-label="Research">
