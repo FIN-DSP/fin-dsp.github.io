@@ -147,7 +147,7 @@ sources; the vertices are the control points; the edges and faces are
 the coupling structure. Nothing in the geometry is decorative: every
 element has a signal-processing job.
 
-![Figure 1 — tesseract geometry](/assets/research/tess-fig1-geometry.png)
+<img alt="Figure 1 — tesseract geometry" src="/assets/research/tess-fig1-geometry.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 1. The tesseract and its jobs: 16 vertices as control nodes, 32 edges as crossfades, 24 faces as modulation routes, and 8 cubic cells as the eight oscillators. Nothing in the geometry is decorative.*
 
@@ -183,7 +183,7 @@ or slow rates, isoclinic rotation is the tesseract's signature gesture:
 the whole structure turns inside-out through itself — the classic
 tesseract animation — and the sound follows.
 
-![Figure 2 — isoclinic rotation sequence](/assets/research/tess-fig2-rotation-sequence.png)
+<img alt="Figure 2 — isoclinic rotation sequence" src="/assets/research/tess-fig2-rotation-sequence.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 2. Isoclinic rotation: equal rotation in the xw and yz planes. Every point moves, no point is left fixed, and the inner cube becomes the outer cube — the structure turns inside-out through itself, and the sound follows.*
 
@@ -225,11 +225,11 @@ hypercube and rotation flies the eight oscillators through it. Vertex
 values can control sweep position, warp depth (if the cell oscillator
 is a Wave Distortion pair), detune or level.
 
-![Figure 3 — eight cell gains, power preserved](/assets/research/tess-fig3-cell-gains.png)
+<img alt="Figure 3 — eight cell gains, power preserved" src="/assets/research/tess-fig3-cell-gains.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 3. Eight cell gains derived from the rotated w coordinate of each cell centre (focus gamma = 2), normalised so the sum of squared gains is exactly 1. Rotation redistributes energy among the cells without pumping, swelling or dying away.*
 
-![Figure 4 — vertex painter](/assets/research/tess-fig4-vertex-painter.png)
+<img alt="Figure 4 — vertex painter" src="/assets/research/tess-fig4-vertex-painter.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 4. The vertex painter: sixteen vertex values as a 4x4 grid (left) and the same values on the rotating structure (right). Multilinear interpolation turns the painted values into a timbral landscape that rotation flies the eight oscillators through.*
 
@@ -347,7 +347,7 @@ rotation depth and rotation rate are swept over their full ranges in
 combination while the filter processes noise and impulses; output must
 remain finite and below a defined peak ceiling at every point.
 
-![Figure 5 — tesseract filter rotation](/assets/research/tess-fig5-filter-rotation.png)
+<img alt="Figure 5 — tesseract filter rotation" src="/assets/research/tess-fig5-filter-rotation.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 5. The Tesseract filter. Left: schematic magnitude responses as the rotation angle changes — the resonant peak and notch orbit instead of sitting still. Right: four state variables with an orthogonal, depth-capped rotation in the feedback path, so character rotates without the rotation path adding energy.*
 
@@ -407,7 +407,7 @@ motion, at the cost of that unity.
 
 ---
 
-![Figure 6 — six-plane modulator and shared orientation](/assets/research/tess-fig6-modulator.png)
+<img alt="Figure 6 — six-plane modulator and shared orientation" src="/assets/research/tess-fig6-modulator.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 6. The six-plane modulator. Top: a probe point's four coordinates under six incommensurate plane rates — quasi-periodic motion that comes arbitrarily close to repeating but never exactly repeats. Bottom: one shared orientation state drives oscillator, filter and modulator together.*
 

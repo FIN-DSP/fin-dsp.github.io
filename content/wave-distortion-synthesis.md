@@ -161,7 +161,7 @@ respective to one another. A patch is therefore not a static waveform
 choice but a trajectory in a four-dimensional control space, and the
 envelopes and LFOs define that trajectory per note.
 
-![Figure 1 — the four axes](/assets/research/wave-fig1-four-axes.png)
+<img alt="Figure 1 — the four axes" src="/assets/research/wave-fig1-four-axes.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 1. The four axes. Each table sweeps on Y (vertical) while the other table warps its phase on X (horizontal). Neither table is only carrier or only modulator.*
 
@@ -204,11 +204,11 @@ range is capped there and the cap is part of the specification.
 would change warp depth as a side effect, and patches would not
 translate between tables.
 
-![Figure 2 — warp depth progression and spectra](/assets/research/wave-fig2-warp-progression.png)
+<img alt="Figure 2 — warp depth progression and spectra" src="/assets/research/wave-fig2-warp-progression.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 2. Warp depth progression, computed from the core equations. Top: table A read at the warped phase for depths d = 0, 0.05, 0.15 and 0.35 cycles (orange: the warp source). Bottom: harmonic spectra — warping redistributes harmonic energy, which the ear hears as a filter sweep.*
 
-![Figure 3 — mutual warp signal flow](/assets/research/wave-fig3-signal-flow.png)
+<img alt="Figure 3 — mutual warp signal flow" src="/assets/research/wave-fig3-signal-flow.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 3. Mutual warp signal flow. Warp sources are read at unwarped phase p, so the system is explicit and exactly periodic; the optional feedback mode of section 2.4 is the only path that breaks strict periodicity, and it is bounded by construction.*
 
@@ -299,7 +299,7 @@ The acceptance test is a swept sine-note measurement: alias products
 must sit at least 60 dB below the fundamental across the keyboard at
 maximum warp depth in 4× mode, and at least 48 dB in 2× mode.
 
-![Figure 4 — anti-aliasing under phase warp](/assets/research/wave-fig5-antialiasing.png)
+<img alt="Figure 4 — anti-aliasing under phase warp" src="/assets/research/wave-fig5-antialiasing.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 4. Anti-aliasing under phase warp. Left: local phase slope grows with warp depth, so the table is read locally faster than f0. Right: harmonic energy pushed upward by deeper warp. Mip level therefore follows f0 multiplied by warp slope, not f0 alone.*
 
@@ -368,7 +368,7 @@ phase-distortion monosynth with a very large waveform library — which
 is to say, it earns its place in a track on conventional terms before
 it shows off.
 
-![Figure 5 — a patch as a four-axis trajectory](/assets/research/wave-fig4-trajectory.png)
+<img alt="Figure 5 — a patch as a four-axis trajectory" src="/assets/research/wave-fig4-trajectory.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 5. A patch is a trajectory, not a snapshot. Left: sweep positions u_A and u_B tracing a path over one note. Right: all four axes — two sweeps and two warp depths — as envelope gestures in time.*
 
@@ -409,7 +409,7 @@ over approximately 3 ms — the FIN-DSP pop-fix rule: no hard cuts
 mid-waveform, ever. Unison stacks up to 4 voices with detune spread.
 A mono/legato mode with portamento serves bass and lead work.
 
-![Figure 6 — voice architecture](/assets/research/wave-fig6-voice-architecture.png)
+<img alt="Figure 6 — voice architecture" src="/assets/research/wave-fig6-voice-architecture.png" style="max-width:100%;height:auto;display:block">
 
 *Figure 6. Voice architecture: two cross-warping Wave Distortion oscillators, noise and sub, selectable filter library, amplifier, effects and selectable DAC voicing. Sixteen voices; stolen voices fade over approximately 3 ms.*
 
