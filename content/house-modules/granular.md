@@ -2,6 +2,7 @@
 title: "GRANULAR — FIN-DSP House Collection"
 description: "GRANULAR (40HP) — FIN-DSP house module. GRAIN CLOUD."
 url: "/house-collection/granular/"
+aliases: ["/official/granular/"]
 image: "assets/house/granular.jpg"
 ---
 

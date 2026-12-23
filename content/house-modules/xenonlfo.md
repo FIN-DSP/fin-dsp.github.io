@@ -2,6 +2,7 @@
 title: "XENON LFO — FIN-DSP House Collection"
 description: "XENON LFO (40HP) — FIN-DSP house module. 54 SHELLS 2/8/18/18/8 LFO."
 url: "/house-collection/xenonlfo/"
+aliases: ["/official/xenonlfo/"]
 image: "assets/house/xenonlfo.jpg"
 ---
 

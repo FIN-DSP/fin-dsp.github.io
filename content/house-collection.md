@@ -2,6 +2,7 @@
 title: "FIN-DSP House Collection — Modules"
 description: "FIN-DSP House Collection: 69 generic FIN-DSP house modules, 1HP-60HP, browsable by category and HP. Each module its own page."
 url: "/house-collection/"
+aliases: ["/official/"]
 image: "assets/house/alpha.jpg"
 ---
 

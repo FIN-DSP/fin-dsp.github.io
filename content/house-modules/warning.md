@@ -2,6 +2,7 @@
 title: "WARNING — FIN-DSP House Collection"
 description: "WARNING (20HP) — FIN-DSP house module. ALARM GATE."
 url: "/house-collection/warning/"
+aliases: ["/official/warning/"]
 image: "assets/house/warning.jpg"
 ---
 

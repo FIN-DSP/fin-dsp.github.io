@@ -2,6 +2,7 @@
 title: "PISTON — FIN-DSP House Collection"
 description: "PISTON (20HP) — FIN-DSP house module. ENGINE PULSE OSC."
 url: "/house-collection/piston/"
+aliases: ["/official/piston/"]
 image: "assets/house/piston.jpg"
 ---
 

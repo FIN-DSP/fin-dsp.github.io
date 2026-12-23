@@ -2,6 +2,7 @@
 title: "VCF-24 — FIN-DSP House Collection"
 description: "VCF-24 (20HP) — FIN-DSP house module. 24DB FILTER."
 url: "/house-collection/vcf24/"
+aliases: ["/official/vcf24/"]
 image: "assets/house/vcf24.jpg"
 ---
 

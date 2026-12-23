@@ -2,6 +2,7 @@
 title: "SCALE — FIN-DSP House Collection"
 description: "SCALE (30HP) — FIN-DSP house module. QUANTIZER."
 url: "/house-collection/scale/"
+aliases: ["/official/scale/"]
 image: "assets/house/scale.jpg"
 ---
 

@@ -2,6 +2,7 @@
 title: "RANDOM — FIN-DSP House Collection"
 description: "RANDOM (20HP) — FIN-DSP house module. NOISE + S&H."
 url: "/house-collection/random/"
+aliases: ["/official/random/"]
 image: "assets/house/random.jpg"
 ---
 

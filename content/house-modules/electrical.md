@@ -2,6 +2,7 @@
 title: "ELECTRICAL — FIN-DSP House Collection"
 description: "ELECTRICAL (20HP) — FIN-DSP house module. SHOCK WAVESHAPE."
 url: "/house-collection/electrical/"
+aliases: ["/official/electrical/"]
 image: "assets/house/electrical.jpg"
 ---
 

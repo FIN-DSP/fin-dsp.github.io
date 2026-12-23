@@ -2,6 +2,7 @@
 title: "PLATE — FIN-DSP House Collection"
 description: "PLATE (40HP) — FIN-DSP house module. PLATE REVERB."
 url: "/house-collection/plate/"
+aliases: ["/official/plate/"]
 image: "assets/house/plate.jpg"
 ---
 

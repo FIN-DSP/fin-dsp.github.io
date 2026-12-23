@@ -2,6 +2,7 @@
 title: "TOXIC — FIN-DSP House Collection"
 description: "TOXIC (20HP) — FIN-DSP house module. POISON SATURATION."
 url: "/house-collection/toxic/"
+aliases: ["/official/toxic/"]
 image: "assets/house/toxic.jpg"
 ---
 

@@ -2,6 +2,7 @@
 title: "GROOVE — FIN-DSP House Collection"
 description: "GROOVE (50HP) — FIN-DSP house module. SEQ + DRUMS + BASS."
 url: "/house-collection/groove/"
+aliases: ["/official/groove/"]
 image: "assets/house/groove.jpg"
 ---
 

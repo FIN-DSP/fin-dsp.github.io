@@ -2,6 +2,7 @@
 title: "PERFORMANCE — FIN-DSP House Collection"
 description: "PERFORMANCE (60HP) — FIN-DSP house module. SEQ DRUMS BASS MIX."
 url: "/house-collection/perform/"
+aliases: ["/official/perform/"]
 image: "assets/house/perform.jpg"
 ---
 

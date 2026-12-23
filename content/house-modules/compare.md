@@ -2,6 +2,7 @@
 title: "COMPARE — FIN-DSP House Collection"
 description: "COMPARE (10HP) — FIN-DSP house module. COMPARATOR."
 url: "/house-collection/compare/"
+aliases: ["/official/compare/"]
 image: "assets/house/compare.jpg"
 ---
 

@@ -2,6 +2,7 @@
 title: "MIX-1 — FIN-DSP House Collection"
 description: "MIX-1 (1HP) — FIN-DSP house module. 1HP MIXER."
 url: "/house-collection/mix1/"
+aliases: ["/official/mix1/"]
 image: "assets/house/mix1.jpg"
 ---
 

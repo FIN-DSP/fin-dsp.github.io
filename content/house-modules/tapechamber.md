@@ -2,6 +2,7 @@
 title: "TAPE CHAMBER — FIN-DSP House Collection"
 description: "TAPE CHAMBER (30HP) — FIN-DSP house module. MULTIMODE DELAY."
 url: "/house-collection/tapechamber/"
+aliases: ["/official/tapechamber/"]
 image: "assets/house/tapechamber.jpg"
 ---
 

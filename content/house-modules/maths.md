@@ -2,6 +2,7 @@
 title: "MATHS — FIN-DSP House Collection"
 description: "MATHS (20HP) — FIN-DSP house module. FUNCTION GENERATOR."
 url: "/house-collection/maths/"
+aliases: ["/official/maths/"]
 image: "assets/house/maths.jpg"
 ---
 

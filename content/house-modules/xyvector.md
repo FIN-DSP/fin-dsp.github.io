@@ -2,6 +2,7 @@
 title: "XY VECTOR — FIN-DSP House Collection"
 description: "XY VECTOR (30HP) — FIN-DSP house module. VECTOR MIX SQUARE DIAMOND."
 url: "/house-collection/xyvector/"
+aliases: ["/official/xyvector/"]
 image: "assets/house/xyvector.jpg"
 ---
 

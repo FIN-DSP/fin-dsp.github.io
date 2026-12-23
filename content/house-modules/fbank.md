@@ -2,6 +2,7 @@
 title: "FILTER BANK — FIN-DSP House Collection"
 description: "FILTER BANK (40HP) — FIN-DSP house module. 4 BAND FORMANT."
 url: "/house-collection/fbank/"
+aliases: ["/official/fbank/"]
 image: "assets/house/fbank.jpg"
 ---
 

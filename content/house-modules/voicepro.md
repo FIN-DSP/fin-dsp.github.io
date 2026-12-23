@@ -2,6 +2,7 @@
 title: "VOICE PRO — FIN-DSP House Collection"
 description: "VOICE PRO (60HP) — FIN-DSP house module. DUAL OSC VOICE + FX."
 url: "/house-collection/voicepro/"
+aliases: ["/official/voicepro/"]
 image: "assets/house/voicepro.jpg"
 ---
 

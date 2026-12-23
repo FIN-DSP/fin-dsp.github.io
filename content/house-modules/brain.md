@@ -2,6 +2,7 @@
 title: "MOD BRAIN — FIN-DSP House Collection"
 description: "MOD BRAIN (60HP) — FIN-DSP house module. CLOCK LOGIC RANDOM."
 url: "/house-collection/brain/"
+aliases: ["/official/brain/"]
 image: "assets/house/brain.jpg"
 ---
 

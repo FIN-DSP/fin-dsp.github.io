@@ -2,6 +2,7 @@
 title: "CORROSIVE — FIN-DSP House Collection"
 description: "CORROSIVE (20HP) — FIN-DSP house module. ACID EROSION."
 url: "/house-collection/corrosive/"
+aliases: ["/official/corrosive/"]
 image: "assets/house/corrosive.jpg"
 ---
 

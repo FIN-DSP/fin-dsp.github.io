@@ -2,6 +2,7 @@
 title: "WAVE-23 — FIN-DSP House Collection"
 description: "WAVE-23 (30HP) — FIN-DSP house module. PPG WAVETABLE OSC."
 url: "/house-collection/wave23/"
+aliases: ["/official/wave23/"]
 image: "assets/house/wave23.jpg"
 ---
 

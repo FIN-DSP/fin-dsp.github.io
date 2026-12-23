@@ -2,6 +2,7 @@
 title: "ENV-2 — FIN-DSP House Collection"
 description: "ENV-2 (20HP) — FIN-DSP house module. DUAL ADSR."
 url: "/house-collection/env2/"
+aliases: ["/official/env2/"]
 image: "assets/house/env2.jpg"
 ---
 

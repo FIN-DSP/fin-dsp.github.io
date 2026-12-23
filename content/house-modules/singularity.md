@@ -2,6 +2,7 @@
 title: "SINGULARITY — FIN-DSP House Collection"
 description: "SINGULARITY (60HP) — FIN-DSP house module. OWN FLAGSHIP VOICE."
 url: "/house-collection/singularity/"
+aliases: ["/official/singularity/"]
 image: "assets/house/singularity.jpg"
 ---
 

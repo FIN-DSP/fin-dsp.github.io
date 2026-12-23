@@ -2,6 +2,7 @@
 title: "TRIAD — FIN-DSP House Collection"
 description: "TRIAD (40HP) — FIN-DSP house module. PHYSICS ORB MODULATOR."
 url: "/house-collection/triad/"
+aliases: ["/official/triad/"]
 image: "assets/house/triad.jpg"
 ---
 

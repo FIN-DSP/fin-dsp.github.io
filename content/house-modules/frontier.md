@@ -2,6 +2,7 @@
 title: "FRONTIER FILTER — FIN-DSP House Collection"
 description: "FRONTIER FILTER (40HP) — FIN-DSP house module. 15 FILTER MODES."
 url: "/house-collection/frontier/"
+aliases: ["/official/frontier/"]
 image: "assets/house/frontier.jpg"
 ---
 

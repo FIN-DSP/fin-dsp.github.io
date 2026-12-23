@@ -2,6 +2,7 @@
 title: "ENDOHAZARD — FIN-DSP House Collection"
 description: "ENDOHAZARD (20HP) — FIN-DSP house module. ENDOCRINE DISRUPTOR."
 url: "/house-collection/endohazard/"
+aliases: ["/official/endohazard/"]
 image: "assets/house/endohazard.jpg"
 ---
 

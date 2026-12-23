@@ -2,6 +2,7 @@
 title: "MULT-1 — FIN-DSP House Collection"
 description: "MULT-1 (1HP) — FIN-DSP house module. 1HP MULT."
 url: "/house-collection/mult1/"
+aliases: ["/official/mult1/"]
 image: "assets/house/mult1.jpg"
 ---
 

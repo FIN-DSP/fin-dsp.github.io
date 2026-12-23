@@ -2,6 +2,7 @@
 title: "DRUM-4 — FIN-DSP House Collection"
 description: "DRUM-4 (40HP) — FIN-DSP house module. 4 VOICE DRUMS."
 url: "/house-collection/drum4/"
+aliases: ["/official/drum4/"]
 image: "assets/house/drum4.jpg"
 ---
 

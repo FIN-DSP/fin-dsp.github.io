@@ -2,6 +2,7 @@
 title: "COMPRESSED GAS — FIN-DSP House Collection"
 description: "COMPRESSED GAS (20HP) — FIN-DSP house module. PRESSURE COMPRESSOR."
 url: "/house-collection/compressedgas/"
+aliases: ["/official/compressedgas/"]
 image: "assets/house/compressedgas.jpg"
 ---
 

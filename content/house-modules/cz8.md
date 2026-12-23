@@ -2,6 +2,7 @@
 title: "CZ-8 — FIN-DSP House Collection"
 description: "CZ-8 (40HP) — FIN-DSP house module. 8-STAGE ENVELOPE."
 url: "/house-collection/cz8/"
+aliases: ["/official/cz8/"]
 image: "assets/house/cz8.jpg"
 ---
 

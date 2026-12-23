@@ -2,6 +2,7 @@
 title: "RINGS — FIN-DSP House Collection"
 description: "RINGS (10HP) — FIN-DSP house module. RING MODULATOR."
 url: "/house-collection/rings/"
+aliases: ["/official/rings/"]
 image: "assets/house/rings.jpg"
 ---
 

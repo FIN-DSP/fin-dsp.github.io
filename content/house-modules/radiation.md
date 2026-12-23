@@ -2,6 +2,7 @@
 title: "RADIATION — FIN-DSP House Collection"
 description: "RADIATION (20HP) — FIN-DSP house module. IONIZING NOISE."
 url: "/house-collection/radiation/"
+aliases: ["/official/radiation/"]
 image: "assets/house/radiation.jpg"
 ---
 

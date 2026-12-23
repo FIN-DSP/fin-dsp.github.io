@@ -2,6 +2,7 @@
 title: "PHASE — FIN-DSP House Collection"
 description: "PHASE (30HP) — FIN-DSP house module. PHASE DISPERSER."
 url: "/house-collection/phase/"
+aliases: ["/official/phase/"]
 image: "assets/house/phase.jpg"
 ---
 

@@ -2,6 +2,7 @@
 title: "ALPHA — FIN-DSP House Collection"
 description: "ALPHA (20HP) — FIN-DSP house module. PWM SAW OSCILLATOR."
 url: "/house-collection/alpha/"
+aliases: ["/official/alpha/"]
 image: "assets/house/alpha.jpg"
 ---
 

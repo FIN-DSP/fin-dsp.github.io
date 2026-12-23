@@ -2,6 +2,7 @@
 title: "VCA-2 — FIN-DSP House Collection"
 description: "VCA-2 (10HP) — FIN-DSP house module. DUAL VCA."
 url: "/house-collection/vca2/"
+aliases: ["/official/vca2/"]
 image: "assets/house/vca2.jpg"
 ---
 

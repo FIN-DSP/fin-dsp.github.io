@@ -2,6 +2,7 @@
 title: "IRRITANT — FIN-DSP House Collection"
 description: "IRRITANT (20HP) — FIN-DSP house module. HARSH EXCITER."
 url: "/house-collection/irritant/"
+aliases: ["/official/irritant/"]
 image: "assets/house/irritant.jpg"
 ---
 
