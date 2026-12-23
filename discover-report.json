@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-23",
   "window_days": 30,
-  "since": "2026-11-22",
+  "since": "2026-11-23",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 332
+      "total": 477
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 651
+      "total": 785
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 563
+      "total": 616
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 913
+      "total": 899
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 396
+      "total": 407
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 81
+      "total": 84
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 788
+      "total": 856
     },
     {
       "topic": "tracker",
@@ -55,21 +55,22 @@
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 52
+      "total": 46
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 253
+      "total": 251
     }
   ],
   "candidates": 200,
-  "added": 0,
-  "added_names": [],
+  "added": 1,
+  "added_names": [
+    "alanmarcero/OpenAM-QS61"
+  ],
   "skipped": {
-    "already known": 199,
-    "tracker topic, not a music tracker": 1
+    "already known": 199
   },
   "rate_limited": false,
   "rate_limit_note": ""

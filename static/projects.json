@@ -64,6 +64,22 @@
     "feed": "FIN-DSP"
   },
   {
+    "name": "OpenAM-QS61",
+    "title": "OpenAM-QS61",
+    "full_name": "alanmarcero/OpenAM-QS61",
+    "description": "OpenAM-QS61 \u2014 Hardware-level emulator of the Alesis QS6.1 64-voice synthesizer (Hitachi H8/510 CPU, SG ASIC, FX ASIC, Keyscan ASIC, HD44780 LCD) \u2014 VST3 & Standalone",
+    "excerpt": "OpenAM-QS61 \u2014 Hardware-level emulator of the Alesis QS6.1 64-voice synthesizer (Hitachi H8/510 CPU, SG ASIC, FX ASIC, Keyscan ASIC, HD44780 LCD) \u2014 VST3 & Standalone",
+    "url": "https://github.com/alanmarcero/OpenAM-QS61",
+    "repo": "alanmarcero/OpenAM-QS61",
+    "source": "alanmarcero/OpenAM-QS61",
+    "date": "2026-12-15",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/alanmarcero/OpenAM-QS61/main/docs/screenshots/preview.png",
+    "image_credit": "alanmarcero/OpenAM-QS61 \u00b7 README image",
+    "feed": "alanmarcero/OpenAM-QS61"
+  },
+  {
     "name": "xln-audio-life",
     "title": "xln-audio-life",
     "full_name": "albertof05/xln-audio-life",
