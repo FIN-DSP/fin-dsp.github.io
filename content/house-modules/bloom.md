@@ -2,6 +2,7 @@
 title: "BLOOM CANYON — FIN-DSP House Collection"
 description: "BLOOM CANYON (40HP) — FIN-DSP house module. DSP REVERB."
 url: "/house-collection/bloom/"
+image: "assets/house/bloom.jpg"
 ---
 
 <section class="module" aria-label="BLOOM CANYON">

@@ -2,6 +2,7 @@
 title: "UNDERRUN — FIN-DSP House Collection"
 description: "UNDERRUN (20HP) — FIN-DSP house module. BUFFER UNDERRUN."
 url: "/house-collection/underrun/"
+image: "assets/house/underrun.jpg"
 ---
 
 <section class="module" aria-label="UNDERRUN">

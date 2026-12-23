@@ -2,6 +2,7 @@
 title: "AMBIENT — FIN-DSP House Collection"
 description: "AMBIENT (50HP) — FIN-DSP house module. GRANULAR TEXTURE."
 url: "/house-collection/ambient/"
+image: "assets/house/ambient.jpg"
 ---
 
 <section class="module" aria-label="AMBIENT">

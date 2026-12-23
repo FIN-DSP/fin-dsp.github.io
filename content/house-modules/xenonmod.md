@@ -2,6 +2,7 @@
 title: "XENON MODULATOR — FIN-DSP House Collection"
 description: "XENON MODULATOR (40HP) — FIN-DSP house module. 54 SHELLS 2/8/18/18/8 MODULATION."
 url: "/house-collection/xenonmod/"
+image: "assets/house/xenonmod.jpg"
 ---
 
 <section class="module" aria-label="XENON MODULATOR">

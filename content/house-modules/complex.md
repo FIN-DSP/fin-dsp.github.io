@@ -2,6 +2,7 @@
 title: "COMPLEX — FIN-DSP House Collection"
 description: "COMPLEX (40HP) — FIN-DSP house module. COMPLEX VCO."
 url: "/house-collection/complex/"
+image: "assets/house/complex.jpg"
 ---
 
 <section class="module" aria-label="COMPLEX">

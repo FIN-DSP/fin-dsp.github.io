@@ -2,6 +2,7 @@
 title: "ENVIRONMENT — FIN-DSP House Collection"
 description: "ENVIRONMENT (20HP) — FIN-DSP house module. AQUATIC POLLUTION."
 url: "/house-collection/environment/"
+image: "assets/house/environment.jpg"
 ---
 
 <section class="module" aria-label="ENVIRONMENT">

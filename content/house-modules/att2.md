@@ -2,6 +2,7 @@
 title: "ATT-2 — FIN-DSP House Collection"
 description: "ATT-2 (10HP) — FIN-DSP house module. ATTENUVERTER x2."
 url: "/house-collection/att2/"
+image: "assets/house/att2.jpg"
 ---
 
 <section class="module" aria-label="ATT-2">

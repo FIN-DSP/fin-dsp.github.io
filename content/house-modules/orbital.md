@@ -2,6 +2,7 @@
 title: "ORBITAL — FIN-DSP House Collection"
 description: "ORBITAL (20HP) — FIN-DSP house module. ORBIT MODULATOR."
 url: "/house-collection/orbital/"
+image: "assets/house/orbital.jpg"
 ---
 
 <section class="module" aria-label="ORBITAL">

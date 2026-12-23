@@ -2,6 +2,7 @@
 title: "ALPHA JUNO EG — FIN-DSP House Collection"
 description: "ALPHA JUNO EG (30HP) — FIN-DSP house module. BREAKPOINT ENVELOPE."
 url: "/house-collection/alphaeg/"
+image: "assets/house/alphaeg.jpg"
 ---
 
 <section class="module" aria-label="ALPHA JUNO EG">

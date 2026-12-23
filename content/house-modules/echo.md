@@ -2,6 +2,7 @@
 title: "ECHO — FIN-DSP House Collection"
 description: "ECHO (30HP) — FIN-DSP house module. BBD DELAY."
 url: "/house-collection/echo/"
+image: "assets/house/echo.jpg"
 ---
 
 <section class="module" aria-label="ECHO">

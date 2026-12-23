@@ -2,6 +2,7 @@
 title: "SYNTH VOICE — FIN-DSP House Collection"
 description: "SYNTH VOICE (50HP) — FIN-DSP house module. OSC VCF ENV VCA."
 url: "/house-collection/voice/"
+image: "assets/house/voice.jpg"
 ---
 
 <section class="module" aria-label="SYNTH VOICE">

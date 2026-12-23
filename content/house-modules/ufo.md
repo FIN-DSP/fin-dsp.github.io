@@ -2,6 +2,7 @@
 title: "UFO — FIN-DSP House Collection"
 description: "UFO (20HP) — FIN-DSP house module. SPATIAL MODULATION."
 url: "/house-collection/ufo/"
+image: "assets/house/ufo.jpg"
 ---
 
 <section class="module" aria-label="UFO">

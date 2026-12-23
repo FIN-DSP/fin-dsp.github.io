@@ -2,6 +2,7 @@
 title: "MOD MATRIX — FIN-DSP House Collection"
 description: "MOD MATRIX (50HP) — FIN-DSP house module. 4X4 CV MATRIX."
 url: "/house-collection/matrix/"
+image: "assets/house/matrix.jpg"
 ---
 
 <section class="module" aria-label="MOD MATRIX">

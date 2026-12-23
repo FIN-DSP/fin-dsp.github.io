@@ -2,6 +2,7 @@
 title: "BIOHAZARD — FIN-DSP House Collection"
 description: "BIOHAZARD (20HP) — FIN-DSP house module. INFECTIOUS FEEDBACK."
 url: "/house-collection/biohazard/"
+image: "assets/house/biohazard.jpg"
 ---
 
 <section class="module" aria-label="BIOHAZARD">

@@ -2,6 +2,7 @@
 title: "CONSOLE — FIN-DSP House Collection"
 description: "CONSOLE (60HP) — FIN-DSP house module. MIXER COMP FX."
 url: "/house-collection/console/"
+image: "assets/house/console.jpg"
 ---
 
 <section class="module" aria-label="CONSOLE">

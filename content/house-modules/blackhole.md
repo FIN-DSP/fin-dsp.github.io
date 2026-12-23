@@ -2,6 +2,7 @@
 title: "BLACK HOLE — FIN-DSP House Collection"
 description: "BLACK HOLE (40HP) — FIN-DSP house module. GEODESIC ORBITAL."
 url: "/house-collection/blackhole/"
+image: "assets/house/blackhole.jpg"
 ---
 
 <section class="module" aria-label="BLACK HOLE">

@@ -2,6 +2,7 @@
 title: "8X8 — FIN-DSP House Collection"
 description: "8X8 (40HP) — FIN-DSP house module. GRID SEQUENCER 64 PADS."
 url: "/house-collection/grid8x8/"
+image: "assets/house/grid8x8.jpg"
 ---
 
 <section class="module" aria-label="8X8">

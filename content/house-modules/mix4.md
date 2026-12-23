@@ -2,6 +2,7 @@
 title: "MIX-4 — FIN-DSP House Collection"
 description: "MIX-4 (10HP) — FIN-DSP house module. 4 IN MIXER."
 url: "/house-collection/mix4/"
+image: "assets/house/mix4.jpg"
 ---
 
 <section class="module" aria-label="MIX-4">

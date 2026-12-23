@@ -2,6 +2,7 @@
 title: "SCOPE — FIN-DSP House Collection"
 description: "SCOPE (30HP) — FIN-DSP house module. SPLINE OSCILLOSCOPE."
 url: "/house-collection/scope/"
+image: "assets/house/scope.jpg"
 ---
 
 <section class="module" aria-label="SCOPE">

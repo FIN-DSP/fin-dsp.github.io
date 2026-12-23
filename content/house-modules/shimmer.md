@@ -2,6 +2,7 @@
 title: "SHIMMER — FIN-DSP House Collection"
 description: "SHIMMER (50HP) — FIN-DSP house module. SHIMMER REVERB."
 url: "/house-collection/shimmer/"
+image: "assets/house/shimmer.jpg"
 ---
 
 <section class="module" aria-label="SHIMMER">

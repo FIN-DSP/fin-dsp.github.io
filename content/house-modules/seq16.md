@@ -2,6 +2,7 @@
 title: "SEQ-16 — FIN-DSP House Collection"
 description: "SEQ-16 (30HP) — FIN-DSP house module. 16 STEP SEQUENCER."
 url: "/house-collection/seq16/"
+image: "assets/house/seq16.jpg"
 ---
 
 <section class="module" aria-label="SEQ-16">

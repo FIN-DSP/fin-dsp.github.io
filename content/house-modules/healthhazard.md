@@ -2,6 +2,7 @@
 title: "HEALTH HAZARD — FIN-DSP House Collection"
 description: "HEALTH HAZARD (20HP) — FIN-DSP house module. ORGAN DETUNE."
 url: "/house-collection/healthhazard/"
+image: "assets/house/healthhazard.jpg"
 ---
 
 <section class="module" aria-label="HEALTH HAZARD">

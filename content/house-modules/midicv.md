@@ -2,6 +2,7 @@
 title: "MIDI-CV — FIN-DSP House Collection"
 description: "MIDI-CV (30HP) — FIN-DSP house module. MIDI <-> CV INTERFACE."
 url: "/house-collection/midicv/"
+image: "assets/house/midicv.jpg"
 ---
 
 <section class="module" aria-label="MIDI-CV">

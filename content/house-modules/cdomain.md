@@ -2,6 +2,7 @@
 title: "C-DOMAIN — FIN-DSP House Collection"
 description: "C-DOMAIN (60HP) — FIN-DSP house module. WAVETABLE MACHINE."
 url: "/house-collection/cdomain/"
+image: "assets/house/cdomain.jpg"
 ---
 
 <section class="module" aria-label="C-DOMAIN">

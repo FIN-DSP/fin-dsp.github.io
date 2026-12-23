@@ -2,6 +2,7 @@
 title: "FLAMMABLE — FIN-DSP House Collection"
 description: "FLAMMABLE (20HP) — FIN-DSP house module. FIRE DRIVE."
 url: "/house-collection/flammable/"
+image: "assets/house/flammable.jpg"
 ---
 
 <section class="module" aria-label="FLAMMABLE">

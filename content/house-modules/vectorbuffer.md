@@ -2,6 +2,7 @@
 title: "VECTOR BUFFER — FIN-DSP House Collection"
 description: "VECTOR BUFFER (40HP) — FIN-DSP house module. RECORD MOVEMENT LOOP CV."
 url: "/house-collection/vectorbuffer/"
+image: "assets/house/vectorbuffer.jpg"
 ---
 
 <section class="module" aria-label="VECTOR BUFFER">

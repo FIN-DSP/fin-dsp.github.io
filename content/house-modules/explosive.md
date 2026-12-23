@@ -2,6 +2,7 @@
 title: "EXPLOSIVE — FIN-DSP House Collection"
 description: "EXPLOSIVE (20HP) — FIN-DSP house module. TRANSIENT BURST."
 url: "/house-collection/explosive/"
+image: "assets/house/explosive.jpg"
 ---
 
 <section class="module" aria-label="EXPLOSIVE">

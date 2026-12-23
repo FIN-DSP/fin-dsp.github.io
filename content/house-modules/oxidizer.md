@@ -2,6 +2,7 @@
 title: "OXIDIZER — FIN-DSP House Collection"
 description: "OXIDIZER (20HP) — FIN-DSP house module. RESONANCE BOOST."
 url: "/house-collection/oxidizer/"
+image: "assets/house/oxidizer.jpg"
 ---
 
 <section class="module" aria-label="OXIDIZER">

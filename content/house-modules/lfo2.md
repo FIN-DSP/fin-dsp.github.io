@@ -2,6 +2,7 @@
 title: "LFO-2 — FIN-DSP House Collection"
 description: "LFO-2 (20HP) — FIN-DSP house module. DUAL LFO."
 url: "/house-collection/lfo2/"
+image: "assets/house/lfo2.jpg"
 ---
 
 <section class="module" aria-label="LFO-2">
