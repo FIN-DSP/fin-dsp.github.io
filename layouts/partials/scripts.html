@@ -34,6 +34,9 @@
 {{ if eq .RelPermalink "/official/" }}
 <script src="/js/official.js?v={{ md5 (readFile "static/js/official.js") }}" defer></script>
 {{ end }}
+{{ if eq .RelPermalink "/house-collection/" }}
+<script src="/js/house-collection.js?v={{ md5 (readFile "static/js/house-collection.js") }}" defer></script>
+{{ end }}
 {{ if eq .RelPermalink "/freesound.html" }}
 <script src="/js/freesound.js?v={{ md5 (readFile "static/js/freesound.js") }}" defer></script>
 {{ end }}
