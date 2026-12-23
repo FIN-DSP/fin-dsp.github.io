@@ -2,20 +2,21 @@
 title: "MIX-8 — FIN-DSP Official"
 description: "MIX-8 (40HP) — FIN-DSP module in development. 8 IN MIXER."
 url: "/official/mix8/"
+image: "assets/official/mix8.jpg"
 ---
 
 <section class="module" aria-label="MIX-8">
 <div class="module-title">FIN-DSP Official · MIX-8 · 40HP</div>
 <div class="module-body">
-<p><a href="/official/">← FIN-DSP Official · Modules in development</a></p>
-<p><span class="off-badge">In development</span></p>
+<p><a href="/house-collection/">← FIN-DSP Official · All 69 modules</a></p>
+<p><span class="off-badge">Utility</span></p>
 <div class="off-detail">
 <img src="/assets/official/mix8.jpg" alt="MIX-8 module face">
 <div>
 <p class="off-sub">8 IN MIXER</p>
 <p>Eight-input mixer with master level and inverted output. The summing heart of a full rack: voices, effects returns and CV all in one place.</p>
 <p class="off-spec"><b>Controls:</b> IN 1, IN 2, IN 3, IN 4, IN 5, IN 6, IN 7, IN 8, MASTER<br><b>In:</b> IN 1, IN 2, IN 3, IN 4, IN 5, IN 6, IN 7, IN 8<br><b>Out:</b> MIX, INV</p>
-<p>FIN-DSP module in development. Not a release listing — no price, no ship date.</p>
+<p>FIN-DSP module in development, 40HP, Utility category. Not a release listing — no price, no ship date.</p>
 </div>
 </div>
 </div>
