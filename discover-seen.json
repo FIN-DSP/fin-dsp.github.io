@@ -183,6 +183,10 @@
     "date": "2026-11-19",
     "decision": "rejected: visual-novel launcher tracker, not a music tracker"
   },
+  "Dani-plus/softube-saturation-knob": {
+    "date": "2026-12-23",
+    "decision": "added"
+  },
   "Darcy-1024/svelte-music-panel": {
     "date": "2026-12-05",
     "decision": "added"
@@ -1571,6 +1575,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "chukwudi-pan2000/fabfilter-pro-q-4": {
+    "date": "2026-12-23",
+    "decision": "added"
+  },
   "cipherhttp/ik-multimedia-t-racks-6-max-pro-vst": {
     "date": "2026-12-02",
     "decision": "added"
@@ -1610,6 +1618,10 @@
   "coremoonlabs9448/mixxx-2-4": {
     "date": "2026-12-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "coresyncapp/lexicon-480l": {
+    "date": "2026-12-23",
+    "decision": "added"
   },
   "crobyskigh/izotope-ozone-11-mastering-suite": {
     "date": "2026-11-25",
@@ -1657,6 +1669,10 @@
   },
   "dataforte-audio/fullbore": {
     "date": "2026-12-14",
+    "decision": "added"
+  },
+  "dataforte-audio/highness": {
+    "date": "2026-12-23",
     "decision": "added"
   },
   "dataforte-audio/mohair": {
@@ -2279,6 +2295,10 @@
     "date": "2026-11-27",
     "decision": "added"
   },
+  "makarovdebra5/exponential-audio-r4": {
+    "date": "2026-12-23",
+    "decision": "added"
+  },
   "mamoore07/orchestral-tools-time-micro": {
     "date": "2026-12-18",
     "decision": "rejected: no audio keyword in name/description"
@@ -2539,6 +2559,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "pbelov289/unfiltered-audio-needlepoint": {
+    "date": "2026-12-23",
+    "decision": "added"
+  },
   "pcdlin/FMVibe": {
     "date": "2026-11-19",
     "decision": "added"
@@ -2682,6 +2706,10 @@
   "retrohog/Aureon": {
     "date": "2026-11-19",
     "decision": "added"
+  },
+  "reyesbarbara1998/vizrt-viz-engine": {
+    "date": "2026-12-23",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "reynoldsyaw1991/softube-weiss-eq1": {
     "date": "2026-12-15",

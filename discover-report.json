@@ -13,25 +13,25 @@
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 785
+      "total": 793
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 616
+      "total": 627
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 899
+      "total": 917
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 407
+      "total": 416
     },
     {
       "topic": "audio-engine",
@@ -43,34 +43,40 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 856
+      "total": 877
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 186
+      "total": 192
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 46
+      "total": 47
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 251
+      "total": 260
     }
   ],
   "candidates": 200,
-  "added": 1,
+  "added": 6,
   "added_names": [
-    "alanmarcero/OpenAM-QS61"
+    "coresyncapp/lexicon-480l",
+    "makarovdebra5/exponential-audio-r4",
+    "chukwudi-pan2000/fabfilter-pro-q-4",
+    "Dani-plus/softube-saturation-knob",
+    "pbelov289/unfiltered-audio-needlepoint",
+    "dataforte-audio/highness"
   ],
   "skipped": {
-    "already known": 199
+    "already known": 193,
+    "no audio keyword in name/description": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
