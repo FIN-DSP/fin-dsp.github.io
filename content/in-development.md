@@ -1,0 +1,34 @@
+---
+title: "In Development — FIN-DSP"
+description: "FIN-DSP in development: Secret Synth, NTH AGE, X-Ray."
+url: "/in-development/"
+date: 2026-12-24
+---
+
+<section class="module" aria-label="In Development">
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">IN DEVELOPMENT</div>
+<div class="module-body">
+<p><b>FIN-DSP — In Development.</b></p>
+</div>
+</section>
+<section class="module" aria-label="Secret Synth">
+<div class="module-title">Secret Synth</div>
+<div class="module-body" style="padding:0;">
+<p style="margin:0;"><a href="/secret-synth/"><img src="/assets/secret-synth/secret-synth-01.jpg" alt="Secret Synth" width="500" height="500" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
+<p style="padding:10px 12px;margin:0;"><b><a href="/secret-synth/">Secret Synth →</a></b></p>
+</div>
+</section>
+<section class="module" aria-label="NTH AGE">
+<div class="module-title">NTH AGE — Coming Soon</div>
+<div class="module-body" style="padding:0;">
+<p style="margin:0;"><a href="/nth-age/"><img src="/assets/hero/hero-21-nth-age-800.jpg" alt="NTH AGE coming to FIN-DSP" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
+<p style="padding:10px 12px;margin:0;"><b><a href="/nth-age/">NTH AGE — Coming Soon →</a></b></p>
+</div>
+</section>
+<section class="module" aria-label="X-Ray">
+<div class="module-title">X-Ray — Coming Soon</div>
+<div class="module-body">
+<p><b>X-Ray Synthesis™.</b> In development.</p>
+<p><a href="https://findsp.gumroad.com/l/oxopn" target="_blank" rel="noopener">Preorder →</a></p>
+</div>
+</section>
