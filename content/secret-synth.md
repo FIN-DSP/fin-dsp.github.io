@@ -29,18 +29,11 @@ date: 2026-12-24
     var surface=getComputedStyle(document.documentElement).getPropertyValue('--surface');
     var rgb=parseColor(surface)||[16,20,28];
     var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;
-    if(lum<0.5){
-      /* Dark selected theme: invert SoundCloud's white player to black,
-         restore hues, then screen-blend so black becomes the exact
-         selected theme surface and text renders light. */
-      frame.style.filter='invert(1) hue-rotate(180deg)';
-      frame.style.mixBlendMode='screen';
-    }else{
-      /* Light selected theme: multiply-blend so SoundCloud's white
-         becomes the exact selected theme surface, text stays dark. */
-      frame.style.filter='none';
-      frame.style.mixBlendMode='multiply';
-    }
+    /* All themes: never invert. Multiply-blend so SoundCloud's white
+       background becomes the exact selected theme surface, while
+       artwork/thumbnails and icons stay black as authored. */
+    frame.style.filter='none';
+    frame.style.mixBlendMode='multiply';
   }
   apply();
   document.addEventListener('DOMContentLoaded',apply);
