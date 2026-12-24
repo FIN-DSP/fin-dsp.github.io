@@ -10,8 +10,8 @@ date: 2026-12-24
 <div class="module-body">
 <p><b>Secret Synth.</b> In development. Listen.</p>
 <style>
-.secret-synth-player{background:#050a10;border:1px solid var(--border-soft,#2a5a7f);overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box}
-.secret-synth-player iframe{display:block;width:100%;height:450px;border:0;background:#050a10;filter:invert(.92) hue-rotate(180deg) saturate(.85)}
+.secret-synth-player{background:var(--surface);border:1px solid var(--border-soft);overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box}
+.secret-synth-player iframe{display:block;width:100%;height:450px;border:0;background:var(--surface);filter:invert(.8) sepia(.85) saturate(3.5) hue-rotate(195deg)}
 @media(max-width:640px){.secret-synth-player iframe{height:380px}}
 </style>
 <div class="secret-synth-player"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" title="Secret Synth on SoundCloud" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fin-dsp/sets/secret-synth&color=%2300b7eb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe></div>
