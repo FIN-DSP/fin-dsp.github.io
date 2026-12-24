@@ -9,6 +9,10 @@ image: "assets/house/alpha.jpg"
 <section class="module" aria-label="FIN-DSP House Collection">
 <div class="module-title">FIN-DSP House Collection</div>
 <div class="module-body">
+<figure class="hero-asset" style="margin:0 0 14px;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-43-house-collection-800.jpg"><img src="/assets/hero/hero-43-house-collection.jpg" srcset="/assets/hero/hero-43-house-collection-800.jpg 800w, /assets/hero/hero-43-house-collection.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP House Collection - 69 modules, 1HP to 60HP, each module its own page" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+
 <p><b>The house modules.</b> 69 generic FIN-DSP modules, 1HP–60HP — the full basic module list, logged and browsable by category. Each module has its own page with face, controls and patch points.</p>
 <div class="art-search">
 <label for="houseSearch">Search modules</label>

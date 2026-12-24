@@ -7,6 +7,10 @@ url: "/music-search.html"
 <section class="module" id="music-search" aria-label="Music search and preview">
           <div class="module-title">FIN-DSP Music Search &amp; Preview</div>
           <div class="module-body">
+<figure class="hero-asset" style="margin:0 0 14px;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-40-music-search-800.jpg"><img src="/assets/hero/hero-40-music-search.jpg" srcset="/assets/hero/hero-40-music-search-800.jpg 800w, /assets/hero/hero-40-music-search.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP Music Search - search and preview Creative Commons music" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+
             <p class="art-note" style="font-size:12.5px; color:var(--muted);">Streaming previews powered by Jamendo API</p>
             <p>Search Creative Commons music and stream previews right here — nothing is hosted or redistributed by FIN-DSP. Every track is credited to its creator, with a link back to the original.</p>
             <div class="art-search">

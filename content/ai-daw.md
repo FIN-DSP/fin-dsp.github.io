@@ -7,6 +7,10 @@ url: "/ai-daw.html"
 <section class="module" aria-label="AI DAW">
   <div class="module-title">AI DAW</div>
   <div class="module-body">
+<figure class="hero-asset" style="margin:0 0 14px;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-36-ai-daw-800.jpg"><img src="/assets/hero/hero-36-ai-daw.jpg" srcset="/assets/hero/hero-36-ai-daw-800.jpg 800w, /assets/hero/hero-36-ai-daw.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP AI DAW - free DAWs, AI-built music tools, checked, direct downloads" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+
 
 > Checked against each project's own site on **10 December 2026**. Links are the ones found on each site's own pages (or its GitHub releases) on that date — pre-release version numbers will move.
 

@@ -8,6 +8,10 @@ date: 2026-12-24
 <section class="module" aria-label="Secret Synth">
 <div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">SECRET SYNTH</div>
 <div class="module-body">
+<figure class="hero-asset" style="margin:0 0 14px;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-27-secret-synth-800.jpg"><img src="/assets/hero/hero-27-secret-synth.jpg" srcset="/assets/hero/hero-27-secret-synth-800.jpg 800w, /assets/hero/hero-27-secret-synth.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Secret Synth - in development, listen" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+
 <p><b>Secret Synth.</b> In development. Listen.</p>
 <style>
 .secret-synth-player{position:relative;background:var(--surface);border:1px solid var(--border-soft);overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box;isolation:isolate}

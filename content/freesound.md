@@ -7,6 +7,10 @@ url: "/freesound.html"
 <section class="module" id="freesound-search" aria-label="Freesound search and preview">
           <div class="module-title">Freesound Search &amp; Preview</div>
           <div class="module-body">
+<figure class="hero-asset" style="margin:0 0 14px;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-41-freesound-800.jpg"><img src="/assets/hero/hero-41-freesound.jpg" srcset="/assets/hero/hero-41-freesound-800.jpg 800w, /assets/hero/hero-41-freesound.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP Freesound - search and preview sounds, credited to creators" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+
             <p class="art-note" style="font-size:12.5px; color:var(--muted);">Streaming previews powered by Freesound API</p>
             <p>Search Freesound and preview sounds right here — previews stream from Freesound's servers. This page is preview-only: it never returns the original audio file or a download, and it never serves tracker module files. Every sound is credited to its creator, with a link back to the original.</p>
             <div class="art-search">

@@ -7,6 +7,10 @@ url: "/about.html"
 <section class="module" id="about-findsp" aria-label="About FINDSP">
           <div class="module-title">About FIN-DSP</div>
           <div class="module-body">
+<figure class="hero-asset" style="margin:0 0 14px;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-39-about-800.jpg"><img src="/assets/hero/hero-39-about.jpg" srcset="/assets/hero/hero-39-about-800.jpg 800w, /assets/hero/hero-39-about.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="About FIN-DSP - audio software, synthesizers, modular systems, preset demos" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+
             <h2 style="font-family:var(--heading-font, &quot;Rajdhani&quot;, sans-serif); font-size:20px; margin:0 0 8px;">FINDSP — Audio Research &amp; Music Technology Division</h2>
             <p>FINDSP is the audio research and music-technology division of CTP-EOS Linux, operating within the broader CTP / CTP Energy ecosystem.</p>
             <p>We design and develop advanced audio software technologies for modern production environments, supporting most major DAWs through VST2 / VST3 formats. Our work emphasizes vanguard, experimental, and forward-looking VST / VSTi concepts rather than conventional commodity plugins.</p>
