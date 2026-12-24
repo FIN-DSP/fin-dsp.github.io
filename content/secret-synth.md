@@ -10,10 +10,47 @@ date: 2026-12-24
 <div class="module-body">
 <p><b>Secret Synth.</b> In development. Listen.</p>
 <style>
-.secret-synth-player{background:var(--surface);border:1px solid var(--border-soft);overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box}
-.secret-synth-player iframe{display:block;width:100%;height:450px;border:0;background:var(--surface);filter:invert(.8) sepia(.85) saturate(3.5) hue-rotate(195deg)}
+.secret-synth-player{background:var(--surface);border:1px solid var(--border-soft);overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box;isolation:isolate}
+.secret-synth-player iframe{display:block;width:100%;height:450px;border:0;background:transparent}
 @media(max-width:640px){.secret-synth-player iframe{height:380px}}
 </style>
+<script>
+(function(){
+  function parseColor(v){
+    v=(v||'').trim();
+    var m=v.match(/^#([0-9a-f]{3,8})$/i);
+    if(m){var h=m[1];if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+    m=v.match(/rgba?\(\s*([0-9.]+)[, ]+([0-9.]+)[, ]+([0-9.]+)/i);
+    return m?[+m[1],+m[2],+m[3]]:null;
+  }
+  function apply(){
+    var frame=document.querySelector('.secret-synth-player iframe');
+    if(!frame)return;
+    var surface=getComputedStyle(document.documentElement).getPropertyValue('--surface');
+    var rgb=parseColor(surface)||[16,20,28];
+    var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;
+    if(lum<0.5){
+      /* Dark selected theme: invert SoundCloud's white player to black,
+         restore hues, then screen-blend so black becomes the exact
+         selected theme surface and text renders light. */
+      frame.style.filter='invert(1) hue-rotate(180deg)';
+      frame.style.mixBlendMode='screen';
+    }else{
+      /* Light selected theme: multiply-blend so SoundCloud's white
+         becomes the exact selected theme surface, text stays dark. */
+      frame.style.filter='none';
+      frame.style.mixBlendMode='multiply';
+    }
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded',apply);
+  window.addEventListener('load',apply);
+  var sel=document.getElementById('themeSelect');
+  if(sel)sel.addEventListener('change',function(){requestAnimationFrame(apply);});
+  new MutationObserver(function(){requestAnimationFrame(apply);})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','style','class']});
+})();
+</script>
 <div class="secret-synth-player"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" title="Secret Synth on SoundCloud" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fin-dsp/sets/secret-synth&color=%2300b7eb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe></div>
 <p><a href="https://soundcloud.com/fin-dsp/sets/secret-synth" target="_blank" rel="noopener">Secret Synth on SoundCloud →</a></p>
 </div>
