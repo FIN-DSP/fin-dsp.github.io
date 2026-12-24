@@ -21,14 +21,14 @@ date: 2026-12-24
 <section class="module" aria-label="NTH AGE">
 <div class="module-title">NTH AGE — Coming Soon</div>
 <div class="module-body" style="padding:0;">
-<p style="margin:0;"><a href="/nth-age/"><img src="/assets/hero/hero-21-nth-age-800.jpg" alt="NTH AGE coming to FIN-DSP" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
+<figure class="hero-asset" style="margin:0;"><a href="/nth-age/"><img src="/assets/hero/hero-21-nth-age-800.jpg" alt="NTH AGE coming to FIN-DSP" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></figure>
 <p style="padding:10px 12px;margin:0;"><b><a href="/nth-age/">NTH AGE — Coming Soon →</a></b></p>
 </div>
 </section>
 <section class="module" aria-label="X-Ray">
 <div class="module-title">X-Ray — Coming Soon</div>
 <div class="module-body" style="padding:0;">
-<p style="margin:0;"><a href="/x-ray/"><img src="/assets/hero/hero-17-xray-800.jpg" alt="X-Ray coming to FIN-DSP" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
+<figure class="hero-asset" style="margin:0;"><a href="/x-ray/"><img src="/assets/hero/hero-17-xray-800.jpg" alt="X-Ray coming to FIN-DSP" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></figure>
 <p style="padding:10px 12px;margin:0;"><b><a href="/x-ray/">X-Ray — Coming Soon →</a></b></p>
 </div>
 </section>
