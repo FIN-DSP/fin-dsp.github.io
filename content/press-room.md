@@ -34,6 +34,18 @@ url: "/press-room/"
 <p>More background on the <a href="/about.html">About FIN-DSP</a> page and in the <a href="/blog/">Founder Blog</a>.</p>
 </div>
 </section>
+<section class="module" aria-label="Press Room articles">
+<div class="module-title">Press Room Articles</div>
+<div class="module-body">
+<article style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+<a href="/press-room/grok-analysis-fin-dsp/" style="flex:0 0 220px;max-width:100%;line-height:0;"><img src="/assets/hero/hero-22-grok-analysis-800.jpg" alt="Grok Analysis: FIN-DSP" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a>
+<div style="flex:1 1 220px;min-width:0;">
+<p style="margin-top:0;"><b><a href="/press-room/grok-analysis-fin-dsp/">Grok Analysis: FIN-DSP</a></b><br>December 24, 2026</p>
+<p>An independent analysis of FIN-DSP as a research-first audio platform: original synthesis methods, instrument development, and the discovery/community site.</p>
+</div>
+</article>
+</div>
+</section>
 <section class="module" aria-label="Featured releases">
 <div class="module-title">Featured Releases &amp; Stories</div>
 <div class="module-body">
