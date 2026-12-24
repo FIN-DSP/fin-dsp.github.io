@@ -1,6 +1,6 @@
 ---
 title: "In Development — FIN-DSP"
-description: "FIN-DSP in development: Secret Synth, NTH AGE, X-Ray."
+description: "FIN-DSP in development: House Collection, NTH AGE, Secret Synth, X-Ray."
 url: "/in-development/"
 date: 2026-12-24
 ---
@@ -11,11 +11,11 @@ date: 2026-12-24
 <p><b>FIN-DSP — In Development.</b></p>
 </div>
 </section>
-<section class="module" aria-label="Secret Synth">
-<div class="module-title">Secret Synth</div>
+<section class="module" aria-label="House Collection">
+<div class="module-title">House Collection</div>
 <div class="module-body" style="padding:0;">
-<p style="margin:0;"><a href="/secret-synth/"><img src="/assets/secret-synth/secret-synth-01.jpg" alt="Secret Synth" width="500" height="500" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
-<p style="padding:10px 12px;margin:0;"><b><a href="/secret-synth/">Secret Synth →</a></b></p>
+<p style="margin:0;"><a href="/house-collection/"><img src="/assets/house/alpha.jpg" alt="House Collection module face" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
+<p style="padding:10px 12px;margin:0;"><b><a href="/house-collection/">House Collection →</a></b><br>69 FIN-DSP modules — each module its own page: what it does, its controls, and its inputs and outputs.</p>
 </div>
 </section>
 <section class="module" aria-label="NTH AGE">
@@ -23,6 +23,13 @@ date: 2026-12-24
 <div class="module-body" style="padding:0;">
 <figure class="hero-asset" style="margin:0;"><a href="/nth-age/"><img src="/assets/hero/hero-21-nth-age-800.jpg" alt="NTH AGE coming to FIN-DSP" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></figure>
 <p style="padding:10px 12px;margin:0;"><b><a href="/nth-age/">NTH AGE — Coming Soon →</a></b></p>
+</div>
+</section>
+<section class="module" aria-label="Secret Synth">
+<div class="module-title">Secret Synth</div>
+<div class="module-body" style="padding:0;">
+<p style="margin:0;"><a href="/secret-synth/"><img src="/assets/secret-synth/secret-synth-01.jpg" alt="Secret Synth" width="500" height="500" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
+<p style="padding:10px 12px;margin:0;"><b><a href="/secret-synth/">Secret Synth →</a></b></p>
 </div>
 </section>
 <section class="module" aria-label="X-Ray">
