@@ -119,7 +119,10 @@ url: "/mod-player.html"
               .mp-about{margin-top:4px;}
               .mp-about summary{cursor:pointer;color:var(--link);font-size:14px;}
             </style>
-            <div class="mp-window">
+            <figure class="hero-asset" style="margin:0 0 14px;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-34-mod-player-800.jpg"><img src="/assets/hero/hero-34-mod-player.jpg" srcset="/assets/hero/hero-34-mod-player-800.jpg 800w, /assets/hero/hero-34-mod-player.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP MOD Player - MOD Non-Radio, tracker modules in your browser, send your mods and music" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+<div class="mp-window">
               <div class="mp-titlebar"><span class="mp-dot"></span><span>FIN-DSP MOD Non-Radio</span><span class="mp-ver">FIN-DSP MOD Non-Radio · Web Audio</span></div>
               <div class="mp-display">
                 <div class="mp-lcd">
@@ -180,3 +183,18 @@ url: "/mod-player.html"
             </details>
           </div>
         </section>
+
+<section class="module" id="mod-player-tech" aria-label="How the FIN-DSP MOD Player works">
+  <div class="module-title">How the FIN-DSP MOD Player Works</div>
+  <div class="module-body">
+    <p>A tracker module is not a recording. It is the song itself — patterns, notes, effects and samples packed into one small file — and the FIN-DSP MOD Player performs it live in your browser, the way a tracker would. Nothing is streamed as audio and nothing is emulated hardware: the module is decoded and mixed in real time with the Web Audio API, so what you hear is the pattern data playing, row by row, channel by channel.</p>
+    <p><b>Two engines, one player.</b> The built-in engine handles .MOD, .S3M and .XM directly, including files you drop onto the page from your own computer. For .IT and the wider family — .STM, .669, .ULT, .FAR, .MDL, .DMF, .DBM, .AMF, .MED, .MTM, .OKT and .MPTM — the player switches to libopenmpt, the OpenMPT playback library compiled to WebAssembly (WASM) and vendored on this site. Both engines load from fin-dsp.github.io itself — no CDN, no third-party player, no upload: a file you drop in never leaves your machine.</p>
+    <p><b>The library is live.</b> The hosted FIN-DSP MOD Non-Radio library lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo, and the playlist above is read from that repo when the page loads. Modules added to the repo appear in the player without the page being rebuilt. Pick a track and it plays like a radio station — auto-advancing to the next module, shuffled if you want, with favorites, share links and download for the track now playing.</p>
+    <p><b>It keeps playing across the site.</b> A FIN-DSP MOD Non-Radio strip sits between the masthead and the nav on every page. Start a module here, move to another page, and the music carries on — the player never reloads. The strip cycles Off, Visualizer and Spectrum analyzer, and its Play and Next controls work from anywhere on the site.</p>
+    <p><b>Visuals and skins.</b> The Visual button opens MilkDrop-style visuals driven by the playing track (Butterchurn, with projectM as the alternate engine), with preset search, shuffle and fullscreen. The player also wears classic Winamp / QMMP .wsz skins — pick one from the FIN-DSP skins repo or load your own — while keeping its own transport and engines underneath.</p>
+    <p>Player code: webaudio-mod-player (MIT) and libopenmpt (BSD, via the Cowbell project, MIT), vendored on this site. Renoise .xrns files are a modern DAW format, not tracker modules a browser can play, and are not supported.</p>
+    <h3 style="margin:16px 0 6px;">Send your mods / music</h3>
+    <p>Want your module in the FIN-DSP MOD Non-Radio library? Send it in. Email your .MOD, .S3M, .XM, .IT or other tracker module to <a href="mailto:findsp.audio@gmail.com?subject=FIN-DSP%20MOD%20Player%20-%20module%20submission">findsp.audio@gmail.com</a> with the track title, your artist name exactly as you want it credited, and a line confirming it is your own work (or that you have permission) and that FIN-DSP may host and stream it in the player. Accepted modules are added to the hosted library with composer credit, and show up in the playlist above for everyone.</p>
+    <p>Only send music you have the rights to share. If a module in the library is yours and you want it credited differently or removed, email the same address and it will be sorted.</p>
+  </div>
+</section>
