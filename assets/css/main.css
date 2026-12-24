@@ -1992,7 +1992,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
    Covers rotator slides AND every hero figure: picture/bare/linked/external
    (Trackers, Discovery, Research, In Development included). */
 .hero-viewport{background:var(--surface)}
-.hero-slide::after,.module-body figure:has(>picture>img[src*="hero"]),.module-body figure:has(>img[src*="hero"]),.module-body figure:has(>a>img[src*="hero"]),.module-body figure:has(>a>picture>img[src*="hero"]),figure.hero-asset::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--blue);mix-blend-mode:color;opacity:.28;z-index:2}
+.hero-slide::after,.module-body figure:has(>picture>img[src*="hero"])::after,.module-body figure:has(>img[src*="hero"])::after,.module-body figure:has(>a>img[src*="hero"])::after,.module-body figure:has(>a>picture>img[src*="hero"])::after,figure.hero-asset::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--blue);mix-blend-mode:color;opacity:.28;z-index:2}
 .module-body figure:has(>picture>img[src*="hero"]),.module-body figure:has(>img[src*="hero"]),.module-body figure:has(>a>img[src*="hero"]),.module-body figure:has(>a>picture>img[src*="hero"]),figure.hero-asset{position:relative;overflow:hidden;background:var(--surface)}
 .hero-slide .hero-credit{z-index:3}
 html[data-theme="ctp-phase-i"] .hero-slide img,html[data-theme="ctp-phase-i"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="ctp-phase-i"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="ctp-phase-i"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="ctp-phase-i"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="ctp-phase-i"] figure.hero-asset img,
