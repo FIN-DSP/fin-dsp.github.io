@@ -27,8 +27,8 @@ date: 2026-12-24
 </section>
 <section class="module" aria-label="X-Ray">
 <div class="module-title">X-Ray — Coming Soon</div>
-<div class="module-body">
-<p><b>X-Ray Synthesis™.</b> In development.</p>
-<p><a href="https://findsp.gumroad.com/l/oxopn" target="_blank" rel="noopener">Preorder →</a></p>
+<div class="module-body" style="padding:0;">
+<p style="margin:0;"><a href="/x-ray/"><img src="/assets/hero/hero-17-xray-800.jpg" alt="X-Ray coming to FIN-DSP" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
+<p style="padding:10px 12px;margin:0;"><b><a href="/x-ray/">X-Ray — Coming Soon →</a></b></p>
 </div>
 </section>
