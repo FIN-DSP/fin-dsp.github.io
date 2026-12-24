@@ -2467,6 +2467,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "not-using-namespace/Phi": {
+    "date": "2026-12-24",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "nqddy/iceVM": {
     "date": "2026-12-02",
     "decision": "rejected: no audio keyword in name/description"
@@ -2521,6 +2525,10 @@
   },
   "owens-denise/audio-imperia-nucleus": {
     "date": "2026-12-17",
+    "decision": "added"
+  },
+  "owlfree2002/unfiltered-audio-triad": {
+    "date": "2026-12-24",
     "decision": "added"
   },
   "owoevan-dev/music-skill": {
@@ -3041,6 +3049,10 @@
   },
   "thakursunil290/arturia-analog-lab-v": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "thales77/open-grand-lv2": {
+    "date": "2026-12-24",
     "decision": "added"
   },
   "the-gene-white/toontrack-superior-drummer-desktop": {

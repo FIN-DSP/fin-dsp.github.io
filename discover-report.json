@@ -7,43 +7,43 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 477
+      "total": 475
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 794
+      "total": 802
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 624
+      "total": 643
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 908
+      "total": 941
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 408
+      "total": 411
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 83
+      "total": 85
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 862
+      "total": 886
     },
     {
       "topic": "tracker",
@@ -55,22 +55,23 @@
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 44
+      "total": 45
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 263
+      "total": 268
     }
   ],
   "candidates": 200,
-  "added": 1,
+  "added": 2,
   "added_names": [
-    "MauriceVanMental/Fruitcase"
+    "thales77/open-grand-lv2",
+    "owlfree2002/unfiltered-audio-triad"
   ],
   "skipped": {
-    "already known": 198,
+    "already known": 197,
     "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,

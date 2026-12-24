@@ -1,5 +1,21 @@
 [
   {
+    "name": "open-grand-lv2",
+    "title": "open-grand-lv2",
+    "full_name": "thales77/open-grand-lv2",
+    "description": "Physically modelled concert grand as an LV2 plugin for Zynthian (Raspberry Pi 5) and Linux. Port of the Open Grand engine, no samples.",
+    "excerpt": "Physically modelled concert grand as an LV2 plugin for Zynthian (Raspberry Pi 5) and Linux. Port of the Open Grand engine, no samples.",
+    "url": "https://github.com/thales77/open-grand-lv2",
+    "repo": "thales77/open-grand-lv2",
+    "source": "thales77/open-grand-lv2",
+    "date": "2026-12-23",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/thales77/open-grand-lv2/main/docs/open-grand.jpg",
+    "image_credit": "thales77/open-grand-lv2 \u00b7 README image",
+    "feed": "thales77/open-grand-lv2"
+  },
+  {
     "name": "lexicon-480l",
     "title": "lexicon-480l",
     "full_name": "coresyncapp/lexicon-480l",
@@ -1470,6 +1486,22 @@
     "image": "https://raw.githubusercontent.com/qiao/openpiano/main/public/mark.svg",
     "image_credit": "qiao/openpiano \u00b7 README image",
     "feed": "qiao/openpiano"
+  },
+  {
+    "name": "unfiltered-audio-triad",
+    "title": "unfiltered-audio-triad",
+    "full_name": "owlfree2002/unfiltered-audio-triad",
+    "description": "For mix engineers shaping multiband distortion, Unfiltered Audio Triad splits audio into three bands and processes each with independent modulation and effects.",
+    "excerpt": "For mix engineers shaping multiband distortion, Unfiltered Audio Triad splits audio into three bands and processes each with independent modulation and effects.",
+    "url": "https://github.com/owlfree2002/unfiltered-audio-triad",
+    "repo": "owlfree2002/unfiltered-audio-triad",
+    "source": "owlfree2002/unfiltered-audio-triad",
+    "date": "2026-12-14",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1495625157/b8fc586f-a54a-4aff-9c7e-270d5f23b768",
+    "image_credit": "owlfree2002/unfiltered-audio-triad \u00b7 social preview",
+    "feed": "owlfree2002/unfiltered-audio-triad"
   },
   {
     "name": "unfiltered-audio-needlepoint",
