@@ -10,8 +10,12 @@ date: 2026-12-24
 <div class="module-body">
 <p><b>Secret Synth.</b> In development. Listen.</p>
 <style>
-.secret-synth-player{background:var(--surface);border:1px solid var(--border-soft);overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box;isolation:isolate}
+.secret-synth-player{position:relative;background:var(--surface);border:1px solid var(--border-soft);overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box;isolation:isolate}
 .secret-synth-player iframe{display:block;width:100%;height:450px;border:0;background:transparent}
+.secret-synth-player .ssp-mask{position:absolute;display:none;pointer-events:none;z-index:2}
+.secret-synth-player .ssp-art{left:12px;top:12px;width:144px;height:144px}
+.secret-synth-player .ssp-list{left:12px;top:168px;width:20px;height:calc(100% - 218px)}
+.secret-synth-player .ssp-foot{left:12px;bottom:15px;width:32px;height:32px}
 @media(max-width:640px){.secret-synth-player iframe{height:380px}}
 </style>
 <script>
@@ -29,11 +33,32 @@ date: 2026-12-24
     var surface=getComputedStyle(document.documentElement).getPropertyValue('--surface');
     var rgb=parseColor(surface)||[16,20,28];
     var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;
-    /* All themes: never invert. Multiply-blend so SoundCloud's white
-       background becomes the exact selected theme surface, while
-       artwork/thumbnails and icons stay black as authored. */
-    frame.style.filter='none';
-    frame.style.mixBlendMode='multiply';
+    var masks=document.querySelectorAll('.secret-synth-player .ssp-mask');
+    if(lum<0.45){
+      /* Dark theme: invert + screen so SoundCloud's white background
+         becomes the exact selected theme surface and its black text
+         becomes light and readable (multiply left black text on the
+         dark surface, unreadable). The backdrop masks re-invert only
+         the artwork / thumbnail areas, so thumbs stay black as
+         authored while all text stays light. */
+      frame.style.filter='invert(1) hue-rotate(180deg)';
+      frame.style.mixBlendMode='screen';
+      var b=Math.max(0.05,Math.min(0.6,lum/(1-lum)));
+      masks.forEach(function(m){
+        m.style.display='block';
+        var f='invert(1) hue-rotate(180deg)';
+        if(m.classList.contains('ssp-list'))f+=' brightness('+b.toFixed(3)+')';
+        m.style.backdropFilter=f;
+        m.style.webkitBackdropFilter=f;
+      });
+    }else{
+      /* Light theme: multiply-blend so SoundCloud's white background
+         becomes the exact selected theme surface, black text and
+         black artwork/thumbnails stay black and readable. */
+      frame.style.filter='none';
+      frame.style.mixBlendMode='multiply';
+      masks.forEach(function(m){m.style.display='none';});
+    }
   }
   apply();
   document.addEventListener('DOMContentLoaded',apply);
@@ -44,7 +69,7 @@ date: 2026-12-24
     .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','style','class']});
 })();
 </script>
-<div class="secret-synth-player"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" title="Secret Synth on SoundCloud" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fin-dsp/sets/secret-synth&color=%2300b7eb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe></div>
+<div class="secret-synth-player"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" title="Secret Synth on SoundCloud" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fin-dsp/sets/secret-synth&color=%2300b7eb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe><div class="ssp-mask ssp-art"></div><div class="ssp-mask ssp-list"></div><div class="ssp-mask ssp-foot"></div></div>
 <p><a href="https://soundcloud.com/fin-dsp/sets/secret-synth" target="_blank" rel="noopener">Secret Synth on SoundCloud →</a></p>
 </div>
 </section>
