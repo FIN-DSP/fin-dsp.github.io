@@ -1,9 +1,10 @@
 /* Latest Projects — reads projects.json at runtime, renders cards newest
    first, one page at a time, with a name search over the loaded cards.
-   The centre column must NEVER run past the bottom of the right
-   column (Resofactor, Dec 17, 2026): each page is filled row by
-   row and stops before the row that would push the centre column
-   below the right column's bottom, measured live. Previous/Next
+   Discovery spans down to the end of the LONGEST side column
+   (left or right, whichever ends lower) and the centre column
+   must NEVER run past that bottom (Resofactor, Dec 17 + 24, 2026):
+   each page is filled row by row until the next row would push
+   the centre column below that bottom, measured live. Previous/Next
    walk the pages — the old "Show more" only ever grew the page
    further past the right column. Below the three-column
    breakpoint the columns stack, so a plain 12-per-page pager
@@ -74,21 +75,29 @@
     }
     return items;
   }
-  function sideBySide() {
+  /* Bottom of the longest side column sitting beside the centre
+     column (left or right, whichever ends lower); null when the
+     layout is stacked (mobile). At <=1080px the right column
+     stacks full-width below, so only the left column counts;
+     at <=720px both stack and there is no cap. */
+  function capBottom() {
     var center = document.querySelector('.col-center');
-    var right = document.querySelector('.col-right');
-    if (!center || !right) return false;
-    /* Three-column layout only (main.css stacks the right column
-       full-width at <=1080px). */
-    return right.getBoundingClientRect().left >
-      center.getBoundingClientRect().left + 10;
+    if (!center) return null;
+    var c = center.getBoundingClientRect();
+    var cap = null;
+    ['.col-left', '.col-right'].forEach(function (sel) {
+      var col = document.querySelector(sel);
+      if (!col) return;
+      var r = col.getBoundingClientRect();
+      var beside = r.right <= c.left + 10 || r.left >= c.right - 10;
+      if (beside && (cap === null || r.bottom > cap)) cap = r.bottom;
+    });
+    return cap;
   }
-  function pastRightBottom() {
+  function pastCap(cap) {
     var center = document.querySelector('.col-center');
-    var right = document.querySelector('.col-right');
-    if (!center || !right) return false;
-    return center.getBoundingClientRect().bottom >
-      right.getBoundingClientRect().bottom + 1;
+    if (!center || cap === null) return false;
+    return center.getBoundingClientRect().bottom > cap + 1;
   }
   function render() {
     var items = filtered();
@@ -171,11 +180,15 @@
         iimg.loading = 'lazy';
         var icred = field(a, ['image_credit']);
         if (icred) iimg.title = 'Screenshot: ' + icred;
+        /* A late-loading thumb grows the card after the page was
+           fitted — re-fit (capped) so the centre still ends at,
+           never past, the longest side column's bottom. */
+        iimg.onload = function(){ scheduleImageFit(); };
         iimg.onerror = function(){
           ilink.style.display = 'none';
           /* A hidden thumb shrinks the card after the page was
-             fitted — re-fit so the page still fills to the right
-             column's bottom (capped, see scheduleImageFit). */
+             fitted — re-fit so the page still fills to the longest
+             side column's bottom (capped, see scheduleImageFit). */
           scheduleImageFit();
         };
         ilink.appendChild(iimg);
@@ -212,13 +225,15 @@
       }
       return card;
     }
-    /* Fill the page row by row, stopping before the row that
-       would run the centre column past the right column's
-       bottom. The pager below the list is always in the layout,
-       so its height is already counted in the measurement. */
+    /* Fill the page row by row down to the end of the longest
+       side column, stopping before the row that would run the
+       centre column past that bottom. The pager below the list
+       is always in the layout, so its height is already counted
+       in the measurement. */
     var grid = listEl.classList.contains('grid-view');
     var perRow = grid && window.innerWidth > 700 ? 2 : 1;
-    var enforce = sideBySide();
+    var cap = capBottom();
+    var enforce = cap !== null;
     var max = enforce ? items.length - startIdx
                       : Math.min(MOBILE_PAGE, items.length - startIdx);
     var count = 0;
@@ -231,7 +246,7 @@
         listEl.appendChild(cardEl);
       }
       count += rowCount;
-      if (enforce && pastRightBottom()) {
+      if (enforce && pastCap(cap)) {
         if (count > rowCount) {
           row.forEach(function (el) { listEl.removeChild(el); });
           count -= rowCount;
@@ -503,14 +518,17 @@
     fitMo.observe(document.documentElement,
       { attributes: true, attributeFilter: ['data-theme', 'data-width'] });
   }
-  /* The right column itself grows after first paint (radio
-     station list, Featured card, late images) — when its bottom
-     moves, the page must re-fit or it stops short / runs past. */
+  /* The side columns themselves grow after first paint (radio
+     station list, Featured card, House Collection marquee, late
+     images) — when either bottom moves, the page must re-fit or
+     it stops short of the longest column / runs past it. */
   var fitRo = null;
-  var rightCol = document.querySelector('.col-right');
-  if (window.ResizeObserver && rightCol) {
+  if (window.ResizeObserver) {
     fitRo = new ResizeObserver(scheduleFit);
-    fitRo.observe(rightCol);
+    ['.col-left', '.col-right'].forEach(function (sel) {
+      var col = document.querySelector(sel);
+      if (col) fitRo.observe(col);
+    });
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(scheduleFit);
