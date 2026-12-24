@@ -37,6 +37,7 @@ url: "/press-room/"
 <section class="module" aria-label="Featured releases">
 <div class="module-title">Featured Releases &amp; Stories</div>
 <div class="module-body">
+<p><b><a href="/press-room/grok-analysis-fin-dsp/">Grok Analysis: FIN-DSP</a></b> — December 24, 2026. An independent analysis of FIN-DSP as a research-first audio platform: original synthesis methods, instrument development, and the discovery/community site.</p>
 <p><b><a href="/pro-54/">Pro-54</a></b> — free GPLv3 synthesizer redistributed by FIN-DSP in 2D and Photo editions for Linux and Windows, with FIN-DSP and CTPVerse skins. Source public on GitHub.</p>
 <p><b><a href="/loomtrak/">LoomTrak — Featured Story</a></b> — a free, open-source dual-engine tracker for FastTracker II XM and ProTracker MOD modules, written from scratch in Rust by Nikola Šoljaga, featured by FIN-DSP on its December 2026 announcement.</p>
 <p>Current development, in the open: the <a href="/dev-record/">Dev Record</a> is the flat technical record of what changed and when; <a href="/signal-flow/">Signal Flow</a> is the build log.</p>
