@@ -7,6 +7,7 @@
 <link rel="icon" href="{{ "assets/branding/findsp-logo-200x200.jpg" | relURL }}" />
 <title>{{ if .IsHome }}FIN-DSP{{ else }}{{ .Title }} — FIN-DSP{{ end }}</title>
 <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}FIN-DSP — the project news portal for audio software developers. Open-source audio DSP, curated from GitHub, SourceForge, and the abandonware shelf. Commercial releases to come.{{ end }}" />
+<link rel="canonical" href="{{ .Permalink }}" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="FIN-DSP" />
 <meta property="og:title" content="{{ if .IsHome }}FIN-DSP{{ else }}{{ .Title }} — FIN-DSP{{ end }}" />
@@ -17,6 +18,8 @@
 <meta name="twitter:title" content="{{ if .IsHome }}FIN-DSP{{ else }}{{ .Title }} — FIN-DSP{{ end }}" />
 <meta name="twitter:description" content="{{ with .Params.description }}{{ . }}{{ else }}FIN-DSP — the project news portal for audio software developers.{{ end }}" />
 <meta name="twitter:image" content="{{ with .Params.image }}{{ . | absURL }}{{ else }}{{ "assets/hero/hero-17-xray.jpg" | absURL }}{{ end }}" />
+{{ with .Params.image }}<meta property="og:image:width" content="1920" /><meta property="og:image:height" content="1080" /><meta property="og:image:alt" content="{{ $.Title }}" /><meta name="twitter:image:alt" content="{{ $.Title }}" />{{ end }}
+{{ if .Params.image }}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ .Title | jsonify }},"description":{{ .Params.description | jsonify }},"image":{{ .Params.image | absURL | jsonify }},"url":{{ .Permalink | jsonify }},"datePublished":{{ .Date.Format "2006-01-02" | jsonify }},"author":{"@type":"Organization","name":"FIN-DSP","url":"https://fin-dsp.github.io/"},"publisher":{"@type":"Organization","name":"FIN-DSP","url":"https://fin-dsp.github.io/"},"mainEntityOfPage":{{ .Permalink | jsonify }}}</script>{{ end }}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />

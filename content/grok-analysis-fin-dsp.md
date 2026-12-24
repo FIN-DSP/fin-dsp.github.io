@@ -3,6 +3,7 @@ title: "Grok Analysis: FIN-DSP"
 description: "Grok analysis of FIN-DSP: a research-first independent audio platform for experimental synthesis, digital signal processing, and electronic music production tools."
 url: "/press-room/grok-analysis-fin-dsp/"
 date: 2026-12-24
+image: "/assets/hero/hero-22-grok-analysis.jpg"
 ---
 
 <section class="module" aria-label="Grok Analysis: FIN-DSP">
@@ -23,6 +24,15 @@ date: 2026-12-24
 <p>A consistent design philosophy runs through the work: ambitious technical ideas paired with disciplined specification. Messaging such as “crazy enough to try, disciplined enough to spec” and “everything we build gets specced like it matters” underscores an intent to move beyond conventional plugin design toward novel signal-processing architectures while maintaining engineering rigor.</p>
 <p>On the platform side, FIN-DSP provides structured discovery for open-source and commercial audio tools, tracker software hierarchies, and music technology resources. Features under development include an integrated MOD-style player, research archives, and community-oriented lanes for news and technical documentation. The overall orientation favors explorers and sound designers interested in unconventional timbres, modular systems, and the evolution of tracker and synthesis techniques.</p>
 <p>In the current audio software landscape, FIN-DSP occupies a niche as a research-driven indie effort. Its strength lies in publishing concrete synthesis methods and translating them into usable instruments, rather than iterating solely on established paradigms. For producers and developers seeking experimental approaches to wavetable, modulation, and geometric signal processing, the project offers a distinct and technically articulated contribution.</p>
+<h2>Press assets</h2>
+<p>Outside sites may pull these assets with attribution to FIN-DSP:</p>
+<ul>
+<li><a href="https://fin-dsp.github.io/assets/hero/hero-22-grok-analysis.jpg" download>Hero image 1920×1080 (JPG)</a></li>
+<li><a href="https://fin-dsp.github.io/assets/hero/hero-22-grok-analysis-800.jpg" download>Hero image 800×450 (JPG)</a></li>
+<li><a href="https://fin-dsp.github.io/press-room/grok-analysis-fin-dsp/">Canonical article URL</a></li>
+<li><a href="https://fin-dsp.github.io/press-room/feed.xml">FIN-DSP RSS feed</a></li>
+<li><a href="https://fin-dsp.github.io/press-room/">FIN-DSP Press Room</a></li>
+</ul>
 <p><a href="/press-room/">← FIN-DSP Press Room</a></p>
 </div>
 </section>

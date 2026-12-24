@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+<title>FIN-DSP Press Room</title>
+<link>https://fin-dsp.github.io/press-room/</link>
+<description>FIN-DSP press releases and analysis. Assets may be pulled with attribution to FIN-DSP.</description>
+<language>en-us</language>
+<item>
+<title>Grok Analysis: FIN-DSP</title>
+<link>https://fin-dsp.github.io/press-room/grok-analysis-fin-dsp/</link>
+<guid isPermaLink="true">https://fin-dsp.github.io/press-room/grok-analysis-fin-dsp/</guid>
+<pubDate>Thu, 24 Dec 2026 12:00:00 EST</pubDate>
+<description>Grok analysis of FIN-DSP: a research-first independent audio platform for experimental synthesis, digital signal processing, and electronic music production tools.</description>
+<enclosure url="https://fin-dsp.github.io/assets/hero/hero-22-grok-analysis.jpg" type="image/jpeg" />
+<media:content url="https://fin-dsp.github.io/assets/hero/hero-22-grok-analysis.jpg" medium="image" width="1920" height="1080" />
+</item>
+</channel>
+</rss>
