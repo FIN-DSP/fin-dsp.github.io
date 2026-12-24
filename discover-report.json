@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "window_days": 30,
-  "since": "2026-11-23",
+  "since": "2026-11-24",
   "queries": [
     {
       "topic": "vst",
@@ -13,70 +13,65 @@
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 793
+      "total": 794
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 627
+      "total": 624
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 917
+      "total": 908
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 416
+      "total": 408
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 84
+      "total": 83
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 877
+      "total": 862
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 192
+      "total": 185
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 47
+      "total": 44
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 260
+      "total": 263
     }
   ],
   "candidates": 200,
-  "added": 6,
+  "added": 1,
   "added_names": [
-    "coresyncapp/lexicon-480l",
-    "makarovdebra5/exponential-audio-r4",
-    "chukwudi-pan2000/fabfilter-pro-q-4",
-    "Dani-plus/softube-saturation-knob",
-    "pbelov289/unfiltered-audio-needlepoint",
-    "dataforte-audio/highness"
+    "MauriceVanMental/Fruitcase"
   ],
   "skipped": {
-    "already known": 193,
-    "no audio keyword in name/description": 1
+    "already known": 198,
+    "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""

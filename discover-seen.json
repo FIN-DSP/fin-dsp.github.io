@@ -843,6 +843,10 @@
     "date": "2026-12-16",
     "decision": "added"
   },
+  "MauriceVanMental/Fruitcase": {
+    "date": "2026-12-24",
+    "decision": "added"
+  },
   "MaymiPR/Chan-Sampler": {
     "date": "2026-11-19",
     "decision": "added"
@@ -2574,6 +2578,10 @@
   "perryirina/klevgrand-squaad": {
     "date": "2026-12-17",
     "decision": "added"
+  },
+  "pgquiles/openchamber-jira": {
+    "date": "2026-12-24",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "philipb7681/ableton-production-bench": {
     "date": "2026-11-19",

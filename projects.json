@@ -128,6 +128,22 @@
     "feed": "FIN-DSP"
   },
   {
+    "name": "Fruitcase",
+    "title": "Fruitcase",
+    "full_name": "MauriceVanMental/Fruitcase",
+    "description": "Use your FL Studio plugins (Sytrus, Harmor, FLEX, Fruity effects) in any DAW as VST3/CLAP plugins. Windows.",
+    "excerpt": "Use your FL Studio plugins (Sytrus, Harmor, FLEX, Fruity effects) in any DAW as VST3/CLAP plugins. Windows.",
+    "url": "https://github.com/MauriceVanMental/Fruitcase",
+    "repo": "MauriceVanMental/Fruitcase",
+    "source": "MauriceVanMental/Fruitcase",
+    "date": "2026-12-15",
+    "category": "DAWs",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/MauriceVanMental/Fruitcase/main/docs/images/ableton.png",
+    "image_credit": "MauriceVanMental/Fruitcase \u00b7 README image",
+    "feed": "MauriceVanMental/Fruitcase"
+  },
+  {
     "name": "OpenAM-QS61",
     "title": "OpenAM-QS61",
     "full_name": "alanmarcero/OpenAM-QS61",
