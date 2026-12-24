@@ -6,7 +6,7 @@
    with the viewport. */
 (function () {
   var PAGE = 10;
-  var PAGE_MIN = 4, PAGE_MAX = 60;
+  var PAGE_MIN = 4, PAGE_MAX = 240;
   var listEl = document.getElementById('homeProjectList');
   if (!listEl) return;
   var prevBtn = document.getElementById('homeProjPrev');
@@ -25,17 +25,18 @@
     if (gridViewBtn) gridViewBtn.classList.toggle('is-active', grid);
     scheduleFit();
   }
-  /* Auto page size — the list fills the gap in the center column.
-     The bottom of the RIGHT column is the stop point: the centre
-     column must NEVER run past it (Resofactor, Dec 17, 2026).
-     The list grows until the centre column reaches that bottom
-     and SHRINKS by whole rows when it already runs past it —
-     the old grow-only version could sit overshot forever.
-     Rows are rounded so it never overshoots. Recomputed on
-     resize, view change, page change and search. Below the
-     three-column breakpoint the columns stack and there is no
-     side-by-side bottom to respect, so the default page size
-     applies. */
+  /* Auto page size — the list/grid always pushes the centre
+     column down to the bottom of the LOWEST side column, left
+     or right, whichever module column ends lower (Resofactor,
+     Dec 24, 2026; same rule as the Magazine news grid cap).
+     Whole rows are added while content is available, or taken
+     back off when the centre already runs past that bottom,
+     landing within half a row of the lowest module bottom.
+     Recomputed on resize, view change, page change, search,
+     theme/width change, sidebar resize and image load.
+     721-1080px: right column stacks full-width below, so the
+     left column alone is the stop. <=720px: all stacked, no
+     side-by-side bottom, default page size applies. */
   function colH(cls) {
     var el = document.querySelector('.col-' + cls);
     return el ? el.offsetHeight : 0;
@@ -68,10 +69,30 @@
   }
   function sideBySide() {
     var center = document.querySelector('.col-center');
-    var right = document.querySelector('.col-right');
-    if (!center || !right) return false;
-    return right.getBoundingClientRect().left >
-      center.getBoundingClientRect().left + 10;
+    var left = document.querySelector('.col-left');
+    if (!center || !left) return false;
+    return center.getBoundingClientRect().left >
+      left.getBoundingClientRect().left + 10;
+  }
+  /* Target centre-column height: lowest bottom among the side
+     columns that actually sit beside the centre (left always,
+     right only in the three-column layout), measured from the
+     centre column's own top so differing tops never skew it. */
+  function stopHeight() {
+    var center = document.querySelector('.col-center');
+    if (!center) return 0;
+    var cRect = center.getBoundingClientRect();
+    var lowest = 0;
+    ['left', 'right'].forEach(function (cls) {
+      var el = document.querySelector('.col-' + cls);
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var beside = cls === 'left'
+        ? cRect.left > r.left + 10
+        : r.left > cRect.left + 10;
+      if (beside && r.bottom > lowest) lowest = r.bottom;
+    });
+    return lowest ? lowest - cRect.top : 0;
   }
   function computePageSize() {
     var kids = listEl.children;
@@ -80,28 +101,35 @@
     var h = rowPitch();
     if (!h) return PAGE;
     var perRow = itemsPerRow();
-    var stopH = colH('right');
+    var stopH = stopHeight();
+    if (!stopH) return PAGE;
     var deficit = stopH - colH('center');
-    var size;
-    if (deficit >= 0) {
-      var rows = Math.floor(deficit / h);
-      if (rows <= 0) return PAGE;
-      size = PAGE + rows * perRow;
-    } else {
-      /* Already past the right column's bottom — take whole
-         rows back off until the centre column is above it. */
-      var overRows = Math.ceil(-deficit / h);
-      size = PAGE - overRows * perRow;
-    }
+    /* Nearest whole row to the lowest module bottom: fills
+       the gap instead of stopping a full row short. */
+    var size = PAGE + Math.round(deficit / h) * perRow;
     if (size < perRow) size = perRow;
     if (size > PAGE_MAX) size = PAGE_MAX;
     return size;
   }
   var fitTimer = null;
   function fitAndRender() {
-    for (var i = 0; i < 8; i++) {
+    /* Card heights vary (images), so iterate to convergence;
+       if sizes oscillate, keep the one landing closest to
+       the lowest side-column bottom. */
+    var tried = {};
+    for (var i = 0; i < 12; i++) {
+      var stopH = stopHeight();
+      if (stopH) tried[PAGE] = Math.abs(stopH - colH('center'));
       var size = computePageSize();
       if (size === PAGE) break;
+      if (tried.hasOwnProperty(size)) {
+        var best = PAGE, bestGap = Infinity;
+        Object.keys(tried).forEach(function (k) {
+          if (tried[k] < bestGap) { bestGap = tried[k]; best = +k; }
+        });
+        if (best !== PAGE) { PAGE = best; render(); }
+        break;
+      }
       PAGE = size;
       render();
     }
@@ -120,11 +148,17 @@
       { attributes: true, attributeFilter: ['data-theme', 'data-width'] });
   }
   var fitRo = null;
-  var rightCol = document.querySelector('.col-right');
-  if (window.ResizeObserver && rightCol) {
+  if (window.ResizeObserver) {
     fitRo = new ResizeObserver(scheduleFit);
-    fitRo.observe(rightCol);
+    ['left', 'right'].forEach(function (cls) {
+      var el = document.querySelector('.col-' + cls);
+      if (el) fitRo.observe(el);
+    });
   }
+  /* Late-loading images (hero, sidebar banners, card thumbs)
+     change column heights after the first fit — refit. */
+  document.addEventListener('load', scheduleFit, true);
+  document.addEventListener('error', scheduleFit, true);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(scheduleFit);
   }
@@ -136,6 +170,8 @@
     if (fitTimer) { clearTimeout(fitTimer); fitTimer = null; }
     if (fitMo) fitMo.disconnect();
     if (fitRo) fitRo.disconnect();
+    document.removeEventListener('load', scheduleFit, true);
+    document.removeEventListener('error', scheduleFit, true);
   });
   if (listViewBtn) listViewBtn.addEventListener('click', function () { setView(false); });
   if (gridViewBtn) gridViewBtn.addEventListener('click', function () { setView(true); });
