@@ -1988,32 +1988,57 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 .off-btn:hover{text-decoration:none}
 @media(max-width:720px){.off-detail{grid-template-columns:1fr}.off-detail>img{max-width:320px}}
 /* Hero assets follow selected theme (Dec 24 2026): theme tint on dark themes;
-   light themes invert black hero panels to match light modules, hue preserved.
-   Covers rotator slides AND every hero figure: picture/bare/linked/external
-   (Trackers, Discovery, Research, In Development included). */
+   light themes invert black hero panels to match light modules, hue preserved. */
 .hero-viewport{background:var(--surface)}
-.hero-slide::after,.module-body figure:has(>picture>img[src*="hero"]),.module-body figure:has(>img[src*="hero"]),.module-body figure:has(>a>img[src*="hero"]),.module-body figure:has(>a>picture>img[src*="hero"]),figure.hero-asset::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--blue);mix-blend-mode:color;opacity:.28;z-index:2}
-.module-body figure:has(>picture>img[src*="hero"]),.module-body figure:has(>img[src*="hero"]),.module-body figure:has(>a>img[src*="hero"]),.module-body figure:has(>a>picture>img[src*="hero"]),figure.hero-asset{position:relative;overflow:hidden;background:var(--surface)}
+.hero-slide::after,.module-body figure:has(>picture>img[src*="/assets/hero/"])::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--blue);mix-blend-mode:color;opacity:.28;z-index:2}
+.module-body figure:has(>picture>img[src*="/assets/hero/"]){position:relative;overflow:hidden;background:var(--surface)}
 .hero-slide .hero-credit{z-index:3}
-html[data-theme="ctp-phase-i"] .hero-slide img,html[data-theme="ctp-phase-i"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="ctp-phase-i"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="ctp-phase-i"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="ctp-phase-i"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="ctp-phase-i"] figure.hero-asset img,
-html[data-theme="club-ctp-light"] .hero-slide img,html[data-theme="club-ctp-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="club-ctp-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="club-ctp-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="club-ctp-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="club-ctp-light"] figure.hero-asset img,
-html[data-theme="club-ctp-medium"] .hero-slide img,html[data-theme="club-ctp-medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="club-ctp-medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="club-ctp-medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="club-ctp-medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="club-ctp-medium"] figure.hero-asset img,
-html[data-theme="light"] .hero-slide img,html[data-theme="light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="light"] figure.hero-asset img,
-html[data-theme="medium"] .hero-slide img,html[data-theme="medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="medium"] figure.hero-asset img,
-html[data-theme="eos-light"] .hero-slide img,html[data-theme="eos-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="eos-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="eos-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="eos-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="eos-light"] figure.hero-asset img,
-html[data-theme="eos-medium"] .hero-slide img,html[data-theme="eos-medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="eos-medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="eos-medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="eos-medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="eos-medium"] figure.hero-asset img,
-html[data-theme="space-cadet-light"] .hero-slide img,html[data-theme="space-cadet-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="space-cadet-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="space-cadet-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="space-cadet-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="space-cadet-light"] figure.hero-asset img,
-html[data-theme="space-cadet-medium"] .hero-slide img,html[data-theme="space-cadet-medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="space-cadet-medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="space-cadet-medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="space-cadet-medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="space-cadet-medium"] figure.hero-asset img,
-html[data-theme="founder-light"] .hero-slide img,html[data-theme="founder-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="founder-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="founder-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="founder-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="founder-light"] figure.hero-asset img,
-html[data-theme="founder-medium"] .hero-slide img,html[data-theme="founder-medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="founder-medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="founder-medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="founder-medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="founder-medium"] figure.hero-asset img,
-html[data-theme="cdomain-light"] .hero-slide img,html[data-theme="cdomain-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="cdomain-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="cdomain-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="cdomain-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="cdomain-light"] figure.hero-asset img,
-html[data-theme="cdomain-singularity-light"] .hero-slide img,html[data-theme="cdomain-singularity-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="cdomain-singularity-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="cdomain-singularity-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="cdomain-singularity-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="cdomain-singularity-light"] figure.hero-asset img,
-html[data-theme="cdomain-singularity-medium"] .hero-slide img,html[data-theme="cdomain-singularity-medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="cdomain-singularity-medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="cdomain-singularity-medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="cdomain-singularity-medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="cdomain-singularity-medium"] figure.hero-asset img,
-html[data-theme="frey-light"] .hero-slide img,html[data-theme="frey-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="frey-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="frey-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="frey-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="frey-light"] figure.hero-asset img,
-html[data-theme="frey-medium"] .hero-slide img,html[data-theme="frey-medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="frey-medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="frey-medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="frey-medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="frey-medium"] figure.hero-asset img,
-html[data-theme="convergence-light"] .hero-slide img,html[data-theme="convergence-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="convergence-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="convergence-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="convergence-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="convergence-light"] figure.hero-asset img,
-html[data-theme="convergence-medium"] .hero-slide img,html[data-theme="convergence-medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="convergence-medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="convergence-medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="convergence-medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="convergence-medium"] figure.hero-asset img,
-html[data-theme="corporate"] .hero-slide img,html[data-theme="corporate"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="corporate"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="corporate"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="corporate"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="corporate"] figure.hero-asset img,
-html[data-theme="l-files-white"] .hero-slide img,html[data-theme="l-files-white"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="l-files-white"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="l-files-white"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="l-files-white"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="l-files-white"] figure.hero-asset img,
-html[data-theme="l-files-ctp-light"] .hero-slide img,html[data-theme="l-files-ctp-light"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="l-files-ctp-light"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="l-files-ctp-light"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="l-files-ctp-light"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="l-files-ctp-light"] figure.hero-asset img,
-html[data-theme="l-files-ctp-medium"] .hero-slide img,html[data-theme="l-files-ctp-medium"] .module-body figure:has(>picture>img[src*="hero"]) img,html[data-theme="l-files-ctp-medium"] .module-body figure:has(>img[src*="hero"]) img,html[data-theme="l-files-ctp-medium"] .module-body figure:has(>a>img[src*="hero"]) img,html[data-theme="l-files-ctp-medium"] .module-body figure:has(>a>picture>img[src*="hero"]) img,html[data-theme="l-files-ctp-medium"] figure.hero-asset img{filter:invert(1) hue-rotate(180deg) saturate(.8) contrast(.94) brightness(1.02)}
+html[data-theme="ctp-phase-i"] .hero-slide img,html[data-theme="ctp-phase-i"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="club-ctp-light"] .hero-slide img,html[data-theme="club-ctp-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="club-ctp-medium"] .hero-slide img,html[data-theme="club-ctp-medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="light"] .hero-slide img,html[data-theme="light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="medium"] .hero-slide img,html[data-theme="medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="eos-light"] .hero-slide img,html[data-theme="eos-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="eos-medium"] .hero-slide img,html[data-theme="eos-medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="space-cadet-light"] .hero-slide img,html[data-theme="space-cadet-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="space-cadet-medium"] .hero-slide img,html[data-theme="space-cadet-medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="founder-light"] .hero-slide img,html[data-theme="founder-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="founder-medium"] .hero-slide img,html[data-theme="founder-medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="cdomain-light"] .hero-slide img,html[data-theme="cdomain-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="cdomain-singularity-light"] .hero-slide img,html[data-theme="cdomain-singularity-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="cdomain-singularity-medium"] .hero-slide img,html[data-theme="cdomain-singularity-medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="frey-light"] .hero-slide img,html[data-theme="frey-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="frey-medium"] .hero-slide img,html[data-theme="frey-medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="convergence-light"] .hero-slide img,html[data-theme="convergence-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="convergence-medium"] .hero-slide img,html[data-theme="convergence-medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="corporate"] .hero-slide img,html[data-theme="corporate"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="l-files-white"] .hero-slide img,html[data-theme="l-files-white"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="l-files-ctp-light"] .hero-slide img,html[data-theme="l-files-ctp-light"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img,
+html[data-theme="l-files-ctp-medium"] .hero-slide img,html[data-theme="l-files-ctp-medium"] .module-body figure:has(>picture>img[src*="/assets/hero/"]) img{filter:invert(1) hue-rotate(180deg) saturate(.8) contrast(.94) brightness(1.02)}
+
+/* Page hero assets (figure.hero-asset, e.g. Discovery) follow selected theme
+   like rotator/article heroes (Dec 24 2026). */
+figure.hero-asset{position:relative;overflow:hidden;background:var(--surface)}
+figure.hero-asset::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--blue);mix-blend-mode:color;opacity:.28;z-index:2}
+html[data-theme="ctp-phase-i"] figure.hero-asset img,
+html[data-theme="club-ctp-light"] figure.hero-asset img,
+html[data-theme="club-ctp-medium"] figure.hero-asset img,
+html[data-theme="light"] figure.hero-asset img,
+html[data-theme="medium"] figure.hero-asset img,
+html[data-theme="eos-light"] figure.hero-asset img,
+html[data-theme="eos-medium"] figure.hero-asset img,
+html[data-theme="space-cadet-light"] figure.hero-asset img,
+html[data-theme="space-cadet-medium"] figure.hero-asset img,
+html[data-theme="founder-light"] figure.hero-asset img,
+html[data-theme="founder-medium"] figure.hero-asset img,
+html[data-theme="cdomain-light"] figure.hero-asset img,
+html[data-theme="cdomain-singularity-light"] figure.hero-asset img,
+html[data-theme="cdomain-singularity-medium"] figure.hero-asset img,
+html[data-theme="frey-light"] figure.hero-asset img,
+html[data-theme="frey-medium"] figure.hero-asset img,
+html[data-theme="convergence-light"] figure.hero-asset img,
+html[data-theme="convergence-medium"] figure.hero-asset img,
+html[data-theme="corporate"] figure.hero-asset img,
+html[data-theme="l-files-white"] figure.hero-asset img,
+html[data-theme="l-files-ctp-light"] figure.hero-asset img,
+html[data-theme="l-files-ctp-medium"] figure.hero-asset img{filter:invert(1) hue-rotate(180deg) saturate(.8) contrast(.94) brightness(1.02)}
