@@ -13,25 +13,25 @@
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 788
+      "total": 793
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 645
+      "total": 662
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 927
+      "total": 952
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 414
+      "total": 426
     },
     {
       "topic": "audio-engine",
@@ -43,34 +43,47 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 872
+      "total": 899
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 180
+      "total": 183
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 40
+      "total": 41
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 262
+      "total": 266
     }
   ],
   "candidates": 200,
-  "added": 1,
+  "added": 14,
   "added_names": [
-    "JackMechem/open-stomp-firmware"
+    "caio-lima1991/openstage",
+    "SomewhatPaid/Fruitcase",
+    "simsekmason/east-west-voices-of-opera",
+    "ridho-app2003/plogue-chipsounds",
+    "nadezhdapandey/cinesamples-cinebrass",
+    "shyamplus7185/videocopilot-heat-distortion",
+    "Mergestudiodata/orchestral-tools-tableau-solo-strings",
+    "mo0n-patch/waves-cla-mix-hub",
+    "rodrar733/waves-c6-multiband-compressor",
+    "Kusumaajay1985/dmitry-sches-tantra-2",
+    "Kylew10/vir2-syncussion-sy-1",
+    "Ding-megan2004/soundtoys-decapitator",
+    "Ekaterinayoung/elektron-transfer",
+    "albert-kowalczyk/steinberg-wavelab-pro"
   ],
   "skipped": {
-    "already known": 199
+    "already known": 186
   },
   "rate_limited": false,
   "rate_limit_note": ""
