@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-24",
+  "generated_at": "2026-12-25",
   "window_days": 30,
-  "since": "2026-11-24",
+  "since": "2026-11-25",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 475
+      "total": 477
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 802
+      "total": 788
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 643
+      "total": 645
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 941
+      "total": 927
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 411
+      "total": 414
     },
     {
       "topic": "audio-engine",
@@ -43,36 +43,34 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 886
+      "total": 872
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 185
+      "total": 180
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 45
+      "total": 40
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 268
+      "total": 262
     }
   ],
   "candidates": 200,
-  "added": 2,
+  "added": 1,
   "added_names": [
-    "thales77/open-grand-lv2",
-    "owlfree2002/unfiltered-audio-triad"
+    "JackMechem/open-stomp-firmware"
   ],
   "skipped": {
-    "already known": 197,
-    "tracker topic, not a music tracker": 1
+    "already known": 199
   },
   "rate_limited": false,
   "rate_limit_note": ""

@@ -675,6 +675,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "JackMechem/open-stomp-firmware": {
+    "date": "2026-12-25",
+    "decision": "added"
+  },
   "JanTurek/TurVJ": {
     "date": "2026-12-05",
     "decision": "added"
