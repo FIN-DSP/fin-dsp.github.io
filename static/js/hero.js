@@ -1,12 +1,14 @@
 /* Hero dissolve — true dissolve, as on the CTP-EOS site: the incoming slide
    is placed fully opaque UNDERNEATH the outgoing one, and the outgoing slide
-   melts away on top of it over 2.8s. Random order, 11-second interval. */
+   melts away on top of it over 2.8s. Random start on every load, then a
+   shuffled order (every slide once before any repeat), 11-second interval. */
 (function(){
   var viewport = document.querySelector('.hero-viewport');
   if(!viewport) return;
   var slides = [].slice.call(viewport.querySelectorAll('.hero-slide'));
   if(slides.length < 2) return;
-  var heroIdx = 0, timer = null;
+  var heroIdx = Math.floor(Math.random() * slides.length), timer = null;
+  var heroQueue = [];
   var reduceMotion = false;
   try{ reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   /* Mobile delivery: slides beyond the active one carry their image in
@@ -58,11 +60,23 @@
       }
     });
   }
+  /* Random start: activate the randomly chosen slide immediately, so every
+     visit opens on a different hero instead of always the first slide. */
+  showHero(heroIdx);
   function randomHero(){
     if(slides.length < 2) return heroIdx;
-    var pool = [];
-    for(var i=0;i<slides.length;i++){ if(i!==heroIdx) pool.push(i); }
-    return pool[Math.floor(Math.random()*pool.length)];
+    /* Shuffled queue: every slide appears once in random order before the
+       queue refills, so heroes do not repeat back-to-back or A-B-A. */
+    while(heroQueue.length){
+      var queued = heroQueue.shift();
+      if(queued !== heroIdx) return queued;
+    }
+    for(var i=0;i<slides.length;i++){ if(i!==heroIdx) heroQueue.push(i); }
+    for(var j=heroQueue.length-1;j>0;j--){
+      var k = Math.floor(Math.random()*(j+1));
+      var tmp = heroQueue[j]; heroQueue[j] = heroQueue[k]; heroQueue[k] = tmp;
+    }
+    return heroQueue.shift();
   }
   function nextHero(){
     var target = randomHero();
