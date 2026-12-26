@@ -39,3 +39,10 @@ date: 2026-12-24
 <p style="padding:10px 12px;margin:0;"><b><a href="/x-ray/">X-Ray — Coming Soon →</a></b></p>
 </div>
 </section>
+<section class="module indev-item" aria-label="Polymorpheus">
+<div class="module-title">Polymorpheus</div>
+<div class="module-body" style="padding:0;">
+<figure class="hero-asset" style="margin:0;"><a href="/in-development/polymorpheus/"><img src="/assets/hero/hero-60-polymorpheus-800.jpg" alt="FIN-DSP Polymorpheus" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></figure>
+<p style="padding:10px 12px;margin:0;"><b><a href="/in-development/polymorpheus/">Polymorpheus →</a></b><br>A classic synthesizer redesigned from the ground up. Expansion, not mirror replication.</p>
+</div>
+</section>
