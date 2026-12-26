@@ -2,14 +2,29 @@
 title: "DSP & Coding"
 description: "FIN-DSP DSP & Coding — digital signal processing and audio software development: synthesis, filters, modulation, plugin formats, and the code behind the sound."
 url: "/dsp-coding/"
-image: "assets/branding/fin-dsp-social-card-1200x630.jpg"
+image: "/assets/hero/hero-52-dsp-coding.jpg"
 ---
 
 <section class="module" aria-label="DSP and Coding">
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">DSP &amp; CODING</div>
+<div class="module-body" style="padding:0;">
+<figure style="margin:0;">
+<a href="/dsp-coding/tkscript/"><picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-52-dsp-coding-800.jpg"><img src="/assets/hero/hero-52-dsp-coding.jpg" srcset="/assets/hero/hero-52-dsp-coding-800.jpg 800w, /assets/hero/hero-52-dsp-coding.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="DSP &amp; Coding — audio software engineering — FIN-DSP" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture></a>
+</figure>
+</div>
+</section>
+<section class="module" aria-label="DSP and Coding intro">
 <div class="module-title">DSP &amp; Coding</div>
 <div class="module-body">
 <p>This is where FIN-DSP collects the engineering side of audio software: how digital signal processing shapes sound, and how that processing gets coded into instruments and effects.</p>
 <p>Synthesis methods, filter behaviour, envelopes and modulation, wavetables and samples, plugin formats and host behaviour — the working knowledge behind every synth and effect on this site.</p>
+</div>
+</section>
+<section class="module" aria-label="TkScript">
+<div class="module-title">TkScript</div>
+<div class="module-body">
+<p><a href="/dsp-coding/tkscript/"><b>TkScript (TKS)</b></a> — the free open-source glue script language for C/C++ audio, graphics and UI frameworks: C-like syntax, classes, native multithreading, RAII with no garbage collector, and plugin bindings for CLAP, VST2, MIDI, PortAudio, OpenGL and more. The full page covers features, licence, the platform matrix, downloads, examples, applications, tools, libraries, games and documentation.</p>
+<p><a href="/dsp-coding/tkscript/"><b>TkScript →</b></a></p>
 </div>
 </section>
 <section class="module" aria-label="Start here">
