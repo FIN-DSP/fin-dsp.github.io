@@ -31,6 +31,17 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 .trk-links a { margin-right: 14px; }
 </style>
 
+<section class="module" aria-label="New tracker stories">
+<div class="module-title">New Tracker Stories</div>
+<div class="module-body">
+<p><a href="/axs-revival/"><b>AXS Revival</b></a> — the classic AXS synthesizer, sampler and tracker brought back, free beta for Windows.</p>
+<p><a href="/uzetracker/"><b>UzeTracker</b></a> — a ProTracker-style tracker running natively on the open-source Uzebox console, SDL port for Linux, Windows, macOS and DOS.</p>
+<p><a href="/reedtracker/"><b>ReedTracker</b></a> — Impulse Tracker style for Windows, same keys, colours and IT effects without the old limits.</p>
+<p><a href="/oldboy/"><b>OLDBOY</b></a> — an LSDJ-style tracker layer inside the Roland SP-404MKII.</p>
+<p><a href="/octamedic/"><b>OctaMEDIC</b></a> — a faithful OctaMED Professional v4 clone for Windows, Linux and macOS.</p>
+</div>
+</section>
+
 <section class="module" aria-label="Tracker software">
 <div class="module-title">Tracker Software — the full hierarchy</div>
 <div class="module-body">
