@@ -12,6 +12,17 @@ url: "/active-projects.html"
 </figure>
 
 <p>FIN-DSP's own active projects — the code we are working on right now. Each card links back to its repository.</p>
+<h3>FIN-DSP: In Development</h3>
+<p>Also active — these stay on Active Projects while they are in development, until after release. Full section: <a href="/in-development/">FIN-DSP: In Development</a>.</p>
+<div id="inDevList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 14px;">
+<article class="article-card" style="border:1px solid var(--border-faint);padding:10px;"><div class="a-meta">In Development</div><h3><a href="/house-collection/">House Collection</a></h3><p>69 FIN-DSP modules — each module its own page: what it does, its controls, and its inputs and outputs.</p><a class="a-more" href="/house-collection/">View project</a></article>
+<article class="article-card" style="border:1px solid var(--border-faint);padding:10px;"><div class="a-meta">In Development · Coming Soon</div><h3><a href="/nth-age/">NTH AGE</a></h3><p>Coming soon.</p><a class="a-more" href="/nth-age/">View project</a></article>
+<article class="article-card" style="border:1px solid var(--border-faint);padding:10px;"><div class="a-meta">In Development</div><h3><a href="/secret-synth/">Secret Synth</a></h3><p>In development. Listen.</p><a class="a-more" href="/secret-synth/">View project</a></article>
+<article class="article-card" style="border:1px solid var(--border-faint);padding:10px;"><div class="a-meta">In Development · Coming Soon</div><h3><a href="/x-ray/">X-Ray</a></h3><p>Coming soon.</p><a class="a-more" href="/x-ray/">View project</a></article>
+<article class="article-card" style="border:1px solid var(--border-faint);padding:10px;"><div class="a-meta">In Development</div><h3><a href="/in-development/ufo-phenomena/">UFO Phenomena</a></h3><p>UFO Phenomena, in development at FIN-DSP. The eclipse is coming.</p><a class="a-more" href="/in-development/ufo-phenomena/">View project</a></article>
+<article class="article-card" style="border:1px solid var(--border-faint);padding:10px;"><div class="a-meta">In Development · UFO Phenomena</div><h3><a href="/in-development/ufo-phenomena/mexico-1991/">Mexico 1991</a></h3><p>The eclipse is coming. A new synth is coming to FIN-DSP, unlike anything else.</p><a class="a-more" href="/in-development/ufo-phenomena/mexico-1991/">View project</a></article>
+</div>
+
 <div class="view-toggle" role="group" aria-label="Project view">
 <span>View:</span>
 <button type="button" class="btn" id="activeListView">List</button>
