@@ -198,9 +198,11 @@
           .mainmenu-panel ul {
             list-style: none; margin: 0; padding: 4px 0;
             display: grid; grid-template-columns: 1fr 1fr;
-            grid-template-rows: repeat(14, auto); grid-auto-flow: column;
+            grid-template-rows: repeat(15, auto); grid-auto-flow: column;
           }
-          .mainmenu-panel li:nth-child(-n+14) { border-right: 1px solid var(--border-faint); }
+          /* 15 visible items in column 1; nth-child also counts the
+             hidden founder-only item, so the border runs to 16. */
+          .mainmenu-panel li:nth-child(-n+16) { border-right: 1px solid var(--border-faint); }
           /* Item text matches .topnav a exactly (Dec 17, 2026):
              Rajdhani 600, 14px, 1.5px letter-spacing, uppercase. */
           .mainmenu-panel a {
@@ -242,6 +244,7 @@
             <li><a href="/ai-daw.html">AI DAW</a></li>
             <li><a href="/syndication.html">Syndication</a></li>
             <li><a href="/signal-flow/">Signal Flow</a></li>
+            <li><a href="/dsp-coding/">DSP &amp; Coding</a></li>
             <li><a href="/blog/">Founder Blog</a></li>
             <li class="founder-only" style="display:none"><a href="/blog/editor.html">✎ Write Blog</a></li>
             <li><a href="/#categories">Categories</a></li>
