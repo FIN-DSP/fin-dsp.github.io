@@ -1536,6 +1536,38 @@
     "feed": "qiao/openpiano"
   },
   {
+    "name": "klevgrand-slammer",
+    "title": "klevgrand-slammer",
+    "full_name": "Patchsite8/klevgrand-slammer",
+    "description": "Klevgrand Slammer; drum machine and percussion instrument plugin for the Windows desktop; layered drum samples, built-in sequencer, per-pad tuning and effects. Producers and sound designers.",
+    "excerpt": "Klevgrand Slammer; drum machine and percussion instrument plugin for the Windows desktop; layered drum samples, built-in sequencer, per-pad tuning and effects. Producers and sound designers.",
+    "url": "https://github.com/Patchsite8/klevgrand-slammer",
+    "repo": "Patchsite8/klevgrand-slammer",
+    "source": "Patchsite8/klevgrand-slammer",
+    "date": "2026-12-14",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1495625177/f9bef24c-3e5e-4045-84ee-1babef1cb59a",
+    "image_credit": "Patchsite8/klevgrand-slammer \u00b7 social preview",
+    "feed": "Patchsite8/klevgrand-slammer"
+  },
+  {
+    "name": "embertone-walker-1955-steinway",
+    "title": "embertone-walker-1955-steinway",
+    "full_name": "leafdigital86/embertone-walker-1955-steinway",
+    "description": "For piano producers, Embertone Walker 1955 Steinway is the sampled instrument that recreates a historic concert grand with switchable mic positions and pedal noise.",
+    "excerpt": "For piano producers, Embertone Walker 1955 Steinway is the sampled instrument that recreates a historic concert grand with switchable mic positions and pedal noise.",
+    "url": "https://github.com/leafdigital86/embertone-walker-1955-steinway",
+    "repo": "leafdigital86/embertone-walker-1955-steinway",
+    "source": "leafdigital86/embertone-walker-1955-steinway",
+    "date": "2026-12-14",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1495646323/3297f39e-7c58-40c8-9451-b9e4e155c6b4",
+    "image_credit": "leafdigital86/embertone-walker-1955-steinway \u00b7 social preview",
+    "feed": "leafdigital86/embertone-walker-1955-steinway"
+  },
+  {
     "name": "east-west-voices-of-opera",
     "title": "east-west-voices-of-opera",
     "full_name": "simsekmason/east-west-voices-of-opera",
@@ -4046,6 +4078,22 @@
     "image": "https://repository-images.githubusercontent.com/1495631168/f13a1f95-1d3f-4459-8e63-f42b019a2910",
     "image_credit": "udaymitchell06/spitfire-audio-hans-zimmer-strings \u00b7 social preview",
     "feed": "udaymitchell06/spitfire-audio-hans-zimmer-strings"
+  },
+  {
+    "name": "goodhertz-vulf-compressor",
+    "title": "goodhertz-vulf-compressor",
+    "full_name": "bigopencore/goodhertz-vulf-compressor",
+    "description": "Goodhertz Vulf Compressor is an audio compressor plugin modeled on classic hardware for Windows DAWs. Includes Vulf-style compression, wet/dry blend control and mid/side processing.",
+    "excerpt": "Goodhertz Vulf Compressor is an audio compressor plugin modeled on classic hardware for Windows DAWs. Includes Vulf-style compression, wet/dry blend control and mid/side processing.",
+    "url": "https://github.com/bigopencore/goodhertz-vulf-compressor",
+    "repo": "bigopencore/goodhertz-vulf-compressor",
+    "source": "bigopencore/goodhertz-vulf-compressor",
+    "date": "2026-12-13",
+    "category": "DAWs",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1494616979/7a02cb19-1383-42da-a7bb-ef11f4c06bdc",
+    "image_credit": "bigopencore/goodhertz-vulf-compressor \u00b7 social preview",
+    "feed": "bigopencore/goodhertz-vulf-compressor"
   },
   {
     "name": "soundtoys-decapitator",

@@ -983,6 +983,10 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "Patchsite8/klevgrand-slammer": {
+    "date": "2026-12-26",
+    "decision": "added"
+  },
   "Patchtable/Patchtable": {
     "date": "2026-12-04",
     "decision": "added"
@@ -1497,6 +1501,10 @@
   },
   "big-leaf-merge/steinberg-absolute-6": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "bigopencore/goodhertz-vulf-compressor": {
+    "date": "2026-12-26",
     "decision": "added"
   },
   "bilal-studio-2001/ardour": {
@@ -2253,6 +2261,10 @@
   },
   "lazytitanz/Sonora": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "leafdigital86/embertone-walker-1955-steinway": {
+    "date": "2026-12-26",
     "decision": "added"
   },
   "lgarraza/KeyStepProStudio": {
@@ -3102,6 +3114,10 @@
   "ternember/superior-drummer-3-daw": {
     "date": "2026-12-02",
     "decision": "added"
+  },
+  "testd1111/HDT-HS-Reconnector": {
+    "date": "2026-12-26",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "testd1111/HS-Reconnector": {
     "date": "2026-12-05",

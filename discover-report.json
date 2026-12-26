@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-25",
+  "generated_at": "2026-12-26",
   "window_days": 30,
-  "since": "2026-11-25",
+  "since": "2026-11-26",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 477
+      "total": 474
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 793
+      "total": 783
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 662
+      "total": 674
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 952
+      "total": 927
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 426
+      "total": 420
     },
     {
       "topic": "audio-engine",
@@ -43,47 +43,37 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 899
+      "total": 884
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 183
+      "total": 177
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 41
+      "total": 37
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 266
+      "total": 264
     }
   ],
   "candidates": 200,
-  "added": 14,
+  "added": 3,
   "added_names": [
-    "caio-lima1991/openstage",
-    "SomewhatPaid/Fruitcase",
-    "simsekmason/east-west-voices-of-opera",
-    "ridho-app2003/plogue-chipsounds",
-    "nadezhdapandey/cinesamples-cinebrass",
-    "shyamplus7185/videocopilot-heat-distortion",
-    "Mergestudiodata/orchestral-tools-tableau-solo-strings",
-    "mo0n-patch/waves-cla-mix-hub",
-    "rodrar733/waves-c6-multiband-compressor",
-    "Kusumaajay1985/dmitry-sches-tantra-2",
-    "Kylew10/vir2-syncussion-sy-1",
-    "Ding-megan2004/soundtoys-decapitator",
-    "Ekaterinayoung/elektron-transfer",
-    "albert-kowalczyk/steinberg-wavelab-pro"
+    "Patchsite8/klevgrand-slammer",
+    "leafdigital86/embertone-walker-1955-steinway",
+    "bigopencore/goodhertz-vulf-compressor"
   ],
   "skipped": {
-    "already known": 186
+    "already known": 196,
+    "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
