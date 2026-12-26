@@ -239,9 +239,17 @@
     "date": "2026-12-12",
     "decision": "added"
   },
+  "EdAn-EdAn/spatial-audio-engine": {
+    "date": "2026-12-26",
+    "decision": "added"
+  },
   "Ekaterinayoung/elektron-transfer": {
     "date": "2026-12-25",
     "decision": "added"
+  },
+  "Elandig/d2-mom-souvenir-tracker": {
+    "date": "2026-12-26",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "Elizabethn52/tracktion-dawesome-novum": {
     "date": "2026-12-18",
@@ -799,6 +807,10 @@
     "date": "2026-12-12",
     "decision": "added"
   },
+  "Ljohnson1986/klevgrand-core": {
+    "date": "2026-12-26",
+    "decision": "added"
+  },
   "Loricetin07/baby-audio-pitch-drift": {
     "date": "2026-12-17",
     "decision": "added"
@@ -901,6 +913,10 @@
   },
   "MitPitt/birdspeech": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "Mohan-solutions/audiothing-reels": {
+    "date": "2026-12-26",
     "decision": "added"
   },
   "Moralesdylan2001/baby-audio-magic-dice": {
@@ -1943,6 +1959,10 @@
     "date": "2026-12-17",
     "decision": "added"
   },
+  "femifleming/luftlinie": {
+    "date": "2026-12-26",
+    "decision": "added"
+  },
   "femifleming/nabra": {
     "date": "2026-12-05",
     "decision": "added"
@@ -2057,6 +2077,10 @@
   },
   "idlefoundry/highstead": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "iherrera11/colorfront-on-set-dailies": {
+    "date": "2026-12-26",
     "decision": "added"
   },
   "ijnekenamay/PocketEuclidean": {
@@ -2189,6 +2213,10 @@
   },
   "khanglvm/soniclaunch": {
     "date": "2026-12-05",
+    "decision": "added"
+  },
+  "kimberly-shukla-9/klevgrand-brusfri": {
+    "date": "2026-12-26",
     "decision": "added"
   },
   "kingpinzero/kz-release-tracker": {
@@ -2555,6 +2583,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "offlabelsilicon/esp32-sdr-rs": {
+    "date": "2026-12-26",
+    "decision": "added"
+  },
   "okan1989/softube-bass-amp-room": {
     "date": "2026-12-18",
     "decision": "added"
@@ -2797,6 +2829,10 @@
   },
   "rivercore136/softube-tube-tech-cl-1b": {
     "date": "2026-11-29",
+    "decision": "added"
+  },
+  "riverowldev4/garritan-aria-player": {
+    "date": "2026-12-26",
     "decision": "added"
   },
   "rkkeepstrack/innate": {

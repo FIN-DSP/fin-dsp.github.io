@@ -7,43 +7,43 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 474
+      "total": 476
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 783
+      "total": 794
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 674
+      "total": 682
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 927
+      "total": 959
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 420
+      "total": 428
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 85
+      "total": 86
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 884
+      "total": 904
     },
     {
       "topic": "tracker",
@@ -55,24 +55,29 @@
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 37
+      "total": 46
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 264
+      "total": 269
     }
   ],
   "candidates": 200,
-  "added": 3,
+  "added": 8,
   "added_names": [
-    "Patchsite8/klevgrand-slammer",
-    "leafdigital86/embertone-walker-1955-steinway",
-    "bigopencore/goodhertz-vulf-compressor"
+    "offlabelsilicon/esp32-sdr-rs",
+    "kimberly-shukla-9/klevgrand-brusfri",
+    "Ljohnson1986/klevgrand-core",
+    "Mohan-solutions/audiothing-reels",
+    "riverowldev4/garritan-aria-player",
+    "iherrera11/colorfront-on-set-dailies",
+    "EdAn-EdAn/spatial-audio-engine",
+    "femifleming/luftlinie"
   ],
   "skipped": {
-    "already known": 196,
+    "already known": 191,
     "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
