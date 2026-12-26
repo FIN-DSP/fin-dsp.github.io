@@ -1841,6 +1841,17 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 /* Long unbroken URLs must wrap on narrow screens, not run off the page. */
 .module-body a { overflow-wrap: anywhere; }
 
+/* TkScript article wrapper (Dec 26, 2026): centre content scrolls
+   inside a wrapper capped at the longest side column's bottom
+   (tkscript-cap.js sets the height live); never past the columns,
+   never wider than the centre column. */
+.tk-content-wrap { display: flex; flex-direction: column; gap: 14px; min-width: 0; max-width: 100%; }
+.tk-content-wrap.tk-capped { overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; scrollbar-gutter: stable; }
+.tk-content-wrap .module { min-width: 0; max-width: 100%; }
+.tk-content-wrap .module-body { overflow-wrap: anywhere; }
+.tk-content-wrap table, .tk-content-wrap pre { max-width: 100%; }
+.tk-content-wrap img { max-width: 100%; }
+
 /* Project view (project-view.js) — shared by the wall Project Forks
    detail and Discovery. Colours from the theme variables, so it
    follows all 72 themes. Classes keep the wl- prefix from the wall

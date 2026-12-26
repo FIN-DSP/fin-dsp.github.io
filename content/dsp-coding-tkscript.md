@@ -6,6 +6,7 @@ image: "/assets/hero/hero-53-tkscript.jpg"
 date: 2026-12-25
 ---
 
+<div class="tk-content-wrap">
 <section class="module" aria-label="TkScript">
 <div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">DSP &amp; CODING: TKSCRIPT</div>
 <div class="module-body" style="padding:0;">
@@ -216,3 +217,4 @@ m all_install</pre>
 <p><a href="/dsp-coding/">← DSP &amp; Coding</a></p>
 </div>
 </section>
+</div>

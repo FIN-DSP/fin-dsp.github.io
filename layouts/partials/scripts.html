@@ -34,11 +34,11 @@
 {{ if eq .RelPermalink "/house-collection/" }}
 <script src="/js/house-collection.js?v={{ md5 (readFile "static/js/house-collection.js") }}" defer></script>
 {{ end }}
-{{ if eq .RelPermalink "/in-development/" }}
-<script src="/js/in-development-cap.js?v={{ md5 (readFile "static/js/in-development-cap.js") }}" defer></script>
-{{ end }}
 {{ if eq .RelPermalink "/trackers/" }}
 <script src="/js/trackers-cap.js?v={{ md5 (readFile "static/js/trackers-cap.js") }}" defer></script>
+{{ end }}
+{{ if eq .RelPermalink "/dsp-coding/tkscript/" }}
+<script src="/js/tkscript-cap.js?v={{ md5 (readFile "static/js/tkscript-cap.js") }}" defer></script>
 {{ end }}
 {{ if eq .RelPermalink "/freesound.html" }}
 <script src="/js/freesound.js?v={{ md5 (readFile "static/js/freesound.js") }}" defer></script>
