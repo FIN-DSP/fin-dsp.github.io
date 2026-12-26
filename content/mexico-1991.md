@@ -20,10 +20,10 @@ date: 2026-12-25
 <style>
 .mexico-player{position:relative;background:var(--surface);border:1px solid var(--border-soft);overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box;isolation:isolate}
 .mexico-player iframe{display:block;width:100%;height:450px;border:0;background:transparent}
-.mexico-player .mp-mask{position:absolute;display:none;pointer-events:none;z-index:2}
-.mexico-player .mp-art{left:12px;top:12px;width:144px;height:144px}
-.mexico-player .mp-list{left:12px;top:168px;width:20px;height:calc(100% - 218px)}
-.mexico-player .mp-foot{left:12px;bottom:15px;width:32px;height:32px}
+.mexico-player .mxp-mask{position:absolute;display:none;pointer-events:none;z-index:2}
+.mexico-player .mxp-art{left:12px;top:12px;width:144px;height:144px}
+.mexico-player .mxp-list{left:12px;top:168px;width:20px;height:calc(100% - 218px)}
+.mexico-player .mxp-foot{left:12px;bottom:15px;width:32px;height:32px}
 @media(max-width:640px){.mexico-player iframe{height:380px}}
 </style>
 <script>
@@ -41,7 +41,7 @@ date: 2026-12-25
     var surface=getComputedStyle(document.documentElement).getPropertyValue('--surface');
     var rgb=parseColor(surface)||[16,20,28];
     var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;
-    var masks=document.querySelectorAll('.mexico-player .mp-mask');
+    var masks=document.querySelectorAll('.mexico-player .mxp-mask');
     if(lum<0.45){
       /* Dark theme: invert + screen so SoundCloud's white background
          becomes the exact selected theme surface and its black text
@@ -55,7 +55,7 @@ date: 2026-12-25
       masks.forEach(function(m){
         m.style.display='block';
         var f='invert(1) hue-rotate(180deg)';
-        if(m.classList.contains('mp-list'))f+=' brightness('+b.toFixed(3)+')';
+        if(m.classList.contains('mxp-list'))f+=' brightness('+b.toFixed(3)+')';
         m.style.backdropFilter=f;
         m.style.webkitBackdropFilter=f;
       });
@@ -77,7 +77,7 @@ date: 2026-12-25
     .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','style','class']});
 })();
 </script>
-<div class="mexico-player"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" title="UFO Phenomena: Mexico City - 1991 on SoundCloud" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fin-dsp/sets/ufo-phenomena-mexico-city-1991&color=%2300b7eb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe><div class="mp-mask mp-art"></div><div class="mp-mask mp-list"></div><div class="mp-mask mp-foot"></div></div>
+<div class="mexico-player"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" title="UFO Phenomena: Mexico City - 1991 on SoundCloud" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fin-dsp/sets/ufo-phenomena-mexico-city-1991&color=%2300b7eb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe><div class="mxp-mask mxp-art"></div><div class="mxp-mask mxp-list"></div><div class="mxp-mask mxp-foot"></div></div>
 <p><a href="https://soundcloud.com/fin-dsp/sets/ufo-phenomena-mexico-city-1991" target="_blank" rel="noopener">UFO Phenomena: Mexico City - 1991 on SoundCloud →</a></p>
 </div>
 </section>
