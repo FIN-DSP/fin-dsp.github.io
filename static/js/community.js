@@ -1171,7 +1171,7 @@
       return;
     }
     var intro = el("div", "comm-signin");
-    intro.appendChild(el("p", null, "Reading the forums is open to everyone. Sign in to post, reply and make a wall your own. Signing in connects your GitHub account — FIN-DSP never sees your password, GitHub handles the sign-in."));
+    intro.appendChild(el("p", null, "The Community hub is private — sign in to enter. Signing in connects your GitHub account — FIN-DSP never sees your password, GitHub handles the sign-in."));
     var btn = el("button", "btn btn-primary", "Sign in with GitHub");
     btn.type = "button";
     btn.setAttribute("data-action", "login");
@@ -1241,6 +1241,24 @@
         " · open to read — sign in to post." };
     }
     return { open: true, line: signedIn() ? "" : "Open to read — sign in to post and join in." };
+  }
+
+  /* Private hub gate: the hub lists every group, so it sits
+     behind sign-in like the wall and profiles. Content is
+     preserved — signed-in members get renderGroups() as before. */
+  function renderHubPrivate() {
+    clear();
+    state.view = "hub-private";
+    var box = el("div", "comm-signin");
+    box.appendChild(el("h2", "comm-h", "Members Only"));
+    box.appendChild(el("p", null,
+      "The FIN-DSP Community hub is private. Sign in with GitHub to enter — no new account, no new password."));
+    var btn = el("button", "btn btn-primary", "Sign in with GitHub");
+    btn.type = "button";
+    btn.setAttribute("data-action", "login");
+    btn.addEventListener("click", function () { AUTH.startLogin(); });
+    box.appendChild(btn);
+    viewBox.appendChild(box);
   }
 
   function renderGroups() {
@@ -1921,9 +1939,10 @@
           }
           return;
         }
-        renderGroups();
-        bootstrapPublicAll().then(function () { renderGroups(); })
-          .catch(function () { /* cards already stand without counts */ });
+        /* The hub page is private (Dec 27 2026): signed-out
+           visitors get the sign-in gate only — no group list,
+           no counts. Individual portals stay public-readable. */
+        renderHubPrivate();
       }
       return;
     }
