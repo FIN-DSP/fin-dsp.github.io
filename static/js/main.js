@@ -29,3 +29,17 @@
     syncWidthBtn();
   });
 })();
+
+/* In Development accordion module: title head folds/unfolds the project
+   list, CTPVerse Phase I/II pattern. Delegated so it survives page swaps. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.indev-acc-head') : null;
+    if (!head) return;
+    var list = document.getElementById(head.getAttribute('aria-controls') || '');
+    if (!list) return;
+    var open = head.getAttribute('aria-expanded') === 'true';
+    head.setAttribute('aria-expanded', open ? 'false' : 'true');
+    if (open) { list.setAttribute('hidden', ''); } else { list.removeAttribute('hidden'); }
+  });
+})();

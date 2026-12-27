@@ -113,6 +113,19 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .menu li a.is-active { background: var(--blue-wash); color: var(--link-hover); font-weight: 700; text-decoration: none; }
       .menu .ext { color: var(--muted); font-size: 11px; }
 
+      /* In Development accordion module (Dec 27, 2026): own module below
+         Main Menu, folded like the CTPVerse Phase I/II accordion modules.
+         The module title is the fold head; theme variables only. */
+      .indev-acc-head {
+        appearance: none; width: 100%; text-align: left; cursor: pointer;
+        border: 0; border-bottom: 1px solid var(--line);
+        display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      }
+      .indev-acc-head:hover { color: var(--link-hover); }
+      .indev-acc-head .indev-caret { font-size: 11px; letter-spacing: 0; transition: transform .15s ease; }
+      .indev-acc-head[aria-expanded="true"] .indev-caret { transform: rotate(90deg); }
+      .indev-acc-list[hidden] { display: none; }
+
       /* ---------- Tags ---------- */
       #releases, #tags { scroll-margin-top: 52px; }
       .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }

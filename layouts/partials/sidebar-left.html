@@ -25,19 +25,29 @@
             <li><a href="/music-search.html">Music Search &amp; Preview</a></li>
             <li><a href="/freesound.html">Freesound Search &amp; Preview</a></li>
             <li><a href="/active-projects.html">Active Projects</a></li>
-            <li><a href="/in-development/">FIN-DSP: In Development</a></li>
-            <li style="padding-left:14px;"><a href="/house-collection/">House Collection</a></li>
-            <li style="padding-left:14px;"><a href="/in-development/ufo-phenomena/mexico-1991/">Mexico 1991</a></li>
-            <li style="padding-left:14px;"><a href="/nth-age/">NTH AGE</a></li>
-            <li style="padding-left:14px;"><a href="/in-development/polymorpheus/">Polymorpheus</a></li>
-            <li style="padding-left:14px;"><a href="/secret-synth/">Secret Synth</a></li>
-            <li style="padding-left:14px;"><a href="/in-development/ufo-phenomena/">UFO Phenomena</a></li>
-            <li style="padding-left:14px;"><a href="/x-ray/">X-Ray</a></li>
             <li><a href="/research.html">Research</a></li>
             <li><a href="/trackers/">Trackers</a></li>
             <li><a href="/mod-player.html">Mod Player</a></li>
             <li><a href="#tags">Tags</a></li>
             <li><a href="/dev-record/">Dev Record</a></li>
+          </ul>
+        </section>
+        {{/* In Development: its own module below Main Menu, folded like the
+             CTPVerse Phase I/II accordion modules (caret head, list hidden
+             until opened). Auto-open on the In Development pages themselves. */}}
+        {{ $p := .RelPermalink }}
+        {{ $indevOpen := or (hasPrefix $p "/in-development/") (eq $p "/house-collection/") (eq $p "/nth-age/") (eq $p "/secret-synth/") (eq $p "/x-ray/") }}
+        <section class="module" id="in-development-nav" aria-label="FIN-DSP: In Development">
+          <button type="button" class="module-title indev-acc-head" aria-expanded="{{ if $indevOpen }}true{{ else }}false{{ end }}" aria-controls="indevAccList">FIN-DSP: In Development<span class="indev-caret" aria-hidden="true">▸</span></button>
+          <ul class="menu indev-acc-list" id="indevAccList"{{ if not $indevOpen }} hidden{{ end }}>
+            <li><a href="/in-development/"{{ if eq $p "/in-development/" }} class="is-active"{{ end }}>All In Development Projects</a></li>
+            <li><a href="/house-collection/"{{ if eq $p "/house-collection/" }} class="is-active"{{ end }}>House Collection</a></li>
+            <li><a href="/in-development/ufo-phenomena/mexico-1991/"{{ if eq $p "/in-development/ufo-phenomena/mexico-1991/" }} class="is-active"{{ end }}>Mexico 1991</a></li>
+            <li><a href="/nth-age/"{{ if eq $p "/nth-age/" }} class="is-active"{{ end }}>NTH AGE</a></li>
+            <li><a href="/in-development/polymorpheus/"{{ if eq $p "/in-development/polymorpheus/" }} class="is-active"{{ end }}>Polymorpheus</a></li>
+            <li><a href="/secret-synth/"{{ if eq $p "/secret-synth/" }} class="is-active"{{ end }}>Secret Synth</a></li>
+            <li><a href="/in-development/ufo-phenomena/"{{ if eq $p "/in-development/ufo-phenomena/" }} class="is-active"{{ end }}>UFO Phenomena</a></li>
+            <li><a href="/x-ray/"{{ if eq $p "/x-ray/" }} class="is-active"{{ end }}>X-Ray</a></li>
           </ul>
         </section>
 
