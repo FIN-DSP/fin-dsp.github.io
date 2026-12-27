@@ -1,84 +1,81 @@
 {
-  "generated_at": "2026-12-26",
+  "generated_at": "2026-12-27",
   "window_days": 30,
-  "since": "2026-11-26",
+  "since": "2026-11-27",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 476
+      "total": 478
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 794
+      "total": 803
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 682
+      "total": 675
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 959
+      "total": 958
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 428
+      "total": 421
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 86
+      "total": 83
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 904
+      "total": 914
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 177
+      "total": 171
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 46
+      "total": 49
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 269
+      "total": 268
     }
   ],
   "candidates": 200,
-  "added": 8,
+  "added": 6,
   "added_names": [
-    "offlabelsilicon/esp32-sdr-rs",
-    "kimberly-shukla-9/klevgrand-brusfri",
-    "Ljohnson1986/klevgrand-core",
-    "Mohan-solutions/audiothing-reels",
-    "riverowldev4/garritan-aria-player",
-    "iherrera11/colorfront-on-set-dailies",
-    "EdAn-EdAn/spatial-audio-engine",
-    "femifleming/luftlinie"
+    "HagenBarz/Modenfeld-82",
+    "ShengYildirim/east-west-ra-world",
+    "Servercoolsun/vir2-mojo-horn-section-2",
+    "serkandesign903/8dio-century-brass",
+    "sandbranchgrey/unfiltered-audio-tails",
+    "Tim-Peyote/Relay"
   ],
   "skipped": {
-    "already known": 191,
-    "tracker topic, not a music tracker": 1
+    "already known": 194
   },
   "rate_limited": false,
   "rate_limit_note": ""
