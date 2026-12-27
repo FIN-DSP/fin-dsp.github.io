@@ -1,0 +1,27 @@
+---
+title: "Video Research"
+description: "FIN-DSP Video Research — video synthesis, slit-scan and feedback, solarization and posterization, colorizer and RGB processing, and live visuals."
+url: "/research/video/"
+---
+
+<section class="module" id="research-video" aria-label="Video Research">
+          <div class="module-title">Video Research</div>
+          <div class="module-body">
+            <p><a href="/research/">Research</a> &gt; Video Research</p>
+            <p>FIN-DSP Video Research is the image direction of the same research program: how video synthesizers make image, how feedback and slit-scan build tunnels and fields, and how colour is processed, keyed and performed live.</p>
+            <p>Audio and video are not separate worlds here. A control signal that bends pitch can bend hue. A feedback path that howls in audio blooms in video. FIN-DSP research goes both directions.</p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Video Synthesis</h3>
+            <p>Oscillators, ramps and fields that generate image directly, without a camera. Horizontal and vertical ramps become geometry. Shapes, polygons and symmetries become apertures, masks and fold patterns. Modulation moves the field the way it moves a waveform.</p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Slit-Scan and Feedback</h3>
+            <p>Slit-scan stretches light through a narrow opening over time, building tunnel walls from streaks. Feedback points a system at its own output: howlaround flames, recursive geometry, tunnels inside tunnels. Both are studied as controllable instruments, with symmetry, centre, speed and decay under control.</p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Solarization and Posterization</h3>
+            <p>Posterization reduces smooth tone to steps and contours. Solarization reverses tone past a threshold. Inverse solarization reverses the other side. Studied per channel as well as whole-image, with contrast controlling the number of steps, the way the classic video hardware did it.</p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Colorizer and RGB Processing</h3>
+            <p>Per-channel red, green and blue processing: colorizers that paint regions, channel swap and offset, false colour, hue rotation, threshold and contour extraction, luminance and chroma keying. Each channel modulated independently, the way each oscillator is modulated independently in audio.</p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Live Visuals</h3>
+            <p>Performance systems for image: control voltage for video parameters, tempo and audio driving visual modulation, and integration with live VJ hosts such as Resolume. The goal is an instrument that can be played, not a preset that can only be watched.</p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Related Audio Research</h3>
+            <p>The synthesis and modulation papers behind this work are in <a href="/research/audio/">Audio Research</a>: <a href="/damped-chirp/">Damped Chirp</a>, Wave Distortion Synthesis and Tesseract Synthesis.</p>
+            <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
+          </div>
+        </section>

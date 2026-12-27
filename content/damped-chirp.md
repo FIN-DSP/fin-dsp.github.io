@@ -4,6 +4,7 @@ description: "FIN-DSP research: an inverse damped chirp inside one sine cycle, p
 url: "/damped-chirp/"
 ---
 
+<p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; Damped Chirp</p>
 <section class="module" aria-label="Damped Chirp research paper">
 <div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: DAMPED CHIRP</div>
 <div class="module-body" style="padding:0;">

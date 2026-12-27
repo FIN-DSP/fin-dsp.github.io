@@ -25,7 +25,6 @@
             <li><a href="/music-search.html">Music Search &amp; Preview</a></li>
             <li><a href="/freesound.html">Freesound Search &amp; Preview</a></li>
             <li><a href="/active-projects.html">Active Projects</a></li>
-            <li><a href="/research.html">Research</a></li>
             <li><a href="/trackers/">Trackers</a></li>
             <li><a href="/mod-player.html">Mod Player</a></li>
             <li><a href="#tags">Tags</a></li>
@@ -48,6 +47,14 @@
             <li><a href="/secret-synth/"{{ if eq $p "/secret-synth/" }} class="is-active"{{ end }}>Secret Synth</a></li>
             <li><a href="/in-development/ufo-phenomena/"{{ if eq $p "/in-development/ufo-phenomena/" }} class="is-active"{{ end }}>UFO Phenomena</a></li>
             <li><a href="/x-ray/"{{ if eq $p "/x-ray/" }} class="is-active"{{ end }}>X-Ray</a></li>
+          </ul>
+        </section>
+        {{ $researchOpen := or (hasPrefix $p "/research/") (eq $p "/damped-chirp/") }}
+        <section class="module" id="research-nav" aria-label="Research">
+          <button type="button" class="module-title indev-acc-head" aria-expanded="{{ if $researchOpen }}true{{ else }}false{{ end }}" aria-controls="researchAccList">Research<span class="indev-caret" aria-hidden="true">▸</span></button>
+          <ul class="menu indev-acc-list" id="researchAccList"{{ if not $researchOpen }} hidden{{ end }}>
+            <li><a href="/research/audio/"{{ if eq $p "/research/audio/" }} class="is-active"{{ end }}>Audio Research</a></li>
+            <li><a href="/research/video/"{{ if eq $p "/research/video/" }} class="is-active"{{ end }}>Video Research</a></li>
           </ul>
         </section>
 

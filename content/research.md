@@ -1,39 +1,88 @@
 ---
 title: "Research"
-description: "FIN-DSP Research — synthesis, DSP, tracker formats, and music-technology research areas."
-url: "/research.html"
+description: "FIN-DSP Research — audio research and video research: synthesis, DSP, video synthesis, feedback, colour processing and live visuals."
+url: "/research/"
+aliases: ["/research.html"]
 ---
 
 <section class="module" id="research" aria-label="Research">
           <div class="module-title">Research</div>
           <div class="module-body">
-            <p>FIN-DSP Research is where the open research areas behind the site are collected: how synthesizers make sound, how digital signal processing shapes it, and how tracker and module formats store music.</p>
-            <p>Published research notes and build writing live in <a href="/signal-flow/">Signal Flow</a>. The flat technical record of what changed on the site is in the <a href="/dev-record/">Dev Record</a>. Projects found in the wild are listed in <a href="/discovery.html">GitHub Discovery</a> and <a href="/active-projects.html">Active Projects</a>.</p>
+            <p>FIN-DSP Research runs in both directions now.</p>
+            <p><strong>Audio Research</strong> covers how synthesizers make sound, how digital signal processing shapes it, and how tracker and module formats store music.</p>
+            <p><strong>Video Research</strong> covers how video synthesizers make image, how feedback and slit-scan build tunnels and fields, and how colour is processed, keyed and performed live.</p>
+            <p>Published research notes and build writing live in <a href="/signal-flow/">Signal Flow</a>. The flat technical record of what changed on the site is in the <a href="/dev-record/">Dev Record</a>.</p>
+            <p>
+              <button type="button" class="research-filter" data-filter="all" aria-pressed="true">All Research</button>
+              <button type="button" class="research-filter" data-filter="audio" aria-pressed="false">Audio Research</button>
+              <button type="button" class="research-filter" data-filter="video" aria-pressed="false">Video Research</button>
+            </p>
+            <label>Search research <input type="search" id="researchSearch" placeholder="Paper or topic" style="max-width:100%;"></label>
+          </div>
+        </section>
+        <style>
+          .research-groups { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+          @media (max-width:700px) { .research-groups { grid-template-columns:1fr; } }
+          .research-filter[aria-pressed="true"] { font-weight:700; }
+        </style>
+        <div class="research-groups">
+        <section class="module research-card" data-group="audio" aria-label="Audio Research">
+          <div class="module-title">Audio Research</div>
+          <div class="module-body">
+            <p>Synthesis methods, filters and signal processing, envelopes and modulation, samples and loops, tracker and module formats, and music technology.</p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Papers</h3>
+            <ul>
+              <li><a href="/damped-chirp/">Damped Chirp</a> — pulse-width modulated damped chirp inside one sine cycle</li>
+              <li><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/wave-distortion-synthesis-paper-dec15.md" target="_blank" rel="noopener">Wave Distortion Synthesis</a> — two sweeping wavetables that phase-distort one another</li>
+              <li><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/tesseract-synthesis-paper-dec15.md" target="_blank" rel="noopener">Tesseract Synthesis</a> — four-dimensional rotation as oscillator, filter and modulator</li>
+            </ul>
+            <p><strong><a href="/research/audio/">All Audio Research →</a></strong></p>
+            <p>Related video research: <a href="/research/video/">feedback, slit-scan and colour processing</a> use the same modulation thinking, applied to image.</p>
+          </div>
+        </section>
+        <section class="module research-card" data-group="video" aria-label="Video Research">
+          <div class="module-title">Video Research</div>
+          <div class="module-body">
+            <p>Video synthesis, slit-scan and feedback, solarization and posterization, colorizer and RGB processing, and live visuals.</p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Research Areas</h3>
             <ul>
-              <li><strong>Synthesis methods</strong> — subtractive, FM, wavetable, phase distortion, physical modelling, and hybrid architectures</li>
-              <li><strong>Filters and signal processing</strong> — filter topologies, resonance behaviour, saturation, and output-stage character</li>
-              <li><strong>Envelopes and modulation</strong> — multi-stage envelopes, LFOs, modulation routing, and performance control</li>
-              <li><strong>Samples and loops</strong> — waveform tuning, loop points, zero crossings, and clean sample playback</li>
-              <li><strong>Tracker and module formats</strong> — MOD, XM, IT, S3M and the instruments inside them; see <a href="/trackers/">Trackers</a> and the <a href="/mod-player.html">Mod Player</a></li>
-              <li><strong>Music technology</strong> — DAWs, plugin formats, Linux audio workflows, and new tools; see <a href="/ai-daw.html">AI DAW</a> and <a href="/syndication.html">Syndication</a></li>
+              <li><strong>Video synthesis</strong> — oscillators, ramps and fields that generate image directly</li>
+              <li><strong>Slit-scan and feedback</strong> — tunnels, howlaround flames and recursive geometry</li>
+              <li><strong>Solarization and posterization</strong> — threshold, contour steps and tone reversal</li>
+              <li><strong>Colorizer and RGB processing</strong> — per-channel colour, paintbrush regions and keying</li>
+              <li><strong>Live visuals</strong> — performance systems, control voltage for image, and VJ hosts</li>
             </ul>
-            <h3 style="font-size:16px; margin:14px 0 6px;">Papers</h3>
-            <p><strong><a href="/damped-chirp/">Damped Chirp</a></strong> — pulse-width modulated damped chirp inside one sine cycle: inverse inner wave, ten cycles inside, linear fade, exponential period, duty breathing narrow-wide-narrow. Same pitch, brightness sculpted inside every cycle. Measurements, spectra, demos and 23-page paper. Concept proposed by Resofactor, December 26, 2026.</p>
-            <p><img src="/assets/hero/hero-62-damped-chirp-800.jpg" alt="Damped Chirp hero" style="max-width:100%; height:auto;" loading="lazy"></p>
-            <p>New articles and papers are published in the public <a href="https://github.com/FIN-DSP/fin-dsp-research" target="_blank" rel="noopener">FIN-DSP Research repository</a>, with visuals, and linked here.</p>
-            <p><strong><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/wave-distortion-synthesis-paper-dec15.md" target="_blank" rel="noopener">Wave Distortion Synthesis</a></strong> — two sweeping wavetables that phase-distort one another. Phase distortion is the X axis (horizontal), wavetable sweep is the Y axis (vertical), cross-modulated respective to one another: a four-axis modulator. Concept proposed by Resofactor, December 15, 2026.</p>
-            <p><img src="/assets/research/wave-fig1-four-axes.png" alt="Wave Distortion Synthesis four axes diagram" style="max-width:100%; height:auto;" loading="lazy"></p>
-            <p><strong><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/tesseract-synthesis-paper-dec15.md" target="_blank" rel="noopener">Tesseract Synthesis</a></strong> — four-dimensional rotation as oscillator, filter and modulator: eight cell oscillators, sixteen vertex nodes, modulation sources and destinations assignable per face, vertex, edge or cell, inside and outside. Concept proposed by Resofactor, December 15, 2026.</p>
-            <p><img src="/assets/research/tess-fig2-rotation-sequence.png" alt="Tesseract Synthesis rotation sequence" style="max-width:100%; height:auto;" loading="lazy"></p>
-            <h3 style="font-size:16px; margin:14px 0 6px;">Compared with other synthesis technologies</h3>
-            <ul>
-              <li><strong>Phase distortion</strong> (Casio CZ/VZ) warps the phase of a simple waveform — Wave Distortion makes both sides sweeping wavetables that warp each other.</li>
-              <li><strong>Wavetable scanning</strong> (PPG/Waldorf) sweeps position through a table — Wave Distortion adds the phase-warp axis, cross-modulated.</li>
-              <li><strong>Vector synthesis</strong> crossfades sources in two dimensions — Tesseract Synthesis extends the field to four-dimensional rotation across eight cells.</li>
-              <li><strong>FM, subtractive, waveshaping</strong> are compared in detail inside each paper.</li>
-            </ul>
-            <p>Wave Distortion Synthesis and Tesseract Synthesis are FIN-DSP intellectual property concepts, first published in FIN-DSP Research on December 15, 2026. Cite as: Resofactor, FIN-DSP Research, December 15, 2026, with the paper title.</p>
+            <p><strong><a href="/research/video/">All Video Research →</a></strong></p>
+            <p>Related audio research: <a href="/research/audio/">synthesis and modulation papers</a> — the same control signals, heard instead of seen.</p>
+          </div>
+        </section>
+        </div>
+        <section class="module" aria-label="Research record">
+          <div class="module-body">
             <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
           </div>
         </section>
+        <script>
+        (function(){
+          var buttons=document.querySelectorAll('.research-filter');
+          var cards=document.querySelectorAll('.research-card');
+          var search=document.getElementById('researchSearch');
+          var group='all';
+          function apply(){
+            var q=search&&search.value?search.value.toLowerCase():'';
+            cards.forEach(function(card){
+              var okGroup=(group==='all'||card.getAttribute('data-group')===group);
+              var okText=(!q||card.textContent.toLowerCase().indexOf(q)>-1);
+              card.style.display=(okGroup&&okText)?'':'none';
+            });
+          }
+          buttons.forEach(function(btn){
+            btn.addEventListener('click',function(){
+              group=btn.getAttribute('data-filter');
+              buttons.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+              apply();
+            });
+          });
+          if(search){search.addEventListener('input',apply);}
+        })();
+        </script>
