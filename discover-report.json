@@ -7,75 +7,77 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 478
+      "total": 476
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 803
+      "total": 831
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 675
+      "total": 691
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 958
+      "total": 987
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 421
+      "total": 419
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 83
+      "total": 82
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 914
+      "total": 931
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 171
+      "total": 174
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 49
+      "total": 51
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 268
+      "total": 277
     }
   ],
   "candidates": 200,
-  "added": 6,
+  "added": 7,
   "added_names": [
-    "HagenBarz/Modenfeld-82",
-    "ShengYildirim/east-west-ra-world",
-    "Servercoolsun/vir2-mojo-horn-section-2",
-    "serkandesign903/8dio-century-brass",
-    "sandbranchgrey/unfiltered-audio-tails",
-    "Tim-Peyote/Relay"
+    "True-works/native-instruments-the-finger",
+    "sandeepdigital604/rob-papen-blade-2",
+    "taoharris552/audiothing-note-echo",
+    "longsantiago951/rob-papen-rp-distort",
+    "LokeshAslan2005/fuse-audio-labs-sol-ec",
+    "birdwoodpatch118/soundtoys-primaltap",
+    "defteame/ngfxe"
   ],
   "skipped": {
-    "already known": 194
+    "already known": 192,
+    "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""

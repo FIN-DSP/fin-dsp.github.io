@@ -815,6 +815,10 @@
     "date": "2026-12-26",
     "decision": "added"
   },
+  "LokeshAslan2005/fuse-audio-labs-sol-ec": {
+    "date": "2026-12-27",
+    "decision": "added"
+  },
   "Loricetin07/baby-audio-pitch-drift": {
     "date": "2026-12-17",
     "decision": "added"
@@ -1331,6 +1335,10 @@
     "date": "2026-11-25",
     "decision": "added"
   },
+  "True-works/native-instruments-the-finger": {
+    "date": "2026-12-27",
+    "decision": "added"
+  },
   "Tubbritt/S56K-Expanded-Edition": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1549,6 +1557,10 @@
   },
   "binaryhotfix/gullfoss-master-pro-vst": {
     "date": "2026-12-02",
+    "decision": "added"
+  },
+  "birdwoodpatch118/soundtoys-primaltap": {
+    "date": "2026-12-27",
     "decision": "added"
   },
   "bit-node-bear/isee-stella-architect": {
@@ -1809,6 +1821,10 @@
   },
   "deckcast/core": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "defteame/ngfxe": {
+    "date": "2026-12-27",
     "decision": "added"
   },
   "dev-soft-8/arturia-augmented-woodwinds": {
@@ -2349,6 +2365,10 @@
   },
   "lonesoulsurfer/kicad-front-panel-generator": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "longsantiago951/rob-papen-rp-distort": {
+    "date": "2026-12-27",
     "decision": "added"
   },
   "loopstonebest/cheat-engine": {
@@ -2915,6 +2935,10 @@
     "date": "2026-12-27",
     "decision": "added"
   },
+  "sandeepdigital604/rob-papen-blade-2": {
+    "date": "2026-12-27",
+    "decision": "added"
+  },
   "sandlakenode/audiothing-dials": {
     "date": "2026-12-17",
     "decision": "added"
@@ -3159,6 +3183,10 @@
     "date": "2026-12-17",
     "decision": "added"
   },
+  "taoharris552/audiothing-note-echo": {
+    "date": "2026-12-27",
+    "decision": "added"
+  },
   "tc3lik/tracktion-biotek-3": {
     "date": "2026-12-18",
     "decision": "added"
@@ -3250,6 +3278,10 @@
   "tvdasala/electro-pro": {
     "date": "2026-11-25",
     "decision": "added"
+  },
+  "tx-bers/OpenRailsNSW": {
+    "date": "2026-12-27",
+    "decision": "rejected: tracker topic, not a music tracker"
   },
   "tylerpolat/toggl-track-premium": {
     "date": "2026-11-29",
