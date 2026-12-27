@@ -4,6 +4,14 @@ description: "FIN-DSP Audio Research — synthesis methods, DSP, tracker formats
 url: "/research/audio/"
 ---
 
+<section class="module" aria-label="Audio Research hero">
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH: AUDIO RESEARCH</div>
+<div class="module-body" style="padding:0;">
+<figure style="margin:0;">
+<picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-65-audio-research-800.jpg"><img src="/assets/hero/hero-65-audio-research.jpg" srcset="/assets/hero/hero-65-audio-research-800.jpg 800w, /assets/hero/hero-65-audio-research.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP Audio Research: synthesis waveforms and spectrum" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+</figure>
+</div>
+</section>
 <section class="module" id="research-audio" aria-label="Audio Research">
           <div class="module-title">Audio Research</div>
           <div class="module-body">
