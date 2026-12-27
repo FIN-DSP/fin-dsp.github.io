@@ -34,6 +34,8 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <section class="module" aria-label="New tracker stories">
 <div class="module-title">New Tracker Stories</div>
 <div class="module-body">
+<p><a href="/dawling/"><b>Dawling</b></a> — a tracker-style DAW hosting VST2/VST3, piano roll and timeline, live audio/MIDI recording and chip instruments.</p>
+<p><a href="/skale-tracker/"><b>Skale Tracker</b></a> — the classic FastTracker II-based tracker, VST instruments and full MIDI, now in the browser.</p>
 <p><a href="/axs-revival/"><b>AXS Revival</b></a> — the classic AXS synthesizer, sampler and tracker brought back, free beta for Windows.</p>
 <p><a href="/uzetracker/"><b>UzeTracker</b></a> — a ProTracker-style tracker running natively on the open-source Uzebox console, SDL port for Linux, Windows, macOS and DOS.</p>
 <p><a href="/reedtracker/"><b>ReedTracker</b></a> — Impulse Tracker style for Windows, same keys, colours and IT effects without the old limits.</p>
