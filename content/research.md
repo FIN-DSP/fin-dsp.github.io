@@ -19,6 +19,12 @@ aliases: ["/research.html"]
                 <span class="hero-credit"><b>Video Research</b> · FIN-DSP Research · slit-scan · feedback · colour</span>
               </a>
             </figure>
+            <figure class="hero-slide" aria-hidden="true">
+              <a class="hero-link" href="/research/video/" tabindex="-1">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/hero/hero-67-visual-synthesis-800.jpg"><img data-src="/assets/hero/hero-67-visual-synthesis.jpg" data-srcset="/assets/hero/hero-67-visual-synthesis-800.jpg 800w, /assets/hero/hero-67-visual-synthesis.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP Visual Synthesis — Video Research" width="1920" height="1080" /></picture>
+                <span class="hero-credit"><b>Visual Synthesis</b> · FIN-DSP Video Research · announcing</span>
+              </a>
+            </figure>
           </div>
         </figure>
 <section class="module" id="research" aria-label="Research">
