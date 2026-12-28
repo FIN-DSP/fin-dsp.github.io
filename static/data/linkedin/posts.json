@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "view": "posts",
- "updated": "2026-12-28 00:47 UTC",
- "total_posts": 63,
+ "updated": "2026-12-28 15:20 UTC",
+ "total_posts": 64,
  "lifetime": {
   "impressions": 969,
   "unique_impressions": 454,
@@ -17,31 +17,45 @@
  "posts": [
   {
    "date": "2026-12-28",
+   "title": "\ud835\udc05\ud835\udc08\ud835\udc0d-\ud835\udc03\ud835\udc12\ud835\udc0f visual synthesis. Instruments that do not just make sound. They make light move. Colorizers. Slit-scan feedback. Broadcast mixing. F",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543319593629483009",
+   "impressions": 1,
+   "unique_impressions": 1,
+   "clicks": 3,
+   "reactions": 1,
+   "comments": 0,
+   "shares": 0,
+   "comment_mentions": 0,
+   "share_mentions": 0,
+   "engagement_pct": 400.0
+  },
+  {
+   "date": "2026-12-28",
    "title": "\ud835\udc05\ud835\udc08\ud835\udc0d-\ud835\udc03\ud835\udc12\ud835\udc0f is both axiomatic and heuristic. An axiom is a starting truth. The principle you build on. A waveform has a period. A filter has a s",
    "url": "https://www.linkedin.com/feed/update/urn:li:share:7543108894219366400",
-   "impressions": 5,
-   "unique_impressions": 2,
+   "impressions": 13,
+   "unique_impressions": 7,
    "clicks": 0,
    "reactions": 1,
    "comments": 0,
    "shares": 0,
    "comment_mentions": 0,
    "share_mentions": 0,
-   "engagement_pct": 20.0
+   "engagement_pct": 7.69
   },
   {
    "date": "2026-12-27",
    "title": "The journey... Axiomatic and Heuristic https://lnkd.in/ew8k_MgT",
    "url": "https://www.linkedin.com/feed/update/urn:li:share:7543100700512251904",
-   "impressions": 0,
-   "unique_impressions": 0,
-   "clicks": 0,
+   "impressions": 9,
+   "unique_impressions": 2,
+   "clicks": 6,
    "reactions": 0,
    "comments": 0,
    "shares": 0,
    "comment_mentions": 0,
    "share_mentions": 0,
-   "engagement_pct": 0
+   "engagement_pct": 66.67
   },
   {
    "date": "2026-12-27",
@@ -140,20 +154,6 @@
    "comment_mentions": 0,
    "share_mentions": 0,
    "engagement_pct": 0.0
-  },
-  {
-   "date": "2026-12-26",
-   "title": "UzeTracker brings native tracking to the open-source Uzebox console, with an SDL port for Linux, Windows, macOS and MS-DOS and WAV export. F",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7542680600890089472",
-   "impressions": 21,
-   "unique_impressions": 9,
-   "clicks": 3,
-   "reactions": 1,
-   "comments": 0,
-   "shares": 0,
-   "comment_mentions": 0,
-   "share_mentions": 0,
-   "engagement_pct": 19.05
   }
  ]
 }

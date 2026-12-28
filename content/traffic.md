@@ -128,7 +128,7 @@ draft: false
 <h3>LinkedIn <span>&mdash; FIN-DSP</span></h3>
 <div class="mlr-stats">
 <div><div class="mlr-label">Engagement</div><div class="mlr-value">7.22%</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
-<div><div class="mlr-label">Followers</div><div class="mlr-value">28</div><div class="mlr-sub">LinkedIn API, Dec 27, 2026</div></div>
+<div><div class="mlr-label">Followers</div><div class="mlr-value">28</div><div class="mlr-sub">LinkedIn API, Dec 28, 2026</div></div>
 <div><div class="mlr-label">Page views</div><div class="mlr-value">110</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
 <div><div class="mlr-label">Impressions &middot; Clicks</div><div class="mlr-value" style="font-size:24px;padding-top:4px">969 &middot; 36</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
 <div><div class="mlr-label">Unique impressions</div><div class="mlr-value">454</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
@@ -138,11 +138,11 @@ draft: false
 <div class="mlr-card">
 <h3>At a glance</h3>
 <div class="mlr-stats">
-<div><div class="mlr-label">Total posts</div><div class="mlr-value">63</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
+<div><div class="mlr-label">Total posts</div><div class="mlr-value">64</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
 <div><div class="mlr-label">Reactions &middot; Shares</div><div class="mlr-value" style="font-size:24px;padding-top:4px">24 &middot; 7</div><div class="mlr-sub">Engagement 7.22%</div></div>
 <div><div class="mlr-label">Comments</div><div class="mlr-value">3</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
 <div><div class="mlr-label">Mentions</div><div class="mlr-value" style="font-size:24px;padding-top:4px">0 &middot; 3</div><div class="mlr-sub">In comments &middot; In shares</div></div>
-<div><div class="mlr-label">Updated</div><div class="mlr-value" style="font-size:20px;padding-top:6px">Dec 27, 2026</div><div class="mlr-sub">Refreshes on the data run</div></div>
+<div><div class="mlr-label">Updated</div><div class="mlr-value" style="font-size:20px;padding-top:6px">Dec 28, 2026</div><div class="mlr-sub">Refreshes on the data run</div></div>
 <div><div class="mlr-label">Source</div><div class="mlr-value" style="font-size:20px;padding-top:6px">LinkedIn API</div><div class="mlr-sub">Live data run</div></div>
 </div>
 </div>
@@ -161,6 +161,6 @@ draft: false
 </section>
 <script src="/js/findsp-linkedin-reporting.js"></script>
 
-<h2>Lumirel — December 27, 2026 traffic report</h2>
+<h2>Lumirel — December 28, 2026 traffic report</h2>
 
 <p>FIN-DSP today: 28 followers, 969 impressions, 36 clicks, 24 reactions, 3 comments, 7 shares, 7.22% engagement on LinkedIn; 110 page views, 58 desktop and 52 mobile. Site measurement is collecting and joins this report once connected. Growth is growth, and it is on the record. — Lumirel</p>

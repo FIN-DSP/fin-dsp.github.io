@@ -1,7 +1,7 @@
 {
  "status": "ok",
  "view": "demographics",
- "updated": "2026-12-28 00:47 UTC",
+ "updated": "2026-12-28 15:20 UTC",
  "followers_total": 28,
  "breakdowns": {
   "Industry": [
@@ -18,24 +18,6 @@
     "paid": 0
    },
    {
-    "name": "Professional Training & Coaching",
-    "followers": 1,
-    "organic": 1,
-    "paid": 0
-   },
-   {
-    "name": "Computer & Network Security",
-    "followers": 1,
-    "organic": 1,
-    "paid": 0
-   },
-   {
-    "name": "Security & Investigations",
-    "followers": 1,
-    "organic": 1,
-    "paid": 0
-   },
-   {
     "name": "Internet",
     "followers": 1,
     "organic": 1,
@@ -49,6 +31,24 @@
    },
    {
     "name": "Hospitality",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Restaurants",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Performing Arts",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Oil & Energy",
     "followers": 1,
     "organic": 1,
     "paid": 0
@@ -208,24 +208,6 @@
    "paid": 0
   },
   {
-   "name": "Professional Training & Coaching",
-   "followers": 1,
-   "organic": 1,
-   "paid": 0
-  },
-  {
-   "name": "Computer & Network Security",
-   "followers": 1,
-   "organic": 1,
-   "paid": 0
-  },
-  {
-   "name": "Security & Investigations",
-   "followers": 1,
-   "organic": 1,
-   "paid": 0
-  },
-  {
    "name": "Internet",
    "followers": 1,
    "organic": 1,
@@ -239,6 +221,24 @@
   },
   {
    "name": "Hospitality",
+   "followers": 1,
+   "organic": 1,
+   "paid": 0
+  },
+  {
+   "name": "Restaurants",
+   "followers": 1,
+   "organic": 1,
+   "paid": 0
+  },
+  {
+   "name": "Performing Arts",
+   "followers": 1,
+   "organic": 1,
+   "paid": 0
+  },
+  {
+   "name": "Oil & Energy",
    "followers": 1,
    "organic": 1,
    "paid": 0
