@@ -1,6 +1,6 @@
 ---
 title: "In Development — FIN-DSP"
-description: "FIN-DSP in development: House Collection, NTH AGE, Secret Synth, X-Ray."
+description: "FIN-DSP in development: Frontier, House Collection, NTH AGE, Polymorpheus, Secret Synth, X-Ray."
 url: "/in-development/"
 date: 2026-12-24
 ---
@@ -9,6 +9,13 @@ date: 2026-12-24
 <div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">IN DEVELOPMENT</div>
 <div class="module-body">
 <p><b>FIN-DSP — In Development.</b></p>
+</div>
+</section>
+<section class="module indev-item" aria-label="Frontier">
+<div class="module-title">Frontier</div>
+<div class="module-body" style="padding:0;">
+<figure class="hero-asset" style="margin:0;"><a href="/in-development/frontier/"><img src="/assets/hero/hero-69-frontier-800.jpg" alt="FIN-DSP FRONTIER" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto" /></a></figure>
+<p style="padding:10px 12px;margin:0;"><b><a href="/in-development/frontier/">Frontier →</a></b><br>We are crossing over to the final-final frontier. We call it the C-domain. Twenty demos. Listen.</p>
 </div>
 </section>
 <section class="module indev-item" aria-label="House Collection">
