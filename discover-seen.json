@@ -39,6 +39,10 @@
     "date": "2026-11-19",
     "decision": "added"
   },
+  "Akshay-M-Gupta/Ai-habit-Tracker": {
+    "date": "2026-12-28",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "Alizalim/audio-stem-splitter": {
     "date": "2026-11-28",
     "decision": "added"
@@ -639,6 +643,10 @@
     "date": "2026-11-19",
     "decision": "rejected: game-deal tracker, not a music tracker"
   },
+  "HagenBarz/Boomulator": {
+    "date": "2026-12-28",
+    "decision": "added"
+  },
   "HagenBarz/Modenfeld-82": {
     "date": "2026-12-27",
     "decision": "added"
@@ -813,6 +821,10 @@
   },
   "LineSheriffCatalog/Kilohearts-Phase-Plant": {
     "date": "2026-12-12",
+    "decision": "added"
+  },
+  "Linh-popov56/klevgrand-skaka": {
+    "date": "2026-12-28",
     "decision": "added"
   },
   "Ljohnson1986/klevgrand-core": {
@@ -1321,6 +1333,10 @@
   },
   "Themba-sanchez/arturia-augmented-grand-piano": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "Thompsonjessica1995/cinesamples-cinewinds": {
+    "date": "2026-12-28",
     "decision": "added"
   },
   "Tim-Peyote/Relay": {
@@ -2239,6 +2255,10 @@
     "date": "2026-12-02",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "jutsustudio/chapter-tracker": {
+    "date": "2026-12-28",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "jyxpi/open-libary": {
     "date": "2026-11-19",
     "decision": "added"
@@ -2429,6 +2449,10 @@
   },
   "manuel-app-4171/devious-machines-multiplier": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "margaret-net4085/native-instruments-supercharger": {
+    "date": "2026-12-28",
     "decision": "added"
   },
   "mark-renker/sbf325-emulation": {
@@ -3098,6 +3122,10 @@
   "soft-lab-works/dassault-abaqus-explicit-2024": {
     "date": "2026-12-15",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "softleafstone78/foobar2000-foo-dsp-vst": {
+    "date": "2026-12-28",
+    "decision": "added"
   },
   "songjerry1994/orchestral-tools-metropolis-ark-2": {
     "date": "2026-12-18",

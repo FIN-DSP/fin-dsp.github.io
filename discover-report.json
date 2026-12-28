@@ -7,74 +7,75 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 478
+      "total": 480
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 830
+      "total": 847
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 689
+      "total": 719
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 977
+      "total": 1015
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 425
+      "total": 439
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 81
+      "total": 82
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 929
+      "total": 966
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 175
+      "total": 181
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 52
+      "total": 53
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 276
+      "total": 286
     }
   ],
   "candidates": 200,
   "added": 5,
   "added_names": [
-    "martinschloe77/synthogy-ivory-3",
-    "tianortiz3059/devious-machines-duck-2",
-    "pankajsanchez04/heavyocity-vocalise-3",
-    "Jians54/soundtoys-echoboy",
-    "Nodeappquery980/native-instruments-maschine"
+    "softleafstone78/foobar2000-foo-dsp-vst",
+    "HagenBarz/Boomulator",
+    "Thompsonjessica1995/cinesamples-cinewinds",
+    "margaret-net4085/native-instruments-supercharger",
+    "Linh-popov56/klevgrand-skaka"
   ],
   "skipped": {
-    "already known": 195
+    "already known": 193,
+    "tracker topic, not a music tracker": 2
   },
   "rate_limited": false,
   "rate_limit_note": ""
