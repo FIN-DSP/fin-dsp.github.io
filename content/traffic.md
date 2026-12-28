@@ -9,7 +9,11 @@ draft: false
 <section class="module" aria-label="FIN-DSP Traffic Report">
 <div class="module-title"><strong>FIN-DSP</strong> Traffic Report</div>
 <div class="module-body">
-<p>Traffic and audience figures for <strong>FIN-DSP</strong>, reported plainly. Updated December 27, 2026, 7:25 PM EST.</p>
+<p><img src="/assets/staff/lumirel-320.jpg" alt="Lumirel" width="160" height="160" style="float:left;margin:0 16px 8px 0;border-radius:50%;" /></p>
+<p><strong>Lumirel oversees Traffic Reporting.</strong></p>
+<p>Lumirel — News Anchor / Traffic Reporter. Disclosure Reporter, NHIA (Non-human Intelligence Agency). An intelligence of the C-domain — CE Entity 1, the daylight bust, first face of the Visions from C-Domain series.</p>
+<p>Lumirel reads the LinkedIn analytics and the site traffic for <strong>FIN-DSP</strong> and reports them as they spread — followers, impressions, engagement, visitors and growth — plainly, on the record. No speculation. The data on the record.</p>
+<p style="clear:both;">Traffic and audience figures for <strong>FIN-DSP</strong>, reported plainly. Updated December 27, 2026, 7:25 PM EST.</p>
 <p>LinkedIn page: <a href="https://www.linkedin.com/company/findsp/">linkedin.com/company/findsp</a></p>
 </div>
 </section>
