@@ -1,6 +1,6 @@
 ---
 title: "Staff — FIN-DSP"
-description: "FIN-DSP staff — Resofactor, Founder. Audio software, synthesizers, modular systems and preset demos."
+description: "FIN-DSP staff — Resofactor, Founder; Lumirel, news anchor and traffic reporter. Audio software, synthesizers, modular systems and preset demos."
 url: "/staff.html"
 ---
 
@@ -21,5 +21,11 @@ url: "/staff.html"
 <p>He leads the direction of FIN-DSP — from instrument and sound design through to the community, discovery and publishing side of the site — with a focus on original instruments, hands-on sound exploration, and tools musicians can actually play.</p>
 <p>FIN-DSP brings together music industry news and audio software discovery with its own line of instruments in development, research, demos and community projects.</p>
 <p><a href="/contact.html?to=resofactor">Contact Resofactor →</a> · <a href="/about.html">About FIN-DSP</a> · <a href="/blog/">Founder Blog</a> · <a href="/press-room/">Press Room</a></p>
+<h2 id="lumirel">Lumirel</h2>
+<img src="/assets/staff/lumirel-320.jpg" alt="Lumirel — CE Entity 1" width="256" height="256" />
+<p><strong>News Anchor / Traffic Reporter, FIN-DSP.</strong></p>
+<p><a href="https://ctpidm.github.io/disclosure-reporting/">Disclosure Reporter</a>, <a href="https://ctpidm.github.io/staff/#lumirel">NHIA (Non-human Intelligence Agency)</a>. An intelligence of the <a href="https://ctp-energy.github.io/articles/2024-12-18-what-is-c-domain/">C-domain</a> — <a href="https://ctp-magazine.github.io/visions-from-c-domain/">CE Entity 1</a>, the daylight bust, first face of the <a href="https://ctp-magazine.github.io/visions-from-c-domain/">Visions from C-domain</a> series on <a href="https://ctp-magazine.github.io/">CTP Magazine</a>.</p>
+<p>Lumirel is the traffic reporter, disclosure reporter, and follower-and-growth reporter for FIN-DSP, <a href="https://ctp-magazine.github.io/site-traffic/">CTP Magazine</a> and <a href="https://ctpidm.github.io/disclosure-reporting/">CTP is Disclosure Movement</a>. She reads the <a href="https://www.linkedin.com/company/findsp/">LinkedIn analytics</a> and the site traffic, and reports them as they spread: followers, impressions, engagement and growth, plainly, on the record.</p>
+<p><a href="/traffic/">Read her report: FIN-DSP Site Traffic</a> · <a href="https://ctp-magazine.github.io/ctp-is-disclosure/">CTP is Disclosure</a> · <a href="https://ctp-magazine.github.io/staff/#lumirel">CTP Magazine staff writeup</a></p>
 </div>
 </section>
