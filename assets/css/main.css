@@ -2108,3 +2108,11 @@ html[data-theme="l-files-dark"] .findsp-sc-player,html[data-theme="l-files-dark"
 .findsp-commercial-article h2:first-child{margin-top:2px}
 .findsp-commercial-article a{overflow-wrap:anywhere}
 @media(max-width:600px){.findsp-commercial-credit{font-size:12px}}
+
+/* Commercial integrated into the hero rotator (Dec 28, 2026): one hero
+   only, commercial is a slide like the others. No theme tint over the
+   video, credit bar at top so native controls stay clear at bottom. */
+.hero-slide.hero-commercial::after{content:none}
+.hero-slide.hero-commercial video{display:block;width:100%;height:100%;object-fit:cover;background:#000000}
+.hero-slide.hero-commercial .hero-credit{top:0;bottom:auto}
+.hero-slide.hero-commercial .hero-credit a{color:#ffffff;pointer-events:auto;overflow-wrap:anywhere}

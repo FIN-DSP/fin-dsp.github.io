@@ -35,6 +35,8 @@
     loadSlide(nextSlide);
     slides.forEach(function(s){
       var link = s.querySelector('a');
+      var vid = s.querySelector('video');
+      if(vid && s !== nextSlide && !vid.paused){ vid.pause(); }
       if(s === nextSlide){
         s.classList.remove('is-leaving');
         s.classList.add('is-active');
@@ -113,6 +115,14 @@
   var heroNext = document.getElementById('heroNext');
   if(heroPrev){ heroPrev.addEventListener('click', function(){ goToHero(heroIdx - 1); start(); }); }
   if(heroNext){ heroNext.addEventListener('click', function(){ goToHero(heroIdx + 1); start(); }); }
+  /* Commercial slide: playing it holds the rotator on that slide so it
+     never rotates away mid-commercial; rotation resumes when it ends. */
+  slides.forEach(function(s){
+    var vid = s.querySelector('video');
+    if(!vid) return;
+    vid.addEventListener('play', stop);
+    vid.addEventListener('ended', function(){ if(s.classList.contains('is-active')) start(); });
+  });
   function onHeroVis(){ if(document.hidden){ stop(); } else { start(); } }
   document.addEventListener('visibilitychange', onHeroVis);
   /* pjax teardown: stop the dissolve timer and drop the listener, so a
