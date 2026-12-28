@@ -47,6 +47,6 @@ url: "/pro-54/"
 <div class="module-title">On FIN-DSP</div>
 <div class="module-body">
 <p>Talk Pro-54 with the community right here on FIN-DSP — read and post in the <a href="/community/">FIN-DSP Community</a>, or see what else is building on <a href="/active-projects.html">Active Projects</a>.</p>
-<p>Downloads are full Cmajor patch bundles for Linux and Windows; the release pages carry install notes and the native VST3 build steps. Free, GPLv3, source included.</p>
+<p>Downloads are full Cmajor patch bundles for Linux and Windows; the release pages carry install notes and the native plugin build steps. Free, GPLv3, source included.</p>
 </div>
 </section>

@@ -112,7 +112,7 @@ url: "/damped-chirp/"
 <p>Controls: DENSITY, inner cycles at origin, default 10. FADE, linear envelope depth. STRETCH, exponential period strength. WIDTH, duty arch depth. MIX, carrier to orange.</p>
 <p>FIN-DSP standard around it: CORE, FIELD, SCAN, MIX; eight summing EG/LFO destinations; intelligent output stage, ceiling -3.5 dBFS, never peaks.</p>
 <p>Applications: bass that articulates without pitch movement, pads with cycle-rate interior motion, leads whose brightness follows duty rather than cutoff, a structured modulator for logic gates and recursive lanes.</p>
-<p>Compiled VST and host proof are owed and are not claimed here. Ear verdict is Resofactor's.</p>
+<p>Compiled plugin and host proof are owed and are not claimed here. Ear verdict is Resofactor's.</p>
 </div>
 </section>
 <section class="module" aria-label="Rejected seed and conclusion">

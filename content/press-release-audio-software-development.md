@@ -16,4 +16,4 @@ Ahead of those launches, FIN-DSP is developing audio software tools. A preset de
 
 Polymorpheus demos: [https://fin-dsp.github.io/in-development/polymorpheus/](https://fin-dsp.github.io/in-development/polymorpheus/)
 
-#AudioSoftware #Synthesizer #DSP #MusicProduction #MusicTechnology #AudioEngineering #SoundDesign #VST #VST3 #Plugin #Synth #ElectronicMusic #Producer #Beatmaker #DAW #Studio #Mixing #Mastering #AudioPlugins #MusicTech
+#AudioSoftware #Synthesizer #DSP #MusicProduction #MusicTechnology #AudioEngineering #SoundDesign #Plugin #Synth #ElectronicMusic #Producer #Beatmaker #DAW #Studio #Mixing #Mastering #AudioPlugins #MusicTech

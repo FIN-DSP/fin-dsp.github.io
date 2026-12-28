@@ -48,7 +48,7 @@ image: "/assets/hero/hero-52-dsp-coding.jpg"
 <li><strong>Filters and effects</strong> — filter topologies, resonance behaviour, saturation, delay and reverb design.</li>
 <li><strong>Envelopes and modulation</strong> — multi-stage envelopes, LFOs, modulation routing, and performance control.</li>
 <li><strong>Samples and waveforms</strong> — waveform tuning, loop points, zero crossings, and clean sample playback.</li>
-<li><strong>Plugin coding</strong> — VST and other plugin formats, parameters, presets, and host behaviour.</li>
+<li><strong>Plugin coding</strong> — plugin formats, parameters, presets, and host behaviour.</li>
 <li><strong>Trackers and formats</strong> — MOD, XM, IT and S3M, and the instruments inside them; see <a href="/trackers/">Trackers</a> and the <a href="/mod-player.html">Mod Player</a>.</li>
 </ul>
 <p>New DSP and coding writing is published in <a href="/signal-flow/">Signal Flow</a> and <a href="/research.html">Research</a> as it is ready to be shown.</p>
