@@ -2046,3 +2046,39 @@ html[data-theme="l-files-ctp-medium"] .hero-slide img,html[data-theme="l-files-c
 @keyframes hero-strobe-cycle{0%{filter:hue-rotate(0deg) saturate(1.35) brightness(1)}12%{filter:hue-rotate(55deg) saturate(1.7) brightness(1.45)}25%{filter:hue-rotate(110deg) saturate(1.5) brightness(.82)}38%{filter:hue-rotate(165deg) saturate(1.8) brightness(1.5)}50%{filter:hue-rotate(220deg) saturate(1.45) brightness(.85)}63%{filter:hue-rotate(275deg) saturate(1.8) brightness(1.5)}75%{filter:hue-rotate(320deg) saturate(1.55) brightness(.88)}88%{filter:hue-rotate(350deg) saturate(1.7) brightness(1.4)}100%{filter:hue-rotate(360deg) saturate(1.35) brightness(1)}}
 .hero-slide.hero-strobe.is-active img{animation:hero-strobe-cycle 1.6s steps(12,end) infinite}
 @media (prefers-reduced-motion:reduce){.hero-slide.hero-strobe.is-active img{animation:none}}
+
+/* SoundCloud players: ALWAYS dark contrast, palette follows selected
+   template (Dec 27 2026). CSS-first, no JS branch: container is a dark
+   tint mixed from the theme --blue/--surface, the white SoundCloud
+   iframe is inverted and screen-blended so its background becomes that
+   exact dark tint and its black text becomes light/readable in every
+   theme, light themes included. Backdrop masks re-invert only the
+   artwork/thumbnail/logo areas so thumbs stay black as authored.
+   Covers playlist pages (.findsp-sc-player) and Wall link embeds. */
+.findsp-sc-player,.wl-embed-frame:has(>iframe[src*="w.soundcloud.com/player"]){
+  position:relative;overflow:hidden;line-height:0;max-width:100%;
+  box-sizing:border-box;isolation:isolate;color-scheme:dark;
+  background:#0a0f14;
+  background:color-mix(in srgb,var(--blue) 18%,var(--surface) 12%,#000000 70%);
+  border:1px solid var(--border-soft);
+  border-color:color-mix(in srgb,var(--blue) 45%,var(--border-soft));
+}
+.findsp-sc-player iframe,.wl-embed-frame>iframe[src*="w.soundcloud.com/player"]{
+  display:block;width:100%;height:450px;border:0;background:#000000;
+  filter:invert(1) hue-rotate(180deg) contrast(1.06);
+  mix-blend-mode:screen;
+}
+.wl-embed-frame>iframe[src*="w.soundcloud.com/player"]{height:100%}
+.findsp-sc-player .findsp-sc-mask{
+  position:absolute;display:block;pointer-events:none;z-index:2;
+  backdrop-filter:invert(1) hue-rotate(180deg);
+  -webkit-backdrop-filter:invert(1) hue-rotate(180deg);
+}
+.findsp-sc-player .findsp-sc-art{left:12px;top:12px;width:144px;height:144px}
+.findsp-sc-player .findsp-sc-list{
+  left:12px;top:168px;width:20px;height:calc(100% - 218px);
+  backdrop-filter:invert(1) hue-rotate(180deg) brightness(.16);
+  -webkit-backdrop-filter:invert(1) hue-rotate(180deg) brightness(.16);
+}
+.findsp-sc-player .findsp-sc-foot{left:12px;bottom:15px;width:32px;height:32px}
+@media(max-width:640px){.findsp-sc-player iframe{height:380px}}
