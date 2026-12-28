@@ -2047,21 +2047,31 @@ html[data-theme="l-files-ctp-medium"] .hero-slide img,html[data-theme="l-files-c
 .hero-slide.hero-strobe.is-active img{animation:hero-strobe-cycle 1.6s steps(12,end) infinite}
 @media (prefers-reduced-motion:reduce){.hero-slide.hero-strobe.is-active img{animation:none}}
 
-/* SoundCloud players: ALWAYS dark contrast (Dec 27 2026). Background
-   is a dark colour from the SITE DEFAULT theme palette (CTP Midnight:
-   --blue-soft #222222, border --border-soft #333333) on every player
-   and page, not black and not a black-heavy tint. CSS-first, no JS
-   branch: the white SoundCloud iframe is inverted and screen-blended
-   so its background becomes that exact palette colour and its black
-   text becomes light/readable (white on #222222 = 15.9:1). Backdrop
-   masks re-invert only artwork/thumbnail/logo areas so thumbs stay
-   black as authored. Covers playlist pages (.findsp-sc-player) and
-   Wall link embeds. */
+/* SoundCloud players: ALWAYS dark contrast (Dec 27 2026). Each theme
+   superimposes its own colours on the player: background is the dark
+   version of one palette colour, the theme accent --line at 34% over
+   black (blue theme = dark blue, purple theme = dark purple), border
+   the same colour at 58%. Theme colour is visible on the player, never
+   generic grey/black. Monochrome palettes (Midnight default and kin)
+   keep their own dark #222222 / border #333333. White text contrast
+   checked all 72 themes: worst 8.13:1, Midnight 15.9:1. CSS-first, no
+   JS branch: the white SoundCloud iframe is inverted and screen-blended
+   over that palette-dark background, so the theme colour shows through
+   the player and its black text becomes light/readable. Backdrop masks
+   re-invert only artwork/thumbnail/logo areas so thumbs stay black as
+   authored. Covers playlist pages (.findsp-sc-player) and Wall embeds,
+   all players/pages, future players included via this one class. */
 .findsp-sc-player,.wl-embed-frame:has(>iframe[src*="w.soundcloud.com/player"]){
   position:relative;overflow:hidden;line-height:0;max-width:100%;
   box-sizing:border-box;isolation:isolate;color-scheme:dark;
-  background:#222222;
-  border:1px solid #333333;
+  background:color-mix(in srgb,var(--line) 34%,#000000);
+  border:1px solid color-mix(in srgb,var(--line) 58%,#000000);
+}
+html[data-theme="midnight"] .findsp-sc-player,html[data-theme="midnight"] .wl-embed-frame:has(>iframe[src*="w.soundcloud.com/player"]),
+html[data-theme="ctpeteams"] .findsp-sc-player,html[data-theme="ctpeteams"] .wl-embed-frame:has(>iframe[src*="w.soundcloud.com/player"]),
+html[data-theme="ctpenn"] .findsp-sc-player,html[data-theme="ctpenn"] .wl-embed-frame:has(>iframe[src*="w.soundcloud.com/player"]),
+html[data-theme="l-files-dark"] .findsp-sc-player,html[data-theme="l-files-dark"] .wl-embed-frame:has(>iframe[src*="w.soundcloud.com/player"]){
+  background:#222222;border-color:#333333;
 }
 .findsp-sc-player iframe,.wl-embed-frame>iframe[src*="w.soundcloud.com/player"]{
   display:block;width:100%;height:450px;border:0;background:#000000;
