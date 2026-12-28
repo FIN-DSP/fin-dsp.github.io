@@ -13,6 +13,16 @@ url: "/ft2-pro/"
 </div>
 </section>
 
+<section class="module" aria-label="FT2 Pro screenshot">
+<div class="module-title">FT2 Pro screenshot</div>
+<div class="module-body" style="padding:0;">
+<figure style="margin:0;">
+<img src="/assets/screenshots/ft2-pro-screenshot.png" alt="FT2 Pro software screenshot: the FastTracker II pattern editor with the Studio Stem Panel on the right" width="1600" height="811" style="display:block;width:100%;max-width:100%;height:auto" />
+<figcaption style="padding:8px 12px;">FT2 Pro running: the classic FastTracker II interface with the Studio Stem Panel on the right. Screenshot: Northtribe Productions.</figcaption>
+</figure>
+</div>
+</section>
+
 <section class="module" aria-label="About FT2 Pro">
 <div class="module-title">FastTracker II inside your DAW</div>
 <div class="module-body">

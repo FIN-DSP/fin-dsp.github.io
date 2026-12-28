@@ -13,6 +13,16 @@ url: "/mtrak/"
 </div>
 </section>
 
+<section class="module" aria-label="mTrak screenshot">
+<div class="module-title">mTrak screenshot</div>
+<div class="module-body" style="padding:0;">
+<figure style="margin:0;">
+<picture><source media="(max-width: 800px)" srcset="/assets/screenshots/mtrak-screenshot-800.jpg"><img src="/assets/screenshots/mtrak-screenshot.jpg" srcset="/assets/screenshots/mtrak-screenshot-800.jpg 800w, /assets/screenshots/mtrak-screenshot.jpg 1280w" sizes="(max-width: 800px) 100vw, 1280px" alt="mTrak software screenshot: the FastTracker II-style pattern editor running in the terminal, with notes across eight tracks" width="1280" height="720" style="display:block;width:100%;max-width:100%;height:auto" /></picture>
+<figcaption style="padding:8px 12px;">mTrak running in the terminal: the FastTracker II-style pattern editor with a song playing across eight tracks. Screenshot: the mTrak project.</figcaption>
+</figure>
+</div>
+</section>
+
 <section class="module" aria-label="About mTrak">
 <div class="module-title">A FastTracker II pattern editor in the terminal</div>
 <div class="module-body">
