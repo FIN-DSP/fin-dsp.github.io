@@ -2047,21 +2047,21 @@ html[data-theme="l-files-ctp-medium"] .hero-slide img,html[data-theme="l-files-c
 .hero-slide.hero-strobe.is-active img{animation:hero-strobe-cycle 1.6s steps(12,end) infinite}
 @media (prefers-reduced-motion:reduce){.hero-slide.hero-strobe.is-active img{animation:none}}
 
-/* SoundCloud players: ALWAYS dark contrast, palette follows selected
-   template (Dec 27 2026). CSS-first, no JS branch: container is a dark
-   tint mixed from the theme --blue/--surface, the white SoundCloud
-   iframe is inverted and screen-blended so its background becomes that
-   exact dark tint and its black text becomes light/readable in every
-   theme, light themes included. Backdrop masks re-invert only the
-   artwork/thumbnail/logo areas so thumbs stay black as authored.
-   Covers playlist pages (.findsp-sc-player) and Wall link embeds. */
+/* SoundCloud players: ALWAYS dark contrast (Dec 27 2026). Background
+   is a dark colour from the SITE DEFAULT theme palette (CTP Midnight:
+   --blue-soft #222222, border --border-soft #333333) on every player
+   and page, not black and not a black-heavy tint. CSS-first, no JS
+   branch: the white SoundCloud iframe is inverted and screen-blended
+   so its background becomes that exact palette colour and its black
+   text becomes light/readable (white on #222222 = 15.9:1). Backdrop
+   masks re-invert only artwork/thumbnail/logo areas so thumbs stay
+   black as authored. Covers playlist pages (.findsp-sc-player) and
+   Wall link embeds. */
 .findsp-sc-player,.wl-embed-frame:has(>iframe[src*="w.soundcloud.com/player"]){
   position:relative;overflow:hidden;line-height:0;max-width:100%;
   box-sizing:border-box;isolation:isolate;color-scheme:dark;
-  background:#0a0f14;
-  background:color-mix(in srgb,var(--blue) 18%,var(--surface) 12%,#000000 70%);
-  border:1px solid var(--border-soft);
-  border-color:color-mix(in srgb,var(--blue) 45%,var(--border-soft));
+  background:#222222;
+  border:1px solid #333333;
 }
 .findsp-sc-player iframe,.wl-embed-frame>iframe[src*="w.soundcloud.com/player"]{
   display:block;width:100%;height:450px;border:0;background:#000000;
