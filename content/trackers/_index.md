@@ -34,6 +34,8 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <section class="module" aria-label="New tracker stories">
 <div class="module-title">New Tracker Stories</div>
 <div class="module-body">
+<p><a href="/ft2-pro/"><b>FT2 Pro</b></a> — FastTracker II as a plugin and standalone for Windows and macOS, 64-channel multi-out, real DAW BPM sync and stem export.</p>
+<p><a href="/mtrak/"><b>mTrak</b></a> — a lightweight terminal MIDI tracker modelled on FastTracker II; v0.11.0 adds Lua MIDI-effect plugins, MIDI learn and 1000-row patterns.</p>
 <p><a href="/dawling/"><b>Dawling</b></a> — a tracker-style DAW hosting VST2/VST3, piano roll and timeline, live audio/MIDI recording and chip instruments.</p>
 <p><a href="/skale-tracker/"><b>Skale Tracker</b></a> — the classic FastTracker II-based tracker, VST instruments and full MIDI, now in the browser.</p>
 <p><a href="/axs-revival/"><b>AXS Revival</b></a> — the classic AXS synthesizer, sampler and tracker brought back, free beta for Windows.</p>
