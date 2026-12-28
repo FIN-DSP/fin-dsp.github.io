@@ -1,0 +1,57 @@
+{
+ "status": "ok",
+ "view": "followers",
+ "updated": "2026-12-28 00:47 UTC",
+ "followers": 28,
+ "followers_total": 28,
+ "organic": 0,
+ "paid": 0,
+ "page_views": 110,
+ "page_views_desktop": 58,
+ "page_views_mobile": 52,
+ "history": [
+  {
+   "date": "2026-12-28",
+   "followers": 28,
+   "source": "LinkedIn API"
+  }
+ ],
+ "by_seniority": [
+  {
+   "name": "Entry",
+   "followers": 7,
+   "organic": 7,
+   "paid": 0
+  },
+  {
+   "name": "Senior",
+   "followers": 5,
+   "organic": 5,
+   "paid": 0
+  },
+  {
+   "name": "Director",
+   "followers": 3,
+   "organic": 3,
+   "paid": 0
+  },
+  {
+   "name": "Owner",
+   "followers": 2,
+   "organic": 2,
+   "paid": 0
+  },
+  {
+   "name": "Manager",
+   "followers": 1,
+   "organic": 1,
+   "paid": 0
+  },
+  {
+   "name": "CXO",
+   "followers": 1,
+   "organic": 1,
+   "paid": 0
+  }
+ ]
+}
