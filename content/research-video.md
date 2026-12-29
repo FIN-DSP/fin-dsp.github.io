@@ -31,6 +31,9 @@ url: "/research/video/"
             <h3 style="font-size:16px; margin:14px 0 6px;">Seed Fields, Slit-Scan and Low-Iteration Symmetry</h3>
             <p>December 28, 2026. One field, seen four ways: slit-scan, Seed Factor 1, a linear seed ramp, and the ramp rotated 90 degrees. Transform and iteration explained plainly, with four research videos and the full paper PDF.</p>
             <p><a href="/seed-fields/">Read the Seed Fields paper</a></p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Kinetic Engineering — Adi Newton and Clock DVA, Honored</h3>
+            <p>December 28, 2026. A tribute to Adi Newton and Clock DVA's Kinetic Engineering (1993), the full VHS release in order, official video, tracklist and citations.</p>
+            <p><a href="/kinetic-engineering/">Read the Kinetic Engineering tribute</a></p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Related Audio Research</h3>
             <p>The synthesis and modulation papers behind this work are in <a href="/research/audio/">Audio Research</a>: <a href="/damped-chirp/">Damped Chirp</a>, Wave Distortion Synthesis and Tesseract Synthesis.</p>
             <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
