@@ -1127,6 +1127,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "RadhaAzevedo/orchestral-tools-sine-player": {
+    "date": "2026-12-29",
+    "decision": "added"
+  },
   "RadhaHu/magix-samplitude-pro-x8-suite": {
     "date": "2026-12-19",
     "decision": "added"
@@ -2803,6 +2807,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "qenterra/morph": {
+    "date": "2026-12-29",
+    "decision": "added"
+  },
   "qford1991/reason-studios-friktion": {
     "date": "2026-12-18",
     "decision": "rejected: no audio keyword in name/description"
@@ -3409,6 +3417,10 @@
   },
   "willren5/FAD_Engine": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "wyr12353/AudioFlow": {
+    "date": "2026-12-29",
     "decision": "added"
   },
   "xdma/DigitaktBridge": {

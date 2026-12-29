@@ -1,81 +1,78 @@
 {
-  "generated_at": "2026-12-28",
+  "generated_at": "2026-12-29",
   "window_days": 30,
-  "since": "2026-11-28",
+  "since": "2026-11-29",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 480
+      "total": 478
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 847
+      "total": 827
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 719
+      "total": 711
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1015
+      "total": 1006
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 439
+      "total": 429
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 82
+      "total": 80
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 966
+      "total": 958
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 181
+      "total": 180
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 53
+      "total": 51
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 286
+      "total": 274
     }
   ],
   "candidates": 200,
-  "added": 5,
+  "added": 3,
   "added_names": [
-    "softleafstone78/foobar2000-foo-dsp-vst",
-    "HagenBarz/Boomulator",
-    "Thompsonjessica1995/cinesamples-cinewinds",
-    "margaret-net4085/native-instruments-supercharger",
-    "Linh-popov56/klevgrand-skaka"
+    "qenterra/morph",
+    "RadhaAzevedo/orchestral-tools-sine-player",
+    "wyr12353/AudioFlow"
   ],
   "skipped": {
-    "already known": 193,
-    "tracker topic, not a music tracker": 2
+    "already known": 197
   },
   "rate_limited": false,
   "rate_limit_note": ""

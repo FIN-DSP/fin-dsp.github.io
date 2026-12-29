@@ -64,6 +64,22 @@
     "feed": "offlabelsilicon/esp32-sdr-rs"
   },
   {
+    "name": "morph",
+    "title": "morph",
+    "full_name": "qenterra/morph",
+    "description": "A sample-morphing VST3 and AU plug-in that exports two directional WAVs from local audio.",
+    "excerpt": "A sample-morphing VST3 and AU plug-in that exports two directional WAVs from local audio.",
+    "url": "https://github.com/qenterra/morph",
+    "repo": "qenterra/morph",
+    "source": "qenterra/morph",
+    "date": "2026-12-24",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/qenterra/morph/main/docs/assets/morph-front.png",
+    "image_credit": "qenterra/morph \u00b7 README image",
+    "feed": "qenterra/morph"
+  },
+  {
     "name": "openstage",
     "title": "openstage",
     "full_name": "caio-lima1991/openstage",
@@ -1598,6 +1614,22 @@
     "image": "https://raw.githubusercontent.com/qiao/openpiano/main/public/mark.svg",
     "image_credit": "qiao/openpiano \u00b7 README image",
     "feed": "qiao/openpiano"
+  },
+  {
+    "name": "orchestral-tools-sine-player",
+    "title": "orchestral-tools-sine-player",
+    "full_name": "RadhaAzevedo/orchestral-tools-sine-player",
+    "description": "Streams and manages sample libraries with articulation control and mic mixing in the Windows app Orchestral Tools Sine Player.",
+    "excerpt": "Streams and manages sample libraries with articulation control and mic mixing in the Windows app Orchestral Tools Sine Player.",
+    "url": "https://github.com/RadhaAzevedo/orchestral-tools-sine-player",
+    "repo": "RadhaAzevedo/orchestral-tools-sine-player",
+    "source": "RadhaAzevedo/orchestral-tools-sine-player",
+    "date": "2026-12-14",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1495636292/fbbc3cdb-aa9d-4cfb-9124-5cb410512e9d",
+    "image_credit": "RadhaAzevedo/orchestral-tools-sine-player \u00b7 social preview",
+    "feed": "RadhaAzevedo/orchestral-tools-sine-player"
   },
   {
     "name": "cinesamples-cinewinds",
@@ -5662,6 +5694,22 @@
     "image": "https://opengraph.githubassets.com/a09a3adb3daa550e2b3a7cf09317a709d346bd9a732f70e6ea3ffd7e5a472834/linuxsampler/linuxsampler",
     "image_credit": "linuxsampler/linuxsampler \u00b7 Open Graph image",
     "feed": "linuxsampler/linuxsampler"
+  },
+  {
+    "name": "AudioFlow",
+    "title": "AudioFlow",
+    "full_name": "wyr12353/AudioFlow",
+    "description": "Native Rust + GPUI Windows (x64/ARM64) control center for USB DACs, dongles & BT headphones \u2014 300+ devices, hardware PEQ + built-in AudioFlow DSP APO (32-band EQ, FFT convolver, BS2B, loudness, limiter), AutoEQ & WHQL driver | \u7eaf Rust \u539f\u751f\u89e3\u7801\u8033\u653e\u4e0e\u7cfb\u7edf\u7ea7 DSP \u63a7\u5236\u4e2d\u5fc3",
+    "excerpt": "Native Rust + GPUI Windows (x64/ARM64) control center for USB DACs, dongles & BT headphones \u2014 300+ devices, hardware PEQ + built-in AudioFlow DSP APO (32-band EQ, FFT convolver, BS2B, loudness, limiter), AutoEQ & WHQL driver | \u7eaf Rust \u539f\u751f\u89e3\u7801\u8033\u653e\u4e0e\u7cfb\u7edf\u7ea7 DSP \u63a7\u5236\u4e2d\u5fc3",
+    "url": "https://github.com/wyr12353/AudioFlow",
+    "repo": "wyr12353/AudioFlow",
+    "source": "wyr12353/AudioFlow",
+    "date": "2026-12-12",
+    "category": "DSP",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/wyr12353/AudioFlow/main/./docs/promo/01-hero-overview.png",
+    "image_credit": "wyr12353/AudioFlow \u00b7 README image",
+    "feed": "wyr12353/AudioFlow"
   },
   {
     "name": "Open705",
