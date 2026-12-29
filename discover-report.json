@@ -7,49 +7,49 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 478
+      "total": 368
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 827
+      "total": 730
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 711
+      "total": 693
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1006
+      "total": 1033
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 429
+      "total": 413
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 80
+      "total": 69
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 958
+      "total": 944
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 180
+      "total": 184
     },
     {
       "topic": "lv2",
@@ -61,18 +61,27 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 274
+      "total": 277
     }
   ],
   "candidates": 200,
-  "added": 3,
+  "added": 10,
   "added_names": [
-    "qenterra/morph",
-    "RadhaAzevedo/orchestral-tools-sine-player",
-    "wyr12353/AudioFlow"
+    "zaffre001/synthdive",
+    "Jamesbell93/arturia-cz-v",
+    "emiliocorreia64/ik-multimedia-amplitube-5",
+    "Mendozadeborah/arturia-clavinet-v",
+    "bonganighosh2460/waldorf-attack",
+    "ilhamyang/arturia-vocoder-v",
+    "erayd176/helium-studio",
+    "Sunshane773/antares-articulator",
+    "Lnguyen54/audiothing-miniverse",
+    "masven73/Northlight"
   ],
   "skipped": {
-    "already known": 197
+    "already known": 188,
+    "no audio keyword in name/description": 1,
+    "tracker topic, not a music tracker": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""

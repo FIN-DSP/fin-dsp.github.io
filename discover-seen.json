@@ -683,6 +683,10 @@
     "date": "2026-11-28",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "Inertiapiwrench/bitcoin-price-tracker": {
+    "date": "2026-12-29",
+    "decision": "rejected: tracker topic, not a music tracker"
+  },
   "InletGoldsmith/decent-sampler-instrument-library": {
     "date": "2026-11-25",
     "decision": "added"
@@ -705,6 +709,10 @@
   },
   "JackMechem/open-stomp-firmware": {
     "date": "2026-12-25",
+    "decision": "added"
+  },
+  "Jamesbell93/arturia-cz-v": {
+    "date": "2026-12-29",
     "decision": "added"
   },
   "JanTurek/TurVJ": {
@@ -831,6 +839,10 @@
     "date": "2026-12-26",
     "decision": "added"
   },
+  "Lnguyen54/audiothing-miniverse": {
+    "date": "2026-12-29",
+    "decision": "added"
+  },
   "LokeshAslan2005/fuse-audio-labs-sol-ec": {
     "date": "2026-12-27",
     "decision": "added"
@@ -905,6 +917,10 @@
   },
   "MaymiPR/Chan-Sampler": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "Mendozadeborah/arturia-clavinet-v": {
+    "date": "2026-12-29",
     "decision": "added"
   },
   "Mergestudiodata/orchestral-tools-tableau-solo-strings": {
@@ -1283,6 +1299,10 @@
     "date": "2026-12-16",
     "decision": "added"
   },
+  "Sunshane773/antares-articulator": {
+    "date": "2026-12-29",
+    "decision": "added"
+  },
   "Sync-works74/denise-audio-split-eq": {
     "date": "2026-12-15",
     "decision": "added"
@@ -1623,6 +1643,10 @@
     "date": "2026-12-19",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "bonganighosh2460/waldorf-attack": {
+    "date": "2026-12-29",
+    "decision": "added"
+  },
   "bonnet66/serum-2-xfer-vst3-preset-suite": {
     "date": "2026-11-25",
     "decision": "rejected: commercial software repack"
@@ -1947,6 +1971,14 @@
     "date": "2026-12-18",
     "decision": "added"
   },
+  "emiliocorreia64/ik-multimedia-amplitube-5": {
+    "date": "2026-12-29",
+    "decision": "added"
+  },
+  "erayd176/helium-studio": {
+    "date": "2026-12-29",
+    "decision": "added"
+  },
   "esko997/thortracker": {
     "date": "2026-12-02",
     "decision": "added"
@@ -2149,6 +2181,10 @@
   },
   "ildrm/audio-studio": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "ilhamyang/arturia-vocoder-v": {
+    "date": "2026-12-29",
     "decision": "added"
   },
   "ilyasmaoe/ghast-terminal-multiplexer": {
@@ -2473,6 +2509,10 @@
   },
   "martinschloe77/synthogy-ivory-3": {
     "date": "2026-12-28",
+    "decision": "added"
+  },
+  "masven73/Northlight": {
+    "date": "2026-12-29",
     "decision": "added"
   },
   "mayabui/tal-bassline-101": {
@@ -3359,6 +3399,10 @@
     "date": "2026-12-14",
     "decision": "added"
   },
+  "udaytran6/vir2-world-impact": {
+    "date": "2026-12-29",
+    "decision": "rejected: no audio keyword in name/description"
+  },
   "uilianks/chirp": {
     "date": "2026-11-19",
     "decision": "added"
@@ -3461,6 +3505,10 @@
   },
   "yuuhipro/PiezoPlay": {
     "date": "2026-11-29",
+    "decision": "added"
+  },
+  "zaffre001/synthdive": {
+    "date": "2026-12-29",
     "decision": "added"
   },
   "zhenbane/plogue-aria-engine": {
