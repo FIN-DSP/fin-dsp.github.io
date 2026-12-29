@@ -43,9 +43,9 @@ url: "/research/audio/"
               <li><strong>FM, subtractive, waveshaping</strong> are compared in detail inside each paper.</li>
             </ul>
             <p>Wave Distortion Synthesis and Tesseract Synthesis are FIN-DSP intellectual property concepts, first published in FIN-DSP Research on December 15, 2026. Cite as: Resofactor, FIN-DSP Research, December 15, 2026, with the paper title.</p>
-            <h3 style="font-size:16px; margin:14px 0 6px;">FM Matrix Architecture — The Silent Operator</h3>
+            <h3 style="font-size:16px; margin:14px 0 6px;">MARS FM — FM Matrix Architecture, The Silent Operator</h3>
             <p>December 28, 2026. FIN-DSP-AR-2026-001. A 5x5 FM matrix, 25 routes, OP4 never intended to be an output.</p>
-            <p><a href="/fm-matrix-architecture/">Read the FM Matrix Architecture paper</a></p>
+            <p><a href="/fm-matrix-architecture/">Read the MARS FM paper</a></p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Related Video Research</h3>
             <p>The modulation and feedback thinking in these papers runs in the other direction too: <a href="/research/video/">Video Research</a> — video synthesis, slit-scan and feedback, solarization and posterization, colorizer and RGB processing, and live visuals.</p>
             <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
