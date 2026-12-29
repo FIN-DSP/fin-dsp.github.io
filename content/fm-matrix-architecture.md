@@ -1,5 +1,5 @@
 ---
-title: "MARS FM — FM Matrix Architecture, The Silent Operator"
+title: "MARTIAN FM — FM Matrix Architecture, The Silent Operator"
 description: "FIN-DSP Audio Research paper FIN-DSP-AR-2026-001: a 5x5 FM matrix, 25 routes, OP4 the silent operator that was never intended to be an output."
 url: "/fm-matrix-architecture/"
 ---
@@ -8,7 +8,7 @@ url: "/fm-matrix-architecture/"
 <section class="module" aria-label="FM Matrix Architecture">
 <div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: FM MATRIX ARCHITECTURE · FIN-DSP-AR-2026-001</div>
 <div class="module-body">
-<h2>MARS FM — FM Matrix Architecture, The Silent Operator</h2>
+<h2>MARTIAN FM — FM Matrix Architecture, The Silent Operator</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-001. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-001, FM Matrix Architecture, FIN-DSP Audio Research, December 28, 2026.</p>
 <p>A 5x5 frequency modulation matrix. Five sources, five destinations, 25 routes, every route with pitch, filter and amp envelopes. The fourth operator, OP4, was never intended to be an output. Its level sits at zero. It only modulates. The sound you hear is three oscillators through the filter. OP4 shapes them from inside.</p>
 <figure style="margin:0;"><img src="/assets/research/fm-matrix/fm-matrix-5x5-panel.png" alt="FIN-DSP FM matrix 5x5 panel, sources OSC 1 OSC 2 OSC 3 FILTER OP4, destinations the same" style="display:block;width:100%;height:auto" loading="lazy" /></figure>
