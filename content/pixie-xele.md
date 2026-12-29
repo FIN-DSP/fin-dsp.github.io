@@ -1,16 +1,16 @@
 ---
 title: "PIXIE XELE™ — LVX-117 — FIN-DSP"
 date: 2026-12-28
-description: "FIN-DSP PIXIE XELE, LVX-117. From stone to steel. A granular dust transmutation video module dedicated to Pixie Xele. Thank you for the inspiration for this module."
+description: "FIN-DSP PIXIE XELE™, LVX-117. From stone to steel. A granular dust transmutation video module dedicated to Pixie Xele. Thank you for the inspiration for this module."
 url: /pixie-xele/
 draft: false
 ---
 
-<section class="module" aria-label="PIXIE XELE">
+<section class="module" aria-label="PIXIE XELE™">
 <div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP PIXIE XELE™ — LVX-117</div>
 <div class="module-body" style="padding:0;">
 <figure style="margin:0;">
-<picture><source media="(max-width: 800px)" srcset="/assets/pixie-xele/pixie-xele-hero-800.jpg"><img src="/assets/pixie-xele/pixie-xele-hero.jpg" alt="FIN-DSP PIXIE XELE LVX-117 — From stone to steel" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
+<picture><source media="(max-width: 800px)" srcset="/assets/pixie-xele/pixie-xele-hero-800.jpg"><img src="/assets/pixie-xele/pixie-xele-hero.jpg" alt="FIN-DSP PIXIE XELE™ LVX-117 — From stone to steel" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
 </figure>
 </div>
 </section>
@@ -27,7 +27,7 @@ draft: false
 <section class="module" aria-label="The hardware">
 <div class="module-title">The Hardware — LVX-117</div>
 <div class="module-body" style="padding:0;">
-<figure style="margin:0;"><img src="/assets/pixie-xele/pixie-xele-panel.jpg" alt="FIN-DSP PIXIE XELE LVX-117 hardware module" width="2048" height="1152" style="display:block;width:100%;height:auto" /></figure>
+<figure style="margin:0;"><img src="/assets/pixie-xele/pixie-xele-panel.jpg" alt="FIN-DSP PIXIE XELE™ LVX-117 hardware module" width="2048" height="1152" style="display:block;width:100%;height:auto" /></figure>
 </div>
 <div class="module-body">
 <p>Eight dust lanes break the picture into granular pixie dust and re-form it. Raw stone becomes swirling light. Swirling light becomes polished steel.</p>
@@ -37,7 +37,7 @@ draft: false
 <section class="module" aria-label="Visual display">
 <div class="module-title">The Visual Display — STONE · PIXIE · STEEL</div>
 <div class="module-body" style="padding:0;">
-<figure style="margin:0;"><img src="/assets/pixie-xele/pixie-xele-output-modes.jpg" alt="PIXIE XELE visual output: STONE, PIXIE and STEEL modes" width="1152" height="2048" style="display:block;width:100%;height:auto" /></figure>
+<figure style="margin:0;"><img src="/assets/pixie-xele/pixie-xele-output-modes.jpg" alt="PIXIE XELE™ visual output: STONE, PIXIE and STEEL modes" width="1152" height="2048" style="display:block;width:100%;height:auto" /></figure>
 </div>
 <div class="module-body">
 <p>STONE: the source solid and earthy, sparkles at the edges.</p>
