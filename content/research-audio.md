@@ -46,6 +46,9 @@ url: "/research/audio/"
             <h3 style="font-size:16px; margin:14px 0 6px;">MARTIAN FM — FM Matrix Architecture, The Silent Operator</h3>
             <p>December 28, 2026. FIN-DSP-AR-2026-001. A 5x5 FM matrix, 25 routes, OP4 never intended to be an output.</p>
             <p><a href="/fm-matrix-architecture/">Read the MARTIAN FM paper</a></p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Magic Square FM — Complete Series 3x3 to 10x10</h3>
+            <p>December 28, 2026. The magic squares apply to FM: SATURNIAN 3x3, JOVIAN 4x4, MARTIAN 5x5, SOLAR 6x6, VENUSIAN 7x7, MERCURIAL 8x8, LUNAR 9x9, TERRESTRIAL 10x10. Each its own paper, PDF, citations and IP block.</p>
+            <p><a href="/magic-square-fm/">Magic Square FM series index</a></p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Related Video Research</h3>
             <p>The modulation and feedback thinking in these papers runs in the other direction too: <a href="/research/video/">Video Research</a> — video synthesis, slit-scan and feedback, solarization and posterization, colorizer and RGB processing, and live visuals.</p>
             <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
