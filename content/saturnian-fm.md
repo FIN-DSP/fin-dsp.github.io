@@ -18,6 +18,7 @@ url: "/saturnian-fm/"
 <p>8 &nbsp; 1 &nbsp; 6<br>3 &nbsp; 5 &nbsp; 7<br>4 &nbsp; 9 &nbsp; 2</p>
 <p>Musically, this size is the foundation: three sources, three destinations, nine routes. Two oscillators and one silent operator, or one oscillator, filter and silent operator. Saturn is limit and structure. This is FM reduced to law: carrier, modulator, feedback. Basses, sub voices, dark bells, sounds that hold their shape under pressure.</p>
 <p>The magic square is not decoration. It is the routing law: balance in every direction, no row or column privileged, the whole grid summing to one voice. The Golden Dawn planetary square, made audible.</p>
+<p>Esoteric principles. Saturn, Binah, Understanding, the third sephirah. The kamea of Saturn is 3x3, sum 15, total of the square 45. In Golden Dawn usage the planetary seal is traced by joining the numbers of the Hebrew letter-values of the planet name across the square, and the sigil is derived from the same path. Saturn is limit, time, structure, the first form. Carried into FM: SATURNIAN FM is modulation under law, few routes, each one binding.</p>
 <p>Complex PCM samples and chirp waveforms can act as modulator to a basic or complex carrier at any cell of the square.</p>
 <p><b><a href="/assets/research/saturnian-fm/FIN-DSP-SATURNIAN-FM.pdf">Download the research paper (PDF)</a></b></p>
 <h3>Intellectual property and citations</h3>

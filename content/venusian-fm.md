@@ -18,6 +18,7 @@ url: "/venusian-fm/"
 <p>30 &nbsp; 39 &nbsp; 48 &nbsp; 1 &nbsp; 10 &nbsp; 19 &nbsp; 28<br>38 &nbsp; 47 &nbsp; 7 &nbsp; 9 &nbsp; 18 &nbsp; 27 &nbsp; 29<br>46 &nbsp; 6 &nbsp; 8 &nbsp; 17 &nbsp; 26 &nbsp; 35 &nbsp; 37<br>5 &nbsp; 14 &nbsp; 16 &nbsp; 25 &nbsp; 34 &nbsp; 36 &nbsp; 45<br>13 &nbsp; 15 &nbsp; 24 &nbsp; 33 &nbsp; 42 &nbsp; 44 &nbsp; 4<br>21 &nbsp; 23 &nbsp; 32 &nbsp; 41 &nbsp; 43 &nbsp; 3 &nbsp; 12<br>22 &nbsp; 31 &nbsp; 40 &nbsp; 49 &nbsp; 2 &nbsp; 11 &nbsp; 20</p>
 <p>Musically, this size is beauty in balance: seven by seven, forty-nine routes. Venus is harmony and attraction. Slow cross-modulation, chorus-like detune webs, electric pianos, strings and voices that lean toward each other.</p>
 <p>The magic square is not decoration. It is the routing law: balance in every direction, no row or column privileged, the whole grid summing to one voice. The Golden Dawn planetary square, made audible.</p>
+<p>Esoteric principles. Venus, Netzach, Victory, the seventh sephirah. The kamea of Venus is 7x7, sum 175, total 1225. Seal and sigil traced by letter-values, Golden Dawn method. Venus is desire, art, attraction, the green ray. Carried into FM: VENUSIAN FM is modulation as attraction, voices leaning, detune webs, harmony that pulls.</p>
 <p>Complex PCM samples and chirp waveforms can act as modulator to a basic or complex carrier at any cell of the square.</p>
 <p><b><a href="/assets/research/venusian-fm/FIN-DSP-VENUSIAN-FM.pdf">Download the research paper (PDF)</a></b></p>
 <h3>Intellectual property and citations</h3>

@@ -18,6 +18,7 @@ url: "/jovian-fm/"
 <p>16 &nbsp; 2 &nbsp; 3 &nbsp; 13<br>5 &nbsp; 11 &nbsp; 10 &nbsp; 8<br>9 &nbsp; 7 &nbsp; 6 &nbsp; 12<br>4 &nbsp; 14 &nbsp; 15 &nbsp; 1</p>
 <p>Musically, this size is expansion with order: four by four, sixteen routes. Three oscillators and the silent operator, filter as destination in rotation. Jupiter is breadth. Pads that open, brass that swells, stacked carriers modulated in parallel.</p>
 <p>The magic square is not decoration. It is the routing law: balance in every direction, no row or column privileged, the whole grid summing to one voice. The Golden Dawn planetary square, made audible.</p>
+<p>Esoteric principles. Jupiter, Chesed, Mercy, the fourth sephirah. The kamea of Jupiter is 4x4, sum 34, total 136. The seal and sigil are traced on the square by the letter-values of the planetary name, Golden Dawn method. Jupiter is expansion, law as abundance, the builder. Carried into FM: JOVIAN FM opens outward, parallel carriers swelling under shared modulation.</p>
 <p>Complex PCM samples and chirp waveforms can act as modulator to a basic or complex carrier at any cell of the square.</p>
 <p><b><a href="/assets/research/jovian-fm/FIN-DSP-JOVIAN-FM.pdf">Download the research paper (PDF)</a></b></p>
 <h3>Intellectual property and citations</h3>
