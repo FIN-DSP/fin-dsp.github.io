@@ -53,6 +53,7 @@ draft: false
 <p><b>2. Slit-Scan Through Her Filter</b></p>
 <video controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#000;"><source src="/assets/pixie-xele/pixie-xele-slit-scan.mp4" type="video/mp4"></video>
 <p><b>3. Kaleidoscope Through Her Filter</b></p>
+<p>My favorite is Kaleidoscope through her filter. — Resofactor</p>
 <video controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#000;"><source src="/assets/pixie-xele/pixie-xele-kaleidoscope.mp4" type="video/mp4"></video>
 <p><b>4. GRAIN CV</b> — grain size modulated on CV, breathing in and out.</p>
 <video controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#000;"><source src="/assets/pixie-xele/pixie-xele-grain-cv.mp4" type="video/mp4"></video>
