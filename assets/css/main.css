@@ -99,7 +99,9 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
         background: var(--blue-wash); border-bottom: 1px solid var(--line);
         padding: 8px 12px;
       }
-      .module-body { padding: 12px; }
+      .module-body { padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+      .module-body img, .module-body picture, .module-body figure, .module-body video, .module-body iframe { max-width: 100%; height: auto; box-sizing: border-box; }
+      .module-body figure { margin: 0 0 10px; }
       .module-body p { margin: 0 0 10px; color: var(--text-2); }
       .module-body p:last-child { margin-bottom: 0; }
 
