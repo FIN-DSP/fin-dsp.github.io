@@ -16,6 +16,7 @@ url: "/fm-matrix-architecture/"
 <p>Three oscillators is only three. OP4 is a fourth operator, a full oscillator of its own. The filter is the fifth destination because modulation into cutoff is a voice path too. That is how the architecture reaches five.</p>
 <p>Every source modulates every destination, including itself. Self-modulation is feedback. OP4 into OSC 1 and OSC 1 back into OP4 are separate routes with separate envelopes. Complex PCM samples and chirp waveforms can act as modulator to a basic or complex carrier, and the reverse.</p>
 <p>The original idea, in Resofactor's words: OP4 was just to be waveforms that go to oscillators one through three. Not an output, not a voice. A waveform source feeding OSC 1, OSC 2 and OSC 3.</p>
+<p>The name is exact. MARTIAN FM is based on the 5x5 square, the magic square governed by the principles of Mars. Five by five, every row and column in balance. The matrix is that square, made audible: 25 routes, each one a cell, the whole grid summing to one voice.</p>
 <p>OP4 default: TX8 W1, semi +12, level 00. Silent until routed. A modulator that is never heard directly is a pure shaping force: complexity without another voice competing in the mix.</p>
 <p><b><a href="/assets/research/fm-matrix/FIN-DSP-FM-MATRIX-ARCHITECTURE.pdf">Download the research paper (PDF)</a></b></p>
 <h3>Intellectual property and citations</h3>
