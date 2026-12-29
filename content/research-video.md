@@ -28,6 +28,19 @@ url: "/research/video/"
             <p>Per-channel red, green and blue processing: colorizers that paint regions, channel swap and offset, false colour, hue rotation, threshold and contour extraction, luminance and chroma keying. Each channel modulated independently, the way each oscillator is modulated independently in audio.</p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Live Visuals</h3>
             <p>Performance systems for image: control voltage for video parameters, tempo and audio driving visual modulation, and integration with live VJ hosts such as Resolume. The goal is an instrument that can be played, not a preset that can only be watched.</p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Seed Fields, Slit-Scan and Low-Iteration Symmetry</h3>
+            <p>December 28, 2026. Tonight's research: one field, seen four ways. No product names. This is the research itself.</p>
+            <p>A kaleidoscope does not need to be busy. Too many iterations and the picture drowns in its own symmetry. We simplified. One seed. A low iteration rate. The field stays readable, and the motion stays alive.</p>
+            <p><strong>Slit-scan.</strong> Each row of the picture is delayed a little more than the row above it. Time becomes a slope across the frame. Light smears into strata, and the field bends like heat over a road.</p>
+            <video controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#000;" src="/assets/research/seed-field/slit-scan.mp4"></video>
+            <p><strong>Seed Factor 1.</strong> Four folds only. One seed, mirrored once each way. This is the floor of the effect, the simplest symmetry that still reads as a field instead of a picture.</p>
+            <video controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#000;" src="/assets/research/seed-field/seed-factor1.mp4"></video>
+            <p><strong>Seed ramp.</strong> The seed count rises in a straight line, seed 1 to seed 6, across fifteen seconds. No jumps. Watch the symmetry tighten as the ramp climbs. This is a control signal you can hear in audio and see in video: a linear ramp driving iteration.</p>
+            <video controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#000;" src="/assets/research/seed-field/seed-ramp.mp4"></video>
+            <p><strong>Seed ramp, rotated 90 degrees.</strong> Same ramp, field turned on its side. Orientation is a parameter too. The geometry reads completely differently standing up.</p>
+            <video controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#000;" src="/assets/research/seed-field/seed-ramp-rot90.mp4"></video>
+            <p>What this proves: iteration is a musical parameter. Low seed counts keep the image legible. A linear seed ramp is performable, the way a filter sweep is performable. Slit-scan and seed symmetry stack without destroying each other. Modules built on this research will put seed, ramp and orientation under direct control. This is what that will look like.</p>
+            <p>— Resofactor, Founder, FIN-DSP</p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Related Audio Research</h3>
             <p>The synthesis and modulation papers behind this work are in <a href="/research/audio/">Audio Research</a>: <a href="/damped-chirp/">Damped Chirp</a>, Wave Distortion Synthesis and Tesseract Synthesis.</p>
             <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
