@@ -14,6 +14,9 @@ url: "/kinetic-engineering/"
 <p>Kinetic Engineering is Clock DVA's 1993 video release, about 52 minutes, ten visual ideograms developed by R.E. Baker and A. Newton during work on the albums Buried Dreams and Man-Amplified, constructed and engineered using computer technologies at the Anterior Research Station, 1988-1993. Tracks 1 and 2 are from Buried Dreams, tracks 3 to 9 from Man-Amplified, track 10 from Sign. Released on VHS by Studio K7 in Germany and Contempo.</p>
 <h3>The full release, in order</h3>
 <p>1. The Hacker<br>2. Sound Mirror<br>3. Man-Amplified<br>4. Axiomatic and Heuristic<br>5. Fractalize<br>6. NYC Overload<br>7. Bitstream<br>8. Technogeist<br>9. Final Program<br>10. Voice Recognition Test</p>
+<p>The full-length VHS, all ten parts in order on YouTube:</p>
+<div style="position:relative;padding-top:56.25%;background:#000;"><iframe src="https://www.youtube.com/embed/videoseries?list=PL3F5F43F610F80321" title="Clock DVA Kinetic Engineering full VHS playlist" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe></div>
+<p>Educational disclaimer: embedded and linked here for education, research, criticism and historical documentation only. All music, video and artwork remain the property of Clock DVA, Adi Newton and their respective labels and rights holders. FIN-DSP claims no ownership and receives no revenue from this work. Rights holders may contact FIN-DSP for removal and it will be removed.</p>
 <p>Official DVATV version, The Hacker:</p>
 <div style="position:relative;padding-top:56.25%;background:#000;"><iframe src="https://www.youtube.com/embed/jKOBBh2VlUI" title="ClockDVA THE HACKER - Kinetic Engineering official DVATV version" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe></div>
 <p><a href="https://www.youtube.com/watch?v=jKOBBh2VlUI">ClockDVA — The Hacker, official DVATV version</a></p>
