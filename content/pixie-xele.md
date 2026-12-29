@@ -21,6 +21,7 @@ draft: false
 <p>Thank you for the inspiration for this module.</p>
 <p>Darkwave ambient electronica with haunting female vocals. Each song a journey, trancelike, through empyreal soundscapes. That is the method this instrument was built from.</p>
 <p>From stone to steel.</p>
+<p>This module is in development. It is not finished. This is an early release demo, presented now because we have to.</p>
 </div>
 </section>
 <section class="module" aria-label="The hardware">
