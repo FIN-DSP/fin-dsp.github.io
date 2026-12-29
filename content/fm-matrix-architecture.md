@@ -15,6 +15,7 @@ url: "/fm-matrix-architecture/"
 <p>Figure 1. The matrix as a panel. Sources down the side, destinations across the top. Purple diagonal is self-feedback.</p>
 <p>Three oscillators is only three. OP4 is a fourth operator, a full oscillator of its own. The filter is the fifth destination because modulation into cutoff is a voice path too. That is how the architecture reaches five.</p>
 <p>Every source modulates every destination, including itself. Self-modulation is feedback. OP4 into OSC 1 and OSC 1 back into OP4 are separate routes with separate envelopes. Complex PCM samples and chirp waveforms can act as modulator to a basic or complex carrier, and the reverse.</p>
+<p>The original idea, in Resofactor's words: OP4 was just to be waveforms that go to oscillators one through three. Not an output, not a voice. A waveform source feeding OSC 1, OSC 2 and OSC 3.</p>
 <p>OP4 default: TX8 W1, semi +12, level 00. Silent until routed. A modulator that is never heard directly is a pure shaping force: complexity without another voice competing in the mix.</p>
 <p><b><a href="/assets/research/fm-matrix/FIN-DSP-FM-MATRIX-ARCHITECTURE.pdf">Download the research paper (PDF)</a></b></p>
 <h3>Intellectual property and citations</h3>
