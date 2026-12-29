@@ -5,11 +5,12 @@ url: "/seed-fields/"
 ---
 
 <section class="module" aria-label="Seed Fields">
-<div class="module-title">FIN-DSP RESEARCH: VIDEO RESEARCH</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: SEED FIELDS · FIN-DSP-VR-2026-001</div>
+<div class="module-body" style="padding:0;"><figure style="margin:0;"><picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-seed-fields-800.jpg"><img src="/assets/hero/hero-seed-fields.jpg" alt="FIN-DSP SEED FIELDS FIN-DSP-VR-2026-001" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture></figure></div>
 <div class="module-body">
 <p><a href="/research/">Research</a> &gt; <a href="/research/video/">Video Research</a> &gt; Seed Fields</p>
 <h2>Seed Fields: Slit-Scan and Low-Iteration Symmetry</h2>
-<p>December 28, 2026. Resofactor, Founder, FIN-DSP.</p>
+<p>FIN-DSP Video Research Paper FIN-DSP-VR-2026-001. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-VR-2026-001, Seed Fields, FIN-DSP Video Research, December 28, 2026.</p>
 <h3 style="font-size:16px; margin:14px 0 6px;">Seed Fields, Slit-Scan and Low-Iteration Symmetry</h3>
 <p>December 28, 2026. Tonight's research: one field, seen four ways. No product names. This is the research itself.</p>
 <p>A kaleidoscope does not need to be busy. Too many iterations and the picture drowns in its own symmetry. We simplified. One seed. A low iteration rate. The field stays readable, and the motion stays alive.</p>
