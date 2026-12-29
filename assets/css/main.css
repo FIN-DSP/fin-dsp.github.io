@@ -2118,3 +2118,25 @@ html[data-theme="l-files-dark"] .findsp-sc-player,html[data-theme="l-files-dark"
 .hero-slide.hero-commercial video{display:block;width:100%;height:100%;object-fit:cover;background:#000000}
 .hero-slide.hero-commercial .hero-credit{top:0;bottom:auto}
 .hero-slide.hero-commercial .hero-credit a{color:#ffffff;pointer-events:auto;overflow-wrap:anywhere}
+
+/* FIN-DSP Video Wall (Dec 29, 2026): YouTube embeds playable in place,
+   grid/list + search like House Collection. Theme vars only; column cap
+   enforced by video-wall.js pagination. */
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.vid-card{background:var(--surface);border:1px solid var(--border-soft);color:var(--text);overflow:hidden;min-width:0}
+.vid-card:hover{border-color:var(--line)}
+.vid-card .off-card-pad b a{color:var(--heading);text-decoration:none;overflow-wrap:anywhere}
+.vid-card .off-card-pad b a:hover{text-decoration:underline}
+.vid-play{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:16/9;line-height:0}
+.vid-play img{width:100%;height:100%;object-fit:cover;display:block;max-width:100%}
+.vid-playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:40px;border-radius:9px;background:rgba(0,0,0,.72)}
+.vid-playbtn::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-38%,-50%);border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.vid-play:hover .vid-playbtn,.vid-play:focus-visible .vid-playbtn{background:#c00}
+.vid-frame{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.vid-grid.vid-list{grid-template-columns:1fr;gap:8px}
+.vid-list .vid-card{display:flex;align-items:stretch}
+.vid-list .vid-play,.vid-list .vid-frame{flex:0 0 200px;width:200px}
+.vid-list .off-card-pad{flex:1;min-width:0;font-size:16px;align-self:center}
+.vid-list .off-card-sub{display:inline;margin:0 0 0 10px}
+.vid-list .off-badge{float:right;margin-top:2px}
+@media(max-width:600px){.vid-grid{grid-template-columns:1fr}.vid-list .vid-play,.vid-list .vid-frame{flex-basis:128px;width:128px}.vid-list .off-badge{display:none}}
