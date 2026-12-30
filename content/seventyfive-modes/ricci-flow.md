@@ -44,7 +44,8 @@ url: "/video/seventyfive-blend-modes/ricci-flow/"
 <p>Two sources enter: A is the field being transformed, B is the control field. Depth sets the strength of the operation. Bias sets the balance point. Rate sets how fast the field evolves. Geometrical mirror, slit-scan, and phase dispersion sit downstream of the mode, so the screen output above is the mode seen through that fixed field.</p>
 <p>Colour key. Red marks the high side of the field. Blue marks the low side. Green and yellow mark the crossing.</p>
 <p><a href="/video/seventyfive-blend-modes/subtract/">← 50 SUBTRACT</a> · <a href="/video/seventyfive-blend-modes/">Graphics Wall</a> · <a href="/video/seventyfive-blend-modes/mean-curvature/">52 MEAN CURVATURE →</a></p>
-<p>Paper: FIN-DSP-VR-2026-003, <a href="https://fin-dsp.github.io/fin-dsp-video-research/FIN-DSP-SEVENTYFIVE-MODES-VIDEO-RESEARCH.pdf">Seventy-Five Blend Modes (PDF)</a>.</p>
+<p>Copyright © 2026 Resofactor / <strong>FIN-DSP</strong>. All rights reserved. Asset watermarked FIN-DSP. No licence is granted to copy, redistribute, or build commercial products from this work without written permission.</p>
+<p>Paper: FIN-DSP-VR-2026-003, <a href="https://fin-dsp.github.io/fin-dsp-video-research/{PAPER}">Seventy-Five Blend Modes (PDF)</a>.</p>
 </div>
 </div>
 </section>
