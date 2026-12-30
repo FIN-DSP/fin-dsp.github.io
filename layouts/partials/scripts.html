@@ -40,6 +40,9 @@
 {{ if eq .RelPermalink "/trackers/" }}
 <script src="/js/trackers-cap.js?v={{ md5 (readFile "static/js/trackers-cap.js") }}" defer></script>
 {{ end }}
+{{ if or (eq .RelPermalink "/video/fifty-blend-modes/") (eq .RelPermalink "/video/seventyfive-blend-modes/") }}
+<script src="/js/gw-wall-cap.js?v={{ md5 (readFile "static/js/gw-wall-cap.js") }}" defer></script>
+{{ end }}
 {{ if eq .RelPermalink "/dsp-coding/tkscript/" }}
 <script src="/js/tkscript-cap.js?v={{ md5 (readFile "static/js/tkscript-cap.js") }}" defer></script>
 {{ end }}
