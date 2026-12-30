@@ -34,6 +34,9 @@ url: "/research/video/"
             <h3 style="font-size:16px; margin:14px 0 6px;">Kinetic Engineering — Adi Newton and Clock DVA, Honored</h3>
             <p>December 28, 2026. A tribute to Adi Newton and Clock DVA's Kinetic Engineering (1993), the full VHS release in order, official video, tracklist and citations.</p>
             <p><a href="/kinetic-engineering/">Read the Kinetic Engineering tribute</a></p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Graphics Wall: Seventy-Five Blend Modes</h3>
+            <p>December 30, 2026. Seventy-five blend modes as screen outputs on one graphics wall: modulation, logic, comparator and arithmetic, and equation modes including Ricci flow. Rotating hero, grid and list views, each asset its own page describing the math. Paper FIN-DSP-VR-2026-003.</p>
+            <p><a href="/video/seventyfive-blend-modes/">Open the Graphics Wall</a></p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Related Audio Research</h3>
             <p>The synthesis and modulation papers behind this work are in <a href="/research/audio/">Audio Research</a>: <a href="/damped-chirp/">Damped Chirp</a>, Wave Distortion Synthesis and Tesseract Synthesis.</p>
             <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
