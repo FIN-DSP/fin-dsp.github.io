@@ -34,6 +34,8 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 <section class="module" aria-label="New tracker stories">
 <div class="module-title">New Tracker Stories</div>
 <div class="module-body">
+<p><a href="/impulse-tracker-studio/"><b>Impulse Tracker Studio</b></a> — Windows x64 tracker for IT, XM, S3M and MOD, built-in synths, sampler, plugin hosting, chip AY/YM mode and Ableton Link. Studio $49, Classic free.</p>
+<p><a href="/itracker/"><b>iTracker</b></a> — browser tracker editor, XM load/save, plugins and AudioWorklet. Version 1.0.7.</p>
 <p><a href="/ft2-pro/"><b>FT2 Pro</b></a> — FastTracker II as a plugin and standalone for Windows and macOS, 64-channel multi-out, real DAW BPM sync and stem export.</p>
 <p><a href="/mtrak/"><b>mTrak</b></a> — a lightweight terminal MIDI tracker modelled on FastTracker II; v0.11.0 adds Lua MIDI-effect plugins, MIDI learn and 1000-row patterns.</p>
 <p><a href="/dawling/"><b>Dawling</b></a> — a tracker-style DAW hosting VST2/VST3, piano roll and timeline, live audio/MIDI recording and chip instruments.</p>
