@@ -1,87 +1,85 @@
 {
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-30",
   "window_days": 30,
-  "since": "2026-11-29",
+  "since": "2026-11-30",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 368
+      "total": 357
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 730
+      "total": 701
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 693
+      "total": 678
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1033
+      "total": 1020
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 413
+      "total": 402
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 69
+      "total": 65
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 944
+      "total": 935
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 184
+      "total": 182
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 51
+      "total": 48
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 277
+      "total": 271
     }
   ],
   "candidates": 200,
-  "added": 10,
+  "added": 9,
   "added_names": [
-    "zaffre001/synthdive",
-    "Jamesbell93/arturia-cz-v",
-    "emiliocorreia64/ik-multimedia-amplitube-5",
-    "Mendozadeborah/arturia-clavinet-v",
-    "bonganighosh2460/waldorf-attack",
-    "ilhamyang/arturia-vocoder-v",
-    "erayd176/helium-studio",
-    "Sunshane773/antares-articulator",
-    "Lnguyen54/audiothing-miniverse",
-    "masven73/Northlight"
+    "calebhat/nova-synth-oss",
+    "MistaMin/OpenPreamp",
+    "divyashah481/audio-ease-nautilus",
+    "bsidorov24/arturia-tape-mello-fi",
+    "raymondmorales/arturia-comp-vca-65",
+    "Old-tech-fire/reason-studios-reason-13",
+    "martinsyi1/native-instruments-vc-76",
+    "scottmartinez73/madrona-labs-sumu",
+    "dataforte-audio/ferric"
   ],
   "skipped": {
-    "already known": 188,
-    "no audio keyword in name/description": 1,
-    "tracker topic, not a music tracker": 1
+    "already known": 189,
+    "no audio keyword in name/description": 2
   },
   "rate_limited": false,
   "rate_limit_note": ""

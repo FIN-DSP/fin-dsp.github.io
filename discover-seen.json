@@ -951,6 +951,10 @@
     "date": "2026-12-03",
     "decision": "rejected: not a software project (keygen)"
   },
+  "MistaMin/OpenPreamp": {
+    "date": "2026-12-30",
+    "decision": "added"
+  },
   "MitPitt/birdspeech": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1017,6 +1021,10 @@
   },
   "Okihu71/tracktion-waveform-13-free": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "Old-tech-fire/reason-studios-reason-13": {
+    "date": "2026-12-30",
     "decision": "added"
   },
   "OpenCraftLogic/east-west-stormdrum-3": {
@@ -1671,6 +1679,10 @@
     "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "bsidorov24/arturia-tape-mello-fi": {
+    "date": "2026-12-30",
+    "decision": "added"
+  },
   "c-kick/hnl-vsts": {
     "date": "2026-11-27",
     "decision": "added"
@@ -1681,6 +1693,10 @@
   },
   "caio-lima1991/openstage": {
     "date": "2026-12-25",
+    "decision": "added"
+  },
+  "calebhat/nova-synth-oss": {
+    "date": "2026-12-30",
     "decision": "added"
   },
   "canbmaj7/openstand": {
@@ -1811,6 +1827,10 @@
     "date": "2026-12-03",
     "decision": "added"
   },
+  "dataforte-audio/ferric": {
+    "date": "2026-12-30",
+    "decision": "added"
+  },
   "dataforte-audio/fullbore": {
     "date": "2026-12-14",
     "decision": "added"
@@ -1895,9 +1915,17 @@
     "date": "2026-11-25",
     "decision": "rejected: tracker topic, not a music tracker"
   },
+  "divyashah481/audio-ease-nautilus": {
+    "date": "2026-12-30",
+    "decision": "added"
+  },
   "djgene01/ChipTuneStudio": {
     "date": "2026-12-12",
     "decision": "added"
+  },
+  "djschilling/granule-mp3": {
+    "date": "2026-12-30",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "dmitrygroup/madrona-labs-aalto": {
     "date": "2026-12-16",
@@ -2511,6 +2539,10 @@
     "date": "2026-12-28",
     "decision": "added"
   },
+  "martinsyi1/native-instruments-vc-76": {
+    "date": "2026-12-30",
+    "decision": "added"
+  },
   "masven73/Northlight": {
     "date": "2026-12-29",
     "decision": "added"
@@ -2594,6 +2626,10 @@
   "mrchandrayee/six-details-one-tracker": {
     "date": "2026-12-05",
     "decision": "rejected: tracker topic, not a music tracker"
+  },
+  "mszula/sdretriever": {
+    "date": "2026-12-30",
+    "decision": "rejected: no audio keyword in name/description"
   },
   "mtm1978v-debug/GranularSynth": {
     "date": "2026-11-19",
@@ -2911,6 +2947,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "raymondmorales/arturia-comp-vca-65": {
+    "date": "2026-12-30",
+    "decision": "added"
+  },
   "redolddebug/waves-cla-drums": {
     "date": "2026-12-17",
     "decision": "added"
@@ -3046,6 +3086,10 @@
   "scizerss/keylight-piano": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
+  },
+  "scottmartinez73/madrona-labs-sumu": {
+    "date": "2026-12-30",
+    "decision": "added"
   },
   "sdkbranchteam/algoriddim-djay-pro-ai-windows": {
     "date": "2026-12-20",
