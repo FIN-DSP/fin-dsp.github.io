@@ -7,79 +7,95 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 357
+      "total": 211
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 701
+      "total": 578
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 678
+      "total": 671
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1020
+      "total": 1050
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 402
+      "total": 371
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 65
+      "total": 52
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 935
+      "total": 928
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 182
+      "total": 188
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 48
+      "total": 49
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 271
+      "total": 269
     }
   ],
   "candidates": 200,
-  "added": 9,
+  "added": 25,
   "added_names": [
-    "calebhat/nova-synth-oss",
-    "MistaMin/OpenPreamp",
-    "divyashah481/audio-ease-nautilus",
-    "bsidorov24/arturia-tape-mello-fi",
-    "raymondmorales/arturia-comp-vca-65",
-    "Old-tech-fire/reason-studios-reason-13",
-    "martinsyi1/native-instruments-vc-76",
-    "scottmartinez73/madrona-labs-sumu",
-    "dataforte-audio/ferric"
+    "HelgeSverre/blood-dsp",
+    "MorizeroDev/Milody",
+    "NutsoSix/asr-10-studio",
+    "yoeni/epiktone",
+    "Subaiyaya/scissorsound",
+    "mergeshellmoon/fabfilter-simplon",
+    "Long-digital59/dmg-audio-track-control",
+    "nikhilkowalczyk/dmg-audio-equivalent",
+    "medinacamila2003/dmg-audio-equilibrium",
+    "Jessicat1994/arturia-filter-sem",
+    "foxleafworks1992/arturia-bus-force",
+    "jennifer-systems-105/arturia-bus-peak",
+    "patel-oksana-7/audio-ease-altiverb-7",
+    "lata-hub-43/eventide-h9-max-plugin-bundle",
+    "lu-kartik/eventide-h3000-band-delays",
+    "Minhbailey/arturia-emulator-ii-v",
+    "lonegore/VSTConnector",
+    "flint-hub/openshifter",
+    "kimschultzdev/sample4all",
+    "ethanplusai/tempu",
+    "kiammota/haze",
+    "sdkha7/waves-abbey-road-vinyl",
+    "SnehaCosta/orchestral-tools-berlin-brass",
+    "mtyas/tune-the-angels-plugin",
+    "Blush-Audio/BloomVerb"
   ],
   "skipped": {
-    "already known": 189,
-    "no audio keyword in name/description": 2
+    "already known": 174,
+    "no audio keyword in name/description": 1
   },
   "rate_limited": false,
   "rate_limit_note": ""
