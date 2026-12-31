@@ -18,7 +18,7 @@ date: 2026-12-24
 </div>
 </section>
 <section class="module" aria-label="Secret Synth list">
-<div class="module-title">Secret Synth</div>
+<div class="module-title">Secret Synth™</div>
 <div class="module-body">
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;">
 <figure style="margin:0;"><a href="https://soundcloud.com/fin-dsp/sets/secret-synth" target="_blank" rel="noopener"><img src="/assets/secret-synth/secret-synth-01.jpg" alt="Secret Synth 01" width="500" height="500" loading="lazy" style="display:block;width:100%;height:auto" /></a><figcaption style="padding:6px 2px;font-size:12px;">Secret Synth 01</figcaption></figure>

@@ -1,14 +1,14 @@
 ---
-title: "LUNAR FM — 9x9 Magic Square of Moon"
+title: "LUNAR FM™ — 9x9 Magic Square of Moon"
 description: "FIN-DSP Audio Research paper FIN-DSP-AR-2026-007: LUNAR FM, a 9x9 FM matrix on the magic square of Moon, 81 routes, sum 369, silent operator principle."
 url: "/lunar-fm/"
 ---
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; LUNAR FM</p>
 <section class="module" aria-label="LUNAR FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: LUNAR FM · FIN-DSP-AR-2026-007</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: LUNAR FM™ · FIN-DSP-AR-2026-007</div>
 <div class="module-body">
-<h2>LUNAR FM — 9x9 Magic Square of Moon</h2>
+<h2>LUNAR FM™ — 9x9 Magic Square of Moon</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-007. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-007, LUNAR FM, FIN-DSP Audio Research, December 28, 2026.</p>
 <p>LUNAR FM is a 9x9 frequency modulation matrix based on the magic square of Moon. 9 sources, 9 destinations, 81 routes. Every row, column and diagonal of the square sums to 369. Every route carries pitch, filter and amp envelopes.</p>
 <p>The silent operator principle holds at every size. The operator that was never intended to be an output only modulates. It shapes the oscillators from inside and is never heard directly.</p>

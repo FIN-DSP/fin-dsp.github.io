@@ -1,14 +1,14 @@
 ---
-title: "JOVIAN FM — 4x4 Magic Square of Jupiter"
+title: "JOVIAN FM™ — 4x4 Magic Square of Jupiter"
 description: "FIN-DSP Audio Research paper FIN-DSP-AR-2026-003: JOVIAN FM, a 4x4 FM matrix on the magic square of Jupiter, 16 routes, sum 34, silent operator principle."
 url: "/jovian-fm/"
 ---
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; JOVIAN FM</p>
 <section class="module" aria-label="JOVIAN FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: JOVIAN FM · FIN-DSP-AR-2026-003</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: JOVIAN FM™ · FIN-DSP-AR-2026-003</div>
 <div class="module-body">
-<h2>JOVIAN FM — 4x4 Magic Square of Jupiter</h2>
+<h2>JOVIAN FM™ — 4x4 Magic Square of Jupiter</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-003. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-003, JOVIAN FM, FIN-DSP Audio Research, December 28, 2026.</p>
 <p>JOVIAN FM is a 4x4 frequency modulation matrix based on the magic square of Jupiter. 4 sources, 4 destinations, 16 routes. Every row, column and diagonal of the square sums to 34. Every route carries pitch, filter and amp envelopes.</p>
 <p>The silent operator principle holds at every size. The operator that was never intended to be an output only modulates. It shapes the oscillators from inside and is never heard directly.</p>

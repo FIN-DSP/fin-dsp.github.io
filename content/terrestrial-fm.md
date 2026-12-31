@@ -1,14 +1,14 @@
 ---
-title: "TERRESTRIAL FM — 10x10 Magic Square of Earth"
+title: "TERRESTRIAL FM™ — 10x10 Magic Square of Earth"
 description: "FIN-DSP Audio Research paper FIN-DSP-AR-2026-008: TERRESTRIAL FM, a 10x10 FM matrix on the magic square of Earth, 100 routes, sum 505, silent operator principle."
 url: "/terrestrial-fm/"
 ---
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; TERRESTRIAL FM</p>
 <section class="module" aria-label="TERRESTRIAL FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: TERRESTRIAL FM · FIN-DSP-AR-2026-008</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: TERRESTRIAL FM™ · FIN-DSP-AR-2026-008</div>
 <div class="module-body">
-<h2>TERRESTRIAL FM — 10x10 Magic Square of Earth</h2>
+<h2>TERRESTRIAL FM™ — 10x10 Magic Square of Earth</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-008. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-008, TERRESTRIAL FM, FIN-DSP Audio Research, December 28, 2026.</p>
 <p>TERRESTRIAL FM is a 10x10 frequency modulation matrix based on the magic square of Earth. 10 sources, 10 destinations, 100 routes. Every row, column and diagonal of the square sums to 505. Every route carries pitch, filter and amp envelopes.</p>
 <p>The silent operator principle holds at every size. The operator that was never intended to be an output only modulates. It shapes the oscillators from inside and is never heard directly.</p>

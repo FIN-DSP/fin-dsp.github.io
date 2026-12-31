@@ -1,5 +1,5 @@
 ---
-title: "SEQ-16 — FIN-DSP House Collection"
+title: "SEQ-16 — FIN-DSP House Collection™"
 description: "SEQ-16 (30HP) — FIN-DSP house module. 16 STEP SEQUENCER."
 url: "/house-collection/seq16/"
 aliases: ["/official/seq16/"]
@@ -7,7 +7,7 @@ image: "assets/house/seq16.jpg"
 ---
 
 <section class="module" aria-label="SEQ-16">
-<div class="module-title">FIN-DSP House Collection · SEQ-16 · 30HP</div>
+<div class="module-title">FIN-DSP House Collection™ · SEQ-16 · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Sequencers</span></p>

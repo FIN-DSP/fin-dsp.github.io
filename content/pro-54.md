@@ -1,11 +1,11 @@
 ---
-title: "Pro-54 — FIN-DSP Featured Product"
+title: "Pro-54™ — FIN-DSP Featured Product"
 description: "Pro-54 on FIN-DSP: free GPLv3 synthesizer in 2D and Photo editions, 68–69 FIN-DSP/CTPVerse skins, Linux and Windows downloads."
 url: "/pro-54/"
 ---
 
 <section class="module" aria-label="Pro-54">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FEATURED PRODUCT: PRO-54</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FEATURED PRODUCT: PRO-54™</div>
 <div class="module-body" style="padding:0;">
 <figure style="margin:0;">
 <picture><source media="(max-width: 800px)" srcset="/assets/pro54/pro54-photo-800.jpg"><img src="/assets/pro54/pro54-photo.jpg" srcset="/assets/pro54/pro54-photo-800.jpg 800w, /assets/pro54/pro54-photo.jpg 2286w" sizes="(max-width: 800px) 100vw, 2286px" alt="Pro-54 Photo Edition — free GPLv3 synth, FIN-DSP skin" width="2286" height="1152" style="display:block;width:100%;height:auto" /></picture>
@@ -13,7 +13,7 @@ url: "/pro-54/"
 </div>
 </section>
 <section class="module" aria-label="About Pro-54">
-<div class="module-title">Pro-54</div>
+<div class="module-title">Pro-54™</div>
 <div class="module-body">
 <p><b>Pro-54</b> is a free GPLv3 synthesizer — the Cmajor port, redistributed by FIN-DSP as an actual release version for Linux and Windows, not browser-only.</p>
 <p>Same synth, same DSP, same presets, all 73 controls bound — in two editions with completely different skin aesthetics. Neither replaces the other; pick the face you want to play.</p>

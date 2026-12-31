@@ -1,14 +1,14 @@
 ---
-title: "SOLAR FM — 6x6 Magic Square of Sun"
+title: "SOLAR FM™ — 6x6 Magic Square of Sun"
 description: "FIN-DSP Audio Research paper FIN-DSP-AR-2026-004: SOLAR FM, a 6x6 FM matrix on the magic square of Sun, 36 routes, sum 111, silent operator principle."
 url: "/solar-fm/"
 ---
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; SOLAR FM</p>
 <section class="module" aria-label="SOLAR FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: SOLAR FM · FIN-DSP-AR-2026-004</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: SOLAR FM™ · FIN-DSP-AR-2026-004</div>
 <div class="module-body">
-<h2>SOLAR FM — 6x6 Magic Square of Sun</h2>
+<h2>SOLAR FM™ — 6x6 Magic Square of Sun</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-004. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-004, SOLAR FM, FIN-DSP Audio Research, December 28, 2026.</p>
 <p>SOLAR FM is a 6x6 frequency modulation matrix based on the magic square of Sun. 6 sources, 6 destinations, 36 routes. Every row, column and diagonal of the square sums to 111. Every route carries pitch, filter and amp envelopes.</p>
 <p>The silent operator principle holds at every size. The operator that was never intended to be an output only modulates. It shapes the oscillators from inside and is never heard directly.</p>

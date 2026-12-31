@@ -1,5 +1,5 @@
 ---
-title: "SINGULARITY — FIN-DSP House Collection"
+title: "SINGULARITY — FIN-DSP House Collection™"
 description: "SINGULARITY (60HP) — FIN-DSP house module. OWN FLAGSHIP VOICE."
 url: "/house-collection/singularity/"
 aliases: ["/official/singularity/"]
@@ -7,7 +7,7 @@ image: "assets/house/singularity.jpg"
 ---
 
 <section class="module" aria-label="SINGULARITY">
-<div class="module-title">FIN-DSP House Collection · SINGULARITY · 60HP</div>
+<div class="module-title">FIN-DSP House Collection™ · SINGULARITY · 60HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Voices &amp; Systems</span></p>

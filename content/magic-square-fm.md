@@ -1,14 +1,14 @@
 ---
-title: "Magic Square FM — The Complete Series 3x3 to 10x10"
+title: "Magic Square FM™ — The Complete Series 3x3 to 10x10"
 description: "FIN-DSP Audio Research: the magic squares apply to FM. Saturnian, Jovian, Martian, Solar, Venusian, Mercurial, Lunar and Terrestrial FM, 3x3 to 10x10."
 url: "/magic-square-fm/"
 ---
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; Magic Square FM</p>
 <section class="module" aria-label="Magic Square FM series">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH: MAGIC SQUARE FM SERIES</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH: MAGIC SQUARE FM™ SERIES</div>
 <div class="module-body">
-<h2>Magic Square FM — 3x3 to 10x10</h2>
+<h2>Magic Square FM™ — 3x3 to 10x10</h2>
 <p>December 28, 2026. Resofactor, Founder, FIN-DSP.</p>
 <p>The magic squares apply to FM. Each planetary square is a modulation matrix: N sources, N destinations, N x N routes, every row, column and diagonal in balance, the silent operator principle at every size. The classical seven run Saturn 3x3 to Moon 9x9. The 10x10 Earth square is the extension beyond the classical seven, stated plainly.</p>
 <p><a href="/saturnian-fm/">SATURNIAN FM</a> — 3x3 Saturn, sum 15, 9 routes. FIN-DSP-AR-2026-002.</p>

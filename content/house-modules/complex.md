@@ -1,5 +1,5 @@
 ---
-title: "COMPLEX — FIN-DSP House Collection"
+title: "COMPLEX — FIN-DSP House Collection™"
 description: "COMPLEX (40HP) — FIN-DSP house module. COMPLEX VCO."
 url: "/house-collection/complex/"
 aliases: ["/official/complex/"]
@@ -7,7 +7,7 @@ image: "assets/house/complex.jpg"
 ---
 
 <section class="module" aria-label="COMPLEX">
-<div class="module-title">FIN-DSP House Collection · COMPLEX · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · COMPLEX · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Oscillators</span></p>

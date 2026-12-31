@@ -1,5 +1,5 @@
 ---
-title: "Damped Chirp — Pulse-Width Modulated Damped Chirp Synthesis"
+title: "Damped Chirp™ — Pulse-Width Modulated Damped Chirp Synthesis"
 description: "FIN-DSP research: an inverse damped chirp inside one sine cycle, pulse-width modulated. Law, equations, measurements, spectra, demos and 23-page paper."
 url: "/damped-chirp/"
 ---
@@ -14,7 +14,7 @@ url: "/damped-chirp/"
 </div>
 </section>
 <section class="module" aria-label="Abstract">
-<div class="module-title">Damped Chirp — Pulse-Width Modulated Damped Chirp Synthesis</div>
+<div class="module-title">Damped Chirp™ — Pulse-Width Modulated Damped Chirp Synthesis</div>
 <div class="module-body">
 <p>One sine cycle. Inside it, an inverse-phase wave that begins with ten cycles packed into the carrier period, fades linearly as the cycle runs, and stretches its own period exponentially until it arrives back at the carrier's own rate.</p>
 <p>That inner wave is an exponential down-chirp with a linear amplitude envelope: a damped chirp. Then its pulse width is made to breathe, narrow at the beginning of the cycle, wide at the centre, narrow at the end.</p>

@@ -1,5 +1,5 @@
 ---
-title: "ENVIRONMENT — FIN-DSP House Collection"
+title: "ENVIRONMENT — FIN-DSP House Collection™"
 description: "ENVIRONMENT (20HP) — FIN-DSP house module. AQUATIC POLLUTION."
 url: "/house-collection/environment/"
 aliases: ["/official/environment/"]
@@ -7,7 +7,7 @@ image: "assets/house/environment.jpg"
 ---
 
 <section class="module" aria-label="ENVIRONMENT">
-<div class="module-title">FIN-DSP House Collection · ENVIRONMENT · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · ENVIRONMENT · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Warning</span></p>

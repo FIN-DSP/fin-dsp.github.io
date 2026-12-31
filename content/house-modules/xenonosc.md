@@ -1,5 +1,5 @@
 ---
-title: "XENON OSCILLATOR — FIN-DSP House Collection"
+title: "XENON OSCILLATOR — FIN-DSP House Collection™"
 description: "XENON OSCILLATOR (40HP) — FIN-DSP house module. 54 SHELLS 2/8/18/18/8 PARTIALS."
 url: "/house-collection/xenonosc/"
 aliases: ["/official/xenonosc/"]
@@ -7,7 +7,7 @@ image: "assets/house/xenonosc.jpg"
 ---
 
 <section class="module" aria-label="XENON OSCILLATOR">
-<div class="module-title">FIN-DSP House Collection · XENON OSCILLATOR · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · XENON OSCILLATOR · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Oscillators</span></p>

@@ -14,7 +14,7 @@ date: 2026-12-25
 </div>
 </section>
 <section class="module" aria-label="Listen">
-<div class="module-title">Listen — UFO Phenomena: Mexico City - 1991</div>
+<div class="module-title">Listen — UFO Phenomena™: Mexico City - 1991</div>
 <div class="module-body">
 <p><b>Demo sounds.</b> Listen.</p>
 <div class="mexico-player findsp-sc-player"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" title="UFO Phenomena: Mexico City - 1991 on SoundCloud" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fin-dsp/sets/ufo-phenomena-mexico-city-1991&color=%2300b7eb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe><div class="findsp-sc-mask findsp-sc-art"></div><div class="findsp-sc-mask findsp-sc-list"></div><div class="findsp-sc-mask findsp-sc-foot"></div></div>

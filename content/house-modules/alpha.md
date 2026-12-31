@@ -1,5 +1,5 @@
 ---
-title: "ALPHA — FIN-DSP House Collection"
+title: "ALPHA — FIN-DSP House Collection™"
 description: "ALPHA (20HP) — FIN-DSP house module. PWM SAW OSCILLATOR."
 url: "/house-collection/alpha/"
 aliases: ["/official/alpha/"]
@@ -7,7 +7,7 @@ image: "assets/house/alpha.jpg"
 ---
 
 <section class="module" aria-label="ALPHA">
-<div class="module-title">FIN-DSP House Collection · ALPHA · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · ALPHA · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Oscillators</span></p>

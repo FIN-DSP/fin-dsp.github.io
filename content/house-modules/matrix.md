@@ -1,5 +1,5 @@
 ---
-title: "MOD MATRIX — FIN-DSP House Collection"
+title: "MOD MATRIX — FIN-DSP House Collection™"
 description: "MOD MATRIX (50HP) — FIN-DSP house module. 4X4 CV MATRIX."
 url: "/house-collection/matrix/"
 aliases: ["/official/matrix/"]
@@ -7,7 +7,7 @@ image: "assets/house/matrix.jpg"
 ---
 
 <section class="module" aria-label="MOD MATRIX">
-<div class="module-title">FIN-DSP House Collection · MOD MATRIX · 50HP</div>
+<div class="module-title">FIN-DSP House Collection™ · MOD MATRIX · 50HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Utility</span></p>

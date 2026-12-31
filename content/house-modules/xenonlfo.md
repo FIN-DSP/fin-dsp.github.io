@@ -1,5 +1,5 @@
 ---
-title: "XENON LFO — FIN-DSP House Collection"
+title: "XENON LFO — FIN-DSP House Collection™"
 description: "XENON LFO (40HP) — FIN-DSP house module. 54 SHELLS 2/8/18/18/8 LFO."
 url: "/house-collection/xenonlfo/"
 aliases: ["/official/xenonlfo/"]
@@ -7,7 +7,7 @@ image: "assets/house/xenonlfo.jpg"
 ---
 
 <section class="module" aria-label="XENON LFO">
-<div class="module-title">FIN-DSP House Collection · XENON LFO · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · XENON LFO · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Modulation</span></p>

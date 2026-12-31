@@ -1,14 +1,14 @@
 ---
-title: "MERCURIAL FM — 8x8 Magic Square of Mercury"
+title: "MERCURIAL FM™ — 8x8 Magic Square of Mercury"
 description: "FIN-DSP Audio Research paper FIN-DSP-AR-2026-006: MERCURIAL FM, a 8x8 FM matrix on the magic square of Mercury, 64 routes, sum 260, silent operator principle."
 url: "/mercurial-fm/"
 ---
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; MERCURIAL FM</p>
 <section class="module" aria-label="MERCURIAL FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: MERCURIAL FM · FIN-DSP-AR-2026-006</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: MERCURIAL FM™ · FIN-DSP-AR-2026-006</div>
 <div class="module-body">
-<h2>MERCURIAL FM — 8x8 Magic Square of Mercury</h2>
+<h2>MERCURIAL FM™ — 8x8 Magic Square of Mercury</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-006. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-006, MERCURIAL FM, FIN-DSP Audio Research, December 28, 2026.</p>
 <p>MERCURIAL FM is a 8x8 frequency modulation matrix based on the magic square of Mercury. 8 sources, 8 destinations, 64 routes. Every row, column and diagonal of the square sums to 260. Every route carries pitch, filter and amp envelopes.</p>
 <p>The silent operator principle holds at every size. The operator that was never intended to be an output only modulates. It shapes the oscillators from inside and is never heard directly.</p>

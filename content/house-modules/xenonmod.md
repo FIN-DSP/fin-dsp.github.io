@@ -1,5 +1,5 @@
 ---
-title: "XENON MODULATOR — FIN-DSP House Collection"
+title: "XENON MODULATOR — FIN-DSP House Collection™"
 description: "XENON MODULATOR (40HP) — FIN-DSP house module. 54 SHELLS 2/8/18/18/8 MODULATION."
 url: "/house-collection/xenonmod/"
 aliases: ["/official/xenonmod/"]
@@ -7,7 +7,7 @@ image: "assets/house/xenonmod.jpg"
 ---
 
 <section class="module" aria-label="XENON MODULATOR">
-<div class="module-title">FIN-DSP House Collection · XENON MODULATOR · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · XENON MODULATOR · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Modulation</span></p>

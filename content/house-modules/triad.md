@@ -1,5 +1,5 @@
 ---
-title: "TRIAD — FIN-DSP House Collection"
+title: "TRIAD — FIN-DSP House Collection™"
 description: "TRIAD (40HP) — FIN-DSP house module. PHYSICS ORB MODULATOR."
 url: "/house-collection/triad/"
 aliases: ["/official/triad/"]
@@ -7,7 +7,7 @@ image: "assets/house/triad.jpg"
 ---
 
 <section class="module" aria-label="TRIAD">
-<div class="module-title">FIN-DSP House Collection · TRIAD · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · TRIAD · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Modulation</span></p>

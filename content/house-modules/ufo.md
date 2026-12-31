@@ -1,5 +1,5 @@
 ---
-title: "UFO — FIN-DSP House Collection"
+title: "UFO — FIN-DSP House Collection™"
 description: "UFO (20HP) — FIN-DSP house module. SPATIAL MODULATION."
 url: "/house-collection/ufo/"
 aliases: ["/official/ufo/"]
@@ -7,7 +7,7 @@ image: "assets/house/ufo.jpg"
 ---
 
 <section class="module" aria-label="UFO">
-<div class="module-title">FIN-DSP House Collection · UFO · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · UFO · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Modulation</span></p>

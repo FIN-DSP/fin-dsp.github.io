@@ -1,5 +1,5 @@
 ---
-title: "UNDERRUN — FIN-DSP House Collection"
+title: "UNDERRUN — FIN-DSP House Collection™"
 description: "UNDERRUN (20HP) — FIN-DSP house module. BUFFER UNDERRUN."
 url: "/house-collection/underrun/"
 aliases: ["/official/underrun/"]
@@ -7,7 +7,7 @@ image: "assets/house/underrun.jpg"
 ---
 
 <section class="module" aria-label="UNDERRUN">
-<div class="module-title">FIN-DSP House Collection · UNDERRUN · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · UNDERRUN · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Effects</span></p>

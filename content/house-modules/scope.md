@@ -1,5 +1,5 @@
 ---
-title: "SCOPE — FIN-DSP House Collection"
+title: "SCOPE — FIN-DSP House Collection™"
 description: "SCOPE (30HP) — FIN-DSP house module. SPLINE OSCILLOSCOPE."
 url: "/house-collection/scope/"
 aliases: ["/official/scope/"]
@@ -7,7 +7,7 @@ image: "assets/house/scope.jpg"
 ---
 
 <section class="module" aria-label="SCOPE">
-<div class="module-title">FIN-DSP House Collection · SCOPE · 30HP</div>
+<div class="module-title">FIN-DSP House Collection™ · SCOPE · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Utility</span></p>

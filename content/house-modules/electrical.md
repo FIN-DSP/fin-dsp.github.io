@@ -1,5 +1,5 @@
 ---
-title: "ELECTRICAL — FIN-DSP House Collection"
+title: "ELECTRICAL — FIN-DSP House Collection™"
 description: "ELECTRICAL (20HP) — FIN-DSP house module. SHOCK WAVESHAPE."
 url: "/house-collection/electrical/"
 aliases: ["/official/electrical/"]
@@ -7,7 +7,7 @@ image: "assets/house/electrical.jpg"
 ---
 
 <section class="module" aria-label="ELECTRICAL">
-<div class="module-title">FIN-DSP House Collection · ELECTRICAL · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · ELECTRICAL · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Warning</span></p>

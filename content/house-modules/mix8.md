@@ -1,5 +1,5 @@
 ---
-title: "MIX-8 — FIN-DSP House Collection"
+title: "MIX-8 — FIN-DSP House Collection™"
 description: "MIX-8 (40HP) — FIN-DSP house module. 8 IN MIXER."
 url: "/house-collection/mix8/"
 aliases: ["/official/mix8/"]
@@ -7,7 +7,7 @@ image: "assets/house/mix8.jpg"
 ---
 
 <section class="module" aria-label="MIX-8">
-<div class="module-title">FIN-DSP House Collection · MIX-8 · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · MIX-8 · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Utility</span></p>

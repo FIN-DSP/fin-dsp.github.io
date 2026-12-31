@@ -14,7 +14,7 @@ date: 2026-12-25
 </div>
 </section>
 <section class="module" aria-label="Mexico 1991">
-<div class="module-title">Mexico 1991</div>
+<div class="module-title">Mexico 1991™</div>
 <div class="module-body">
 <p>The eclipse is coming.</p>
 <p><a href="/in-development/ufo-phenomena/mexico-1991/"><b>Mexico 1991 →</b></a></p>

@@ -1,5 +1,5 @@
 ---
-title: "FIN-DSP MOD Non-Radio, library to 535 tracks, projectM, strip controls, attribution and removal"
+title: "FIN-DSP MOD Non-Radio™, library to 535 tracks, projectM, strip controls, attribution and removal"
 date: 2026-12-11
 summary: "MOD Radio renamed FIN-DSP MOD Non-Radio; the library grew from 76 to 535 tracks across five batches — public domain, CC-BY, DJ Nick and Neuro Dancer; projectM added as a second visualizer engine; the hang and no-graphics bugs fixed; SCALE, preset search and favorites finished in the strip; attribution and a removal-request system added."
 ---

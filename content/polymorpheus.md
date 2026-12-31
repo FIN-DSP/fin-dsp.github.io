@@ -22,7 +22,7 @@ date: 2026-12-26
 </div>
 </section>
 <section class="module" aria-label="Polymorpheus">
-<div class="module-title">Polymorpheus</div>
+<div class="module-title">Polymorpheus™</div>
 <div class="module-body">
 <p>Polymorpheus is a classic synthesizer. We are redesigning it from the ground up.</p>
 <p>We are modelling the waveforms ourselves. We are modelling the filters ourselves. We are modelling the entire synth structure ourselves.</p>

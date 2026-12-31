@@ -1,5 +1,5 @@
 ---
-title: "GROOVE — FIN-DSP House Collection"
+title: "GROOVE — FIN-DSP House Collection™"
 description: "GROOVE (50HP) — FIN-DSP house module. SEQ + DRUMS + BASS."
 url: "/house-collection/groove/"
 aliases: ["/official/groove/"]
@@ -7,7 +7,7 @@ image: "assets/house/groove.jpg"
 ---
 
 <section class="module" aria-label="GROOVE">
-<div class="module-title">FIN-DSP House Collection · GROOVE · 50HP</div>
+<div class="module-title">FIN-DSP House Collection™ · GROOVE · 50HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Sequencers</span></p>

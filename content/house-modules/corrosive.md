@@ -1,5 +1,5 @@
 ---
-title: "CORROSIVE — FIN-DSP House Collection"
+title: "CORROSIVE — FIN-DSP House Collection™"
 description: "CORROSIVE (20HP) — FIN-DSP house module. ACID EROSION."
 url: "/house-collection/corrosive/"
 aliases: ["/official/corrosive/"]
@@ -7,7 +7,7 @@ image: "assets/house/corrosive.jpg"
 ---
 
 <section class="module" aria-label="CORROSIVE">
-<div class="module-title">FIN-DSP House Collection · CORROSIVE · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · CORROSIVE · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Warning</span></p>

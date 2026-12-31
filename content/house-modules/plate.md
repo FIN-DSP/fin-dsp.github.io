@@ -1,5 +1,5 @@
 ---
-title: "PLATE — FIN-DSP House Collection"
+title: "PLATE — FIN-DSP House Collection™"
 description: "PLATE (40HP) — FIN-DSP house module. PLATE REVERB."
 url: "/house-collection/plate/"
 aliases: ["/official/plate/"]
@@ -7,7 +7,7 @@ image: "assets/house/plate.jpg"
 ---
 
 <section class="module" aria-label="PLATE">
-<div class="module-title">FIN-DSP House Collection · PLATE · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · PLATE · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Effects</span></p>

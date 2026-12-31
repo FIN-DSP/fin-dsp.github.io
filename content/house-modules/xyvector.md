@@ -1,5 +1,5 @@
 ---
-title: "XY VECTOR — FIN-DSP House Collection"
+title: "XY VECTOR — FIN-DSP House Collection™"
 description: "XY VECTOR (30HP) — FIN-DSP house module. VECTOR MIX SQUARE DIAMOND."
 url: "/house-collection/xyvector/"
 aliases: ["/official/xyvector/"]
@@ -7,7 +7,7 @@ image: "assets/house/xyvector.jpg"
 ---
 
 <section class="module" aria-label="XY VECTOR">
-<div class="module-title">FIN-DSP House Collection · XY VECTOR · 30HP</div>
+<div class="module-title">FIN-DSP House Collection™ · XY VECTOR · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Modulation</span></p>

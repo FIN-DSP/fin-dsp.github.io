@@ -28,7 +28,7 @@ url: "/research/video/"
             <p>Per-channel red, green and blue processing: colorizers that paint regions, channel swap and offset, false colour, hue rotation, threshold and contour extraction, luminance and chroma keying. Each channel modulated independently, the way each oscillator is modulated independently in audio.</p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Live Visuals</h3>
             <p>Performance systems for image: control voltage for video parameters, tempo and audio driving visual modulation, and integration with live VJ hosts such as Resolume. The goal is an instrument that can be played, not a preset that can only be watched.</p>
-            <h3 style="font-size:16px; margin:14px 0 6px;">Seed Fields, Slit-Scan and Low-Iteration Symmetry</h3>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Seed Fields™, Slit-Scan and Low-Iteration Symmetry</h3>
             <p>December 28, 2026. One field, seen four ways: slit-scan, Seed Factor 1, a linear seed ramp, and the ramp rotated 90 degrees. Transform and iteration explained plainly, with four research videos and the full paper PDF.</p>
             <p><a href="/seed-fields/">Read the Seed Fields paper</a></p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Kinetic Engineering — Adi Newton and Clock DVA, Honored</h3>

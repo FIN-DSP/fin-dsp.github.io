@@ -1,5 +1,5 @@
 ---
-title: "Signal Flow: MOD Non-Radio, 535 tracks, projectM, and the strip finished"
+title: "Signal Flow: MOD Non-Radio™, 535 tracks, projectM, and the strip finished"
 date: 2026-12-11
 summary: "The player is now FIN-DSP MOD Non-Radio, the library passed 500 tracks with two new collections, projectM joined Butterchurn as a second visualizer, the strip controls are finished, and attribution and removal requests are in place."
 ---

@@ -1,5 +1,5 @@
 ---
-title: "PHASE — FIN-DSP House Collection"
+title: "PHASE — FIN-DSP House Collection™"
 description: "PHASE (30HP) — FIN-DSP house module. PHASE DISPERSER."
 url: "/house-collection/phase/"
 aliases: ["/official/phase/"]
@@ -7,7 +7,7 @@ image: "assets/house/phase.jpg"
 ---
 
 <section class="module" aria-label="PHASE">
-<div class="module-title">FIN-DSP House Collection · PHASE · 30HP</div>
+<div class="module-title">FIN-DSP House Collection™ · PHASE · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Effects</span></p>

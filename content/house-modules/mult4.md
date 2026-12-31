@@ -1,5 +1,5 @@
 ---
-title: "MULT-4 — FIN-DSP House Collection"
+title: "MULT-4 — FIN-DSP House Collection™"
 description: "MULT-4 (10HP) — FIN-DSP house module. 1 TO 4 MULT."
 url: "/house-collection/mult4/"
 aliases: ["/official/mult4/"]
@@ -7,7 +7,7 @@ image: "assets/house/mult4.jpg"
 ---
 
 <section class="module" aria-label="MULT-4">
-<div class="module-title">FIN-DSP House Collection · MULT-4 · 10HP</div>
+<div class="module-title">FIN-DSP House Collection™ · MULT-4 · 10HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Utility</span></p>

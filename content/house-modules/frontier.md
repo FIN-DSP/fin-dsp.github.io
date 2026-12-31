@@ -1,5 +1,5 @@
 ---
-title: "FRONTIER FILTER — FIN-DSP House Collection"
+title: "FRONTIER™ FILTER — FIN-DSP House Collection™"
 description: "FRONTIER FILTER (40HP) — FIN-DSP house module. 15 FILTER MODES."
 url: "/house-collection/frontier/"
 aliases: ["/official/frontier/"]
@@ -7,7 +7,7 @@ image: "assets/house/frontier.jpg"
 ---
 
 <section class="module" aria-label="FRONTIER FILTER">
-<div class="module-title">FIN-DSP House Collection · FRONTIER FILTER · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · FRONTIER™ FILTER · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Filters</span></p>

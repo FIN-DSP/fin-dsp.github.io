@@ -1,5 +1,5 @@
 ---
-title: "BLOOM CANYON — FIN-DSP House Collection"
+title: "BLOOM CANYON — FIN-DSP House Collection™"
 description: "BLOOM CANYON (40HP) — FIN-DSP house module. DSP REVERB."
 url: "/house-collection/bloom/"
 aliases: ["/official/bloom/"]
@@ -7,7 +7,7 @@ image: "assets/house/bloom.jpg"
 ---
 
 <section class="module" aria-label="BLOOM CANYON">
-<div class="module-title">FIN-DSP House Collection · BLOOM CANYON · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · BLOOM CANYON · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Effects</span></p>

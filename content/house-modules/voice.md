@@ -1,5 +1,5 @@
 ---
-title: "SYNTH VOICE — FIN-DSP House Collection"
+title: "SYNTH VOICE — FIN-DSP House Collection™"
 description: "SYNTH VOICE (50HP) — FIN-DSP house module. OSC VCF ENV VCA."
 url: "/house-collection/voice/"
 aliases: ["/official/voice/"]
@@ -7,7 +7,7 @@ image: "assets/house/voice.jpg"
 ---
 
 <section class="module" aria-label="SYNTH VOICE">
-<div class="module-title">FIN-DSP House Collection · SYNTH VOICE · 50HP</div>
+<div class="module-title">FIN-DSP House Collection™ · SYNTH VOICE · 50HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Voices &amp; Systems</span></p>

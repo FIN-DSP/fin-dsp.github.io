@@ -1,5 +1,5 @@
 ---
-title: "RANDOM — FIN-DSP House Collection"
+title: "RANDOM — FIN-DSP House Collection™"
 description: "RANDOM (20HP) — FIN-DSP house module. NOISE + S&H."
 url: "/house-collection/random/"
 aliases: ["/official/random/"]
@@ -7,7 +7,7 @@ image: "assets/house/random.jpg"
 ---
 
 <section class="module" aria-label="RANDOM">
-<div class="module-title">FIN-DSP House Collection · RANDOM · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · RANDOM · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Modulation</span></p>

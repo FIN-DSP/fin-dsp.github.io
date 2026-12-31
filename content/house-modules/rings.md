@@ -1,5 +1,5 @@
 ---
-title: "RINGS — FIN-DSP House Collection"
+title: "RINGS — FIN-DSP House Collection™"
 description: "RINGS (10HP) — FIN-DSP house module. RING MODULATOR."
 url: "/house-collection/rings/"
 aliases: ["/official/rings/"]
@@ -7,7 +7,7 @@ image: "assets/house/rings.jpg"
 ---
 
 <section class="module" aria-label="RINGS">
-<div class="module-title">FIN-DSP House Collection · RINGS · 10HP</div>
+<div class="module-title">FIN-DSP House Collection™ · RINGS · 10HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Effects</span></p>

@@ -1,5 +1,5 @@
 ---
-title: "MIDI-CV — FIN-DSP House Collection"
+title: "MIDI-CV — FIN-DSP House Collection™"
 description: "MIDI-CV (30HP) — FIN-DSP house module. MIDI <-> CV INTERFACE."
 url: "/house-collection/midicv/"
 aliases: ["/official/midicv/"]
@@ -7,7 +7,7 @@ image: "assets/house/midicv.jpg"
 ---
 
 <section class="module" aria-label="MIDI-CV">
-<div class="module-title">FIN-DSP House Collection · MIDI-CV · 30HP</div>
+<div class="module-title">FIN-DSP House Collection™ · MIDI-CV · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Utility</span></p>

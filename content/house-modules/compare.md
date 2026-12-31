@@ -1,5 +1,5 @@
 ---
-title: "COMPARE — FIN-DSP House Collection"
+title: "COMPARE — FIN-DSP House Collection™"
 description: "COMPARE (10HP) — FIN-DSP house module. COMPARATOR."
 url: "/house-collection/compare/"
 aliases: ["/official/compare/"]
@@ -7,7 +7,7 @@ image: "assets/house/compare.jpg"
 ---
 
 <section class="module" aria-label="COMPARE">
-<div class="module-title">FIN-DSP House Collection · COMPARE · 10HP</div>
+<div class="module-title">FIN-DSP House Collection™ · COMPARE · 10HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Utility</span></p>

@@ -279,7 +279,7 @@ Trackers is everything on FIN-DSP about tracker music: the modules, the player, 
 </section>
 
 <section class="module" aria-label="Mod Player">
-  <div class="module-title">Mod Player</div>
+  <div class="module-title">Mod Player™</div>
   <div class="module-body">
     <p><a href="/mod-player.html">FIN-DSP MOD Non-Radio</a> is the tracker player. Winamp-style transport, green LCD, numbered library and queue, MilkDrop visuals, and loadable Winamp skins. Pick a track and it auto-advances to the next one, shuffled if you like. The music keeps playing while you move between pages — the player never reloads — and the strip on every page shows what is playing.</p>
     <p><a href="/mod-player.html">Open the Mod Player</a></p>

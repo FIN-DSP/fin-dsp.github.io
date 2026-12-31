@@ -1,5 +1,5 @@
 ---
-title: "IRRITANT — FIN-DSP House Collection"
+title: "IRRITANT — FIN-DSP House Collection™"
 description: "IRRITANT (20HP) — FIN-DSP house module. HARSH EXCITER."
 url: "/house-collection/irritant/"
 aliases: ["/official/irritant/"]
@@ -7,7 +7,7 @@ image: "assets/house/irritant.jpg"
 ---
 
 <section class="module" aria-label="IRRITANT">
-<div class="module-title">FIN-DSP House Collection · IRRITANT · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · IRRITANT · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Warning</span></p>

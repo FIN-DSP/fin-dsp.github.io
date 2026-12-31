@@ -1,5 +1,5 @@
 ---
-title: "LFO-2 — FIN-DSP House Collection"
+title: "LFO-2 — FIN-DSP House Collection™"
 description: "LFO-2 (20HP) — FIN-DSP house module. DUAL LFO."
 url: "/house-collection/lfo2/"
 aliases: ["/official/lfo2/"]
@@ -7,7 +7,7 @@ image: "assets/house/lfo2.jpg"
 ---
 
 <section class="module" aria-label="LFO-2">
-<div class="module-title">FIN-DSP House Collection · LFO-2 · 20HP</div>
+<div class="module-title">FIN-DSP House Collection™ · LFO-2 · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Modulation</span></p>

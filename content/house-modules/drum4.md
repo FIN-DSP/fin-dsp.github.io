@@ -1,5 +1,5 @@
 ---
-title: "DRUM-4 — FIN-DSP House Collection"
+title: "DRUM-4 — FIN-DSP House Collection™"
 description: "DRUM-4 (40HP) — FIN-DSP house module. 4 VOICE DRUMS."
 url: "/house-collection/drum4/"
 aliases: ["/official/drum4/"]
@@ -7,7 +7,7 @@ image: "assets/house/drum4.jpg"
 ---
 
 <section class="module" aria-label="DRUM-4">
-<div class="module-title">FIN-DSP House Collection · DRUM-4 · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · DRUM-4 · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Voices &amp; Systems</span></p>

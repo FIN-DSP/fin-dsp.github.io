@@ -1,5 +1,5 @@
 ---
-title: "VOICE PRO — FIN-DSP House Collection"
+title: "VOICE PRO — FIN-DSP House Collection™"
 description: "VOICE PRO (60HP) — FIN-DSP house module. DUAL OSC VOICE + FX."
 url: "/house-collection/voicepro/"
 aliases: ["/official/voicepro/"]
@@ -7,7 +7,7 @@ image: "assets/house/voicepro.jpg"
 ---
 
 <section class="module" aria-label="VOICE PRO">
-<div class="module-title">FIN-DSP House Collection · VOICE PRO · 60HP</div>
+<div class="module-title">FIN-DSP House Collection™ · VOICE PRO · 60HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Voices &amp; Systems</span></p>

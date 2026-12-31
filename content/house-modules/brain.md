@@ -1,5 +1,5 @@
 ---
-title: "MOD BRAIN — FIN-DSP House Collection"
+title: "MOD BRAIN — FIN-DSP House Collection™"
 description: "MOD BRAIN (60HP) — FIN-DSP house module. CLOCK LOGIC RANDOM."
 url: "/house-collection/brain/"
 aliases: ["/official/brain/"]
@@ -7,7 +7,7 @@ image: "assets/house/brain.jpg"
 ---
 
 <section class="module" aria-label="MOD BRAIN">
-<div class="module-title">FIN-DSP House Collection · MOD BRAIN · 60HP</div>
+<div class="module-title">FIN-DSP House Collection™ · MOD BRAIN · 60HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Voices &amp; Systems</span></p>

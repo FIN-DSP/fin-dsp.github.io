@@ -1,5 +1,5 @@
 ---
-title: "CONSOLE — FIN-DSP House Collection"
+title: "CONSOLE — FIN-DSP House Collection™"
 description: "CONSOLE (60HP) — FIN-DSP house module. MIXER COMP FX."
 url: "/house-collection/console/"
 aliases: ["/official/console/"]
@@ -7,7 +7,7 @@ image: "assets/house/console.jpg"
 ---
 
 <section class="module" aria-label="CONSOLE">
-<div class="module-title">FIN-DSP House Collection · CONSOLE · 60HP</div>
+<div class="module-title">FIN-DSP House Collection™ · CONSOLE · 60HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Voices &amp; Systems</span></p>

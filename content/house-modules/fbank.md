@@ -1,5 +1,5 @@
 ---
-title: "FILTER BANK — FIN-DSP House Collection"
+title: "FILTER BANK — FIN-DSP House Collection™"
 description: "FILTER BANK (40HP) — FIN-DSP house module. 4 BAND FORMANT."
 url: "/house-collection/fbank/"
 aliases: ["/official/fbank/"]
@@ -7,7 +7,7 @@ image: "assets/house/fbank.jpg"
 ---
 
 <section class="module" aria-label="FILTER BANK">
-<div class="module-title">FIN-DSP House Collection · FILTER BANK · 40HP</div>
+<div class="module-title">FIN-DSP House Collection™ · FILTER BANK · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Filters</span></p>

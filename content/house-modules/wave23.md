@@ -1,5 +1,5 @@
 ---
-title: "WAVE-23 — FIN-DSP House Collection"
+title: "WAVE-23 — FIN-DSP House Collection™"
 description: "WAVE-23 (30HP) — FIN-DSP house module. PPG WAVETABLE OSC."
 url: "/house-collection/wave23/"
 aliases: ["/official/wave23/"]
@@ -7,7 +7,7 @@ image: "assets/house/wave23.jpg"
 ---
 
 <section class="module" aria-label="WAVE-23">
-<div class="module-title">FIN-DSP House Collection · WAVE-23 · 30HP</div>
+<div class="module-title">FIN-DSP House Collection™ · WAVE-23 · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Oscillators</span></p>

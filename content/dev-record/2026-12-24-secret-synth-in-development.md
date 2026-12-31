@@ -1,5 +1,5 @@
 ---
-title: "Secret Synth 60 demos, FIN-DSP: In Development live, new FIN-DSP logo"
+title: "Secret Synth™ 60 demos, FIN-DSP: In Development live, new FIN-DSP logo"
 date: 2026-12-24
 summary: "Secret Synth published as 60 audio demos on SoundCloud and the site; the FIN-DSP: In Development section goes live with House Collection, NTH AGE, Secret Synth and X-Ray; MONSTER Groove and LoomTrak hero stories; the new FIN-DSP logo replaces the old rainbow logo everywhere."
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Pro-54 public release, FIN-DSP Official search live"
+title: "Pro-54™ public release, FIN-DSP Official search live"
 date: 2026-12-19
 summary: "Pro-54 is out free under GPLv3 in two editions — 2D and Photo — with native plugin builds for Windows and Linux; FIN-DSP Official now has search across all 43 modules in development."
 ---
