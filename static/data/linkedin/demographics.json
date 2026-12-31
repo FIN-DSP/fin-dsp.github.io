@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "view": "demographics",
- "updated": "2026-12-28 15:20 UTC",
- "followers_total": 28,
+ "updated": "2026-12-31 15:20 UTC",
+ "followers_total": 29,
  "breakdowns": {
   "Industry": [
    {
@@ -13,6 +13,12 @@
    },
    {
     "name": "Financial Services",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Research",
     "followers": 2,
     "organic": 2,
     "paid": 0
@@ -46,12 +52,6 @@
     "followers": 1,
     "organic": 1,
     "paid": 0
-   },
-   {
-    "name": "Oil & Energy",
-    "followers": 1,
-    "organic": 1,
-    "paid": 0
    }
   ],
   "Seniority": [
@@ -69,20 +69,20 @@
    },
    {
     "name": "Director",
-    "followers": 3,
-    "organic": 3,
+    "followers": 4,
+    "organic": 4,
+    "paid": 0
+   },
+   {
+    "name": "Manager",
+    "followers": 2,
+    "organic": 2,
     "paid": 0
    },
    {
     "name": "Owner",
     "followers": 2,
     "organic": 2,
-    "paid": 0
-   },
-   {
-    "name": "Manager",
-    "followers": 1,
-    "organic": 1,
     "paid": 0
    },
    {
@@ -95,8 +95,8 @@
   "Function": [
    {
     "name": "Business Development",
-    "followers": 4,
-    "organic": 4,
+    "followers": 5,
+    "organic": 5,
     "paid": 0
    },
    {
@@ -130,13 +130,13 @@
     "paid": 0
    },
    {
-    "name": "Information Technology",
+    "name": "Entrepreneurship",
     "followers": 1,
     "organic": 1,
     "paid": 0
    },
    {
-    "name": "Operations",
+    "name": "Information Technology",
     "followers": 1,
     "organic": 1,
     "paid": 0
@@ -145,14 +145,14 @@
   "Company size": [
    {
     "name": "10,001+ employees",
-    "followers": 5,
-    "organic": 5,
+    "followers": 6,
+    "organic": 6,
     "paid": 0
    },
    {
     "name": "2-10 employees",
-    "followers": 5,
-    "organic": 5,
+    "followers": 6,
+    "organic": 6,
     "paid": 0
    },
    {
@@ -163,6 +163,12 @@
    },
    {
     "name": "11-50 employees",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "1,001-5,000 employees",
     "followers": 2,
     "organic": 2,
     "paid": 0
@@ -184,12 +190,6 @@
     "followers": 1,
     "organic": 1,
     "paid": 0
-   },
-   {
-    "name": "1,001-5,000 employees",
-    "followers": 1,
-    "organic": 1,
-    "paid": 0
    }
   ]
  },
@@ -203,6 +203,12 @@
   },
   {
    "name": "Financial Services",
+   "followers": 2,
+   "organic": 2,
+   "paid": 0
+  },
+  {
+   "name": "Research",
    "followers": 2,
    "organic": 2,
    "paid": 0
@@ -236,19 +242,13 @@
    "followers": 1,
    "organic": 1,
    "paid": 0
-  },
-  {
-   "name": "Oil & Energy",
-   "followers": 1,
-   "organic": 1,
-   "paid": 0
   }
  ],
  "by_function": [
   {
    "name": "Business Development",
-   "followers": 4,
-   "organic": 4,
+   "followers": 5,
+   "organic": 5,
    "paid": 0
   },
   {
@@ -282,13 +282,13 @@
    "paid": 0
   },
   {
-   "name": "Information Technology",
+   "name": "Entrepreneurship",
    "followers": 1,
    "organic": 1,
    "paid": 0
   },
   {
-   "name": "Operations",
+   "name": "Information Technology",
    "followers": 1,
    "organic": 1,
    "paid": 0
@@ -297,14 +297,14 @@
  "by_staff_count": [
   {
    "name": "10,001+ employees",
-   "followers": 5,
-   "organic": 5,
+   "followers": 6,
+   "organic": 6,
    "paid": 0
   },
   {
    "name": "2-10 employees",
-   "followers": 5,
-   "organic": 5,
+   "followers": 6,
+   "organic": 6,
    "paid": 0
   },
   {
@@ -315,6 +315,12 @@
   },
   {
    "name": "11-50 employees",
+   "followers": 2,
+   "organic": 2,
+   "paid": 0
+  },
+  {
+   "name": "1,001-5,000 employees",
    "followers": 2,
    "organic": 2,
    "paid": 0
@@ -333,12 +339,6 @@
   },
   {
    "name": "201-500 employees",
-   "followers": 1,
-   "organic": 1,
-   "paid": 0
-  },
-  {
-   "name": "1,001-5,000 employees",
    "followers": 1,
    "organic": 1,
    "paid": 0

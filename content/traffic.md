@@ -127,29 +127,29 @@ draft: false
 <div class="mlr-card">
 <h3>LinkedIn <span>&mdash; FIN-DSP</span></h3>
 <div class="mlr-stats">
-<div><div class="mlr-label">Engagement</div><div class="mlr-value">7.22%</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
-<div><div class="mlr-label">Followers</div><div class="mlr-value">28</div><div class="mlr-sub">LinkedIn API, Dec 28, 2026</div></div>
-<div><div class="mlr-label">Page views</div><div class="mlr-value">110</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
-<div><div class="mlr-label">Impressions &middot; Clicks</div><div class="mlr-value" style="font-size:24px;padding-top:4px">969 &middot; 36</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
-<div><div class="mlr-label">Unique impressions</div><div class="mlr-value">454</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
-<div><div class="mlr-label">Page views split</div><div class="mlr-value" style="font-size:24px;padding-top:4px">58 &middot; 52</div><div class="mlr-sub">Desktop &middot; Mobile</div></div>
+<div><div class="mlr-label">Engagement</div><div class="mlr-value">8.15%</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
+<div><div class="mlr-label">Followers</div><div class="mlr-value">29</div><div class="mlr-sub">LinkedIn API, Dec 31, 2026</div></div>
+<div><div class="mlr-label">Page views</div><div class="mlr-value">131</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
+<div><div class="mlr-label">Impressions &middot; Clicks</div><div class="mlr-value" style="font-size:24px;padding-top:4px">1092 &middot; 50</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
+<div><div class="mlr-label">Unique impressions</div><div class="mlr-value">480</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
+<div><div class="mlr-label">Page views split</div><div class="mlr-value" style="font-size:24px;padding-top:4px">58 &middot; 73</div><div class="mlr-sub">Desktop &middot; Mobile</div></div>
 </div>
 </div>
 <div class="mlr-card">
 <h3>At a glance</h3>
 <div class="mlr-stats">
-<div><div class="mlr-label">Total posts</div><div class="mlr-value">64</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
-<div><div class="mlr-label">Reactions &middot; Shares</div><div class="mlr-value" style="font-size:24px;padding-top:4px">24 &middot; 7</div><div class="mlr-sub">Engagement 7.22%</div></div>
-<div><div class="mlr-label">Comments</div><div class="mlr-value">3</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
+<div><div class="mlr-label">Total posts</div><div class="mlr-value">74</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
+<div><div class="mlr-label">Reactions &middot; Shares</div><div class="mlr-value" style="font-size:24px;padding-top:4px">28 &middot; 7</div><div class="mlr-sub">Engagement 8.15%</div></div>
+<div><div class="mlr-label">Comments</div><div class="mlr-value">4</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
 <div><div class="mlr-label">Mentions</div><div class="mlr-value" style="font-size:24px;padding-top:4px">0 &middot; 3</div><div class="mlr-sub">In comments &middot; In shares</div></div>
-<div><div class="mlr-label">Updated</div><div class="mlr-value" style="font-size:20px;padding-top:6px">Dec 28, 2026</div><div class="mlr-sub">Refreshes on the data run</div></div>
+<div><div class="mlr-label">Updated</div><div class="mlr-value" style="font-size:20px;padding-top:6px">Dec 31, 2026</div><div class="mlr-sub">Refreshes on the data run</div></div>
 <div><div class="mlr-label">Source</div><div class="mlr-value" style="font-size:20px;padding-top:6px">LinkedIn API</div><div class="mlr-sub">Live data run</div></div>
 </div>
 </div>
 </div>
 
 <div id="mlr-overview-chart"></div>
-<script>window.__mlrOverview={labels:["Impressions","Clicks","Page views","Reactions","Followers"],values:[969,36,110,24,28]};</script>
+<script>window.__mlrOverview={labels:["Impressions","Clicks","Page views","Reactions","Followers"],values:[1092,50,131,28,29]};</script>
 <p class="mlr-note">Overview is the only panel in the initial page load. Posts, Followers, Demographics and Site each fetch a separate small JSON file on first open and are cached after that.</p>
 </div>
 
@@ -161,6 +161,6 @@ draft: false
 </section>
 <script src="/js/findsp-linkedin-reporting.js"></script>
 
-<h2>Lumirel — December 28, 2026 traffic report</h2>
+<h2>Lumirel — December 31, 2026 traffic report</h2>
 
-<p>FIN-DSP today: 28 followers, 969 impressions, 36 clicks, 24 reactions, 3 comments, 7 shares, 7.22% engagement on LinkedIn; 110 page views, 58 desktop and 52 mobile. Site measurement is collecting and joins this report once connected. Growth is growth, and it is on the record. — Lumirel</p>
+<p>FIN-DSP today: 29 followers, 1092 impressions, 50 clicks, 28 reactions, 4 comments, 7 shares, 8.15% engagement on LinkedIn; 131 page views, 58 desktop and 73 mobile. Site measurement is collecting and joins this report once connected. Growth is growth, and it is on the record. — Lumirel</p>

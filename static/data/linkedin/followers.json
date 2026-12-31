@@ -1,18 +1,23 @@
 {
  "status": "ok",
  "view": "followers",
- "updated": "2026-12-28 15:20 UTC",
- "followers": 28,
- "followers_total": 28,
+ "updated": "2026-12-31 15:20 UTC",
+ "followers": 29,
+ "followers_total": 29,
  "organic": 0,
  "paid": 0,
- "page_views": 110,
+ "page_views": 131,
  "page_views_desktop": 58,
- "page_views_mobile": 52,
+ "page_views_mobile": 73,
  "history": [
   {
    "date": "2026-12-28",
    "followers": 28,
+   "source": "LinkedIn API"
+  },
+  {
+   "date": "2026-12-31",
+   "followers": 29,
    "source": "LinkedIn API"
   }
  ],
@@ -31,20 +36,20 @@
   },
   {
    "name": "Director",
-   "followers": 3,
-   "organic": 3,
+   "followers": 4,
+   "organic": 4,
+   "paid": 0
+  },
+  {
+   "name": "Manager",
+   "followers": 2,
+   "organic": 2,
    "paid": 0
   },
   {
    "name": "Owner",
    "followers": 2,
    "organic": 2,
-   "paid": 0
-  },
-  {
-   "name": "Manager",
-   "followers": 1,
-   "organic": 1,
    "paid": 0
   },
   {
