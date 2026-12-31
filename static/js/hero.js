@@ -1,13 +1,13 @@
 /* Hero dissolve — true dissolve, as on the CTP-EOS site: the incoming slide
    is placed fully opaque UNDERNEATH the outgoing one, and the outgoing slide
-   melts away on top of it over 2.8s. Random start on every load, then a
+   melts away on top of it over 2.8s. First slide first on every load, then a
    shuffled order (every slide once before any repeat), 11-second interval. */
 (function(){
   var viewport = document.querySelector('.hero-viewport');
   if(!viewport) return;
   var slides = [].slice.call(viewport.querySelectorAll('.hero-slide'));
   if(slides.length < 2) return;
-  var heroIdx = Math.floor(Math.random() * slides.length), timer = null;
+  var heroIdx = 0, timer = null; /* First slide first: the thirteen foundational entities open every visit; random queue after. */
   var heroQueue = [];
   var reduceMotion = false;
   try{ reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -62,8 +62,8 @@
       }
     });
   }
-  /* Random start: activate the randomly chosen slide immediately, so every
-     visit opens on a different hero instead of always the first slide. */
+  /* First-slide start: activate slide one (the thirteen foundational
+     entities) immediately; the shuffled queue takes over from there. */
   showHero(heroIdx);
   function randomHero(){
     if(slides.length < 2) return heroIdx;
