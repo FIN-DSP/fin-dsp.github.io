@@ -1,6 +1,6 @@
 ---
 title: "In Development — FIN-DSP"
-description: "FIN-DSP in development: Frontier, House Collection, NTH AGE, Polymorpheus, Secret Synth, X-Ray."
+description: "FIN-DSP in development: Frontier, House Collection, NEBULA-6, NTH AGE, Polymorpheus, Secret Synth, X-Ray."
 url: "/in-development/"
 date: 2026-12-24
 ---
@@ -23,6 +23,14 @@ date: 2026-12-24
 <div class="module-body" style="padding:0;">
 <p style="margin:0;"><a href="/house-collection/"><img src="/assets/house/alpha.jpg" alt="House Collection module face" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
 <p style="padding:10px 12px;margin:0;"><b><a href="/house-collection/">House Collection →</a></b><br>69 FIN-DSP modules — each module its own page: what it does, its controls, and its inputs and outputs.</p>
+</div>
+</section>
+<section class="module indev-item" aria-label="NEBULA-6">
+<div class="module-title">NEBULA-6™</div>
+<div class="module-body" style="padding:0;">
+<p style="padding:10px 12px;margin:0;"><b>FIN-DSP NEBULA-6™ — ERA 56300 vs MODERN Research Test</b><br>Twenty-four demos in twelve pairs. Same patch, same sequence, level matched. ERA applies modelled Motorola 56300 constraints. MODERN removes them. Clean-room research, modelled not measured. Listen.</p>
+<div class="nebula6-player findsp-sc-player"><iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" title="FIN-DSP NEBULA-6 — ERA 56300 vs MODERN Research Test on SoundCloud" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Ffin-dsp%2Fsets%2Ffin-dsp-nebula-6-era-56300-vs-modern-research-test&color=%236a5cff&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe><div class="findsp-sc-mask findsp-sc-art"></div><div class="findsp-sc-mask findsp-sc-list"></div><div class="findsp-sc-mask findsp-sc-foot"></div></div>
+<p style="padding:10px 12px;margin:0;"><a href="https://soundcloud.com/fin-dsp/sets/fin-dsp-nebula-6-era-56300-vs-modern-research-test" target="_blank" rel="noopener">FIN-DSP NEBULA-6 — ERA 56300 vs MODERN Research Test on SoundCloud →</a></p>
 </div>
 </section>
 <section class="module indev-item" aria-label="NTH AGE">
