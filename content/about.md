@@ -5,7 +5,7 @@ url: "/about.html"
 ---
 
 <section class="module" id="about-findsp" aria-label="About FINDSP">
-          <div class="module-title">About FIN-DSP</div>
+          <div class="module-title">About <strong>FIN-DSP</strong></div>
           <div class="module-body">
             <h2 style="font-family:var(--heading-font, &quot;Rajdhani&quot;, sans-serif); font-size:20px; margin:0 0 8px;">FINDSP — Audio Research &amp; Music Technology Division</h2>
             <p>FINDSP is the audio research and music-technology division of CTP-EOS Linux, operating within the broader CTP / CTP Energy ecosystem.</p>

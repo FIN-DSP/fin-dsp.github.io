@@ -7,7 +7,7 @@ image: "assets/house/alpha.jpg"
 ---
 
 <section class="module" aria-label="FIN-DSP House Collection">
-<div class="module-title">FIN-DSP House Collection™ — In Development</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ — In Development</div>
 <div class="module-body">
 <p><b>The house modules.</b> 69 generic FIN-DSP modules, 1HP–60HP — the full basic module list, logged and browsable by category. Each module has its own page with face, controls and patch points.</p>
 <div class="art-search">

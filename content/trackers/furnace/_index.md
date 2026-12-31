@@ -34,7 +34,7 @@ layout: "portal"
 <li>Save as .fur, not .dmf, when you want the full song: the DefleMask format cannot carry everything Furnace can do, and a C64 song saved as .dmf will sound worse.</li>
 <li>Use the per-channel export: rendering each channel to its own WAV lets you mix and process chiptune parts in a DAW like any other stem.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>Furnace's own .fur format is not in the library, and the FIN-DSP player does not play it — the library holds the classic module formats, and the closest listening is its chiptune-flavoured tracks: <b>840 .mod and 753 .xm modules</b>, 2,007 tracks in all, alongside 318 .it, 19 .s3m, 40 .med, 24 .mptm, 9 .mmd, 3 .dbm and 1 .mtm. Hear them in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Furnace's releases are published on GitHub: <a href="https://github.com/tildearrow/furnace/releases.atom" target="_blank" rel="noopener">Furnace releases (Atom feed)</a> (verified live; carries both stable releases and developer builds). The project lives at <a href="https://github.com/tildearrow/furnace" target="_blank" rel="noopener">github.com/tildearrow/furnace</a> — there is no separate official site. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

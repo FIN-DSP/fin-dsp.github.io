@@ -7,7 +7,7 @@ image: "assets/house/cz8.jpg"
 ---
 
 <section class="module" aria-label="CZ-8">
-<div class="module-title">FIN-DSP House Collection™ · CZ-8 · 40HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · CZ-8 · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Envelopes</span></p>

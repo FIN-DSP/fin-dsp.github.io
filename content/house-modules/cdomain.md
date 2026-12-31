@@ -7,7 +7,7 @@ image: "assets/house/cdomain.jpg"
 ---
 
 <section class="module" aria-label="C-DOMAIN">
-<div class="module-title">FIN-DSP House Collection™ · C-DOMAIN · 60HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · C-DOMAIN · 60HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Voices &amp; Systems</span></p>

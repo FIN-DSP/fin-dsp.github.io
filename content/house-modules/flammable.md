@@ -7,7 +7,7 @@ image: "assets/house/flammable.jpg"
 ---
 
 <section class="module" aria-label="FLAMMABLE">
-<div class="module-title">FIN-DSP House Collection™ · FLAMMABLE · 20HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · FLAMMABLE · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Warning</span></p>

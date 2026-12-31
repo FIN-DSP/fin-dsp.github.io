@@ -39,7 +39,7 @@ layout: "portal"
 <li>Use the effect column sparingly: vibrato, portamento and arpeggio are the classic MOD effects — a little goes a long way, and overuse is the fastest way to make a module sound dated in the wrong way.</li>
 <li>Check playback compatibility: MOD files carry no marker for which tracker quirks they need, so listen to a finished module in more than one player before calling it done.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>The library holds <b>840 .mod modules</b> — the largest format in the collection — alongside 753 .xm, 318 .it, 19 .s3m and 40 .med files, 2,007 tracks in all. Browse and play them in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>The original ProTracker has no live feed — development ended in 1998. The living continuation is the 8bitbubsy pt2-clone, whose releases are published at <a href="https://github.com/8bitbubsy/pt2-clone/releases.atom" target="_blank" rel="noopener">github.com/8bitbubsy/pt2-clone/releases.atom</a> (verified live; latest v1.94, 30 October 2026). For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

@@ -40,7 +40,7 @@ layout: "portal"
 <li>Automate with MultiCtl and LFO modules: SunVox tracker commands are 16-bit rather than the usual 8-bit, giving finer control over module parameters than a classic tracker.</li>
 <li>Start on desktop, finish on the phone: the same project file opens on Windows, macOS, Linux, iOS and Android, so a sketch made on the desktop can be finished on the train.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>SunVox's own .sunvox format is not in the library, and the FIN-DSP player does not play it — but SunVox imports the library's two biggest formats, so it can open <b>753 .xm and 840 .mod modules</b> from the collection: 2,007 tracks in all, alongside 318 .it, 19 .s3m, 40 .med, 24 .mptm, 9 .mmd, 3 .dbm and 1 .mtm. Hear them first in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>SunVox publishes no feed — warmplace.ru carries no RSS, and no SunVox feed could be verified. Release news and downloads live on the official page at <a href="https://warmplace.ru/soft/sunvox/" target="_blank" rel="noopener">warmplace.ru/soft/sunvox</a> (2.1.4 is current). For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

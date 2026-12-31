@@ -5,7 +5,7 @@ url: "/research/video/"
 ---
 
 <section class="module" aria-label="Video Research hero">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH: VIDEO RESEARCH</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH: VIDEO RESEARCH</div>
 <div class="module-body" style="padding:0;">
 <figure style="margin:0;">
 <picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-66-video-research-800.jpg"><img src="/assets/hero/hero-66-video-research.jpg" srcset="/assets/hero/hero-66-video-research-800.jpg 800w, /assets/hero/hero-66-video-research.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP Video Research: symmetric slit-scan tunnel" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>

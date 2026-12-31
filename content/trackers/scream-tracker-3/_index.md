@@ -31,7 +31,7 @@ layout: "portal"
 <li>Watch the AdLib parts: FM instruments sound different on every OPL chip and emulator. If a module leans on them, listen to it in the FIN-DSP player (libopenmpt) before judging it.</li>
 <li>Run the original in DOSBox if you want the authentic experience — the interface is the direct ancestor of Impulse Tracker's, and learning it teaches you both.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>The library holds <b>19 .s3m modules</b> — a small but historically important slice of the collection — alongside 840 .mod, 753 .xm, 318 .it and 40 .med files, 2,007 tracks in all. Browse and play them in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Scream Tracker 3 has no live feed — development ended in December 1994 and there is no official site, no maintainer and no community clone with a release feed. The closest living news is the tracker scene generally: the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> (verified live) is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed. For working with S3M files today, see the <a href="/trackers/schism-tracker/">Schism Tracker</a> and <a href="/trackers/openmpt/">OpenMPT</a> portals.</p>

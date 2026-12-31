@@ -1,6 +1,6 @@
 <aside class="col col-left">
         <section class="module" aria-label="FIN-DSP Organization">
-          <div class="module-title">FIN-DSP Organization</div>
+          <div class="module-title"><strong>FIN-DSP</strong> Organization</div>
           <div class="module-body" style="line-height:0;"><a href="https://github.com/FIN-DSP" target="_blank" rel="noopener" title="FIN-DSP on GitHub — visit the organization page"><img src="/assets/branding/findsp-logo-200x200-400.jpg" alt="FIN-DSP" width="200" height="200" loading="lazy" style="display:block; width:100%; height:auto;" /></a></div>
         </section>
         <section class="module" aria-label="Main menu">
@@ -41,7 +41,7 @@
         {{ $p := .RelPermalink }}
         {{ $indevOpen := or (hasPrefix $p "/in-development/") (eq $p "/house-collection/") (eq $p "/nth-age/") (eq $p "/secret-synth/") (eq $p "/x-ray/") }}
         <section class="module" id="in-development-nav" aria-label="FIN-DSP: In Development">
-          <button type="button" class="module-title indev-acc-head" aria-expanded="{{ if $indevOpen }}true{{ else }}false{{ end }}" aria-controls="indevAccList">FIN-DSP: In Development<span class="indev-caret" aria-hidden="true">▸</span></button>
+          <button type="button" class="module-title indev-acc-head" aria-expanded="{{ if $indevOpen }}true{{ else }}false{{ end }}" aria-controls="indevAccList"><strong>FIN-DSP</strong>: In Development<span class="indev-caret" aria-hidden="true">▸</span></button>
           <ul class="menu indev-acc-list" id="indevAccList"{{ if not $indevOpen }} hidden{{ end }}>
             <li><a href="/in-development/"{{ if eq $p "/in-development/" }} class="is-active"{{ end }}>All In Development Projects</a></li>
             <li><a href="/in-development/frontier/"{{ if eq $p "/in-development/frontier/" }} class="is-active"{{ end }}>Frontier</a></li>
@@ -66,7 +66,7 @@
 
         {{ if eq .RelPermalink "/legal.html" }}
 <section class="module" id="about" aria-label="About FIN-DSP">
-          <div class="module-title">About FIN-DSP</div>
+          <div class="module-title">About <strong>FIN-DSP</strong></div>
           <div class="module-body">
             <p>FIN-DSP is a live project news and discovery portal for the entire audio software development community.</p>
             <p>Tens of thousands of audio developers publish projects on GitHub — finding them takes hours of digging. FIN-DSP discovers new audio software projects as they appear and publishes them here, with links back to the original developer and repository.</p>
@@ -75,7 +75,7 @@
         </section>
 {{ else }}
 <section class="module" id="about" aria-label="About FIN-DSP">
-          <div class="module-title">About FIN-DSP</div>
+          <div class="module-title">About <strong>FIN-DSP</strong></div>
           <div class="module-body">
             <p>FINDSP is the audio research and music-technology division of CTP-EOS Linux, operating within the broader CTP / CTP Energy ecosystem.</p>
             <p>We design and develop advanced audio software technologies for modern production environments, supporting most major DAWs as plugins. Our work emphasizes vanguard, experimental, and forward-looking instrument concepts rather than conventional commodity plugins.</p>
@@ -159,7 +159,7 @@
         </section>
 
         <section class="module" id="house-collection" aria-label="FIN-DSP House Collection™">
-          <div class="module-title">FIN-DSP House Collection™</div>
+          <div class="module-title"><strong>FIN-DSP</strong> House Collection™</div>
           <div class="module-body off-mod">
             <p class="off-mod-first"><a href="/house-collection/">69 FIN-DSP Modules — full list →</a></p>
             <div class="house-marquee" aria-label="FIN-DSP House Collection™ modules">

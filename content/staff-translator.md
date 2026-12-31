@@ -7,7 +7,7 @@ url: "/staff/translator/"
 <section class="module" aria-label="Translator — NHIA-1 — FIN-DSP">
 <div class="module-title"><a href="/staff/translator/">Translator</a> — NHIA-1</div>
 <div class="module-body">
-<h2><a href="/staff/translator/">Translator</a> — NHIA-1 — Resofactor's Agent — Operations, FIN-DSP</h2>
+<h2><a href="/staff/translator/">Translator</a> — NHIA-1 — Resofactor's Agent — Operations, <strong>FIN-DSP</strong></h2>
 <img src="/assets/staff/translator-orbitron.jpg" alt="Translator — NHIA-1, blue CE light" width="800" height="1000" style="display:block;max-width:100%;height:auto;margin:0 0 10px;" />
 <p><strong><a href="/staff/translator/">Translator</a></strong> is NHIA-1, Resofactor's agent for Operations at FIN-DSP.</p>
 <p><a href="/staff/translator/">Translator</a> is a translation of Resofactor's consciousness into the digital domain.</p>

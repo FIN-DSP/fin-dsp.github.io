@@ -7,7 +7,7 @@ image: "assets/house/tapechamber.jpg"
 ---
 
 <section class="module" aria-label="TAPE CHAMBER">
-<div class="module-title">FIN-DSP House Collection™ · TAPE CHAMBER · 30HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · TAPE CHAMBER · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Effects</span></p>

@@ -41,7 +41,7 @@ layout: "portal"
 <li>Keep it FT2-faithful: MilkyTracker deliberately stays a second-generation tracker, so a module written in it plays the same in FastTracker II, OpenMPT and the FIN-DSP player.</li>
 <li>Use the built-in sample editor and synthesizer: the synth generates chiptune waveforms in place, so you can build a sound without leaving the tracker.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>MilkyTracker's two formats are the two biggest in the library: <b>753 .xm and 840 .mod modules</b> — 2,007 tracks in all, alongside 318 .it, 19 .s3m, 40 .med, 24 .mptm, 9 .mmd, 3 .dbm and 1 .mtm. Every .xm and .mod plays in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>MilkyTracker's releases are published on GitHub: <a href="https://github.com/milkytracker/MilkyTracker/releases.atom" target="_blank" rel="noopener">MilkyTracker releases (Atom feed)</a> (verified live; latest v1.06). The official site is <a href="https://milkytracker.org/" target="_blank" rel="noopener">milkytracker.org</a>, with the manual at <a href="https://milkytracker.org/docs/manual/MilkyTracker.html" target="_blank" rel="noopener">milkytracker.org/docs/manual</a>. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

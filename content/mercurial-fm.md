@@ -6,7 +6,7 @@ url: "/mercurial-fm/"
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; MERCURIAL FM</p>
 <section class="module" aria-label="MERCURIAL FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: MERCURIAL FM™ · FIN-DSP-AR-2026-006</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH PAPER: MERCURIAL FM™ · FIN-DSP-AR-2026-006</div>
 <div class="module-body">
 <h2>MERCURIAL FM™ — 8x8 Magic Square of Mercury</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-006. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-006, MERCURIAL FM, FIN-DSP Audio Research, December 28, 2026.</p>

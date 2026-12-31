@@ -6,7 +6,7 @@ url: "/magic-square-fm/"
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; Magic Square FM</p>
 <section class="module" aria-label="Magic Square FM series">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH: MAGIC SQUARE FM™ SERIES</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH: MAGIC SQUARE FM™ SERIES</div>
 <div class="module-body">
 <h2>Magic Square FM™ — 3x3 to 10x10</h2>
 <p>December 28, 2026. Resofactor, Founder, FIN-DSP.</p>

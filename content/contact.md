@@ -5,7 +5,7 @@ url: "/contact.html"
 ---
 
 <section class="module" aria-label="Contact FIN-DSP hero">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">CONTACT FIN-DSP</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">CONTACT <strong>FIN-DSP</strong></div>
 <div class="module-body" style="padding:0;">
 <figure style="margin:0;">
 <picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-49-contact-800.jpg"><img src="/assets/hero/hero-49-contact.jpg" srcset="/assets/hero/hero-49-contact-800.jpg 800w, /assets/hero/hero-49-contact.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Contact FIN-DSP — audio software, general info, press, support, sponsors" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
@@ -13,7 +13,7 @@ url: "/contact.html"
 </div>
 </section>
 <section class="module" aria-label="Contact FIN-DSP">
-<div class="module-title">Contact FIN-DSP</div>
+<div class="module-title">Contact <strong>FIN-DSP</strong></div>
 <div class="module-body">
 <h2>Send a message</h2>
 <p>Choose who the message goes to. It is delivered to that person only — addresses are not published, which keeps the bots out.</p>

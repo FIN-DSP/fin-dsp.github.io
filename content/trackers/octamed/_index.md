@@ -35,7 +35,7 @@ layout: "portal"
 <li>Expect heavy CPU use: MED's replay routine took roughly 40% of the Amiga's CPU, against under 3% for the fast MOD replayers. That is why it was a studio tool, not a game-music tool — and why its sound is denser than a MOD's.</li>
 <li>Check the format on load: .med files from different eras of the program can behave differently in modern players; listen to the whole song after loading, not just the first pattern.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>The library holds <b>40 .med modules</b> — OctaMED's native format — alongside 840 .mod, 753 .xm, 318 .it and 19 .s3m files, 2,007 tracks in all. Browse and play them in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>OctaMED has no live feed that could be verified — there is no official OctaMED news feed, and no verified RSS feed was found for A-EON or AmigaKit's OctaMED work. The tracker is, however, still in active development as of 2024 (OctaMED 8 for the A600GS and A1200NG). For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> (verified live) is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

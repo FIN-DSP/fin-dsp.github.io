@@ -31,7 +31,7 @@ url: "/video/fifty-blend-modes/xnor/"
 @media(max-width:720px){.gw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gw-catalog{columns:1}.gw-row img{width:96px}}
 </style>
 <section class="module" aria-label="40 XNOR">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP VIDEO RESEARCH: BLEND MODE 40 · XNOR</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> VIDEO RESEARCH: BLEND MODE 40 · XNOR</div>
 <div class="module-body">
 <div class="gw">
 <p><a href="/video/fifty-blend-modes/">← Graphics Wall: Fifty Blend Modes</a></p>

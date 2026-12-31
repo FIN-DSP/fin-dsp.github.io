@@ -5,7 +5,7 @@ url: "/logic-functions/"
 ---
 
 <section class="module" aria-label="Logic Functions research paper">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: LOGIC FUNCTIONS IN A SYNTHESIZER</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH PAPER: LOGIC FUNCTIONS IN A SYNTHESIZER</div>
 <div class="module-body" style="padding:0;">
 <figure style="margin:0;">
 <picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-16-logic-800.jpg"><img src="/assets/hero/hero-16-logic.jpg" srcset="/assets/hero/hero-16-logic-800.jpg 800w, /assets/hero/hero-16-logic.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP logic functions: pulse waveforms and XOR output" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>

@@ -6,7 +6,7 @@ date: 2026-12-27
 ---
 
 <section class="module" aria-label="Frontier">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP FRONTIER™ — IN DEVELOPMENT</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> FRONTIER™ — IN DEVELOPMENT</div>
 <div class="module-body" style="padding:0;">
 <figure style="margin:0;">
 <picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-69-frontier-800.jpg"><img src="/assets/hero/hero-69-frontier.jpg" srcset="/assets/hero/hero-69-frontier-800.jpg 800w, /assets/hero/hero-69-frontier.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP FRONTIER" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>

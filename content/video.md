@@ -5,7 +5,7 @@ url: "/video/"
 ---
 
 <section class="module" aria-label="FIN-DSP Video Wall">
-<div class="module-title">FIN-DSP Video Wall</div>
+<div class="module-title"><strong>FIN-DSP</strong> Video Wall</div>
 <div class="module-body">
 <p><b>Watch FIN-DSP.</b> Product and effect demos from the <a href="https://www.youtube.com/@FIN-DSP" target="_blank" rel="noopener">FIN-DSP YouTube channel</a>, playable right here on the wall. Tap a video to play it in place.</p>
 <div class="art-search">

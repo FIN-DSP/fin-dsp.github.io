@@ -32,7 +32,7 @@ layout: "portal"
 <li>Keep plugin use modest in old modules: VST hosting in the Wild branch was experimental, and heavy plugin chains in a 2004-era module may not reproduce in modern OpenMPT.</li>
 <li>For playback fidelity, OpenMPT's compatibility settings let you emulate the playback quirks of ProTracker, FastTracker 2, Scream Tracker 3 and Impulse Tracker on request.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>ModPlug Tracker wrote all four classic formats, and the library holds all of them: <b>840 .mod, 753 .xm, 318 .it and 19 .s3m</b> modules, plus 24 .mptm files — the descendant format of its heir OpenMPT — out of 2,007 tracks in all. Browse and play them in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>ModPlug Tracker itself has no live feed — development ended in 2004 and the code went open source. The living continuation is OpenMPT, whose site is <a href="https://openmpt.org/" target="_blank" rel="noopener">openmpt.org</a> (verified live). OpenMPT publishes no RSS feed that could be verified — its news is on its front page — so for tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

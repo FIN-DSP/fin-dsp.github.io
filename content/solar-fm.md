@@ -6,7 +6,7 @@ url: "/solar-fm/"
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; SOLAR FM</p>
 <section class="module" aria-label="SOLAR FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: SOLAR FM™ · FIN-DSP-AR-2026-004</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH PAPER: SOLAR FM™ · FIN-DSP-AR-2026-004</div>
 <div class="module-body">
 <h2>SOLAR FM™ — 6x6 Magic Square of Sun</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-004. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-004, SOLAR FM, FIN-DSP Audio Research, December 28, 2026.</p>

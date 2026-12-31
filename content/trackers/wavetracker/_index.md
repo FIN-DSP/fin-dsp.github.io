@@ -33,7 +33,7 @@ layout: "portal"
 <li><b>Watch the scope.</b> The built-in oscilloscope shows exactly what your waveform is doing — if a sound is muddy, look at the wave before reaching for an effect.</li>
 <li><b>Needs .NET 8.0 to run.</b> The installer should prompt for it automatically; if it does not, install the runtime manually from Microsoft.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>WaveTracker writes its own .wtm modules, which the FIN-DSP player does not play — the library holds the classic module formats instead. The closest listening is the library's chiptune-flavoured .mod and .xm tracks: <b>2,007 tracks</b> in total — .mod 840, .xm 753, .it 318, .med 40, .mptm 24, .s3m 19, .mmd 9, .dbm 3, .mtm 1. Open them in the <a href="/mod-player.html">Mod Player</a>, or browse the files in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>WaveTracker has no official blog or feed of its own. Follow it two ways:</p>

@@ -33,7 +33,7 @@ layout: "portal"
 <li><b>Tables under every note.</b> The 16-step table is where a plain note becomes a riff — pitch slides, retriggers and parameter moves per step.</li>
 <li><b>Perform, don't just sequence.</b> The PERFORM tab's live effects are built for playing the song, not just playing it back — launch patterns live and ride the face buttons.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>plynth does not import classic module files, so the FIN-DSP library is listening material for the handheld lineage it belongs to: <b>2,007 tracks</b> — .mod 840, .xm 753, .it 318, .med 40, .mptm 24, .s3m 19, .mmd 9, .dbm 3, .mtm 1. The chiptune-flavoured .mod and .xm tracks are the sound world plynth's Plaits chiptune engine speaks. Open them in the <a href="/mod-player.html">Mod Player</a>, or browse the files in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>plynth.fm has no feed of its own. The tag feed below carries its news:</p>

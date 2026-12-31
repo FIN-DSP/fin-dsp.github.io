@@ -6,7 +6,7 @@ url: "/kinetic-engineering/"
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/video/">Video Research</a> &gt; Kinetic Engineering</p>
 <section class="module" aria-label="Kinetic Engineering tribute">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP VIDEO RESEARCH TRIBUTE: KINETIC ENGINEERING · FIN-DSP-VR-2026-002</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> VIDEO RESEARCH TRIBUTE: KINETIC ENGINEERING · FIN-DSP-VR-2026-002</div>
 <div class="module-body">
 <h2>Kinetic Engineering — Adi Newton and Clock DVA</h2>
 <p>December 28, 2026. Resofactor, Founder, FIN-DSP.</p>

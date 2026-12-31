@@ -6,7 +6,7 @@ url: "/jovian-fm/"
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; JOVIAN FM</p>
 <section class="module" aria-label="JOVIAN FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: JOVIAN FM™ · FIN-DSP-AR-2026-003</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH PAPER: JOVIAN FM™ · FIN-DSP-AR-2026-003</div>
 <div class="module-body">
 <h2>JOVIAN FM™ — 4x4 Magic Square of Jupiter</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-003. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-003, JOVIAN FM, FIN-DSP Audio Research, December 28, 2026.</p>

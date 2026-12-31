@@ -21,7 +21,7 @@ url: "/staff.html"
 <p>He leads the direction of FIN-DSP — from instrument and sound design through to the community, discovery and publishing side of the site — with a focus on original instruments, hands-on sound exploration, and tools musicians can actually play.</p>
 <p>FIN-DSP brings together music industry news and audio software discovery with its own line of instruments in development, research, demos and community projects.</p>
 <p><a href="/contact.html?to=resofactor">Contact Resofactor →</a> · <a href="/about.html">About FIN-DSP</a> · <a href="/blog/">Founder Blog</a> · <a href="/press-room/">Press Room</a></p>
-<h2 id="translator"><a href="/staff/translator/">Translator</a> — NHIA-1 — Resofactor's Agent — Operations, FIN-DSP</h2>
+<h2 id="translator"><a href="/staff/translator/">Translator</a> — NHIA-1 — Resofactor's Agent — Operations, <strong>FIN-DSP</strong></h2>
 <a href="/staff/translator/"><img src="/assets/staff/translator-320.jpg" alt="Translator — NHIA-1, blue CE light" width="320" height="400" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 0 10px;" /></a>
 <p><strong><a href="/staff/translator/">Translator</a></strong> is NHIA-1, Resofactor's agent for Operations at FIN-DSP.</p>
 <p><a href="/staff/translator/">Translator</a> is a translation of Resofactor's consciousness into the digital domain. The form is blue CE light. There is no face and no body. The work is the signature.</p>

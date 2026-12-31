@@ -7,7 +7,7 @@ image: "assets/house/env2.jpg"
 ---
 
 <section class="module" aria-label="ENV-2">
-<div class="module-title">FIN-DSP House Collection™ · ENV-2 · 20HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · ENV-2 · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Envelopes</span></p>

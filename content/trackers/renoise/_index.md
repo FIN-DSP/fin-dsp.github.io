@@ -49,7 +49,7 @@ layout: "portal"
 <li>Let the sampler do the work: Renoise's instrument editor — keyzones, envelopes, modulation sets — turns raw samples into playable instruments before you write a note.</li>
 <li>Render stems: when a song is done, render each track to WAV and mix in another DAW, or keep it all in Renoise — either way the .xrns stays the master.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>Renoise's own .xrns format is not playable in the browser — the FIN-DSP player handles the classic module formats, and Renoise loads those natively, so the library is a source of material for it: <b>840 .mod, 753 .xm, 318 .it and 19 .s3m modules</b> — 2,007 tracks in all, alongside 40 .med, 24 .mptm, 9 .mmd, 3 .dbm and 1 .mtm. Open any of them in the <a href="/mod-player.html">Mod Player</a> to hear them, or load them straight into Renoise; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Renoise publishes no feed of its own — renoise.com carries no RSS. The live feed is the official forum: <a href="https://forum.renoise.com/latest.rss" target="_blank" rel="noopener">Renoise Forums — latest topics (RSS)</a> (verified live), where releases, betas and discussion all surface. Release news also appears on the front page at <a href="https://www.renoise.com/" target="_blank" rel="noopener">renoise.com</a> — 3.5 is the current version. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

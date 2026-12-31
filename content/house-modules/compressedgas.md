@@ -7,7 +7,7 @@ image: "assets/house/compressedgas.jpg"
 ---
 
 <section class="module" aria-label="COMPRESSED GAS">
-<div class="module-title">FIN-DSP House Collection™ · COMPRESSED GAS · 20HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · COMPRESSED GAS · 20HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Warning</span></p>

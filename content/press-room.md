@@ -5,7 +5,7 @@ url: "/press-room/"
 ---
 
 <section class="module" aria-label="FIN-DSP Press Room">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP PRESS ROOM</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> PRESS ROOM</div>
 <div class="module-body" style="padding:0;">
 <figure style="margin:0;">
 <picture><source media="(max-width: 800px)" srcset="/assets/hero/press-room-hero-800.jpg"><img src="/assets/hero/press-room-hero.jpg" srcset="/assets/hero/press-room-hero-800.jpg 800w, /assets/hero/press-room-hero.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP Press Room — Music Technology" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>
@@ -20,7 +20,7 @@ url: "/press-room/"
 </div>
 </section>
 <section class="module" aria-label="About FIN-DSP boilerplate">
-<div class="module-title">Boilerplate — About FIN-DSP</div>
+<div class="module-title">Boilerplate — About <strong>FIN-DSP</strong></div>
 <div class="module-body">
 <p>FIN-DSP is a fully integrated music development social networking site — a discovery hub and software and artist community for trackers, DAWs, plugins and the people who build and play them. Outside and inside under one masthead: public discovery, syndication and featured stories, with community groups, portals and member profiles for signed-in members.</p>
 <p>FIN-DSP discovers new audio software projects as they appear and publishes them with links back to the original developer and repository, alongside its own software work and featured community releases.</p>

@@ -7,7 +7,7 @@ draft: false
 ---
 
 <section class="module findsp-commercial" aria-label="FIN-DSP Visual Synthesis commercial">
-<div class="module-title">FIN-DSP VISUAL SYNTHESIS — COMMERCIAL</div>
+<div class="module-title"><strong>FIN-DSP</strong> VISUAL SYNTHESIS — COMMERCIAL</div>
 <div class="module-body" style="padding:0;">
 <div class="findsp-commercial-player"><video controls preload="metadata" poster="/assets/commercial/commercial-poster.jpg" playsinline>
 <source src="/assets/commercial/fin-dsp-visual-synthesis-commercial-v1.mp4" type="video/mp4">
@@ -48,7 +48,7 @@ draft: false
 <p>Field inversion turns the image inside out while it plays.</p>
 <p>These are not effects added to video. They are instruments for light.</p>
 
-<h2>WHAT MAKES FIN-DSP DIFFERENT</h2>
+<h2>WHAT MAKES <strong>FIN-DSP</strong> DIFFERENT</h2>
 <p>What makes us unique is the way we think about products.</p>
 <p>We do not start with a feature list. We start with a question.</p>
 <p>What should this instrument make possible that was not possible before?</p>

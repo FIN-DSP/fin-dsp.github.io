@@ -41,7 +41,7 @@ layout: "portal"
 <li>Check playback in libopenmpt: the FIN-DSP player runs your modules through the same libopenmpt core OpenMPT uses, so a file that plays right there plays right in OpenMPT.</li>
 <li>Use the tuning editor: OpenMPT supports custom tunings per instrument — useful for microtonal work that the classic formats cannot express.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>OpenMPT reads more of the library than any other tracker on this page: <b>840 .mod, 753 .xm, 318 .it, 19 .s3m, 40 .med, 24 .mptm, 9 .mmd, 3 .dbm and 1 .mtm</b> — 2,007 tracks in all. Every one of those formats plays in the <a href="/mod-player.html">Mod Player</a> through libopenmpt, OpenMPT's own playback library; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>OpenMPT's own site publishes no feed — openmpt.org/feed and /news both return 404. The live feed is the project's releases on GitHub: <a href="https://github.com/OpenMPT/openmpt/releases.atom" target="_blank" rel="noopener">OpenMPT releases (Atom feed)</a> (verified live; the same repository carries libopenmpt). The official site is <a href="https://openmpt.org/" target="_blank" rel="noopener">openmpt.org</a>. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

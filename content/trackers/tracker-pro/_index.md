@@ -35,7 +35,7 @@ layout: "portal"
 <li><b>Try polymeter.</b> Independent track lengths let a 7-step hi-hat run against a 16-step bassline — set it once and let the phasing do the work.</li>
 <li><b>Bounce in Place to free tracks.</b> Render a heavy synth line to a sampler instrument, then reuse the track for something else.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>Tracker Pro uses its own project format and does not read classic module files, so the FIN-DSP library is listening material rather than source material here: <b>2,007 tracks</b> — .mod 840, .xm 753, .it 318, .med 40, .mptm 24, .s3m 19, .mmd 9, .dbm 3, .mtm 1. Study how the classic .xm and .it tracks arrange patterns and effects, then rebuild the ideas on Tracker Pro's grid. Open them in the <a href="/mod-player.html">Mod Player</a>, or browse the files in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Dubspot's blog is the official news source, and it carries a feed:</p>

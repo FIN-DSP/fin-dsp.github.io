@@ -7,7 +7,7 @@ image: "assets/house/phase.jpg"
 ---
 
 <section class="module" aria-label="PHASE">
-<div class="module-title">FIN-DSP House Collection™ · PHASE · 30HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · PHASE · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Effects</span></p>

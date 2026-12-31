@@ -6,7 +6,7 @@ url: "/terrestrial-fm/"
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; TERRESTRIAL FM</p>
 <section class="module" aria-label="TERRESTRIAL FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: TERRESTRIAL FM™ · FIN-DSP-AR-2026-008</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH PAPER: TERRESTRIAL FM™ · FIN-DSP-AR-2026-008</div>
 <div class="module-body">
 <h2>TERRESTRIAL FM™ — 10x10 Magic Square of Earth</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-008. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-008, TERRESTRIAL FM, FIN-DSP Audio Research, December 28, 2026.</p>

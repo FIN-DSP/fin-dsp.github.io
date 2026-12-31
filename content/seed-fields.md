@@ -5,7 +5,7 @@ url: "/seed-fields/"
 ---
 
 <section class="module" aria-label="Seed Fields">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: SEED FIELDS · FIN-DSP-VR-2026-001</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH PAPER: SEED FIELDS · FIN-DSP-VR-2026-001</div>
 <div class="module-body" style="padding:0;"><figure style="margin:0;"><picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-seed-fields-800.jpg"><img src="/assets/hero/hero-seed-fields.jpg" alt="FIN-DSP SEED FIELDS FIN-DSP-VR-2026-001" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture></figure></div>
 <div class="module-body">
 <p><a href="/research/">Research</a> &gt; <a href="/research/video/">Video Research</a> &gt; Seed Fields</p>

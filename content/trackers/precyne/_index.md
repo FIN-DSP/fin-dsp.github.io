@@ -33,7 +33,7 @@ layout: "portal"
 <li><b>Polyrhythms are cheap here.</b> Give clips different beat divisions and let them drift against each other instead of programming the phasing by hand.</li>
 <li><b>Map the hardware once.</b> Assign your synth's knobs to clip automations early — the mapping is the point of the hybrid setup.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>Precyne is a tracker-style DAW for original production, not a player of classic module files, so the FIN-DSP library is reference listening: <b>2,007 tracks</b> — .mod 840, .xm 753, .it 318, .med 40, .mptm 24, .s3m 19, .mmd 9, .dbm 3, .mtm 1. The .xm and .it tracks are the closest relatives — pattern-based songs with per-step effects, the same vocabulary Precyne's tracker grid speaks. Open them in the <a href="/mod-player.html">Mod Player</a>, or browse the files in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Decyne4 publishes no feed of its own (the official site has no RSS). The best feed carrying Precyne news is the music-production press:</p>

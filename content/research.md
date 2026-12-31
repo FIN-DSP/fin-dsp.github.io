@@ -10,19 +10,19 @@ aliases: ["/research.html"]
             <figure class="hero-slide is-active">
               <a class="hero-link" href="/research/audio/">
                 <picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-65-audio-research-800.jpg"><img src="/assets/hero/hero-65-audio-research.jpg" srcset="/assets/hero/hero-65-audio-research-800.jpg 800w, /assets/hero/hero-65-audio-research.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Audio Research — FIN-DSP Research" width="1920" height="1080" /></picture>
-                <span class="hero-credit"><b>Audio Research</b> · FIN-DSP Research · synthesis · DSP · papers</span>
+                <span class="hero-credit"><b>Audio Research</b> · <strong>FIN-DSP</strong> Research · synthesis · DSP · papers</span>
               </a>
             </figure>
             <figure class="hero-slide" aria-hidden="true">
               <a class="hero-link" href="/research/video/" tabindex="-1">
                 <picture><source media="(max-width: 800px)" data-srcset="/assets/hero/hero-66-video-research-800.jpg"><img data-src="/assets/hero/hero-66-video-research.jpg" data-srcset="/assets/hero/hero-66-video-research-800.jpg 800w, /assets/hero/hero-66-video-research.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Video Research — FIN-DSP Research" width="1920" height="1080" /></picture>
-                <span class="hero-credit"><b>Video Research</b> · FIN-DSP Research · slit-scan · feedback · colour</span>
+                <span class="hero-credit"><b>Video Research</b> · <strong>FIN-DSP</strong> Research · slit-scan · feedback · colour</span>
               </a>
             </figure>
             <figure class="hero-slide" aria-hidden="true">
               <a class="hero-link" href="/research/video/" tabindex="-1">
                 <picture><source media="(max-width: 800px)" data-srcset="/assets/hero/hero-67-visual-synthesis-800.jpg"><img data-src="/assets/hero/hero-67-visual-synthesis.jpg" data-srcset="/assets/hero/hero-67-visual-synthesis-800.jpg 800w, /assets/hero/hero-67-visual-synthesis.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP Visual Synthesis — Video Research" width="1920" height="1080" /></picture>
-                <span class="hero-credit"><b>Visual Synthesis</b> · FIN-DSP Video Research · announcing</span>
+                <span class="hero-credit"><b>Visual Synthesis</b> · <strong>FIN-DSP</strong> Video Research · announcing</span>
               </a>
             </figure>
           </div>

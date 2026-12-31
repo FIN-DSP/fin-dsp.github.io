@@ -23,7 +23,7 @@ url: "/photoreal-flat-2d/"
 </div>
 </section>
 <section class="module" aria-label="Both faces">
-<div class="module-title">FIN-DSP does both</div>
+<div class="module-title"><strong>FIN-DSP</strong> does both</div>
 <div class="module-body">
 <p>Don't get me wrong — I get the other side too. A lot of producers don't want visuals affecting their audio. They want it really flat, fast, zero distraction, pure function. That's a legitimate way to work, and nobody should be forced to stare at a photorealistic panel if it gets in the way of the music.</p>
 <p>So FIN-DSP does both. That's our brand signature.</p>

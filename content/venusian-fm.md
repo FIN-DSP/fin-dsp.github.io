@@ -6,7 +6,7 @@ url: "/venusian-fm/"
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; <a href="/magic-square-fm/">Magic Square FM</a> &gt; VENUSIAN FM</p>
 <section class="module" aria-label="VENUSIAN FM">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: VENUSIAN FM™ · FIN-DSP-AR-2026-005</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH PAPER: VENUSIAN FM™ · FIN-DSP-AR-2026-005</div>
 <div class="module-body">
 <h2>VENUSIAN FM™ — 7x7 Magic Square of Venus</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-005. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-005, VENUSIAN FM, FIN-DSP Audio Research, December 28, 2026.</p>

@@ -33,7 +33,7 @@ layout: "portal"
 <li><b>Slice loops by transients.</b> A chopped loop across keyzones turns one break into a playable instrument.</li>
 <li><b>Remember it is a beta.</b> Save often, and report bugs on the Discord — the developer fixes them with user help.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>WiseTracker imports the library's two biggest formats directly — .xm and .mod — so the FIN-DSP library is a ready-made songbook for it: <b>2,007 tracks</b> in total — .mod 840, .xm 753, .it 318, .med 40, .mptm 24, .s3m 19, .mmd 9, .dbm 3, .mtm 1. Download a library .xm, open it in WiseTracker (standalone or WiseTrax in your DAW), and rework it with the sampler and keyzones. Open the tracks first in the <a href="/mod-player.html">Mod Player</a>, or browse the files in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>WiseTracker has no official feed of its own. The launch coverage carries one:</p>

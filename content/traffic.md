@@ -111,7 +111,7 @@ draft: false
 @media (max-width:700px){#findsp-linkedin-reporting .mlr-tab{font-size:13px}#findsp-linkedin-reporting .mlr-value{font-size:26px}#findsp-linkedin-reporting .mlr-chart-head h3{font-size:15px}}
 </style>
 <section class="module" id="findsp-linkedin-reporting" aria-label="FIN-DSP LinkedIn Reporting">
-<div class="module-title">Traffic Reporting &mdash; FIN-DSP</div>
+<div class="module-title">Traffic Reporting &mdash; <strong>FIN-DSP</strong></div>
 <div class="module-body">
 <p>FIN-DSP's own record, straight from the LinkedIn API and Google Analytics &mdash; followers, impressions, engagement, visitors and growth. Pick a view &mdash; each one loads only when opened, so this page stays light.</p>
 <div class="mlr-tabs" role="tablist" aria-label="LinkedIn reporting views">
@@ -125,7 +125,7 @@ draft: false
 <div class="mlr-panel on" id="mlr-p-overview" role="tabpanel">
 <div class="mlr-grid">
 <div class="mlr-card">
-<h3>LinkedIn <span>&mdash; FIN-DSP</span></h3>
+<h3>LinkedIn <span>&mdash; <strong>FIN-DSP</strong></span></h3>
 <div class="mlr-stats">
 <div><div class="mlr-label">Engagement</div><div class="mlr-value">8.15%</div><div class="mlr-sub">Lifetime, LinkedIn API</div></div>
 <div><div class="mlr-label">Followers</div><div class="mlr-value">29</div><div class="mlr-sub">LinkedIn API, Dec 31, 2026</div></div>

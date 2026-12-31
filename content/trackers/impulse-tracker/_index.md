@@ -35,7 +35,7 @@ layout: "portal"
 <li>Keep samples small: IT's compressed samples were a breakthrough in 1995, but the format still rewards short, tight loops over long recordings.</li>
 <li>Test in the player: .it files play in the FIN-DSP library through libopenmpt, so a module written in Schism Tracker can be heard in the browser with no conversion.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>The library holds <b>318 .it modules</b> — the third-largest format in the collection — alongside 840 .mod, 753 .xm, 19 .s3m and 40 .med files, 2,007 tracks in all. Browse and play them in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Impulse Tracker itself has no live feed — development ended in 1999. The living continuation is Schism Tracker, whose releases are published at <a href="https://github.com/schismtracker/schismtracker/releases.atom" target="_blank" rel="noopener">github.com/schismtracker/schismtracker/releases.atom</a> (verified live; latest build 20261102, November 2026). For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

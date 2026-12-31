@@ -7,7 +7,7 @@ image: "assets/house/mix4.jpg"
 ---
 
 <section class="module" aria-label="MIX-4">
-<div class="module-title">FIN-DSP House Collection™ · MIX-4 · 10HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · MIX-4 · 10HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Utility</span></p>

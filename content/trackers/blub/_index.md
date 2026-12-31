@@ -34,7 +34,7 @@ layout: "portal"
 <li><b>Import classic modules to learn the layout.</b> A .mod or .xm opened in Blub shows how the pattern grid maps to a song you already know.</li>
 <li><b>Export stems early.</b> If a song is heading for a mix in another DAW, export the DAWproject stems while the arrangement is fresh rather than after the final tweaks.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>Blub is the one new tracker in this group that reads the classic formats directly — it imports .mod, .xm and .it, which are the three biggest formats in the FIN-DSP library: <b>2,007 tracks</b> in total — .mod 840, .xm 753, .it 318, .med 40, .mptm 24, .s3m 19, .mmd 9, .dbm 3, .mtm 1. Pull a library .xm into Blub and you have a working song on the canvas to study, re-voice with your own plugins, or rebuild. Open the tracks first in the <a href="/mod-player.html">Mod Player</a>, or browse the files in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>discoDSP publishes no RSS or Atom feed — the news archive page carries no feed link, and the usual feed URLs return 404. Follow Blub here instead:</p>

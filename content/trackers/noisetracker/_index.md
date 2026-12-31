@@ -30,7 +30,7 @@ layout: "portal"
 <li>Respect the 31-sample limit: it was NoiseTracker's headline improvement over Soundtracker's 15, and classic modules were written to fill it — drums, bass, lead and stabs, each with its own slot.</li>
 <li>The format is the lesson: a NoiseTracker module is a self-contained package of patterns and samples. That package — the module — is the idea every tracker since has built on.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>The library holds <b>840 .mod modules</b> — the largest format in the collection, and the format NoiseTracker helped settle — alongside 753 .xm, 318 .it, 19 .s3m and 40 .med files, 2,007 tracks in all. Browse and play them in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>NoiseTracker has no live feed — development ended in 1990 and there is no official site, no maintainer and no community clone with a release feed. The closest living news is the tracker scene generally: the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> (verified live) is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed. For the tracker's lineage, see the <a href="/trackers/protracker/">ProTracker</a> and <a href="/trackers/ultimate-soundtracker/">Ultimate Soundtracker</a> portals.</p>

@@ -42,7 +42,7 @@ layout: "portal"
 <li>Save as .it, not .s3m, when you want the full instrument model: .it carries the envelopes, filters and note actions that .s3m cannot.</li>
 <li>Test in the player: .it files play in the FIN-DSP library through libopenmpt, so a module written in Schism Tracker can be heard in the browser with no conversion.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>Schism Tracker's formats are well represented: <b>318 .it, 19 .s3m and 840 .mod modules</b> — 2,007 tracks in all, alongside 753 .xm, 40 .med, 24 .mptm, 9 .mmd, 3 .dbm and 1 .mtm. Every .it plays in the <a href="/mod-player.html">Mod Player</a> through libopenmpt; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Schism Tracker's releases are published on GitHub: <a href="https://github.com/schismtracker/schismtracker/releases.atom" target="_blank" rel="noopener">Schism Tracker releases (Atom feed)</a> (verified live; latest build 20261102, November 2026). The official site is <a href="http://schismtracker.org/" target="_blank" rel="noopener">schismtracker.org</a>. For tracker-scene news in general, the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed.</p>

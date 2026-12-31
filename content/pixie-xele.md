@@ -7,7 +7,7 @@ draft: false
 ---
 
 <section class="module" aria-label="PIXIE XELE™">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP PIXIE XELE™ — LVX-117</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> PIXIE XELE™ — LVX-117</div>
 <div class="module-body" style="padding:0;">
 <figure style="margin:0;">
 <picture><source media="(max-width: 800px)" srcset="/assets/pixie-xele/pixie-xele-hero-800.jpg"><img src="/assets/pixie-xele/pixie-xele-hero.jpg" alt="FIN-DSP PIXIE XELE™ LVX-117 — From stone to steel" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture>

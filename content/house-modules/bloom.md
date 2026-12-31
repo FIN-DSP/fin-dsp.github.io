@@ -7,7 +7,7 @@ image: "assets/house/bloom.jpg"
 ---
 
 <section class="module" aria-label="BLOOM CANYON">
-<div class="module-title">FIN-DSP House Collection™ · BLOOM CANYON · 40HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · BLOOM CANYON · 40HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Effects</span></p>

@@ -6,7 +6,7 @@ url: "/fm-matrix-architecture/"
 
 <p><a href="/research/">Research</a> &gt; <a href="/research/audio/">Audio Research</a> &gt; FM Matrix Architecture</p>
 <section class="module" aria-label="FM Matrix Architecture">
-<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">FIN-DSP RESEARCH PAPER: FM MATRIX ARCHITECTURE · FIN-DSP-AR-2026-001</div>
+<div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;"><strong>FIN-DSP</strong> RESEARCH PAPER: FM MATRIX ARCHITECTURE · FIN-DSP-AR-2026-001</div>
 <div class="module-body">
 <h2>MARTIAN FM™ — FM Matrix Architecture, The Silent Operator</h2>
 <p>FIN-DSP Audio Research Paper FIN-DSP-AR-2026-001. December 28, 2026. Resofactor, Founder, FIN-DSP. Cite as: Resofactor, FIN-DSP-AR-2026-001, FM Matrix Architecture, FIN-DSP Audio Research, December 28, 2026.</p>

@@ -7,7 +7,7 @@ image: "assets/house/alphaeg.jpg"
 ---
 
 <section class="module" aria-label="ALPHA JUNO EG">
-<div class="module-title">FIN-DSP House Collection™ · ALPHA JUNO EG · 30HP</div>
+<div class="module-title"><strong>FIN-DSP</strong> House Collection™ · ALPHA JUNO EG · 30HP</div>
 <div class="module-body">
 <p><a href="/house-collection/">← FIN-DSP House Collection · All 69 modules</a></p>
 <p><span class="off-badge">Envelopes</span></p>

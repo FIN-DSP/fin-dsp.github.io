@@ -31,7 +31,7 @@ layout: "portal"
 <li><b>Use MTL for quick edits.</b> A song as text is cheap to send and easy to patch — add, replace or remove lines without re-uploading a project file.</li>
 <li><b>Import a classic module to learn the synth.</b> Bring in a .mod or .xm you know and re-voice it with Moose Tracker's presets to hear what the engines do.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>Moose Tracker imports the library's four biggest classic formats — .mod, .xm, .s3m and .it — so the FIN-DSP library plugs straight into it: <b>2,007 tracks</b> in total — .mod 840, .xm 753, .it 318, .med 40, .mptm 24, .s3m 19, .mmd 9, .dbm 3, .mtm 1. Import a library track into the browser editor, or send it through the MCP converter to MTL and let your AI assistant rework it. Open the tracks first in the <a href="/mod-player.html">Mod Player</a>, or browse the files in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Moose Tracker publishes no RSS or Atom feed — the official site has no feed, and no release feed was found. Follow it here instead:</p>

@@ -30,7 +30,7 @@ layout: "portal"
 <li>Expect the quirks: early Soundtracker modules predate the conventions ProTracker settled — sample looping, effect numbering and tempo handling all differ. A module from 1988 may not sound right in a modern player that assumes ProTracker rules.</li>
 <li>Start here to learn tracking: if the later trackers feel complex, the original's simplicity is the teaching tool — four channels, fifteen samples, one idea.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>The library holds <b>840 .mod modules</b> — the largest format in the collection, and the format this tracker invented — alongside 753 .xm, 318 .it, 19 .s3m and 40 .med files, 2,007 tracks in all. Browse and play them in the <a href="/mod-player.html">Mod Player</a>; the full collection lives in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>Ultimate Soundtracker has no live feed — development ended in 1992 and there is no official site, no maintainer and no community clone with a release feed. The closest living news is the tracker scene generally: the Mod Archive news page at <a href="https://modarchive.org/news.php" target="_blank" rel="noopener">modarchive.org/news.php</a> (verified live) is the community hub — it is a web page, not an RSS feed; the Mod Archive publishes no feed. For the tracker's lineage, see the <a href="/trackers/noisetracker/">NoiseTracker</a> and <a href="/trackers/protracker/">ProTracker</a> portals.</p>

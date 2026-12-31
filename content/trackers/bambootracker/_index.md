@@ -38,7 +38,7 @@ layout: "portal"
 <li><b>Export VGM to check the real sound.</b> VGM played on an emulator or hardware is the ground truth for how the song sounds on the chip, not just in the editor.</li>
 <li><b>macOS users:</b> if the app bundle will not start, the project notes you may need to run <code>chmod +x BambooTracker.app/<wbr>Contents/<wbr>MacOS/<wbr>BambooTracker</code> — a fix is planned for the next release.</li>
 </ul>
-<h2>In the FIN-DSP library</h2>
+<h2>In the <strong>FIN-DSP</strong> library</h2>
 <p>BambooTracker writes .btm modules for the YM2608, a format the FIN-DSP player does not play — the library holds the classic module formats instead. The listening connection is the FM tradition: <b>2,007 tracks</b> in total — .mod 840, .xm 753, .it 318, .med 40, .mptm 24, .s3m 19, .mmd 9, .dbm 3, .mtm 1. The library's .xm and .it tracks with FM-style leads are the closest ear-training for OPNA writing. Open them in the <a href="/mod-player.html">Mod Player</a>, or browse the files in the <a href="https://github.com/FIN-DSP/fin-dsp-mods" target="_blank" rel="noopener">FIN-DSP/fin-dsp-mods</a> repo.</p>
 <h2>News / RSS</h2>
 <p>BambooTracker has no blog or feed of its own. The releases feed is the news source:</p>
