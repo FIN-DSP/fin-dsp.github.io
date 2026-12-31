@@ -7,78 +7,73 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 209
+      "total": 214
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 585
+      "total": 596
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 668
+      "total": 693
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1054
+      "total": 1080
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 369
+      "total": 373
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 54
+      "total": 55
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 934
+      "total": 963
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 183
+      "total": 188
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 50
+      "total": 56
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 277
+      "total": 283
     }
   ],
   "candidates": 200,
-  "added": 7,
+  "added": 4,
   "added_names": [
-    "trafulmusic/miguelosynth",
-    "Jun-Murakami/ZeroGate",
-    "krishnarichardson/cherry-audio-octave-cat",
-    "GLEBYE2008/arturia-synth-sq-80-v",
-    "priyarussell1989/east-west-ghostwriter",
-    "romansantoso34/antares-throat",
-    "dataforte-audio/rodentia"
+    "HelgeSverre/monolizer",
+    "HelgeSverre/ducker",
+    "HelgeSverre/bassliner",
+    "HelgeSverre/nineohnine"
   ],
   "skipped": {
-    "already known": 191,
-    "no audio keyword in name/description": 1,
-    "tracker topic, not a music tracker": 1
+    "already known": 196
   },
   "rate_limited": false,
   "rate_limit_note": ""
