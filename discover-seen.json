@@ -607,6 +607,10 @@
     "date": "2026-12-18",
     "decision": "added"
   },
+  "GLEBYE2008/arturia-synth-sq-80-v": {
+    "date": "2026-12-31",
+    "decision": "added"
+  },
   "GNUbase/GNUbase": {
     "date": "2026-11-19",
     "decision": "added"
@@ -629,6 +633,10 @@
   },
   "Greensoft59/millumin": {
     "date": "2026-12-17",
+    "decision": "rejected: no audio keyword in name/description"
+  },
+  "GrenAnHao/rune-antd-kit": {
+    "date": "2026-12-31",
     "decision": "rejected: no audio keyword in name/description"
   },
   "GreyGoose01/Hearthwatch": {
@@ -757,6 +765,10 @@
   },
   "Joshi-polina/arturia-efx-motions": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "Jun-Murakami/ZeroGate": {
+    "date": "2026-12-31",
     "decision": "added"
   },
   "Kanaeasda-cloud/UTK-WiFi-MapHub": {
@@ -1895,6 +1907,10 @@
     "date": "2026-12-18",
     "decision": "added"
   },
+  "dataforte-audio/rodentia": {
+    "date": "2026-12-31",
+    "decision": "added"
+  },
   "dataforte-audio/tinderbox": {
     "date": "2026-12-17",
     "decision": "added"
@@ -2439,6 +2455,10 @@
     "date": "2026-12-18",
     "decision": "added"
   },
+  "krishnarichardson/cherry-audio-octave-cat": {
+    "date": "2026-12-31",
+    "decision": "added"
+  },
   "ksenia1993/beatsource-dj": {
     "date": "2026-12-19",
     "decision": "added"
@@ -2955,6 +2975,10 @@
     "date": "2026-12-16",
     "decision": "added"
   },
+  "priyarussell1989/east-west-ghostwriter": {
+    "date": "2026-12-31",
+    "decision": "added"
+  },
   "profikid/fm1-break-choppah": {
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
@@ -3109,6 +3133,10 @@
   },
   "rogers4329/native-instruments-driver-vst": {
     "date": "2026-12-16",
+    "decision": "added"
+  },
+  "romansantoso34/antares-throat": {
+    "date": "2026-12-31",
     "decision": "added"
   },
   "romanticamaj/awesome-audio-dev-toolkit": {
@@ -3487,6 +3515,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "trafulmusic/miguelosynth": {
+    "date": "2026-12-31",
+    "decision": "added"
+  },
   "transit-audio/transit": {
     "date": "2026-11-19",
     "decision": "added"
@@ -3662,5 +3694,9 @@
   "zhenbane/plogue-aria-engine": {
     "date": "2026-12-14",
     "decision": "added"
+  },
+  "zimaluca/Lada-cu-discografii": {
+    "date": "2026-12-31",
+    "decision": "rejected: tracker topic, not a music tracker"
   }
 }

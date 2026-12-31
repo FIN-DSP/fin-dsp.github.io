@@ -1,5 +1,21 @@
 [
   {
+    "name": "miguelosynth",
+    "title": "miguelosynth",
+    "full_name": "trafulmusic/miguelosynth",
+    "description": "A virtual analogue synthesizer with a banana inside. Free and open source, as VST3, Audio Unit, CLAP, LV2 and standalone app. Created by Traful.",
+    "excerpt": "A virtual analogue synthesizer with a banana inside. Free and open source, as VST3, Audio Unit, CLAP, LV2 and standalone app. Created by Traful.",
+    "url": "https://github.com/trafulmusic/miguelosynth",
+    "repo": "trafulmusic/miguelosynth",
+    "source": "trafulmusic/miguelosynth",
+    "date": "2026-12-31",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/trafulmusic/miguelosynth/main/docs/imagenes/miguelo-synth.png",
+    "image_credit": "trafulmusic/miguelosynth \u00b7 README image",
+    "feed": "trafulmusic/miguelosynth"
+  },
+  {
     "name": "blood-dsp",
     "title": "blood-dsp",
     "full_name": "HelgeSverre/blood-dsp",
@@ -30,6 +46,22 @@
     "image": "https://opengraph.githubassets.com/77496294a737da097491b6ad4228aed083f9f2b2616e1b96ca55d8d04f843d5b/calebhat/nova-synth-oss",
     "image_credit": "calebhat/nova-synth-oss \u00b7 Open Graph image",
     "feed": "calebhat/nova-synth-oss"
+  },
+  {
+    "name": "ZeroGate",
+    "title": "ZeroGate",
+    "full_name": "Jun-Murakami/ZeroGate",
+    "description": "A professional zero-latency broadcast-oriented gate plugin. for VST/AU/AAX/LV2/CLAP",
+    "excerpt": "A professional zero-latency broadcast-oriented gate plugin. for VST/AU/AAX/LV2/CLAP",
+    "url": "https://github.com/Jun-Murakami/ZeroGate",
+    "repo": "Jun-Murakami/ZeroGate",
+    "source": "Jun-Murakami/ZeroGate",
+    "date": "2026-12-28",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://opengraph.githubassets.com/79a84c07577806bbbdb126879f0d8f3e3de195c43dcd7144adc72a062ef7aef7/Jun-Murakami/ZeroGate",
+    "image_credit": "Jun-Murakami/ZeroGate \u00b7 Open Graph image",
+    "feed": "Jun-Murakami/ZeroGate"
   },
   {
     "name": "Milody",
@@ -254,6 +286,38 @@
     "image": "https://raw.githubusercontent.com/thales77/open-grand-lv2/main/docs/open-grand.jpg",
     "image_credit": "thales77/open-grand-lv2 \u00b7 README image",
     "feed": "thales77/open-grand-lv2"
+  },
+  {
+    "name": "cherry-audio-octave-cat",
+    "title": "cherry-audio-octave-cat",
+    "full_name": "krishnarichardson/cherry-audio-octave-cat",
+    "description": "Synthesizes duophonic analog-style tones with oscillators, filters and modulation in Cherry Audio Octave Cat.",
+    "excerpt": "Synthesizes duophonic analog-style tones with oscillators, filters and modulation in Cherry Audio Octave Cat.",
+    "url": "https://github.com/krishnarichardson/cherry-audio-octave-cat",
+    "repo": "krishnarichardson/cherry-audio-octave-cat",
+    "source": "krishnarichardson/cherry-audio-octave-cat",
+    "date": "2026-12-22",
+    "category": "DSP",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1507835950/61e30449-0b5a-4aa8-b895-5867ad3836c5",
+    "image_credit": "krishnarichardson/cherry-audio-octave-cat \u00b7 social preview",
+    "feed": "krishnarichardson/cherry-audio-octave-cat"
+  },
+  {
+    "name": "arturia-synth-sq-80-v",
+    "title": "arturia-synth-sq-80-v",
+    "full_name": "GLEBYE2008/arturia-synth-sq-80-v",
+    "description": "Arturia Synth Sq 80 V is a software recreation of the Sequential Circuits Prophet-5 that reproduces the original's analog polysynth voices on Windows.",
+    "excerpt": "Arturia Synth Sq 80 V is a software recreation of the Sequential Circuits Prophet-5 that reproduces the original's analog polysynth voices on Windows.",
+    "url": "https://github.com/GLEBYE2008/arturia-synth-sq-80-v",
+    "repo": "GLEBYE2008/arturia-synth-sq-80-v",
+    "source": "GLEBYE2008/arturia-synth-sq-80-v",
+    "date": "2026-12-22",
+    "category": "Synthesizers",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1507833911/bf8b3873-08b6-4169-aba8-8ea4c36be286",
+    "image_credit": "GLEBYE2008/arturia-synth-sq-80-v \u00b7 social preview",
+    "feed": "GLEBYE2008/arturia-synth-sq-80-v"
   },
   {
     "name": "fabfilter-simplon",
@@ -2142,6 +2206,38 @@
     "image": "https://raw.githubusercontent.com/qiao/openpiano/main/public/mark.svg",
     "image_credit": "qiao/openpiano \u00b7 README image",
     "feed": "qiao/openpiano"
+  },
+  {
+    "name": "east-west-ghostwriter",
+    "title": "east-west-ghostwriter",
+    "full_name": "priyarussell1989/east-west-ghostwriter",
+    "description": "East West Ghostwriter is a scoring tool from East West for Windows composers, pairing orchestral sample libraries with lyric and melody drafting across film and game cues.",
+    "excerpt": "East West Ghostwriter is a scoring tool from East West for Windows composers, pairing orchestral sample libraries with lyric and melody drafting across film and game cues.",
+    "url": "https://github.com/priyarussell1989/east-west-ghostwriter",
+    "repo": "priyarussell1989/east-west-ghostwriter",
+    "source": "priyarussell1989/east-west-ghostwriter",
+    "date": "2026-12-14",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1495632968/233c2197-82a6-4a96-b4dd-a469d9ddb29e",
+    "image_credit": "priyarussell1989/east-west-ghostwriter \u00b7 social preview",
+    "feed": "priyarussell1989/east-west-ghostwriter"
+  },
+  {
+    "name": "antares-throat",
+    "title": "antares-throat",
+    "full_name": "romansantoso34/antares-throat",
+    "description": "Detects and quantizes pitch, formants and breath modulation for vocal synthesis in the Windows app Antares Throat.",
+    "excerpt": "Detects and quantizes pitch, formants and breath modulation for vocal synthesis in the Windows app Antares Throat.",
+    "url": "https://github.com/romansantoso34/antares-throat",
+    "repo": "romansantoso34/antares-throat",
+    "source": "romansantoso34/antares-throat",
+    "date": "2026-12-14",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://repository-images.githubusercontent.com/1495643492/0d18b23e-39d5-4d7f-b2c3-5b51741dc049",
+    "image_credit": "romansantoso34/antares-throat \u00b7 social preview",
+    "feed": "romansantoso34/antares-throat"
   },
   {
     "name": "waves-abbey-road-vinyl",
@@ -6510,6 +6606,22 @@
     "image": "https://opengraph.githubassets.com/44e7430256f727d75f0ff986e587edeee91193ca4ac8ffde90e08044c7a543b6/FIN-DSP/fin-dsp-presets-milk",
     "image_credit": "FIN-DSP/fin-dsp-presets-milk \u00b7 Open Graph image",
     "feed": "FIN-DSP"
+  },
+  {
+    "name": "rodentia",
+    "title": "rodentia",
+    "full_name": "dataforte-audio/rodentia",
+    "description": "Rodentia \u2014 six-version RAT-family op-amp distortion (LV2/VST3/CLAP)",
+    "excerpt": "Rodentia \u2014 six-version RAT-family op-amp distortion (LV2/VST3/CLAP)",
+    "url": "https://github.com/dataforte-audio/rodentia",
+    "repo": "dataforte-audio/rodentia",
+    "source": "dataforte-audio/rodentia",
+    "date": "2026-12-10",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/dataforte-audio/rodentia/main/screenshot.png",
+    "image_credit": "dataforte-audio/rodentia \u00b7 README image",
+    "feed": "dataforte-audio/rodentia"
   },
   {
     "name": "Donald_SH1010",
