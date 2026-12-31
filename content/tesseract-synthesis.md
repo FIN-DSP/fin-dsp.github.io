@@ -2,6 +2,7 @@
 image: "/assets/hero/hero-16-tesseract.jpg"
 title: "Tesseract Synthesis"
 date: 2026-12-15
+draft: true
 ---
 <style>img{max-width:100%!important;height:auto!important;display:block}</style>
 # Tesseract Synthesis

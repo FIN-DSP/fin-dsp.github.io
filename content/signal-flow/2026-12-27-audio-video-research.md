@@ -6,7 +6,7 @@ summary: "FIN-DSP Research is now grouped into Audio Research and Video Research
 
 FIN-DSP Research now runs in both directions.
 
-**[Audio Research](https://fin-dsp.github.io/research/audio/)** covers how synthesizers make sound, how digital signal processing shapes it, and how tracker and module formats store music. The published papers live there: Damped Chirp, Wave Distortion Synthesis and Tesseract Synthesis.
+**[Audio Research](https://fin-dsp.github.io/research/audio/)** covers how synthesizers make sound, how digital signal processing shapes it, and how tracker and module formats store music. The published papers live there: Damped Chirp and Wave Distortion Synthesis.
 
 ![FIN-DSP Audio Research](/assets/hero/hero-65-audio-research.jpg)
 

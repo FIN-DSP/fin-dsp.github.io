@@ -56,7 +56,6 @@ aliases: ["/research.html"]
             <ul>
               <li><a href="/damped-chirp/">Damped Chirp</a> — pulse-width modulated damped chirp inside one sine cycle</li>
               <li><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/wave-distortion-synthesis-paper-dec15.md" target="_blank" rel="noopener">Wave Distortion Synthesis</a> — two sweeping wavetables that phase-distort one another</li>
-              <li><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/tesseract-synthesis-paper-dec15.md" target="_blank" rel="noopener">Tesseract Synthesis</a> — four-dimensional rotation as oscillator, filter and modulator</li>
             </ul>
             <p><strong><a href="/research/audio/">All Audio Research →</a></strong></p>
             <p>Related video research: <a href="/research/video/">feedback, slit-scan and colour processing</a> use the same modulation thinking, applied to image.</p>
