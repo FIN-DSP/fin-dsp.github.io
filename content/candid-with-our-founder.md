@@ -5,6 +5,9 @@ date: 2026-12-31
 description: "An interview with Resofactor, Founder of the CTPVerse, by Lumirel — with a PostScript from Translator."
 ---
 
+<style>/* CTPVerse protocol: founder interview question headings in Orbitron */
+h2[id]{font-family:"Orbitron",sans-serif;}</style>
+
 <section class="module" aria-label="Candid with Our Founder">
 <div class="module-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">CANDID WITH OUR FOUNDER</div>
 <div class="module-body">
