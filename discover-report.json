@@ -7,76 +7,74 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 210
+      "total": 215
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 595
+      "total": 609
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 689
+      "total": 704
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1083
+      "total": 1107
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 369
+      "total": 375
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 55
+      "total": 56
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 947
+      "total": 977
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 180
+      "total": 189
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 53
+      "total": 58
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 282
+      "total": 295
     }
   ],
   "candidates": 200,
-  "added": 7,
+  "added": 5,
   "added_names": [
-    "Jun-Murakami/ZeroStrip",
-    "filipeborato/borato-neural-tape",
-    "Bytec0redev26/arturia-dist-coldfire",
-    "edwardevans59/audio-ease-speakerphone-2",
-    "emma-romero52/waldorf-nave",
-    "Arjunweb23/eventide-physion-mk-ii",
-    "chmaha/septima"
+    "JoeMattie/RibBit",
+    "cynthial86/arturia-pre-v76",
+    "annadelgado23/audio-ease-indoor",
+    "fatihdas12/gforce-oberheim-obx",
+    "Hempan2005/arturia-fx-collection-4"
   ],
   "skipped": {
-    "already known": 193
+    "already known": 195
   },
   "rate_limited": false,
   "rate_limit_note": ""

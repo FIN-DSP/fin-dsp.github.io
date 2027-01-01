@@ -703,6 +703,10 @@
     "date": "2026-12-31",
     "decision": "added"
   },
+  "Hempan2005/arturia-fx-collection-4": {
+    "date": "2027-01-01",
+    "decision": "added"
+  },
   "HimC29/apextracker": {
     "date": "2026-12-12",
     "decision": "rejected: tracker topic, not a music tracker"
@@ -777,6 +781,10 @@
   },
   "Joe-Heffer/faust-pedalkit": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "JoeMattie/RibBit": {
+    "date": "2027-01-01",
     "decision": "added"
   },
   "Jonahbkerr/jam-like-a-legend": {
@@ -1603,6 +1611,10 @@
     "date": "2026-12-15",
     "decision": "added"
   },
+  "annadelgado23/audio-ease-indoor": {
+    "date": "2027-01-01",
+    "decision": "added"
+  },
   "ansh2222949/Neon-song": {
     "date": "2026-11-19",
     "decision": "added"
@@ -1865,6 +1877,10 @@
   },
   "crobyskigh/izotope-ozone-11-mastering-suite": {
     "date": "2026-11-25",
+    "decision": "added"
+  },
+  "cynthial86/arturia-pre-v76": {
+    "date": "2027-01-01",
     "decision": "added"
   },
   "cyrcule/ResonantGand": {
@@ -2161,6 +2177,10 @@
   },
   "faststackquery76/mixcraft-10-pro-studio": {
     "date": "2026-12-18",
+    "decision": "added"
+  },
+  "fatihdas12/gforce-oberheim-obx": {
+    "date": "2027-01-01",
     "decision": "added"
   },
   "fazilirak/Music": {
