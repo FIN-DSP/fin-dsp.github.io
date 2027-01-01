@@ -40,6 +40,9 @@ url: "/research/video/"
             <h3 style="font-size:16px; margin:14px 0 6px;">Graphics Wall: Fifty Blend Modes</h3>
             <p>December 30, 2026. The fifty-mode sheet as its own graphics wall article: modulation, logic, comparator and arithmetic as screen outputs, own hero, rotating hero, grid and list views, each asset its own page describing the math. Paper FIN-DSP-VR-2026-003.</p>
             <p><a href="/video/fifty-blend-modes/">Open the Fifty Modes Graphics Wall</a></p>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Square-Slit Transforms: Centered Symmetry</h3>
+            <p>January 1, 2027. One square-slit field modulated five ways: centred, mirrored and symmetrical, no sway off the x-axis, verified pixel-perfect at zero mirror difference on every frame. All assets on the article, full paper PDF below them. Paper <strong>FIN-DSP</strong>-VR-2027-001.</p>
+            <p><a href="/square-slit-transforms/">Read the Square-Slit Transforms paper</a></p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Related Audio Research</h3>
             <p>The synthesis and modulation papers behind this work are in <a href="/research/audio/">Audio Research</a>: <a href="/damped-chirp/">Damped Chirp</a>, Wave Distortion Synthesis.</p>
             <p>Research published here is public work. Anything not yet published stays unpublished until it is ready to be shown.</p>
