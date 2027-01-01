@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-31",
+  "generated_at": "2027-01-01",
   "window_days": 30,
-  "since": "2026-12-01",
+  "since": "2026-12-02",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 214
+      "total": 210
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 596
+      "total": 595
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 693
+      "total": 689
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1080
+      "total": 1083
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 373
+      "total": 369
     },
     {
       "topic": "audio-engine",
@@ -43,37 +43,40 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 963
+      "total": 947
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 188
+      "total": 180
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 56
+      "total": 53
     },
     {
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 283
+      "total": 282
     }
   ],
   "candidates": 200,
-  "added": 4,
+  "added": 7,
   "added_names": [
-    "HelgeSverre/monolizer",
-    "HelgeSverre/ducker",
-    "HelgeSverre/bassliner",
-    "HelgeSverre/nineohnine"
+    "Jun-Murakami/ZeroStrip",
+    "filipeborato/borato-neural-tape",
+    "Bytec0redev26/arturia-dist-coldfire",
+    "edwardevans59/audio-ease-speakerphone-2",
+    "emma-romero52/waldorf-nave",
+    "Arjunweb23/eventide-physion-mk-ii",
+    "chmaha/septima"
   ],
   "skipped": {
-    "already known": 196
+    "already known": 193
   },
   "rate_limited": false,
   "rate_limit_note": ""

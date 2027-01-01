@@ -75,6 +75,10 @@
     "date": "2026-11-19",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "Arjunweb23/eventide-physion-mk-ii": {
+    "date": "2027-01-01",
+    "decision": "added"
+  },
   "ArritosRecords/nucleus-blast": {
     "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
@@ -137,6 +141,10 @@
   },
   "Butlergerald04/eastwest-ministry-of-rock-2": {
     "date": "2026-12-19",
+    "decision": "added"
+  },
+  "Bytec0redev26/arturia-dist-coldfire": {
+    "date": "2027-01-01",
     "decision": "added"
   },
   "CarlRoberts19/soundiron-venus-symphonic-women-s-choir": {
@@ -785,6 +793,10 @@
   },
   "Jun-Murakami/ZeroGate": {
     "date": "2026-12-31",
+    "decision": "added"
+  },
+  "Jun-Murakami/ZeroStrip": {
+    "date": "2027-01-01",
     "decision": "added"
   },
   "Kanaeasda-cloud/UTK-WiFi-MapHub": {
@@ -1795,6 +1807,10 @@
     "date": "2026-12-22",
     "decision": "added"
   },
+  "chmaha/septima": {
+    "date": "2027-01-01",
+    "decision": "added"
+  },
   "chmess/fm1-keyboard-academy": {
     "date": "2026-11-19",
     "decision": "added"
@@ -2055,6 +2071,10 @@
     "date": "2026-12-14",
     "decision": "rejected: no audio keyword in name/description"
   },
+  "edwardevans59/audio-ease-speakerphone-2": {
+    "date": "2027-01-01",
+    "decision": "added"
+  },
   "elpendor/flipparina": {
     "date": "2026-11-25",
     "decision": "added"
@@ -2069,6 +2089,10 @@
   },
   "emiliocorreia64/ik-multimedia-amplitube-5": {
     "date": "2026-12-29",
+    "decision": "added"
+  },
+  "emma-romero52/waldorf-nave": {
+    "date": "2027-01-01",
     "decision": "added"
   },
   "erayd176/helium-studio": {
@@ -2165,6 +2189,10 @@
   },
   "fenderberg/fm1-sy1": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "filipeborato/borato-neural-tape": {
+    "date": "2027-01-01",
     "decision": "added"
   },
   "flint-hub/openshifter": {
