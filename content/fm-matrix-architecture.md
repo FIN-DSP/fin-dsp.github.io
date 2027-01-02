@@ -20,7 +20,7 @@ url: "/fm-matrix-architecture/"
 <p>OP4 default: TX8 W1, semi +12, level 00. Silent until routed. A modulator that is never heard directly is a pure shaping force: complexity without another voice competing in the mix.</p>
 <p><b><a href="/assets/research/fm-matrix/FIN-DSP-FM-MATRIX-ARCHITECTURE.pdf">Download the research paper (PDF)</a></b></p>
 <h3>Intellectual property and citations</h3>
-<p>The 5x5 FM matrix with silent operator as documented here is a FIN-DSP intellectual property concept, first published in FIN-DSP Audio Research on December 28, 2026. [1] FIN-DSP Audio Research, fin-dsp.github.io/research/audio/. [2] FIN-DSP-VR-2026-001, Seed Fields. [3] FIN-DSP Frontier PCM FM Exploration demos, December 28, 2026.</p>
+<p>The 5x5 FM matrix with silent operator as documented here is a FIN-DSP intellectual property concept, first published in FIN-DSP Audio Research on December 28, 2026. [1] FIN-DSP Audio Research, <a href="/research/audio/">fin-dsp.github.io/research/audio/</a>. [2] <a href="/seed-fields/">FIN-DSP-VR-2026-001, Seed Fields</a>. [3] <a href="/in-development/frontier/">FIN-DSP Frontier PCM FM Exploration demos</a>, December 28, 2026.</p>
 <p>All rights reserved. Published for research and demonstration. No licence is granted to copy, redistribute or build commercial products from this work without written permission from FIN-DSP / Resofactor. This is the science, and it is documented.</p>
 </div>
 </section>

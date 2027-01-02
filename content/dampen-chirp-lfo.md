@@ -114,7 +114,7 @@ image: "/assets/hero/hero-87-dampen-chirp-lfo.jpg"
 <div class="module-title">11. Historical record and citations</div>
 <div class="module-body">
 <p>LFO waveforms, delay, fade, tempo sync and random sample-hold are the classic record, JV-class panel practice included. Trapezoid LFO and width modulation have precedents. What is claimed here is specific: eight LFOs, two per Dampen Chirp wave, width modulation with the source carrier kept audible, chirp-point density as a measured LFO destination, tempo divisions to 16 bars with dotted and triplet ratios, and the measured sub-audio to audio-rate transition against the chirp voice, sideband accounting included. No historical record of that specific combination was found in the December 26, 2026 lookup. Lookup result, not a legal novelty opinion.</p>
-<p>Citations: [1] Resofactor, Damped Chirp, <strong>FIN-DSP</strong> Research, December 26, 2026. [2] Resofactor, <strong>FIN-DSP</strong>-AR-2027-002, Expanded Dampen Chirp, <strong>FIN-DSP</strong> Audio Research, January 2, 2027. [3] Resofactor, <strong>FIN-DSP</strong>-AR-2027-003, Chirping Filter, <strong>FIN-DSP</strong> Audio Research, January 2, 2027. [4] <strong>FIN-DSP</strong> Audio Research index, fin-dsp.github.io/research/audio/.</p>
+<p>Citations: [1] Resofactor, <a href="/damped-chirp/">Damped Chirp, <strong>FIN-DSP</strong> Research</a>, December 26, 2026. [2] Resofactor, <strong>FIN-DSP</strong>-AR-2027-002, <a href="/expanded-dampen-chirp/">Expanded Dampen Chirp, <strong>FIN-DSP</strong> Audio Research</a>, January 2, 2027. [3] Resofactor, <strong>FIN-DSP</strong>-AR-2027-003, <a href="/chirping-filter/">Chirping Filter, <strong>FIN-DSP</strong> Audio Research</a>, January 2, 2027. [4] <strong>FIN-DSP</strong> Audio Research index, <a href="/research/audio/">fin-dsp.github.io/research/audio/</a>.</p>
 </div>
 </section>
 <section class="module" aria-label="12. Conclusion">
@@ -122,7 +122,7 @@ image: "/assets/hero/hero-87-dampen-chirp-lfo.jpg"
 <div class="module-body">
 <p>The LFO system measured here does three jobs. It recolours, width and filter and chirp-point moving timbre at musical rates with the pitch held by the kept carrier. It arranges, delay and fade and 16-bar tempo divisions placing motion on the grid. And at audio rate it synthesises, sidebands landing on the harmonic grid until the LFO is part of the oscillator. Shape is dwell time, destination is strength, rate is regime. All three are now numbers, not adjectives.</p>
 <p>Dampen Chirp LFO system as described in this paper is <strong>FIN-DSP</strong> and Resofactor intellectual property, first published January 2, 2027. Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-004, Dampen Chirp LFO, <strong>FIN-DSP</strong> Audio Research, January 2, 2027.</p>
-<p>Resofactor, Founder, <strong>FIN-DSP</strong>. fin-dsp.github.io</p>
+<p>Resofactor, Founder, <strong>FIN-DSP</strong>. <a href="/">fin-dsp.github.io</a></p>
 </div>
 </section>
 <section class="module" aria-label="Audio examples">
@@ -156,7 +156,7 @@ image: "/assets/hero/hero-87-dampen-chirp-lfo.jpg"
 <div class="module-title">Paper Download, Intellectual Property, Cite As</div>
 <div class="module-body">
 <p><b><a href="/assets/research/dampen-chirp-lfo/FIN-DSP-AR-2027-004-dampen-chirp-lfo.pdf">Download the research paper (PDF, 13 pages)</a></b></p>
-<p>Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-004, Dampen Chirp LFO, <strong>FIN-DSP</strong> Audio Research, January 2, 2027.</p>
+<p>Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-004, <a href="/dampen-chirp-lfo/">Dampen Chirp LFO, <strong>FIN-DSP</strong> Audio Research</a>, January 2, 2027.</p>
 <p>Intellectual property: the synthesis methods described in this paper are <strong>FIN-DSP</strong> and Resofactor intellectual property. All rights reserved. Third-party names are nominative only, for identification and research. No copied code, firmware, samples, ROM waveforms, factory presets, panel artwork or manual text.</p>
 <p>Companion papers: <a href="/damped-chirp/">Damped Chirp</a> (December 26, 2026), <a href="/expanded-dampen-chirp/">Expanded Dampen Chirp</a>, <a href="/chirping-filter/">Chirping Filter</a>, <a href="/dampen-chirp-lfo/">Dampen Chirp LFO</a>.</p>
 <p>Resofactor, Founder, <strong>FIN-DSP</strong>.</p>

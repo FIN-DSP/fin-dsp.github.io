@@ -106,7 +106,7 @@ image: "/assets/hero/hero-86-chirping-filter.jpg"
 <div class="module-title">11. Historical record and citations</div>
 <div class="module-body">
 <p>Filter cutoff modulation by envelope and LFO is the classic record. Audio-rate filter modulation exists in modular practice. What is claimed here is specific: the Dampen Chirp inner-wave trajectory, derived from its exponential frequency law, as a synchronous per-cycle cutoff and resonance input, signed in octaves around a geometric-mean base, per wave, composing with rolling base parameters, measured against same-mean static references. No historical record of that specific combination was found in the December 26, 2026 lookup. That is a lookup result, not a legal novelty opinion.</p>
-<p>Citations: [1] Resofactor, Damped Chirp, <strong>FIN-DSP</strong> Research, December 26, 2026. [2] Resofactor, <strong>FIN-DSP</strong>-AR-2027-002, Expanded Dampen Chirp, <strong>FIN-DSP</strong> Audio Research, January 2, 2027. [3] Resofactor, <strong>FIN-DSP</strong>-AR-2027-004, Dampen Chirp LFO, <strong>FIN-DSP</strong> Audio Research, January 2, 2027. [4] Zavalishin, The Art of VA Filter Design, TPT state-variable filter. [5] <strong>FIN-DSP</strong> Audio Research index, fin-dsp.github.io/research/audio/.</p>
+<p>Citations: [1] Resofactor, <a href="/damped-chirp/">Damped Chirp, <strong>FIN-DSP</strong> Research</a>, December 26, 2026. [2] Resofactor, <strong>FIN-DSP</strong>-AR-2027-002, <a href="/expanded-dampen-chirp/">Expanded Dampen Chirp, <strong>FIN-DSP</strong> Audio Research</a>, January 2, 2027. [3] Resofactor, <strong>FIN-DSP</strong>-AR-2027-004, <a href="/dampen-chirp-lfo/">Dampen Chirp LFO, <strong>FIN-DSP</strong> Audio Research</a>, January 2, 2027. [4] Zavalishin, <a href="https://www.dsprelated.com/showabstract/3910.php" target="_blank" rel="noopener">The Art of VA Filter Design</a>, TPT state-variable filter. [5] <strong>FIN-DSP</strong> Audio Research index, <a href="/research/audio/">fin-dsp.github.io/research/audio/</a>.</p>
 </div>
 </section>
 <section class="module" aria-label="12. Conclusion">
@@ -114,7 +114,7 @@ image: "/assets/hero/hero-86-chirping-filter.jpg"
 <div class="module-body">
 <p>The chirp was already a control signal. Its frequency trajectory is known exactly at every point in the cycle, it resets every period, and its energy sits where its frequency is highest. Feeding that trajectory into cutoff and resonance gives a filter that breathes with the waveform instead of sweeping across it: brighter and wider one way, darker and fatter the other, phase-split combinations between, no inharmonic sidebands, stable to the clamp, headroom accounted.</p>
 <p>Chirping Filter synthesis as described in this paper is <strong>FIN-DSP</strong> and Resofactor intellectual property, first published January 2, 2027. Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-003, Chirping Filter, <strong>FIN-DSP</strong> Audio Research, January 2, 2027.</p>
-<p>Resofactor, Founder, <strong>FIN-DSP</strong>. fin-dsp.github.io</p>
+<p>Resofactor, Founder, <strong>FIN-DSP</strong>. <a href="/">fin-dsp.github.io</a></p>
 </div>
 </section>
 <section class="module" aria-label="Audio examples">
@@ -133,7 +133,7 @@ image: "/assets/hero/hero-86-chirping-filter.jpg"
 <div class="module-title">Paper Download, Intellectual Property, Cite As</div>
 <div class="module-body">
 <p><b><a href="/assets/research/chirping-filter/FIN-DSP-AR-2027-003-chirping-filter.pdf">Download the research paper (PDF, 11 pages)</a></b></p>
-<p>Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-003, Chirping Filter, <strong>FIN-DSP</strong> Audio Research, January 2, 2027.</p>
+<p>Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-003, <a href="/chirping-filter/">Chirping Filter, <strong>FIN-DSP</strong> Audio Research</a>, January 2, 2027.</p>
 <p>Intellectual property: the synthesis methods described in this paper are <strong>FIN-DSP</strong> and Resofactor intellectual property. All rights reserved. Third-party names are nominative only, for identification and research. No copied code, firmware, samples, ROM waveforms, factory presets, panel artwork or manual text.</p>
 <p>Companion papers: <a href="/damped-chirp/">Damped Chirp</a> (December 26, 2026), <a href="/expanded-dampen-chirp/">Expanded Dampen Chirp</a>, <a href="/chirping-filter/">Chirping Filter</a>, <a href="/dampen-chirp-lfo/">Dampen Chirp LFO</a>.</p>
 <p>Resofactor, Founder, <strong>FIN-DSP</strong>.</p>

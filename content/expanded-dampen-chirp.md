@@ -131,7 +131,7 @@ image: "/assets/hero/hero-85-expanded-dampen-chirp.jpg"
 <div class="module-body">
 <p>The term damped chirp already existed in signal analysis. Neri, Depalle and Badeau, DAFx 2021, define it as linear frequency modulation with exponential amplitude modulation. That is adjacent, not the same law. Ours is exponential period, linear fade, inverse inside one carrier cycle, density-packed inside, pulse-width modulated, resetting every cycle, now generalised in density, fade and arch and expanded to four waves with logic synthesis. No historical record was found in the December 26, 2026 lookup of this specific combination. That is a lookup result, not a legal novelty opinion.</p>
 <p>Adjacent record: chirp signals and frequency sweeping; damped oscillation; pulse-width modulation and duty cycle, with Prophet-5 PWM history from 1978; FM synthesis, Chowning 1973, the contrast this law is distinguished from; Boolean logic functions and ring modulation as audio processes; time/level envelope and LFO panel formats of the JV generation, studied for architecture and function, implemented clean-room.</p>
-<p>Citations: [1] Resofactor, Damped Chirp, <strong>FIN-DSP</strong> Research, December 26, 2026, fin-dsp.github.io/damped-chirp/. [2] Neri, Depalle and Badeau, DAFx 2021, DOI 10.23919/DAFx51585.2021.9768262. [3] Chowning, J. Audio Eng. Soc. 21(7), 526-534, 1973. [4] <strong>FIN-DSP</strong> Audio Research index, fin-dsp.github.io/research/audio/. [5] Companion papers <strong>FIN-DSP</strong>-AR-2027-003, Chirping Filter, and <strong>FIN-DSP</strong>-AR-2027-004, LFO, <strong>FIN-DSP</strong> Audio Research, January 2, 2027.</p>
+<p>Citations: [1] Resofactor, <a href="/damped-chirp/">Damped Chirp, <strong>FIN-DSP</strong> Research</a>, December 26, 2026, <a href="/damped-chirp/">fin-dsp.github.io/damped-chirp/</a>. [2] Neri, Depalle and Badeau, DAFx 2021, <a href="https://doi.org/10.23919/DAFx51585.2021.9768262" target="_blank" rel="noopener">DOI 10.23919/DAFx51585.2021.9768262</a>. [3] <a href="https://ccrma.stanford.edu/papers/synthesis-of-complex-audio-spectra-means-of-frequency-modulation" target="_blank" rel="noopener">Chowning, J. Audio Eng. Soc. 21(7), 526-534, 1973</a>. [4] <strong>FIN-DSP</strong> Audio Research index, <a href="/research/audio/">fin-dsp.github.io/research/audio/</a>. [5] Companion papers <strong>FIN-DSP</strong>-AR-2027-003, <a href="/chirping-filter/">Chirping Filter</a>, and <strong>FIN-DSP</strong>-AR-2027-004, <a href="/dampen-chirp-lfo/">LFO</a>, <strong>FIN-DSP</strong> Audio Research, January 2, 2027.</p>
 </div>
 </section>
 <section class="module" aria-label="13. Conclusion">
@@ -139,7 +139,7 @@ image: "/assets/hero/hero-85-expanded-dampen-chirp.jpg"
 <div class="module-body">
 <p>One cycle contained a law. The law contained three controls with three separate jobs: density for brightness, fade for body, arch for pitch strength. Freeing the carrier, quadrupling the wave, and combining waves through the complete logic stack turned a single-voice discovery into a synthesis engine, measured at every step, with audio examples that pass spectral QA or get fixed at source until they do.</p>
 <p>Expanded Dampen Chirp synthesis as described in this paper is <strong>FIN-DSP</strong> and Resofactor intellectual property. The original law was first published December 26, 2026. This expansion is first published January 2, 2027. Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-002, Expanded Dampen Chirp, <strong>FIN-DSP</strong> Audio Research, January 2, 2027.</p>
-<p>Resofactor, Founder, <strong>FIN-DSP</strong>. fin-dsp.github.io</p>
+<p>Resofactor, Founder, <strong>FIN-DSP</strong>. <a href="/">fin-dsp.github.io</a></p>
 </div>
 </section>
 <section class="module" aria-label="Audio examples">
@@ -176,7 +176,7 @@ image: "/assets/hero/hero-85-expanded-dampen-chirp.jpg"
 <div class="module-title">Paper Download, Intellectual Property, Cite As</div>
 <div class="module-body">
 <p><b><a href="/assets/research/expanded-dampen-chirp/FIN-DSP-AR-2027-002-expanded-dampen-chirp.pdf">Download the research paper (PDF, 15 pages)</a></b></p>
-<p>Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-002, Expanded Dampen Chirp, <strong>FIN-DSP</strong> Audio Research, January 2, 2027.</p>
+<p>Cite as: Resofactor, <strong>FIN-DSP</strong>-AR-2027-002, <a href="/expanded-dampen-chirp/">Expanded Dampen Chirp, <strong>FIN-DSP</strong> Audio Research</a>, January 2, 2027.</p>
 <p>Intellectual property: the synthesis methods described in this paper are <strong>FIN-DSP</strong> and Resofactor intellectual property. All rights reserved. Third-party names are nominative only, for identification and research. No copied code, firmware, samples, ROM waveforms, factory presets, panel artwork or manual text.</p>
 <p>Companion papers: <a href="/damped-chirp/">Damped Chirp</a> (December 26, 2026), <a href="/expanded-dampen-chirp/">Expanded Dampen Chirp</a>, <a href="/chirping-filter/">Chirping Filter</a>, <a href="/dampen-chirp-lfo/">Dampen Chirp LFO</a>.</p>
 <p>Resofactor, Founder, <strong>FIN-DSP</strong>.</p>

@@ -11,7 +11,7 @@ image: "/assets/hero/hero-80-5d-square-slit.jpg"
 <div class="module-body">
 <p><a href="/research/">Research</a> &gt; <a href="/research/video/">Video Research</a> &gt; Square-Slit Transforms</p>
 <h2>Square-Slit Transforms: Centered Symmetry in the <strong>FIN-DSP</strong> 5D™</h2>
-<p><strong>FIN-DSP</strong> Video Research Paper <strong>FIN-DSP</strong>-VR-2027-001. January 1, 2027. Resofactor, Founder, <strong>FIN-DSP</strong>. Cite as: Resofactor, <strong>FIN-DSP</strong>-VR-2027-001, Square-Slit Transforms, <strong>FIN-DSP</strong> Video Research, January 1, 2027.</p>
+<p><strong>FIN-DSP</strong> Video Research Paper <strong>FIN-DSP</strong>-VR-2027-001. January 1, 2027. Resofactor, Founder, <strong>FIN-DSP</strong>. Cite as: Resofactor, <strong>FIN-DSP</strong>-VR-2027-001, <a href="/square-slit-transforms/">Square-Slit Transforms, <strong>FIN-DSP</strong> Video Research</a>, January 1, 2027.</p>
 <p>One square-slit field is modulated five ways. Every transform is centred. Every transform is mirrored. Every transform is symmetrical.</p>
 <p>No transform sways off the x-axis. No transform rotates. No transform drifts. Motion is scalar only: scale, phase, decay and square distance.</p>
 <p>The result is verified at the pixel level. Left-right mirror difference is zero. Top-bottom mirror difference is zero. That holds for every frame of every loop.</p>
@@ -34,8 +34,8 @@ image: "/assets/hero/hero-80-5d-square-slit.jpg"
 <p>Symmetry is a control, not a decoration. When the field is built from absolute values and square distance, symmetry is guaranteed by construction. Motion does not need direction. Scale, phase and decay move the picture while the centre holds.</p>
 <p>— Resofactor, Founder, <strong>FIN-DSP</strong></p>
 <h3>Intellectual property and citations</h3>
-<p>Square-slit transforms, the centred symmetry method and the five transform models as documented here are <strong>FIN-DSP</strong> intellectual property, first published in <strong>FIN-DSP</strong> Video Research on January 1, 2027. Cite as: Resofactor, <strong>FIN-DSP</strong>-VR-2027-001, Square-Slit Transforms: Centered Symmetry in the <strong>FIN-DSP</strong> 5D™, <strong>FIN-DSP</strong> Video Research, January 1, 2027, fin-dsp.github.io/square-slit-transforms/</p>
-<p>[1] Resofactor, <strong>FIN-DSP</strong>-VR-2026-001, Seed Fields: Slit-Scan and Low-Iteration Symmetry, <strong>FIN-DSP</strong> Video Research, December 28, 2026. [2] <strong>FIN-DSP</strong> Video Research, fin-dsp.github.io/research/video/. [3] <strong>FIN-DSP</strong> Research program, fin-dsp.github.io/research/. [4] Square-slit source field and transform renders, December 31, 2026.</p>
+<p>Square-slit transforms, the centred symmetry method and the five transform models as documented here are <strong>FIN-DSP</strong> intellectual property, first published in <strong>FIN-DSP</strong> Video Research on January 1, 2027. Cite as: Resofactor, <strong>FIN-DSP</strong>-VR-2027-001, Square-Slit Transforms: Centered Symmetry in the <strong>FIN-DSP</strong> 5D™, <strong>FIN-DSP</strong> Video Research, January 1, 2027, <a href="/square-slit-transforms/">fin-dsp.github.io/square-slit-transforms/</a></p>
+<p>[1] Resofactor, <strong>FIN-DSP</strong>-VR-2026-001, <a href="/seed-fields/">Seed Fields: Slit-Scan and Low-Iteration Symmetry</a>, <strong>FIN-DSP</strong> Video Research, December 28, 2026. [2] <strong>FIN-DSP</strong> Video Research, <a href="/research/video/">fin-dsp.github.io/research/video/</a>. [3] <strong>FIN-DSP</strong> Research program, <a href="/research/">fin-dsp.github.io/research/</a>. [4] Square-slit source field and transform renders, December 31, 2026.</p>
 <p>All rights reserved. Published for research and demonstration. No licence is granted to copy, redistribute or build commercial products from this work without written permission from <strong>FIN-DSP</strong> / Resofactor. This is the science, and it is documented.</p>
 </div>
 </section>
