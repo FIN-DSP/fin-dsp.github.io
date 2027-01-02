@@ -55,7 +55,7 @@
             <li><a href="/x-ray/"{{ if eq $p "/x-ray/" }} class="is-active"{{ end }}>X-Ray™</a></li>
           </ul>
         </section>
-        {{ $researchOpen := or (hasPrefix $p "/research/") (eq $p "/damped-chirp/") }}
+        {{ $researchOpen := or (hasPrefix $p "/research/") (eq $p "/damped-chirp/") (eq $p "/expanded-dampen-chirp/") (eq $p "/chirping-filter/") (eq $p "/dampen-chirp-lfo/") }}
         <section class="module" id="research-nav" aria-label="Research">
           <button type="button" class="module-title indev-acc-head" aria-expanded="{{ if $researchOpen }}true{{ else }}false{{ end }}" aria-controls="researchAccList">Research<span class="indev-caret" aria-hidden="true">▸</span></button>
           <ul class="menu indev-acc-list" id="researchAccList"{{ if not $researchOpen }} hidden{{ end }}>
