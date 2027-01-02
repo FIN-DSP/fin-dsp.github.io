@@ -7,31 +7,31 @@
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 214
+      "total": 220
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 610
+      "total": 623
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 705
+      "total": 714
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1095
+      "total": 1124
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 374
+      "total": 385
     },
     {
       "topic": "audio-engine",
@@ -43,13 +43,13 @@
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 974
+      "total": 1005
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 183
+      "total": 189
     },
     {
       "topic": "lv2",
@@ -61,17 +61,16 @@
       "topic": "juce",
       "status": 200,
       "count": 20,
-      "total": 295
+      "total": 305
     }
   ],
   "candidates": 200,
-  "added": 2,
+  "added": 1,
   "added_names": [
-    "BottledCam/quartony-worldharm",
-    "jardous/ashkit"
+    "ysn-e2k/cloudFM"
   ],
   "skipped": {
-    "already known": 198
+    "already known": 199
   },
   "rate_limited": false,
   "rate_limit_note": ""

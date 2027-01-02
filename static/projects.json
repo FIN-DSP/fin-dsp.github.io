@@ -64,6 +64,22 @@
     "feed": "jardous/ashkit"
   },
   {
+    "name": "cloudFM",
+    "title": "cloudFM",
+    "full_name": "ysn-e2k/cloudFM",
+    "description": "SoundCloud extension for: real-time Radio FM DSP, 20-band EQ, Fullscreen & Phonetic Synced Lyrics, 7 Custom Themes (incl. Liquid Glass), True Shuffle, Repeat, per-track Trimming, Crossfade, Ultra Performance & borderless floating PiP.",
+    "excerpt": "SoundCloud extension for: real-time Radio FM DSP, 20-band EQ, Fullscreen & Phonetic Synced Lyrics, 7 Custom Themes (incl. Liquid Glass), True Shuffle, Repeat, per-track Trimming, Crossfade, Ultra Performance & borderless floating PiP.",
+    "url": "https://github.com/ysn-e2k/cloudFM",
+    "repo": "ysn-e2k/cloudFM",
+    "source": "ysn-e2k/cloudFM",
+    "date": "2026-12-29",
+    "category": "DSP",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/ysn-e2k/cloudFM/main/assets/icon.png",
+    "image_credit": "ysn-e2k/cloudFM \u00b7 README image",
+    "feed": "ysn-e2k/cloudFM"
+  },
+  {
     "name": "blood-dsp",
     "title": "blood-dsp",
     "full_name": "HelgeSverre/blood-dsp",

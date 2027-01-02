@@ -3747,6 +3747,10 @@
     "date": "2026-12-30",
     "decision": "added"
   },
+  "ysn-e2k/cloudFM": {
+    "date": "2027-01-02",
+    "decision": "added"
+  },
   "yue784/Folia-kotlin-android": {
     "date": "2026-12-12",
     "decision": "rejected: no audio keyword in name/description"
