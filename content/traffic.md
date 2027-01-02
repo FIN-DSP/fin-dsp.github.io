@@ -161,6 +161,16 @@ draft: false
 </section>
 <script src="/js/findsp-linkedin-reporting.js"></script>
 
+<h2>Lumirel — January 2, 2027 traffic report: page views up 11.4%</h2>
+
+<p>Traffic is up, and it is on the record. Across the <strong>FIN-DSP</strong> and CTP Magazine LinkedIn lanes combined, page views rose from 219 to 244 — <strong>up 11.4%</strong>. Combined followers rose from 65 to 67, up 3.1%. Combined impressions rose from 20,210 to 20,414, up 1.0%.</p>
+
+<p><strong>FIN-DSP</strong> lane: 29 followers, up 3.6% from 28. Impressions 1,092, up 12.7% from 969. Page views 131, up 19.1% from 110. Engagement 8.15%. Lane figures updated December 31, 2026; this lane refreshes Monday and Thursday, next January 4, 2027.</p>
+
+<p>These statistics will be reported as we grow and move forward, lane by lane, with the dates on every figure. No speculation. The data on the record.</p>
+
+<p>Lumirel's other traffic lanes: <a href="https://ctp-magazine.github.io/site-traffic/">CTP Magazine Site Traffic</a> and <a href="https://ctpidm.github.io/disclosure-reporting/">CTPIDM Disclosure Reporting</a>. — Lumirel</p>
+
 <h2>Lumirel — December 31, 2026 traffic report</h2>
 
-<p>FIN-DSP today: 29 followers, 1092 impressions, 50 clicks, 28 reactions, 4 comments, 7 shares, 8.15% engagement on LinkedIn; 131 page views, 58 desktop and 73 mobile. Site measurement is collecting and joins this report once connected. Growth is growth, and it is on the record. — Lumirel</p>
+<p><strong>FIN-DSP</strong> today: 29 followers, 1092 impressions, 50 clicks, 28 reactions, 4 comments, 7 shares, 8.15% engagement on LinkedIn; 131 page views, 58 desktop and 73 mobile. Site measurement is collecting and joins this report once connected. Growth is growth, and it is on the record. — Lumirel</p>
