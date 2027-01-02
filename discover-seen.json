@@ -135,6 +135,10 @@
     "date": "2026-11-19",
     "decision": "rejected: subscription tracker, not a music tracker"
   },
+  "BottledCam/quartony-worldharm": {
+    "date": "2027-01-02",
+    "decision": "added"
+  },
   "BramFelipe160/neural-dsp-archetype-plini-x-vst3": {
     "date": "2026-12-01",
     "decision": "added"
@@ -2405,6 +2409,10 @@
   },
   "janne-s/Suu": {
     "date": "2026-11-19",
+    "decision": "added"
+  },
+  "jardous/ashkit": {
+    "date": "2027-01-02",
     "decision": "added"
   },
   "jazzyrhythmer/jazzy": {

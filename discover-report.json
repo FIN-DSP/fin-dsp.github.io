@@ -1,61 +1,61 @@
 {
-  "generated_at": "2027-01-01",
+  "generated_at": "2027-01-02",
   "window_days": 30,
-  "since": "2026-12-02",
+  "since": "2026-12-03",
   "queries": [
     {
       "topic": "vst",
       "status": 200,
       "count": 20,
-      "total": 215
+      "total": 214
     },
     {
       "topic": "audio-plugin",
       "status": 200,
       "count": 20,
-      "total": 609
+      "total": 610
     },
     {
       "topic": "synthesizer",
       "status": 200,
       "count": 20,
-      "total": 704
+      "total": 705
     },
     {
       "topic": "dsp",
       "status": 200,
       "count": 20,
-      "total": 1107
+      "total": 1095
     },
     {
       "topic": "daw",
       "status": 200,
       "count": 20,
-      "total": 375
+      "total": 374
     },
     {
       "topic": "audio-engine",
       "status": 200,
       "count": 20,
-      "total": 56
+      "total": 55
     },
     {
       "topic": "midi",
       "status": 200,
       "count": 20,
-      "total": 977
+      "total": 974
     },
     {
       "topic": "tracker",
       "status": 200,
       "count": 20,
-      "total": 189
+      "total": 183
     },
     {
       "topic": "lv2",
       "status": 200,
       "count": 20,
-      "total": 58
+      "total": 54
     },
     {
       "topic": "juce",
@@ -65,16 +65,13 @@
     }
   ],
   "candidates": 200,
-  "added": 5,
+  "added": 2,
   "added_names": [
-    "JoeMattie/RibBit",
-    "cynthial86/arturia-pre-v76",
-    "annadelgado23/audio-ease-indoor",
-    "fatihdas12/gforce-oberheim-obx",
-    "Hempan2005/arturia-fx-collection-4"
+    "BottledCam/quartony-worldharm",
+    "jardous/ashkit"
   ],
   "skipped": {
-    "already known": 195
+    "already known": 198
   },
   "rate_limited": false,
   "rate_limit_note": ""

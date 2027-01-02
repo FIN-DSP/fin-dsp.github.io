@@ -1,5 +1,21 @@
 [
   {
+    "name": "quartony-worldharm",
+    "title": "quartony-worldharm",
+    "full_name": "BottledCam/quartony-worldharm",
+    "description": "4-voice formant-preserving vocal harmonizer \u2014 VST3/CLAP/LV2 + JACK standalone + CLI; WORLD vocoder synthesis, clean-room C++17, per-frame response cache",
+    "excerpt": "4-voice formant-preserving vocal harmonizer \u2014 VST3/CLAP/LV2 + JACK standalone + CLI; WORLD vocoder synthesis, clean-room C++17, per-frame response cache",
+    "url": "https://github.com/BottledCam/quartony-worldharm",
+    "repo": "BottledCam/quartony-worldharm",
+    "source": "BottledCam/quartony-worldharm",
+    "date": "2026-12-31",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/BottledCam/quartony-worldharm/main/docs/ui.png",
+    "image_credit": "BottledCam/quartony-worldharm \u00b7 README image",
+    "feed": "BottledCam/quartony-worldharm"
+  },
+  {
     "name": "ZeroStrip",
     "title": "ZeroStrip",
     "full_name": "Jun-Murakami/ZeroStrip",
@@ -30,6 +46,22 @@
     "image": "https://raw.githubusercontent.com/trafulmusic/miguelosynth/main/docs/imagenes/miguelo-synth.png",
     "image_credit": "trafulmusic/miguelosynth \u00b7 README image",
     "feed": "trafulmusic/miguelosynth"
+  },
+  {
+    "name": "ashkit",
+    "title": "ashkit",
+    "full_name": "jardous/ashkit",
+    "description": "Sample-free Linux drum instrument in Blood, with CLAP and LV2 support",
+    "excerpt": "Sample-free Linux drum instrument in Blood, with CLAP and LV2 support",
+    "url": "https://github.com/jardous/ashkit",
+    "repo": "jardous/ashkit",
+    "source": "jardous/ashkit",
+    "date": "2026-12-30",
+    "category": "Plugins",
+    "origin": "Community",
+    "image": "https://raw.githubusercontent.com/jardous/ashkit/main/demos/kit-comparison.jpg",
+    "image_credit": "jardous/ashkit \u00b7 README image",
+    "feed": "jardous/ashkit"
   },
   {
     "name": "blood-dsp",
