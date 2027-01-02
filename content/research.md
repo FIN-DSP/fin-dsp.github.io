@@ -74,6 +74,12 @@ aliases: ["/research.html"]
               <li><strong>Colorizer and RGB processing</strong> — per-channel colour, paintbrush regions and keying</li>
               <li><strong>Live visuals</strong> — performance systems, control voltage for image, and VJ hosts</li>
             </ul>
+            <h3 style="font-size:16px; margin:14px 0 6px;">Papers</h3>
+            <ul>
+              <li><a href="/fin-dsp-101-what-is-slit-scan/"><strong>FIN-DSP</strong> 101: What Is Slit-Scan?</a> — time, cut into strips: the delay slope, Trumbull's Star Gate machine, the Doctor Who time tunnel (<strong>FIN-DSP</strong>-VR-2027-003)</li>
+              <li><a href="/neutrino-modulations/">Neutrino Modulations</a> — five oscillator blend modes on the square-slit field (<strong>FIN-DSP</strong>-VR-2027-002)</li>
+              <li><a href="/square-slit-transforms/">Square-Slit Transforms</a> — centred, mirrored, symmetrical (<strong>FIN-DSP</strong>-VR-2027-001)</li>
+            </ul>
             <p><strong><a href="/research/video/">All Video Research →</a></strong></p>
             <p>Related audio research: <a href="/research/audio/">synthesis and modulation papers</a> — the same control signals, heard instead of seen.</p>
           </div>
