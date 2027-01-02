@@ -54,6 +54,7 @@ aliases: ["/research.html"]
             <p>Synthesis methods, filters and signal processing, envelopes and modulation, samples and loops, tracker and module formats, and music technology.</p>
             <h3 style="font-size:16px; margin:14px 0 6px;">Papers</h3>
             <ul>
+              <li><a href="/pluginval-testing/">pluginval: Testing the Codebase</a> — strictness levels 1-10 and the FIN-DSP proof pipeline (FIN-DSP-AR-2027-001)</li>
               <li><a href="/damped-chirp/">Damped Chirp</a> — pulse-width modulated damped chirp inside one sine cycle</li>
               <li><a href="https://github.com/FIN-DSP/fin-dsp-research/blob/main/papers/wave-distortion-synthesis-paper-dec15.md" target="_blank" rel="noopener">Wave Distortion Synthesis</a> — two sweeping wavetables that phase-distort one another</li>
             </ul>

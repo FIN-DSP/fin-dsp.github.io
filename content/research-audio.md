@@ -28,6 +28,7 @@ url: "/research/audio/"
               <li><strong>Music technology</strong> — DAWs, plugin formats, Linux audio workflows, and new tools; see <a href="/ai-daw.html">AI DAW</a> and <a href="/syndication.html">Syndication</a></li>
             </ul>
             <h3 style="font-size:16px; margin:14px 0 6px;">Papers</h3>
+            <p><strong><a href="/pluginval-testing/">pluginval: Testing the Codebase</a></strong> — what the Tracktion validator is, the ten strictness levels, what level 5 and level 10 establish, and the <strong>FIN-DSP</strong> proof pipeline it gates. Paper <strong>FIN-DSP</strong>-AR-2027-001, January 2, 2027, with full PDF.</p>
             <p><strong><a href="/damped-chirp/">Damped Chirp</a></strong> — pulse-width modulated damped chirp inside one sine cycle: inverse inner wave, ten cycles inside, linear fade, exponential period, duty breathing narrow-wide-narrow. Same pitch, brightness sculpted inside every cycle. Measurements, spectra, demos and 23-page paper. Concept proposed by Resofactor, December 26, 2026.</p>
             <p><img src="/assets/hero/hero-62-damped-chirp-800.jpg" alt="Damped Chirp hero" style="max-width:100%; height:auto;" loading="lazy"></p>
             <p>New articles and papers are published in the public <a href="https://github.com/FIN-DSP/fin-dsp-research" target="_blank" rel="noopener">FIN-DSP Research repository</a>, with visuals, and linked here.</p>
