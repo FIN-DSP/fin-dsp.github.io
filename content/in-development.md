@@ -1,6 +1,6 @@
 ---
 title: "In Development — FIN-DSP"
-description: "FIN-DSP in development: FRONTIER, House Collection, Mexico 1991, NEBULA-6, NTH AGE, Polymorpheus, Secret Synth, UFO Phenomena, X-Ray."
+description: "FIN-DSP in development: FRONTIER, House Collection, Mexico 1991, NEBULA-6, NTH AGE, Polymorpheus, Secret Synth, SPECTRAL, UFO Phenomena, X-Ray."
 url: "/in-development/"
 date: 2026-12-24
 ---
@@ -60,6 +60,13 @@ date: 2026-12-24
 <div class="module-body" style="padding:0;">
 <p style="margin:0;"><a href="/secret-synth/"><img src="/assets/secret-synth/secret-synth-01.jpg" alt="Secret Synth™" width="500" height="500" loading="lazy" style="display:block;width:100%;height:auto" /></a></p>
 <p style="padding:10px 12px;margin:0;"><b><a href="/secret-synth/">FIN-DSP Secret Synth™ →</a></b><br><span class="indev-meta">In Development · Dec 24, 2026</span></p>
+</div>
+</section>
+<section class="module indev-item" aria-label="SPECTRAL">
+<div class="module-title"><strong>FIN-DSP</strong> SPECTRAL™</div>
+<div class="module-body" style="padding:0;">
+<figure class="hero-asset" style="margin:0;"><a href="/in-development/spectral/"><picture><source media="(max-width: 800px)" srcset="/assets/hero/hero-88-spectral-400.jpg 400w, /assets/hero/hero-88-spectral-800.jpg 800w" sizes="100vw"><img src="/assets/hero/hero-88-spectral.jpg" srcset="/assets/hero/hero-88-spectral-400.jpg 400w, /assets/hero/hero-88-spectral-800.jpg 800w, /assets/hero/hero-88-spectral.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="FIN-DSP SPECTRAL™ hybrid synthesizer editor" width="1920" height="1080" loading="lazy" style="display:block;width:100%;height:auto" /></picture></a></figure>
+<p style="padding:10px 12px;margin:0;"><b><a href="/in-development/spectral/">FIN-DSP SPECTRAL™ — Factory Bank Demos →</a></b><br><span class="indev-meta">In Development · Jan 2, 2027</span><br>64 voices, four oscillators in two parallel filter branches, 124 waveforms, 192 factory presets. Twelve family demos. Listen.</p>
 </div>
 </section>
 <section class="module indev-item" aria-label="UFO Phenomena">
